@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@layer base {
+	html,
+	body {
+		font-family:
+			"Inter",
+			-apple-system,
+			BlinkMacSystemFont,
+			"Segoe UI",
+			Roboto,
+			sans-serif;
+		background-color: #fcfcfc;
+		color: #1d1d1f;
+	}
+
+	h1,
+	h2,
+	h3,
+	.font-heading {
+		font-family: "Poppins", "Inter", sans-serif;
+	}
+}
+
+.glass {
+	background: rgba(255, 255, 255, 0.85);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-dark {
+	background: rgba(28, 28, 30, 0.85);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.premium-shadow {
+	box-shadow:
+		0 10px 40px -10px rgba(0, 0, 0, 0.06),
+		0 20px 25px -5px rgba(0, 0, 0, 0.03);
+}
+
+.premium-shadow-lg {
+	box-shadow:
+		0 20px 50px -10px rgba(0, 0, 0, 0.12),
+		0 30px 30px -10px rgba(0, 0, 0, 0.05);
+}
+
+/* Hide scrollbars for clean horizontal scrolling */
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+.no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+@keyframes subtle-float {
+	0% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(-8px);
+	}
+	100% {
+		transform: translateY(0px);
+	}
+}
+
+.float-anim {
+	animation: subtle-float 6s ease-in-out infinite;
+}
+
+.card-interaction {
+	transition:
+		transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+		box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card-interaction:active {
+	transform: scale(0.97);
+}
+
+@keyframes heroFadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.hero-animate-headline {
+	animation: heroFadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-animate-cards {
+	animation: heroFadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+	opacity: 0;
+}
+
+.hero-animate-picks {
+	animation: heroFadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+	opacity: 0;
+}
+
+/* Continuous Floating Animations */
+@keyframes produceFloat1 {
+	0%,
+	100% {
+		transform: translateY(0px) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-10px) rotate(2deg);
+	}
+}
+
+@keyframes produceFloat2 {
+	0%,
+	100% {
+		transform: translateY(0px) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-14px) rotate(-3deg);
+	}
+}
+
+@keyframes produceFloat3 {
+	0%,
+	100% {
+		transform: translateY(0px) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-8px) rotate(1.5deg);
+	}
+}
+
+.float-produce-1 {
+	animation: produceFloat1 7s ease-in-out infinite;
+}
+
+.float-produce-2 {
+	animation: produceFloat2 9s ease-in-out 1s infinite;
+}
+
+.float-produce-3 {
+	animation: produceFloat3 8s ease-in-out 2s infinite;
+}
+
+/* Live Market Micro-Ticker Marquee */
+@keyframes tickerMarquee {
+	0% {
+		transform: translateX(0%);
+	}
+	100% {
+		transform: translateX(-50%);
+	}
+}
+
+.ticker-marquee-track {
+	display: flex;
+	width: max-content;
+	animation: tickerMarquee 35s linear infinite;
+}
+
+.ticker-marquee-track:hover {
+	animation-play-state: paused;
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+	.hero-stage-1,
+	.hero-stage-2,
+	.hero-stage-3,
+	.hero-stage-4,
+	.hero-animate-headline,
+	.hero-animate-cards,
+	.hero-animate-picks {
+		animation: none !important;
+		opacity: 1 !important;
+		transform: none !important;
+	}
+	.float-produce-1,
+	.float-produce-2,
+	.float-produce-3,
+	.float-anim {
+		animation: none !important;
+	}
+	.ticker-marquee-track {
+		animation: none !important;
+	}
+}

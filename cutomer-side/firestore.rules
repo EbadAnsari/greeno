@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: Check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper: Check if requesting user owns the document UID
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Helper: Check for trusted Firebase Auth Custom Claim 'admin'
+    // NOTE: Admin role MUST be set server-side via Firebase Admin SDK setCustomUserClaims.
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.role == 'admin';
+    }
+
+    // 1. PUBLIC CATALOG READ-ONLY (Products, Health Boxes, Categories, Offers, Serviceable Areas)
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /healthBoxes/{boxId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /categories/{catId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /offers/{offerId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /serviceableAreas/{areaId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 2. COUPONS (Public Read, Admin Write)
+    match /coupons/{couponId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 3. REVIEWS (Public Read, Authenticated Customer Create/Update Own Review)
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAuthenticated() && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // 4. USER PROFILES & SUBCOLLECTIONS (Strict Customer Ownership)
+    match /users/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+
+      match /addresses/{addressId} {
+        allow read, write, delete: if isOwner(userId) || isAdmin();
+      }
+
+      match /notifications/{notificationId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow write: if isAdmin();
+      }
+
+      match /wishlist/{wishitemId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // 5. CARTS & WISHLISTS (Root Level Strict Customer Ownership)
+    match /carts/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+    }
+
+    match /wishlists/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+    }
+
+    // 6. ORDERS (Customer Creation & Read Own Orders Only; Admin Full Control)
+    match /orders/{orderId} {
+      // Customer can read only their own orders
+      allow read: if isAuthenticated() && (
+        resource.data.customerId == request.auth.uid ||
+        resource.data.uid == request.auth.uid ||
+        isAdmin()
+      );
+      
+      // Customer can create an order only for themselves
+      allow create: if isAuthenticated() && (
+        request.resource.data.customerId == request.auth.uid ||
+        request.resource.data.uid == request.auth.uid
+      );
+      
+      // Order status updates, payment modifications & deletion restricted strictly to Admin
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+  }
+}

@@ -1,0 +1,13 @@
+export { authService } from "./authService";
+export { userService } from "./userService";
+export { productService } from "./productService";
+export { categoryService } from "./categoryService";
+export { addressService } from "./addressService";
+export { cartService } from "./cartService";
+export { wishlistService } from "./wishlistService";
+export { orderService } from "./orderService";
+export { reviewService } from "./reviewService";
+export { offerService } from "./offerService";
+export { couponService } from "./couponService";
+export { firestoreBase } from "./firestoreBase";
+export { seedCatalogToFirestore } from "./seedCatalog";

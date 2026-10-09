@@ -1,0 +1,13 @@
+{
+	"name": "upgrade-mandi",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.ts",
+	"workspaces": [
+		"package/*"
+	],
+	"dependencies": {
+		"@shared/types": "^1.0.0",
+		"lucide-react": "^1.54.0"
+	}
+}
