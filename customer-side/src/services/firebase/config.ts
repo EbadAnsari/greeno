@@ -2,9 +2,8 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
-import { validEnv } from "../../lib/firebase/validEnv";
 
-validEnv();
+// validEnv();
 /**
  * Firebase Environment Configuration Object
  * Reads from Vite environment variables (VITE_FIREBASE_*) with production fallback
@@ -18,6 +17,8 @@ const firebaseConfig = {
 	appId: import.meta.env?.VITE_FIREBASE_APP_ID,
 	measurementId: import.meta.env?.VITE_FIREBASE_MEASUREMENT_ID,
 };
+
+console.log(firebaseConfig);
 
 /**
  * Check if Firebase configuration is valid.
