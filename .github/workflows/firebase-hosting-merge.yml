@@ -31,19 +31,19 @@ jobs:
 
         # Frontend dependencies
         - name: Install frontend dependencies
-          working-directory: customer-side
+          working-directory: app/client
           run: npm ci && npm run build
 
         - name: Create .env file
-          working-directory: customer-side
           run: |
-             echo "VITE_FIREBASE_API_KEY=${{ secrets.VITE_FIREBASE_APIKEY }}" >> .env
-             echo "VITE_FIREBASE_AUTH_DOMAIN=${{ secrets.VITE_FIREBASE_AUTHDOMAIN }}" >> .env
-             echo "VITE_FIREBASE_PROJECT_ID=${{ secrets.VITE_FIREBASE_PROJECTID }}" >> .env
-             echo "VITE_FIREBASE_STORAGE_BUCKET=${{ secrets.VITE_FIREBASE_STORAGEBUCKET }}" >> .env
-             echo "VITE_FIREBASE_MESSAGING_SENDER_ID=${{ secrets.VITE_FIREBASE_MESSAGINGSENDERID }}" >> .env
-             echo "VITE_FIREBASE_APP_ID=${{ secrets.VITE_FIREBASE_APPID }}" >> .env
-             echo "VITE_FIREBASE_MEASUREMENT_ID=${{ secrets.VITE_FIREBASE_MEASUREMENTID }}" >> .env
+             cat > app/client/.env
+             echo "VITE_FIREBASE_API_KEY=${{ secrets.VITE_FIREBASE_APIKEY }}" >> app/client/.env
+             echo "VITE_FIREBASE_AUTH_DOMAIN=${{ secrets.VITE_FIREBASE_AUTHDOMAIN }}" >> app/client/.env
+             echo "VITE_FIREBASE_PROJECT_ID=${{ secrets.VITE_FIREBASE_PROJECTID }}" >> app/client/.env
+             echo "VITE_FIREBASE_STORAGE_BUCKET=${{ secrets.VITE_FIREBASE_STORAGEBUCKET }}" >> app/client/.env
+             echo "VITE_FIREBASE_MESSAGING_SENDER_ID=${{ secrets.VITE_FIREBASE_MESSAGINGSENDERID }}" >> app/client/.env
+             echo "VITE_FIREBASE_APP_ID=${{ secrets.VITE_FIREBASE_APPID }}" >> app/client/.env
+             echo "VITE_FIREBASE_MEASUREMENT_ID=${{ secrets.VITE_FIREBASE_MEASUREMENTID }}" >> app/client/.env
           
         - uses: FirebaseExtended/action-hosting-deploy@v0
           with:
