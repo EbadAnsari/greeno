@@ -18,12 +18,6 @@ const firebaseConfig = {
 	measurementId: import.meta.env?.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
-console.log(Object.entries(import.meta.env).length);
-
-Object.entries(import.meta.env).forEach(([key, value]) => {
-	console.log(`${key}: ${value}`);
-});
-
 /**
  * Check if Firebase configuration is valid.
  */

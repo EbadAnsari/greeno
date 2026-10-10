@@ -10,3 +10,7 @@ $config.PSObject.Properties | ForEach-Object {
 
 	Write-Host "Uploaded secret: $name"
 }
+
+git add .;
+git commit -m "Host";
+git push origin master;
