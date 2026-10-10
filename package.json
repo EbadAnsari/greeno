@@ -4,7 +4,7 @@
 	"description": "",
 	"main": "index.ts",
 	"scripts": {
-		"push": "cls && firebase-creadential-upload.ps1 && git add . && git commit -m \"Host\" && git push origin master;"
+		"push": ""
 	},
 	"workspaces": [
 		"package/*"
