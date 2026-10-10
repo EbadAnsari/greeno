@@ -3,6 +3,9 @@
 	"version": "1.0.0",
 	"description": "",
 	"main": "index.ts",
+	"scripts": {
+		"push": "firebase-creadential-upload.ps1 && git add . && git commit -m \"Host\" && git push origin master;"
+	},
 	"workspaces": [
 		"package/*"
 	],

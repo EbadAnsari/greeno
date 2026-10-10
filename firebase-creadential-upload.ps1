@@ -1,6 +1,6 @@
 
 $repo = "EbadAnsari/ecomerce-online-delivery"
-$config = Get-Content ".\service.json" -Raw | ConvertFrom-Json
+$config = Get-Content ".\firebase-credential.json" -Raw | ConvertFrom-Json
 
 $config.PSObject.Properties | ForEach-Object {
 	$name = "VITE_FIREBASE_$($_.Name.ToUpper())"
@@ -8,5 +8,5 @@ $config.PSObject.Properties | ForEach-Object {
 
 	gh secret set $name --repo $repo --body $value
 
-	Write-Host "Uploaded variable: $name"
+	Write-Host "Uploaded secret: $name"
 }
