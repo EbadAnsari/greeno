@@ -17,14 +17,6 @@ jobs:
           uses: actions/setup-node@v4
           with:
               node-version: 20
-        
-        - name: Debug checkout
-          run: |
-              pwd
-              git rev-parse HEAD
-              ls -la
-              git ls-files package.json package-lock.json
-              cat package.json
 
         - name: Install dependencies (root)
           run: npm i
