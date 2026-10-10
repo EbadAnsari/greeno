@@ -3,6 +3,9 @@
 	"version": "1.0.0",
 	"description": "",
 	"main": "index.ts",
+	"scripts": {
+		"dev": "npm run dev --prefix app/client"
+	},
 	"workspaces": [
 		"package/*"
 	],
