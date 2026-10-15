@@ -95,6 +95,11 @@ export function AppRoutes({
 					</Route>
 
 					<Route
+						path="cart"
+						element={<Client.CartPage />}
+					/>
+
+					<Route
 						path="checkout"
 						element={
 							<RoutedCheckoutPage

@@ -1,5 +1,3 @@
-import { motion } from "framer-motion";
-
 interface AiNutritionistBannerProps {
 	onOpenModalWithPrompt: (promptText: string) => void;
 }
@@ -27,20 +25,7 @@ export function AiNutritionistBanner({
 	];
 
 	return (
-		<motion.section
-			initial={{
-				scale: 0.9,
-			}}
-			whileInView={{
-				scale: 1,
-			}}
-			viewport={{
-				once: true,
-				amount: 0.9,
-			}}
-			transition={{ duration: 0.6 }}
-			className="relative mt-5 mb-32 px-4 sm:px-6 py-12 w-full"
-		>
+		<section className="relative mt-5 mb-32 px-4 sm:px-6 py-12 w-full">
 			<div className="relative bg-linear-to-br from-[#242426] via-[#1c1c1e] to-[#141416] shadow-2xl mx-auto p-8 sm:p-12 md:p-16 border border-white/10 rounded-[2.5rem] max-w-5xl overflow-hidden">
 				{/* Soft ambient backlight inside the dark box */}
 				<div className="-top-24 -right-24 absolute bg-linear-to-br from-[#2e7d32]/25 to-transparent blur-[110px] rounded-full w-96 h-96 pointer-events-none"></div>
@@ -102,6 +87,6 @@ export function AiNutritionistBanner({
 					</div>
 				</div>
 			</div>
-		</motion.section>
+		</section>
 	);
 }

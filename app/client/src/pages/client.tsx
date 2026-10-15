@@ -1,14 +1,17 @@
 import { LazyLoadingWrapper } from "./LazyLoading";
 
 export namespace Client {
-	export const HomePage = () => <LazyLoadingWrapper path="./HomePage.tsx" />;
+	export const HomePage = () => <LazyLoadingWrapper path="./Home.page.tsx" />;
 	export const ProductListingPage = () => (
-		<LazyLoadingWrapper path="./ProductListingPage.tsx" />
+		<LazyLoadingWrapper path="./ProductListing.page.tsx" />
 	);
 	export const ProductDescriptionPageLayout = () => (
-		<LazyLoadingWrapper path="./ProductDescriptionPageLayout.tsx" />
+		<LazyLoadingWrapper path="./ProductDescriptionLayout.page.tsx" />
 	);
 	export const ProductDescriptionPage = () => (
-		<LazyLoadingWrapper path="./ProductDescriptionPage.tsx" />
+		<LazyLoadingWrapper path="./ProductDescription.page.tsx" />
+	);
+	export const CartPage = (props: any) => (
+		<LazyLoadingWrapper path="./Cart.page.tsx" {...props} />
 	);
 }

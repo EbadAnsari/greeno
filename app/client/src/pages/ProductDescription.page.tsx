@@ -16,13 +16,8 @@ export function ProductDescriptionPage() {
 
 	const cartCount = getCartQuantity();
 
-	const [selectedQty, setSelectedQty] = useState<number>(cartCount || 1);
+	const [selectedQty, setSelectedQty] = useState<number>(1);
 	const [openAccordion, setOpenAccordion] = useState<string | null>("desc");
-
-	// Sync selectedQty if cartQuantity changes externally
-	useEffect(() => {
-		setSelectedQty(cartCount || 1);
-	}, [cartCount]);
 
 	// Scroll to top when opening product detail
 	useEffect(() => {
@@ -57,14 +52,15 @@ export function ProductDescriptionPage() {
 		);
 	}
 
-	function handleAddAction() {
+	async function handleAddAction() {
 		if (!product) return;
-		addToCart("product", product, selectedQty);
+		await addToCart(product, selectedQty);
+		setSelectedQty(1);
 	}
 
-	function handleBuyNowAction() {
+	async function handleBuyNowAction() {
 		if (!product) return;
-		addToCart("product", product, selectedQty);
+		await addToCart(product, selectedQty);
 	}
 
 	return (
@@ -208,7 +204,7 @@ export function ProductDescriptionPage() {
 								</span>
 								<span>
 									{product.availability.inStock
-										? `ADD TO BASKET ₹${product.pricing.price * selectedQty}`
+										? `ADD TO BASKET`
 										: "OUT OF STOCK"}
 								</span>
 							</button>
@@ -219,7 +215,7 @@ export function ProductDescriptionPage() {
 								disabled={!product.availability.inStock}
 								className="hover:bg-gray-50 px-5 border border-gray-300 hover:border-gray-900 rounded-lg min-w-full h-12 font-bold text-gray-900 text-xs uppercase tracking-wider transition-all"
 							>
-								BUY NOW
+								{`BUY NOW ₹${product.pricing.price * (cartCount || 1)}`}
 							</button>
 						</div>
 

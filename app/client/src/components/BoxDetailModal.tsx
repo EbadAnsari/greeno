@@ -116,7 +116,7 @@ export function BoxDetailModal({ box, onClose }: BoxDetailModalProps) {
 				<div className="bg-white p-6 border-gray-100 border-t shrink-0">
 					<button
 						onClick={() => {
-							addToCart("product", box, 1);
+							addToCart(box.pid, 1);
 							onClose();
 						}}
 						className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256628] shadow-lg py-4 rounded-full w-full font-bold text-white text-base card-interaction"

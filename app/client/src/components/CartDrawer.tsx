@@ -1,9 +1,6 @@
-import { CartItem, Vomit } from "@shared/types";
-import React, { FormEvent, useState } from "react";
+import { FormEvent, useState } from "react";
 import { useCart } from "../stores/useCart.store";
 import { getDeliverySlotInfo } from "../utils/deliveryUtils";
-
-export interface AddToCart extends Vomit<CartItem, "addedAt"> {}
 
 interface CartDrawerProps {
 	isOpen: boolean;
@@ -16,7 +13,7 @@ interface CartDrawerProps {
 	onRemoveCoupon?: () => void;
 }
 
-export const CartDrawer: React.FC<CartDrawerProps> = ({
+export function CartDrawer({
 	isOpen,
 	onClose,
 
@@ -25,12 +22,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 	discountPercent: propDiscountPercent = 0,
 	onApplyCoupon,
 	onRemoveCoupon,
-}) => {
+}: CartDrawerProps) {
 	const [promoCode, setPromoCode] = useState("");
 	const [promoError, setPromoError] = useState("");
 	const [isCheckingOut, setIsCheckingOut] = useState(false);
 
-	const { cartItems, clearCart, updateCartProductQuantity } = useCart();
+	const { cartItems, addToCart } = useCart();
 
 	if (!isOpen) return null;
 
@@ -189,10 +186,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 										<div className="flex items-center gap-2 bg-gray-100 p-1 border border-gray-200/60 rounded-full">
 											<button
 												onClick={() =>
-													updateCartProductQuantity(
-														item.product.pid,
-														-1,
-													)
+													addToCart(item.product, -1)
 												}
 												className="flex justify-center items-center bg-white hover:bg-gray-200 rounded-full w-7 h-7 font-bold text-gray-700 text-sm transition-colors"
 											>
@@ -203,10 +197,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 											</span>
 											<button
 												onClick={() =>
-													updateCartProductQuantity(
-														item.product.pid,
-														1,
-													)
+													addToCart(item.product, 1)
 												}
 												className="flex justify-center items-center bg-[#2e7d32] hover:bg-[#256628] rounded-full w-7 h-7 font-bold text-white text-sm transition-colors"
 											>
@@ -387,4 +378,4 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 			</div>
 		</div>
 	);
-};
+}

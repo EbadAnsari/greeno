@@ -227,7 +227,6 @@ export const AiNutritionistModal: React.FC<AiNutritionistModalProps> = ({
 																				<button
 																					onClick={() =>
 																						addToCart(
-																							"product",
 																							matched,
 																							1,
 																						)

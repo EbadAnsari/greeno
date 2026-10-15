@@ -4,6 +4,7 @@ import {
 	CollectionType,
 	Convertor,
 	DocID,
+	SubCollections,
 } from "@shared/types";
 import {
 	addDoc,
@@ -14,11 +15,11 @@ import {
 	FieldValue,
 	collection as firestoreCollection,
 	onSnapshot as firestoreOnSnapshot,
+	orderBy as firestoreOrderBy,
 	query as firestoreQuery,
 	where as firestoreWhere,
 	getDoc,
 	getDocs,
-	orderBy,
 	OrderByDirection,
 	Query,
 	QueryConstraint,
@@ -28,6 +29,7 @@ import {
 	updateDoc,
 	WhereFilterOp,
 	WithFieldValue,
+	writeBatch,
 } from "firebase/firestore";
 import { firestore } from "./config";
 
@@ -40,17 +42,37 @@ type WhereValue<T, Op extends WhereFilterOp> = Op extends "in" | "not-in"
 			: T;
 
 export class FirestoreWrapper<
-	Type extends Collections,
+	Type extends Collections | SubCollections,
 	Key extends keyof CollectionType[Type],
 > {
-	private readonly collectionName: Collections;
+	private readonly collectionName: Collections | SubCollections;
+	private collectionPath: string | undefined;
 
-	constructor(collection: Type extends Collections ? Type : never) {
-		this.collectionName = collection;
+	private pathGenerator(ids?: DocID[]) {
+		if (this.collectionName.includes(":") && ids)
+			return this.collectionName
+				.split(":")
+				.reduce((previousValue, currentValue, index) => {
+					return `${previousValue}/${currentValue}/${ids[index] ?? ""}`;
+				}, "")
+				.slice(1, -1);
+		return ids ? undefined : this.collectionName;
 	}
 
-	doc(path: string, ...pathSegment: Key[]) {
-		return doc(this.collection(), path, ...(pathSegment as string[]));
+	set ids(ids: DocID[] | undefined) {
+		this.collectionPath = this.pathGenerator(ids);
+	}
+
+	constructor(
+		collection: Type extends Collections | SubCollections ? Type : never,
+		...ids: Type extends SubCollections ? [ids: DocID[]] : []
+	) {
+		this.collectionName = collection;
+		this.ids = ids[0];
+	}
+
+	doc(path: string) {
+		return doc(this.collection(), path);
 	}
 
 	ref(id: DocID) {
@@ -58,9 +80,10 @@ export class FirestoreWrapper<
 	}
 
 	collection() {
+		if (!this.collectionPath) throw new Error("Path not set.");
 		return firestoreCollection(
 			firestore,
-			this.collectionName,
+			this.collectionPath,
 		).withConverter(
 			Convertor.clientConverter(this.collectionName),
 		) as CollectionReference<CollectionType[Type]>;
@@ -94,6 +117,18 @@ export class FirestoreWrapper<
 		return deleteDoc(this.ref(id));
 	}
 
+	async deleteDocs(ids: DocID[]) {
+		if (ids.length === 0) return;
+
+		for (let i = 0; i < ids.length; i += 500) {
+			const batch = writeBatch(firestore);
+			ids.slice(i, i + 500).forEach((id) => {
+				batch.delete(this.ref(id));
+			});
+			await batch.commit();
+		}
+	}
+
 	query(...queryConstraints: QueryConstraint[]) {
 		return firestoreQuery(this.collection(), ...queryConstraints);
 	}
@@ -107,7 +142,7 @@ export class FirestoreWrapper<
 	}
 
 	orderBy(fieldPath: Key, directionStr?: OrderByDirection) {
-		return orderBy(fieldPath as string, directionStr);
+		return firestoreOrderBy(fieldPath as string, directionStr);
 	}
 
 	onSnapshot(

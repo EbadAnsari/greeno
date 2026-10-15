@@ -1,13 +1,9 @@
-import { Order, Product, Profile } from "../types/collections";
+import { Cart, Order, Product, Profile } from "../types/collections";
 import { CollectionType } from "../types/collections/collection.utils";
 
 function profiles(profile: Profile): Profile {
 	return {
 		...profile,
-		cartItems: profile.cartItems.map((item) => ({
-			...item,
-			product: { pid: item.product.pid },
-		})) as Profile["cartItems"],
 		wishlist: profile.wishlist.map((item) => ({
 			...item,
 			products: { pid: item.product.pid },
@@ -21,6 +17,11 @@ function products(product: Product): Product {
 	return product;
 }
 
+function cart(cart: Cart): Cart {
+	const { product, ...restCartItem } = cart;
+	return restCartItem as Cart;
+}
+
 export const prepareForFirestore: {
 	[K in keyof CollectionType]: (
 		schema: CollectionType[K],
@@ -29,4 +30,5 @@ export const prepareForFirestore: {
 	profiles,
 	orders,
 	products,
+	"profiles:carts": cart,
 };

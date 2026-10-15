@@ -87,7 +87,7 @@ export function HomePage() {
 									<button
 										onClick={(e) => {
 											e.stopPropagation();
-											addToCart("product", product, 1);
+											addToCart(product, 1);
 										}}
 										className="flex justify-center items-center bg-[#2e7d32] hover:bg-[#256828] shadow-xs rounded-xl w-7 h-7 font-bold text-white active:scale-95 transition-all"
 										aria-label={`Add ${product.name} to cart`}

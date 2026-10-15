@@ -2,6 +2,7 @@ import {
 	CollectionIDs,
 	CollectionType,
 	Collections,
+	SubCollections,
 } from "./types/collections/collection.utils.ts";
 import { DocID, removeUndefined } from "./utils";
 import { prepareForFirestore } from "./utils/prepareForFirestore.ts";
@@ -42,7 +43,7 @@ export namespace Convertor {
 	}
 
 	function fromFirestoreDocument<T extends keyof CollectionType>(
-		collection: T extends Collections ? T : never,
+		collection: T extends Collections | SubCollections ? T : never,
 		snapshot: QueryDocumentSnapshot,
 		options?: SnapshotOptions,
 	): CollectionType[T] {
@@ -53,7 +54,7 @@ export namespace Convertor {
 	}
 
 	export function clientConverter<T extends keyof CollectionType>(
-		collection: T extends Collections ? T : never,
+		collection: T extends Collections | SubCollections ? T : never,
 	): ClientFirestoreDataConverter<CollectionType[T]> {
 		function toFirestore(schema: CollectionType[T]) {
 			return toFirestoreDocument(collection, schema);

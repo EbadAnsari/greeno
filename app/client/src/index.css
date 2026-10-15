@@ -69,20 +69,6 @@
 	}
 }
 
-.float-anim {
-	animation: subtle-float 6s ease-in-out infinite;
-}
-
-.card-interaction {
-	transition:
-		transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-		box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.card-interaction:active {
-	transform: scale(0.97);
-}
-
 @keyframes heroFadeInUp {
 	from {
 		opacity: 0;
@@ -92,20 +78,6 @@
 		opacity: 1;
 		transform: translateY(0);
 	}
-}
-
-.hero-animate-headline {
-	animation: heroFadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.hero-animate-cards {
-	animation: heroFadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
-	opacity: 0;
-}
-
-.hero-animate-picks {
-	animation: heroFadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
-	opacity: 0;
 }
 
 /* Continuous Floating Animations */
@@ -139,18 +111,6 @@
 	}
 }
 
-.float-produce-1 {
-	animation: produceFloat1 7s ease-in-out infinite;
-}
-
-.float-produce-2 {
-	animation: produceFloat2 9s ease-in-out 1s infinite;
-}
-
-.float-produce-3 {
-	animation: produceFloat3 8s ease-in-out 2s infinite;
-}
-
 /* Live Market Micro-Ticker Marquee */
 @keyframes tickerMarquee {
 	0% {
@@ -167,30 +127,66 @@
 	animation: tickerMarquee 35s linear infinite;
 }
 
-.ticker-marquee-track:hover {
-	animation-play-state: paused;
-}
-
 /* Accessibility: Respect prefers-reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-	.hero-stage-1,
-	.hero-stage-2,
-	.hero-stage-3,
-	.hero-stage-4,
-	.hero-animate-headline,
-	.hero-animate-cards,
-	.hero-animate-picks {
-		animation: none !important;
-		opacity: 1 !important;
-		transform: none !important;
-	}
-	.float-produce-1,
-	.float-produce-2,
-	.float-produce-3,
+@media (width >= --theme(--breakpoint-lg)) {
 	.float-anim {
-		animation: none !important;
+		animation: subtle-float 6s ease-in-out infinite;
 	}
-	.ticker-marquee-track {
-		animation: none !important;
+
+	.card-interaction {
+		transition:
+			transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+			box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.card-interaction:active {
+		transform: scale(0.97);
+	}
+	.hero-animate-headline {
+		animation: heroFadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+	}
+
+	.hero-animate-cards {
+		animation: heroFadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+		opacity: 0;
+	}
+
+	.hero-animate-picks {
+		animation: heroFadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+		opacity: 0;
+	}
+
+	.float-produce-1 {
+		animation: produceFloat1 7s ease-in-out infinite;
+	}
+
+	.float-produce-2 {
+		animation: produceFloat2 9s ease-in-out 1s infinite;
+	}
+
+	.float-produce-3 {
+		animation: produceFloat3 8s ease-in-out 2s infinite;
+	}
+
+	.ticker-marquee-track:hover {
+		animation-play-state: paused;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.hero-animate-headline,
+		.hero-animate-cards,
+		.hero-animate-picks {
+			animation: none !important;
+			opacity: 1 !important;
+			transform: none !important;
+		}
+		.float-produce-1,
+		.float-produce-2,
+		.float-produce-3,
+		.float-anim {
+			animation: none !important;
+		}
+		.ticker-marquee-track {
+			animation: none !important;
+		}
 	}
 }

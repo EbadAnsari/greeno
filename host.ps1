@@ -1,3 +1,4 @@
+Clear-Host
 
 $repo = "EbadAnsari/ecomerce-online-delivery"
 $config = Get-Content ".\firebase-credential.json" -Raw | ConvertFrom-Json

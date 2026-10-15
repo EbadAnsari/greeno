@@ -1,6 +1,7 @@
 import { Order, Product } from "@shared/types";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { BrowserRouter, useNavigate } from "react-router-dom";
+import MediaQuery from "./MediaQuery";
 import { AiNutritionistModal } from "./components/AiNutritionistModal";
 import { BoxDetailModal } from "./components/BoxDetailModal";
 import { GenericModal } from "./components/GenericModal";
@@ -12,7 +13,6 @@ import { AddressModal } from "./components/checkout/AddressModal";
 import { OrderHistoryModal } from "./components/checkout/OrderHistoryModal";
 import { AppRoutes } from "./routes/AppRoutes";
 import { addressService, cartService, orderService } from "./services/firebase";
-import { useCart } from "./stores";
 import { useProfile } from "./stores/useProfile.store";
 import { DeliveryAddress } from "./types";
 
@@ -20,8 +20,6 @@ function AppContent() {
 	const navigate = useNavigate();
 
 	const { user, profile } = useProfile();
-
-	const { setCartItems } = useCart();
 
 	const [currentArea, setCurrentArea] = useState("Main City");
 
@@ -127,6 +125,7 @@ function AppContent() {
 					});
 				}}
 				showToast={showToast}
+				currentArea={currentArea}
 				setCurrentArea={setCurrentArea}
 				savedAddresses={savedAddresses}
 				selectedAddress={selectedAddress}
@@ -139,7 +138,6 @@ function AppContent() {
 							await cartService.clearUserCart(user.uid);
 						}
 						// setOrders((prev) => [order, ...prev]);
-						setCartItems([]);
 						setActivePlacedOrder(order);
 						showToast("✓ Order Placed Successfully!");
 						window.scrollTo({ top: 0, behavior: "smooth" });
@@ -294,8 +292,11 @@ function AppContent() {
 
 export default function App() {
 	return (
-		<AuthWrapper>
-			<AppContent />
-		</AuthWrapper>
+		<BrowserRouter>
+			<MediaQuery />
+			<AuthWrapper>
+				<AppContent />
+			</AuthWrapper>
+		</BrowserRouter>
 	);
 }

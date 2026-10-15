@@ -118,7 +118,7 @@ export function ProductCard({ product }: ProductCardProps) {
 					{/* Add / Quantity Controller */}
 					{quantityInCart === 0 ? (
 						<button
-							onClick={() => addToCart("product", product, 1)}
+							onClick={() => addToCart(product, 1)}
 							disabled={!product.availability.inStock}
 							className={`px-3 py-1.5 rounded-full text-xs font-extrabold transition-all card-interaction flex items-center gap-1 ${
 								product.availability.inStock

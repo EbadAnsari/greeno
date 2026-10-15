@@ -27,6 +27,9 @@ export const AppRoute = {
 				return `${this.index}/${pid}`;
 			},
 		},
+		cart: {
+			index: "/app/cart",
+		},
 		profile: {
 			index: "/app/profile",
 		},

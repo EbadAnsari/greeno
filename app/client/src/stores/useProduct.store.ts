@@ -1,6 +1,7 @@
 import { Product } from "@shared/types";
 import { create } from "zustand";
 import { productCollection } from "../services/firebase/productService";
+import { useCart } from "./useCart.store";
 import { useProfile } from "./useProfile.store";
 
 export interface ProductStoreState {
@@ -31,16 +32,8 @@ export const useProduct = create<ProductStoreState>((set, get) => {
 	};
 });
 
-useProfile.subscribe(({ profile }) => {
-	const { products } = useProduct.getState();
-	if (!profile || !products.length) return;
-
-	profile.cartItems = profile.cartItems.map((cartItem) => {
-		const product = products.find(
-			(product) => product.pid === cartItem.product.pid,
-		)!;
-		if (!product) throw new Error("Product not found");
-		cartItem.product = { ...product, pid: cartItem.product.pid };
-		return cartItem;
-	});
+useProduct.subscribe(({ products }) => {
+	const { profile } = useProfile.getState();
+	if (!profile) return;
+	useCart.getState().populateProducts(products);
 });

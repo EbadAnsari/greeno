@@ -1,6 +1,3 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-
 interface JourneyStep {
 	time: string;
 	badge: string;
@@ -12,20 +9,6 @@ interface JourneyStep {
 }
 
 export function JourneySection() {
-	const containerRef = useRef<HTMLDivElement>(null);
-
-	const { scrollYProgress } = useScroll({
-		target: containerRef,
-		offset: ["start 75%", "end 65%"],
-	});
-
-	// Smooth fill of the progress beam
-	const progressHeight = useTransform(
-		scrollYProgress,
-		[0, 1],
-		["0%", "100%"],
-	);
-
 	const list: JourneyStep[] = [
 		{
 			time: "06:00 PM",
@@ -75,13 +58,7 @@ export function JourneySection() {
 			<div className="top-10 left-1/2 absolute bg-emerald-500/5 blur-3xl rounded-full w-96 h-96 -translate-x-1/2 pointer-events-none" />
 
 			{/* Section Header */}
-			<motion.div
-				initial={{ opacity: 0, y: 24 }}
-				whileInView={{ opacity: 1, y: 0 }}
-				viewport={{ margin: "1000px -40px -40px -40px" }}
-				transition={{ duration: 0.6, ease: "easeOut" }}
-				className="z-10 relative mx-auto mb-16 max-w-lg text-center"
-			>
+			<div className="z-10 relative mx-auto mb-16 max-w-lg text-center">
 				<span className="inline-flex items-center gap-1.5 bg-emerald-100/70 mb-3 px-3.5 py-1 border border-emerald-200/80 rounded-full font-semibold text-[#2e7d32] text-xs uppercase tracking-wide">
 					<span className="bg-[#2e7d32] rounded-full w-1.5 h-1.5 animate-pulse" />
 					Farm-to-Doorstep Logistics
@@ -93,48 +70,30 @@ export function JourneySection() {
 					From harvest field to your kitchen in under 15 hours — no
 					cold storage aging, zero middlemen, complete traceability.
 				</p>
-			</motion.div>
+			</div>
 
 			{/* Timeline Container */}
-			<div ref={containerRef} className="relative mx-auto max-w-xl">
+			<div className="relative mx-auto max-w-xl">
 				{/* Background Static Line */}
 				<div className="top-6 bottom-8 left-5 sm:left-6 absolute bg-gray-200/80 rounded-full w-0.75 -translate-x-1/2" />
 
 				{/* Animated Gradient Progress Beam */}
-				<motion.div
-					style={{ height: progressHeight }}
-					className="top-6 left-5 sm:left-6 absolute bg-linear-to-b from-emerald-500 via-amber-500 to-emerald-600 shadow-[0_0_8px_rgba(46,125,50,0.4)] rounded-full w-0.75 origin-top -translate-x-1/2 pointer-events-none"
-				/>
+				<div className="top-6 left-5 sm:left-6 absolute bg-linear-to-b from-emerald-500 via-amber-500 to-emerald-600 shadow-[0_0_8px_rgba(46,125,50,0.4)] rounded-full w-0.75 h-full origin-top -translate-x-1/2 pointer-events-none" />
 
 				<div className="flex flex-col gap-8 sm:gap-10">
 					{list.map((step, index) => (
-						<motion.div
+						<div
 							key={step.title}
-							initial={{ opacity: 0, x: 24 }}
-							whileInView={{ opacity: 1, x: 0, y: 0 }}
-							viewport={{ margin: "1000px 0px 0px 0px" }}
-							transition={{
-								duration: 0.55,
-								delay: index * 0.1,
-								ease: [0.25, 0.1, 0.25, 1],
-							}}
 							className="group relative flex items-start gap-4 sm:gap-6 pl-1"
 						>
 							{/* Node Icon Circle */}
-							<motion.div
-								whileInView={{ scale: [0.8, 1.15, 1] }}
-								transition={{
-									duration: 0.5,
-									delay: index * 0.1 + 0.1,
-								}}
-								className="z-10 relative flex justify-center items-center bg-white shadow-sm group-hover:shadow-md border border-gray-100 rounded-full w-10 sm:w-12 h-10 sm:h-12 group-hover:scale-105 transition-transform duration-300 shrink-0"
-							>
+							<div className="z-10 relative flex justify-center items-center bg-white shadow-sm group-hover:shadow-md border border-gray-100 rounded-full w-10 sm:w-12 h-10 sm:h-12 group-hover:scale-105 transition-transform duration-300 shrink-0">
 								<span
 									className={`text-[20px] sm:text-[22px] material-symbols-outlined ${step.accentColor}`}
 								>
 									{step.icon}
 								</span>
-							</motion.div>
+							</div>
 
 							{/* Step Content Card */}
 							<div className="flex-1 bg-white/90 hover:bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] backdrop-blur-sm p-4 sm:p-5 border border-gray-200/70 hover:border-emerald-200 rounded-2xl transition-all duration-300">
@@ -161,19 +120,13 @@ export function JourneySection() {
 									{step.description}
 								</p>
 							</div>
-						</motion.div>
+						</div>
 					))}
 				</div>
 			</div>
 
 			{/* Bottom Transparency Summary Bar */}
-			<motion.div
-				initial={{ opacity: 0, y: 20 }}
-				whileInView={{ opacity: 1, y: 0 }}
-				viewport={{ margin: "1000px 0px 0px 0px" }}
-				transition={{ duration: 0.5, delay: 0.3 }}
-				className="flex sm:flex-row flex-col justify-between items-center gap-3 bg-white/80 backdrop-blur-md mx-auto mt-14 p-4 border border-emerald-100 rounded-2xl max-w-xl sm:text-left text-center"
-			>
+			<div className="flex sm:flex-row flex-col justify-between items-center gap-3 bg-white/80 backdrop-blur-md mx-auto mt-14 p-4 border border-emerald-100 rounded-2xl max-w-xl sm:text-left text-center">
 				<div className="flex items-center gap-3">
 					<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-[#2e7d32] shrink-0">
 						<span className="text-[20px] material-symbols-outlined">
@@ -193,7 +146,7 @@ export function JourneySection() {
 				<span className="bg-emerald-50 px-3 py-1 border border-emerald-200/60 rounded-full font-bold text-[#2e7d32] text-xs shrink-0">
 					Active Daily
 				</span>
-			</motion.div>
+			</div>
 		</section>
 	);
 }

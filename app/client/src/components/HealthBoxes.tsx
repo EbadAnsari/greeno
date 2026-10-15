@@ -95,9 +95,7 @@ export function HealthBoxes({ boxes }: HealthBoxesProps) {
 
 								<div className="flex items-center gap-3">
 									<button
-										onClick={() =>
-											addToCart("product", box)
-										}
+										onClick={() => addToCart(box)}
 										className="flex flex-1 justify-center items-center gap-2.5 bg-gray-100 hover:bg-gray-200 py-4 border border-gray-200/80 rounded-full font-bold text-gray-800 text-sm transition-colors card-interaction"
 									>
 										<span className="text-[#2e7d32] text-[20px] material-symbols-outlined">

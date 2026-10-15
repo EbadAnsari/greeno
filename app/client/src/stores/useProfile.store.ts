@@ -1,9 +1,12 @@
 import { Authentication, PhoneNumber } from "@fb/auth.utils";
+import { cartCollection } from "@fb/cart.collection";
 import { Collections, Profile } from "@shared/types";
 import { UserCredential, type User as FirebaseUser } from "firebase/auth";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
 import { FirestoreWrapper } from "../services/firebase/firestore.utils";
+import { useCart } from "./useCart.store";
+import { useProduct } from "./useProduct.store";
 
 export const profileCollection = new FirestoreWrapper(Collections.Profile);
 
@@ -114,4 +117,15 @@ export const useProfile = create<ProfileStoreState>((set, get) => {
 			return userAuth.logOut();
 		},
 	};
+});
+
+useProfile.subscribe(({ profile }) => {
+	if (!profile) return;
+	cartCollection.ids = [profile.uid];
+
+	cartCollection.onSnapshot((snapshot) => {
+		useCart.setState({ cartItems: snapshot.docs.map((doc) => doc.data()) });
+		const { products } = useProduct.getState();
+		useCart.getState().populateProducts(products);
+	});
 });

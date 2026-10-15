@@ -9,6 +9,7 @@ import {
 interface LazyLoadingWrapperProps {
 	path: string;
 	fallback?: ReactNode;
+	[key: string]: any;
 }
 
 // Adjust this directory to where your page files live.
@@ -19,6 +20,7 @@ const cache = new Map<string, LazyExoticComponent<ComponentType<any>>>();
 export function LazyLoadingWrapper({
 	path,
 	fallback = <div>Loading...</div>,
+	...restProps
 }: LazyLoadingWrapperProps) {
 	let LazyComponent = cache.get(path);
 
@@ -51,7 +53,7 @@ export function LazyLoadingWrapper({
 
 	return (
 		<Suspense fallback={fallback}>
-			<LazyComponent />
+			<LazyComponent {...restProps} />
 		</Suspense>
 	);
 }

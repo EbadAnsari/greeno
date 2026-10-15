@@ -123,9 +123,7 @@ export const WishlistView: React.FC<WishlistViewProps> = ({
 
 							<div className="flex items-center gap-2 mt-3 pt-2 border-gray-100 border-t">
 								<button
-									onClick={() =>
-										addToCart("product", product, 1)
-									}
+									onClick={() => addToCart(product, 1)}
 									className="flex flex-1 justify-center items-center gap-1.5 bg-[#2e7d32] hover:bg-[#256828] py-2 rounded-xl font-bold text-white text-xs transition-colors"
 								>
 									<span className="text-sm material-symbols-outlined">
@@ -187,9 +185,7 @@ export const WishlistView: React.FC<WishlistViewProps> = ({
 
 							<div className="flex items-center gap-2 mt-3 pt-2 border-gray-100 border-t">
 								<button
-									onClick={() =>
-										addToCart("product", product, 1)
-									}
+									onClick={() => addToCart(product, 1)}
 									className="flex flex-1 justify-center items-center gap-1.5 bg-[#2e7d32] hover:bg-[#256828] py-2 rounded-xl font-bold text-white text-xs transition-colors"
 								>
 									<span className="text-sm material-symbols-outlined">

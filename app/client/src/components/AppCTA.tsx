@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import type { FC } from "react";
 
 interface AppCTAProps {
@@ -68,36 +67,18 @@ export const AppCTA: FC<AppCTAProps> = () => {
 				{/* Header Block */}
 				<div className="z-10 relative flex md:flex-row flex-col justify-between md:items-end gap-6 mb-8">
 					<div className="max-w-md">
-						<motion.h2
-							initial={{ opacity: 0, y: 16 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							viewport={{ margin: "1000px 0px 0px 0px" }}
-							transition={{ delay: 0.05 }}
-							className="font-heading font-extrabold text-white text-2xl sm:text-3xl tracking-tight"
-						>
+						<h2 className="font-heading font-extrabold text-white text-2xl sm:text-3xl tracking-tight">
 							Follow Our Daily Harvest Story
-						</motion.h2>
-						<motion.p
-							initial={{ opacity: 0, y: 16 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							viewport={{ margin: "1000px 0px 0px 0px" }}
-							transition={{ delay: 0.1 }}
-							className="mt-2 text-emerald-100/75 text-sm sm:text-base leading-relaxed"
-						>
+						</h2>
+						<p className="mt-2 text-emerald-100/75 text-sm sm:text-base leading-relaxed">
 							Behind-the-scenes at sunrise harvests, live brix
 							tests, and wholesome farm recipes curated by our
 							chefs.
-						</motion.p>
+						</p>
 					</div>
 
 					{/* Social Stats & Handle CTA */}
-					<motion.div
-						initial={{ opacity: 0, scale: 0.95 }}
-						whileInView={{ opacity: 1, scale: 1 }}
-						viewport={{ margin: "1000px 0px 0px 0px" }}
-						transition={{ delay: 0.15 }}
-						className="flex items-center gap-4 bg-white/10 backdrop-blur-md p-2.5 sm:p-3 border border-white/15 rounded-2xl"
-					>
+					<div className="flex items-center gap-4 bg-white/10 backdrop-blur-md p-2.5 sm:p-3 border border-white/15 rounded-2xl">
 						<div className="px-3 border-white/15 border-r text-left">
 							<span className="block font-heading font-extrabold text-white text-base sm:text-lg">
 								24.5K+
@@ -120,26 +101,17 @@ export const AppCTA: FC<AppCTAProps> = () => {
 							</svg>
 							<span>Follow @upgrademandi</span>
 						</a>
-					</motion.div>
+					</div>
 				</div>
 
 				{/* Social Feed Grid / Wall */}
 				<div className="z-10 relative gap-3 sm:gap-4 grid grid-cols-2 md:grid-cols-4">
 					{socialPosts.map((post, idx) => (
-						<motion.a
+						<a
 							key={post.id}
 							href="https://instagram.com"
 							target="_blank"
 							rel="noopener noreferrer"
-							initial={{ opacity: 0, y: 22 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							viewport={{ margin: "1000px 0px 0px 0px" }}
-							whileHover={{ y: -5 }}
-							transition={{
-								duration: 0.45,
-								delay: idx * 0.08,
-								ease: [0.22, 1, 0.36, 1],
-							}}
 							className="group block relative bg-gray-900 shadow-lg border border-white/10 rounded-2xl aspect-4/5 overflow-hidden"
 						>
 							{/* Media Image */}
@@ -166,18 +138,12 @@ export const AppCTA: FC<AppCTAProps> = () => {
 									{post.title}
 								</p>
 							</div>
-						</motion.a>
+						</a>
 					))}
 				</div>
 
 				{/* Footer Banner Mention */}
-				<motion.div
-					initial={{ opacity: 0 }}
-					whileInView={{ opacity: 1 }}
-					viewport={{ margin: "1000px 0px 0px 0px" }}
-					transition={{ delay: 0.3 }}
-					className="z-10 relative flex flex-wrap justify-between items-center gap-3 mt-6 pt-5 border-white/10 border-t text-emerald-200/70 text-xs"
-				>
+				<div className="z-10 relative flex flex-wrap justify-between items-center gap-3 mt-6 pt-5 border-white/10 border-t text-emerald-200/70 text-xs">
 					<div className="flex items-center gap-2">
 						<span className="text-[16px] text-amber-400 material-symbols-outlined">
 							campaign
@@ -201,7 +167,7 @@ export const AppCTA: FC<AppCTAProps> = () => {
 							Instagram
 						</a>
 					</div>
-				</motion.div>
+				</div>
 			</div>
 		</section>
 	);

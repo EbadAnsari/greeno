@@ -155,7 +155,6 @@ export function Hero({}: HeroProps) {
 						</div>
 
 						{/* Floating Floating Produce Badges (Parallax Layers) */}
-						{/* Produce 1: Mango */}
 						<div
 							className="-top-2 left-2 z-20 float-produce-1 absolute flex items-center gap-2 shadow-md px-3.5 py-2 border border-white/80 rounded-2xl glass"
 							style={{
@@ -172,8 +171,6 @@ export function Hero({}: HeroProps) {
 								</div>
 							</div>
 						</div>
-
-						{/* Produce 2: Baby Spinach */}
 						<div
 							className="right-0 -bottom-3 z-20 float-produce-2 absolute flex items-center gap-2 shadow-md px-3.5 py-2 border border-white/80 rounded-2xl glass"
 							style={{
@@ -190,8 +187,6 @@ export function Hero({}: HeroProps) {
 								</div>
 							</div>
 						</div>
-
-						{/* Produce 3: Pomegranate */}
 						<div
 							className="top-1/2 -right-4 z-20 float-produce-3 absolute flex items-center gap-1.5 shadow-md px-3 py-1.5 border border-white/80 rounded-2xl glass"
 							style={{
@@ -225,7 +220,6 @@ export function Hero({}: HeroProps) {
 							</span>
 						</button>
 
-						{/* Expandable Freshness Promise Card */}
 						{isFreshnessExpanded && (
 							<div
 								onMouseLeave={() =>
@@ -285,15 +279,13 @@ export function Hero({}: HeroProps) {
 			</div>
 
 			{/* Live Market Micro-Ticker at Lower Hero Portion */}
-			<div className="z-10 relative mt-8 pt-4 border-gray-200/60 border-t overflow-hidden">
+			<div className="hidden md:block z-10 relative mt-8 pt-4 border-gray-200/60 border-t overflow-hidden">
 				<div className="flex items-center gap-3">
-					{/* Ticker Header Badge */}
 					<div className="flex items-center gap-1 bg-[#2e7d32] shadow-xs px-3 py-1 rounded-full font-black text-[10px] text-white uppercase tracking-widest shrink-0">
 						<span className="bg-white rounded-full w-1.5 h-1.5 animate-pulse" />
 						<span>TODAY AT UPGRADE MANDI</span>
 					</div>
 
-					{/* Marquee Track */}
 					<div className="relative w-full overflow-hidden">
 						<div className="flex items-center gap-8 font-bold text-gray-700 text-xs ticker-marquee-track">
 							<span className="flex items-center gap-1">
@@ -312,7 +304,6 @@ export function Hero({}: HeroProps) {
 								🚚 <span>Next-Morning Delivery • Nagpur</span>
 							</span>
 
-							{/* Duplicate track for infinite loop */}
 							<span className="text-gray-300">•</span>
 							<span className="flex items-center gap-1">
 								🥭 <span>Alphonso Mangoes • Fresh Stock</span>

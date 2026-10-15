@@ -1,11 +1,11 @@
 import { DocID, FieldValue } from "../../../utils";
 import { Product } from "../admin-side/Product";
 
-export interface CartItem {
+export interface Cart {
+	pid: DocID;
 	product: Product;
-	type: "product";
 	quantity: number;
-	addedAt: FieldValue;
+	createdAt: FieldValue;
 }
 
 export interface Wishlist {
@@ -26,6 +26,6 @@ export interface Profile {
 
 	emailVarified: boolean;
 
-	cartItems: CartItem[];
+	cartItems: Cart[];
 	wishlist: Wishlist[];
 }

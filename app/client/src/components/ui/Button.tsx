@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
 import { ButtonHTMLAttributes } from "react";
+import { twMerge } from "tailwind-merge";
 
 export type LoadingState = number | boolean;
 
@@ -33,19 +33,13 @@ export function Button({
 	};
 	return (
 		<button
-			className={`${base} ${variants[variant]} ${className}`}
+			className={twMerge(base, variants[variant], className)}
 			disabled={disabled || !!isLoading}
 			{...props}
 		>
 			{isLoading ? (
 				<>
-					<motion.div
-						className="top-0 left-0 absolute bg-black opacity-30 h-full"
-						animate={{
-							width: `${typeof loading === "number" ? loading * 100 : 0}%`,
-						}}
-						transition={{ duration: 0.2 }}
-					></motion.div>
+					<div className="top-0 left-0 absolute bg-black opacity-30 h-full"></div>
 					<span>{loadingText}</span>
 					<span className="border-2 border-current border-t-transparent rounded-full w-4 h-4 animate-spin"></span>
 				</>
