@@ -95,7 +95,7 @@ export function OrderConfirmationPage({
 							Amount Paid
 						</span>
 						<span className="font-black text-[#2e7d32] text-base">
-							₹{order.total}
+							₹{order.totalAmount}
 						</span>
 					</div>
 				</div>

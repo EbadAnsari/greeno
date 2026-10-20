@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { useCart } from "../stores/useCart.store";
+import { useCart } from "../stores/cart.store";
 
 interface BottomNavProps {
 	onOpenAiExpert?: () => void;

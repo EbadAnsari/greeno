@@ -1,17 +1,16 @@
-import { useWishlist } from "@/src/stores";
-import { Profile } from "@shared/types";
+import { Address, Order, Profile } from "@shared/types";
+import { useWishlist } from "@stores";
 import React, { useState } from "react";
-import { useProfile } from "../../stores/useProfile.store";
-import { DeliveryAddress, Order } from "../../types";
-import { AboutView } from "./AboutView";
-import { COUPON_LIST, CouponsView } from "./CouponsView";
-import { EditProfileView } from "./EditProfileView";
-import { HelpSupportView } from "./HelpSupportView";
+import { useProfile } from "../../stores/profile.store";
+import { AboutView } from "../profile/AboutView";
+import { AddressesView } from "../profile/Addresses.component";
+import { COUPON_LIST, CouponsView } from "../profile/CouponsView";
+import { Edit } from "../profile/Edit";
+import { HelpSupportView } from "../profile/HelpSupportView";
+import { NotificationsView } from "../profile/NotificationsView";
+import { TermsPrivacyView } from "../profile/TermsPrivacyView";
+import { WishlistView } from "../profile/WishlistView";
 import { LogoutModal } from "./LogoutModal";
-import { NotificationsView } from "./NotificationsView";
-import { SavedAddressesView } from "./SavedAddressesView";
-import { TermsPrivacyView } from "./TermsPrivacyView";
-import { WishlistView } from "./WishlistView";
 
 export type AccountSubView =
 	| "menu"
@@ -33,7 +32,7 @@ export interface MyAccountModalProps {
 	onOpenOrders?: () => void;
 	orders?: Order[];
 
-	savedAddresses?: DeliveryAddress[];
+	savedAddresses?: Address[];
 	onOpenAddressModal?: () => void;
 	onDeleteAddress?: (id: string) => void;
 	onNavigateToShop?: () => void;
@@ -449,41 +448,21 @@ export const MyAccountModal: React.FC<MyAccountModalProps> = ({
 							</div>
 						</div>
 					) : activeSubView === "edit-profile" ? (
-						<EditProfileView
-							onBack={() => setActiveSubView("menu")}
-						/>
+						<Edit />
 					) : activeSubView === "wishlist" ? (
-						<WishlistView
-							onBack={() => setActiveSubView("menu")}
-							onNavigateToShop={() => {
-								onNavigateToShop?.();
-							}}
-						/>
+						<WishlistView />
 					) : activeSubView === "addresses" ? (
-						<SavedAddressesView
-							savedAddresses={savedAddresses}
-							onOpenAddressModal={() => {
-								onOpenAddressModal?.();
-							}}
-							onDeleteAddress={onDeleteAddress}
-							onBack={() => setActiveSubView("menu")}
-						/>
+						<AddressesView />
 					) : activeSubView === "coupons" ? (
-						<CouponsView onBack={() => setActiveSubView("menu")} />
+						<CouponsView />
 					) : activeSubView === "notifications" ? (
-						<NotificationsView
-							onBack={() => setActiveSubView("menu")}
-						/>
+						<NotificationsView />
 					) : activeSubView === "help" ? (
-						<HelpSupportView
-							onBack={() => setActiveSubView("menu")}
-						/>
+						<HelpSupportView />
 					) : activeSubView === "about" ? (
-						<AboutView onBack={() => setActiveSubView("menu")} />
+						<AboutView />
 					) : (
-						<TermsPrivacyView
-							onBack={() => setActiveSubView("menu")}
-						/>
+						<TermsPrivacyView />
 					)}
 				</div>
 			</div>

@@ -84,12 +84,6 @@ export function Header() {
 								? AppRoute.app.profile.index
 								: AppRoute.auth.login
 						}
-						onClick={(e) => {
-							if (user) {
-								e.preventDefault();
-								logOut();
-							}
-						}}
 						className="flex justify-center items-center bg-gray-50/90 hover:bg-[#2e7d32]/10 shadow-2xs border border-gray-200/60 hover:border-[#2e7d32]/30 rounded-full w-9 sm:w-10 h-9 sm:h-10 text-gray-700 hover:text-[#2e7d32] transition-all cursor-pointer card-interaction"
 						aria-label="User Profile"
 					>

@@ -1,6 +1,6 @@
 import { Order } from "@shared/types";
 import React, { useState } from "react";
-import { useProfile } from "../../stores/useProfile.store";
+import { useProfile } from "../../stores/profile.store";
 
 interface InvoiceButtonProps {
 	order: Order;

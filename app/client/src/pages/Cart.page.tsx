@@ -1,10 +1,9 @@
-import { useCart } from "@/src/stores/useCart.store";
-import { useWishlist } from "@/src/stores/useWishlist.store";
 import { getDeliverySlotInfo } from "@/src/utils/deliveryUtils";
+import { useCart, useWishlist } from "@stores";
 import { Link, useNavigate } from "react-router-dom";
 import { AppRoute } from "../routes/route";
 
-export function CartPage() {
+export default function CartPage() {
 	const navigate = useNavigate();
 	const { cartItems, addToCart, clearCart } = useCart();
 	const { toggleWishlist, isInWishlist } = useWishlist();
@@ -414,5 +413,3 @@ export function CartPage() {
 		</div>
 	);
 }
-
-export default CartPage;

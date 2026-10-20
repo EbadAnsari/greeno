@@ -1,9 +1,52 @@
+import { useEffect } from "react";
 import { Navigate, Outlet } from "react-router-dom";
-import { useProfile } from "../stores";
+import {
+	cartCollection,
+	orderCollection,
+	useCart,
+	useOrder,
+	useProfile,
+} from "../stores";
+import { addressCollection, useAddress } from "../stores/address.store";
 import { AppRoute } from "./route";
 
 export default function PrivateRoute() {
 	const { user, profile, loading } = useProfile();
+
+	const { initializeAddress } = useAddress();
+	const { initializeCart } = useCart();
+	const { initializeOrder } = useOrder();
+
+	useEffect(() => {
+		if (profile) {
+			const listnersList = [
+				{
+					collection: addressCollection,
+					initializer: initializeAddress,
+				},
+				{
+					collection: cartCollection,
+					initializer: initializeCart,
+				},
+				{
+					collection: orderCollection,
+					initializer: initializeOrder,
+				},
+			];
+			const unSubscribeList = listnersList.map((listner) =>
+				listner.collection.onSnapshot((snapshot) =>
+					listner.initializer(
+						snapshot.docs.map((doc) => doc.data()) as any,
+					),
+				),
+			);
+
+			return () => {
+				unSubscribeList.forEach((unSubscribe) => unSubscribe());
+			};
+		}
+	}, [profile]);
+
 	if (loading)
 		return (
 			<div className="flex justify-center items-center bg-bg min-h-screen">
@@ -13,6 +56,10 @@ export default function PrivateRoute() {
 
 	if (!user) return <Navigate to={AppRoute.auth.login} />;
 	if (!profile) return <Navigate to={AppRoute.auth.setup} />;
+
+	addressCollection.ids = [profile?.uid];
+	cartCollection.ids = [profile?.uid];
+	orderCollection.ids = [profile?.uid];
 
 	return <Outlet />;
 }

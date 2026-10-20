@@ -1,5 +1,6 @@
 import { ButtonHTMLAttributes } from "react";
 import { twMerge } from "tailwind-merge";
+import { DynamicIcon, IconName } from "../icons/DynamicIcon";
 
 export type LoadingState = number | boolean;
 
@@ -7,6 +8,8 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 	variant?: "primary" | "outline" | "ghost" | "danger";
 	loading?: LoadingState;
 	loadingText?: string;
+	iconPrefix?: IconName;
+	iconSuffix?: IconName;
 }
 
 export function Button({
@@ -16,6 +19,8 @@ export function Button({
 	disabled,
 	loading = false,
 	loadingText = "Loading",
+	iconPrefix,
+	iconSuffix,
 	...props
 }: ButtonProps) {
 	const isLoading =
@@ -44,7 +49,11 @@ export function Button({
 					<span className="border-2 border-current border-t-transparent rounded-full w-4 h-4 animate-spin"></span>
 				</>
 			) : (
-				children
+				<>
+					{iconPrefix && <DynamicIcon iconName={iconPrefix} />}
+					{children}
+					{iconSuffix && <DynamicIcon iconName={iconSuffix} />}
+				</>
 			)}
 		</button>
 	);

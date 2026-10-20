@@ -1,4 +1,4 @@
-import { ProductsComponent } from "@shared/types";
+import { ProductsType } from "@shared/types";
 
 export interface Product {
 	id: string;
@@ -42,7 +42,7 @@ export interface HealthBox {
 	description: string;
 	itemsIncluded: string[];
 	image: string;
-	freshness: ProductsComponent.Freshness;
+	freshness: ProductsType.Freshness;
 	goal: string;
 }
 
@@ -65,7 +65,7 @@ export interface LocationArea {
 	pincode?: string;
 }
 
-export interface DeliveryAddress {
+export interface Address {
 	id: string;
 	fullName: string;
 	mobileNumber: string;
@@ -87,7 +87,7 @@ export interface Order {
 	couponCode?: string;
 	deliveryFee: number;
 	total: number;
-	address: DeliveryAddress;
+	address: Address;
 	deliverySlot: string;
 	paymentMethod: "UPI" | "Card" | "COD";
 	status: "PLACED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED";

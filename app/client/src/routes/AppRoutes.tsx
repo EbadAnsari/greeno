@@ -1,32 +1,40 @@
-import { Order } from "@shared/types";
+import { Address, Order } from "@shared/types";
 import { Dispatch, SetStateAction } from "react";
 import { Outlet, Route, Routes, useNavigate } from "react-router-dom";
-import { Auth, Client } from "../pages";
+import { Overview } from "../components/profile";
+import {
+	Auth,
+	callerURL,
+	Client,
+	tabComponentPathMap,
+} from "../pages/index.page";
 import { LandingPage } from "../pages/LandingPage";
+import { LazyLoadingWrapper } from "../pages/LazyLoading";
 import { RoutedCheckoutPage } from "../pages/RoutedCheckoutPage";
 import { RoutedOrderConfirmationPage } from "../pages/RoutedOrderConfirmationPage";
-import { DeliveryAddress } from "../types";
 import PrivateRoute from "./PrivateRoute";
 import PublicRoute from "./PublicRoute";
 
 export interface AppRoutesProps {
 	currentArea: string;
 	appliedCoupon: string | null;
-	savedAddresses: DeliveryAddress[];
+	savedAddresses: Address[];
 	discountPercent: number;
-	selectedAddress: DeliveryAddress | null;
+	selectedAddress: Address | null;
 
 	onOpenAiExpert: (prompt?: string) => void;
 	onOpenLocationModal: () => void;
 	onOpenAppStoreModal: (platform: "android" | "ios") => void;
 	showToast: (msg: string) => void;
 	setCurrentArea: (area: string) => void;
-	setSelectedAddress: (addr: DeliveryAddress) => void;
-	setSavedAddresses: Dispatch<SetStateAction<DeliveryAddress[]>>;
+	setSelectedAddress: (addr: Address) => void;
+	setSavedAddresses: Dispatch<SetStateAction<Address[]>>;
 	onPlaceOrderSuccess: (order: Order) => Promise<void>;
 	onApplyCoupon: (code: string, pct: number) => void;
 	onRemoveCoupon: () => void;
 	onOpenOrderHistory: () => void;
+	onOpenAddressModal?: () => void;
+	onDeleteAddress?: (id: string) => void;
 }
 
 export function AppRoutes({
@@ -47,6 +55,8 @@ export function AppRoutes({
 	onApplyCoupon,
 	onRemoveCoupon,
 	onOpenOrderHistory,
+	onOpenAddressModal,
+	onDeleteAddress,
 }: AppRoutesProps) {
 	const navigate = useNavigate();
 
@@ -94,10 +104,7 @@ export function AppRoutes({
 						/>
 					</Route>
 
-					<Route
-						path="cart"
-						element={<Client.CartPage />}
-					/>
+					<Route path="cart" element={<Client.CartPage />} />
 
 					<Route
 						path="checkout"
@@ -113,7 +120,7 @@ export function AppRoutes({
 										const nextAddrs = [
 											newAddr,
 											...prev.filter(
-												(a) => a.id !== newAddr.id,
+												(a) => a.aid !== newAddr.aid,
 											),
 										];
 										return nextAddrs;
@@ -143,6 +150,31 @@ export function AppRoutes({
 							/>
 						}
 					/>
+
+					<Route
+						path="profile"
+						element={
+							<Client.ProfilePage
+								onOpenAddressModal={onOpenAddressModal}
+								onDeleteAddress={onDeleteAddress}
+								onOpenOrderHistory={onOpenOrderHistory}
+								showToast={showToast}
+							/>
+						}
+					>
+						<Route index element={<Overview />} />
+						{tabComponentPathMap.map(([tab, path]) => (
+							<Route
+								path={tab}
+								element={
+									<LazyLoadingWrapper
+										{...{ path }}
+										callerUrl={callerURL}
+									/>
+								}
+							/>
+						))}
+					</Route>
 				</Route>
 			</Route>
 		</Routes>

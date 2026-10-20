@@ -1,15 +1,15 @@
-import { useCart } from "@/src/stores";
 import { Order } from "@shared/types";
+import { useCart } from "@stores";
 import React, { useState } from "react";
-import { DeliveryAddress } from "../../types";
+import { Address } from "../../types";
 import { getDeliverySlotInfo } from "../../utils/deliveryUtils";
-import { AddressModal } from "./AddressModal";
+import { AddressModal } from "../modal/Address.modal";
 
 interface CheckoutPageProps {
-	savedAddresses: DeliveryAddress[];
-	selectedAddress: DeliveryAddress | null;
-	onSelectAddress: (addr: DeliveryAddress) => void;
-	onSaveAddress: (addr: DeliveryAddress) => void;
+	savedAddresses: Address[];
+	selectedAddress: Address | null;
+	onSelectAddress: (addr: Address) => void;
+	onSaveAddress: (addr: Address) => void;
 	onRequestArea: (areaName: string) => void;
 	onBackToCart: () => void;
 	onPlaceOrderSuccess: (order: Order) => void;
@@ -816,18 +816,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 			</div>
 
 			{/* Address Selection Modal */}
-			<AddressModal
-				isOpen={isAddressModalOpen}
-				onClose={() => setIsAddressModalOpen(false)}
-				savedAddresses={savedAddresses}
-				selectedAddressId={selectedAddress?.id || ""}
-				onSelectAddress={(addr) => {
-					onSelectAddress(addr);
-					setValidationError(null);
-				}}
-				onSaveAddress={onSaveAddress}
-				onRequestArea={onRequestArea}
-			/>
+			<AddressModal onRequestArea={onRequestArea} />
 		</div>
 	);
 };

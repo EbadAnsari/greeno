@@ -1,7 +1,6 @@
 import { AppRoute } from "@/src/routes/route";
-import { useWishlist } from "@/src/stores";
-import { useCart } from "@/src/stores/useCart.store";
 import { Product } from "@shared/types";
+import { useCart, useWishlist } from "@stores";
 import { Link } from "react-router-dom";
 
 interface ProductCardProps {
@@ -19,7 +18,7 @@ export function ProductCard({ product }: ProductCardProps) {
 				)
 			: 0;
 
-	const { addToCart, updateCartProductQuantity, getItemQuantity } = useCart();
+	const { addToCart, getItemQuantity } = useCart();
 	const { isInWishlist, toggleWishlist } = useWishlist();
 
 	const isWishlisted = isInWishlist(product.pid);
@@ -134,9 +133,7 @@ export function ProductCard({ product }: ProductCardProps) {
 					) : (
 						<div className="flex items-center bg-[#2e7d32] shadow-sm p-0.5 rounded-full text-white">
 							<button
-								onClick={() =>
-									updateCartProductQuantity(product.pid, -1)
-								}
+								onClick={() => addToCart(product, -1)}
 								className="flex justify-center items-center hover:bg-white/20 rounded-full w-6 h-6 font-black text-sm transition-colors"
 								aria-label={`Decrease quantity of ${product.name}`}
 							>
@@ -146,9 +143,7 @@ export function ProductCard({ product }: ProductCardProps) {
 								{quantityInCart}
 							</span>
 							<button
-								onClick={() =>
-									updateCartProductQuantity(product.pid, 1)
-								}
+								onClick={() => addToCart(product, 1)}
 								className="flex justify-center items-center hover:bg-white/20 rounded-full w-6 h-6 font-black text-sm transition-colors"
 								aria-label={`Increase quantity of ${product.name}`}
 							>

@@ -28,8 +28,8 @@ export const orderService = {
 				orderId: order.oid,
 				customerId: uid,
 				uid: uid,
-				grandTotal: order.total,
-				deliveryAddress: order.address,
+				grandTotal: order.totalAmount,
+				Address: order.address,
 				createdAt: order.createdAt || new Date().toISOString(),
 				updatedAt: new Date().toISOString(),
 			};

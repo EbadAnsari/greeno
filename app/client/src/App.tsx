@@ -1,4 +1,4 @@
-import { Order, Product } from "@shared/types";
+import { Address, Order, Product } from "@shared/types";
 import { useState } from "react";
 import { BrowserRouter, useNavigate } from "react-router-dom";
 import MediaQuery from "./MediaQuery";
@@ -9,12 +9,11 @@ import { Layout } from "./components/Layout";
 import { LocationModal } from "./components/LocationModal";
 import { MyAccountModal } from "./components/account/MyAccountModal";
 import AuthWrapper from "./components/auth/AuthWrapper";
-import { AddressModal } from "./components/checkout/AddressModal";
-import { OrderHistoryModal } from "./components/checkout/OrderHistoryModal";
+import Modal from "./components/modal/Modal.ui";
+import { OrderHistoryModal } from "./components/modal/OrderHistory.modal";
 import { AppRoutes } from "./routes/AppRoutes";
 import { addressService, cartService, orderService } from "./services/firebase";
-import { useProfile } from "./stores/useProfile.store";
-import { DeliveryAddress } from "./types";
+import { useProfile } from "./stores/profile.store";
 
 function AppContent() {
 	const navigate = useNavigate();
@@ -23,10 +22,11 @@ function AppContent() {
 
 	const [currentArea, setCurrentArea] = useState("Main City");
 
-	const [savedAddresses, setSavedAddresses] = useState<DeliveryAddress[]>([]);
+	const [savedAddresses, setSavedAddresses] = useState<Address[]>([]);
 
-	const [selectedAddress, setSelectedAddress] =
-		useState<DeliveryAddress | null>(null);
+	const [selectedAddress, setSelectedAddress] = useState<Address | null>(
+		null,
+	);
 	const [activePlacedOrder, setActivePlacedOrder] = useState<Order | null>(
 		null,
 	);
@@ -162,6 +162,24 @@ function AppContent() {
 					setDiscountPercent(0);
 				}}
 				onOpenOrderHistory={() => setIsOrderHistoryOpen(true)}
+				onOpenAddressModal={() => setIsAddressModalOpen(true)}
+				onDeleteAddress={(id) => {
+					setSavedAddresses((prev) =>
+						prev.filter((a) => a.aid !== id),
+					);
+					if (selectedAddress?.aid === id) {
+						setSelectedAddress((prevAddrs) => {
+							const remaining = savedAddresses.filter(
+								(a) => a.aid !== id,
+							);
+							return remaining.length > 0 ? remaining[0] : null;
+						});
+					}
+					if (user?.uid && !user.isAnonymous) {
+						addressService.deleteAddress(id);
+					}
+					showToast("Address deleted");
+				}}
 			/>
 
 			<AiNutritionistModal
@@ -217,18 +235,18 @@ function AppContent() {
 				}}
 				onDeleteAddress={(id) => {
 					setSavedAddresses((prev) =>
-						prev.filter((a) => a.id !== id),
+						prev.filter((a) => a.aid !== id),
 					);
-					if (selectedAddress?.id === id) {
+					if (selectedAddress?.aid === id) {
 						setSelectedAddress((prevAddrs) => {
 							const remaining = savedAddresses.filter(
-								(a) => a.id !== id,
+								(a) => a.aid !== id,
 							);
 							return remaining.length > 0 ? remaining[0] : null;
 						});
 					}
 					if (user?.uid && !user.isAnonymous) {
-						addressService.deleteAddress(user.uid, id);
+						addressService.deleteAddress(id);
 					}
 					showToast("Address deleted");
 				}}
@@ -237,30 +255,6 @@ function AppContent() {
 					navigate("/shop");
 				}}
 				showToast={showToast}
-			/>
-
-			<AddressModal
-				isOpen={isAddressModalOpen}
-				onClose={() => setIsAddressModalOpen(false)}
-				savedAddresses={savedAddresses}
-				selectedAddressId={selectedAddress?.id || ""}
-				onSelectAddress={(addr) => setSelectedAddress(addr)}
-				onSaveAddress={(newAddr) => {
-					setSavedAddresses((prev) => {
-						const nextAddrs = [
-							newAddr,
-							...prev.filter((a) => a.id !== newAddr.id),
-						];
-						if (user?.uid && !user.isAnonymous) {
-							addressService.saveAddress(user.uid, newAddr);
-						}
-						return nextAddrs;
-					});
-					setSelectedAddress(newAddr);
-				}}
-				onRequestArea={(areaName) => {
-					showToast(`Request noted for ${areaName}! Expanding soon.`);
-				}}
 			/>
 
 			<OrderHistoryModal
@@ -295,6 +289,7 @@ export default function App() {
 		<BrowserRouter>
 			<MediaQuery />
 			<AuthWrapper>
+				<Modal />
 				<AppContent />
 			</AuthWrapper>
 		</BrowserRouter>

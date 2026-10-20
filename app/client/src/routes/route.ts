@@ -1,3 +1,14 @@
+export type ProfileTabs =
+	| "address"
+	| "notifications"
+	| "offer"
+	| "orders"
+	| "wishlist"
+	| "help"
+	| "about"
+	| "terms"
+	| "edit";
+
 export const AppRoute = {
 	index: "/",
 	privacyPolicy: "/privacy-policy",
@@ -32,6 +43,9 @@ export const AppRoute = {
 		},
 		profile: {
 			index: "/app/profile",
+			tab(tab: ProfileTabs) {
+				return `${this.index}/${tab}`;
+			},
 		},
 	},
 };

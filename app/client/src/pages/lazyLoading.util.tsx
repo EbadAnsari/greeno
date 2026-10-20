@@ -1,0 +1,57 @@
+import { ComponentType, JSX, lazy, LazyExoticComponent } from "react";
+
+const modules = import.meta.glob(["/src/**/*.tsx"]);
+
+const cache = new Map<string, LazyExoticComponent<ComponentType<any>>>();
+
+export interface LazyComponent {
+	Component: LazyExoticComponent<ComponentType<any>>;
+}
+
+export function lazyLoading(
+	callerUrl: string,
+	path: string,
+	onError: () => JSX.Element = () => <div>Failed to load module</div>,
+): LazyComponent {
+	const resolvedPath = new URL(path, callerUrl).pathname;
+
+	const modulePath = Object.keys(modules).find(
+		(key) => new URL(key, window.location.origin).pathname === resolvedPath,
+	);
+
+	if (!modulePath)
+		throw new Error(
+			`Module not found: ${resolvedPath}, Available paths: ${Object.keys(modules).join(", ")}`,
+		);
+
+	const cached = cache.get(modulePath);
+
+	if (cached) return { Component: cached };
+
+	const loader = modules[modulePath];
+
+	if (!loader) throw new Error(`Module loader not found: ${modulePath}`);
+
+	const LazyComponent = lazy(async () => {
+		try {
+			const mod = (await loader()) as Record<string, any>;
+
+			if (typeof mod.default === "function")
+				return { default: mod.default };
+
+			const componentName = Object.keys(mod).find(
+				(key) => typeof mod[key] === "function",
+			);
+
+			if (componentName) return { default: mod[componentName] };
+
+			return { default: onError() };
+		} catch {
+			return { default: onError() };
+		}
+	});
+
+	cache.set(modulePath, LazyComponent);
+
+	return { Component: LazyComponent };
+}

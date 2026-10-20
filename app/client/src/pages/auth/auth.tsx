@@ -2,12 +2,21 @@ import { LazyLoadingWrapper } from "../LazyLoading";
 
 export namespace Auth {
 	export const LoginPage = () => (
-		<LazyLoadingWrapper path="./auth/LoginPage.tsx" />
+		<LazyLoadingWrapper
+			callerUrl={import.meta.url}
+			path="./Login.page.tsx"
+		/>
 	);
 	export const OtpVerificationPage = () => (
-		<LazyLoadingWrapper path="./auth/OtpVerificationPage.tsx" />
+		<LazyLoadingWrapper
+			callerUrl={import.meta.url}
+			path="./OtpVerification.page.tsx"
+		/>
 	);
 	export const ProfileSetupPage = () => (
-		<LazyLoadingWrapper path="./auth/ProfileSetupPage.tsx" />
+		<LazyLoadingWrapper
+			callerUrl={import.meta.url}
+			path="./ProfileSetup.page.tsx"
+		/>
 	);
 }

@@ -1,5 +1,5 @@
 import { FormEvent, useState } from "react";
-import { useCart } from "../stores/useCart.store";
+import { useCart } from "../stores/cart.store";
 import { getDeliverySlotInfo } from "../utils/deliveryUtils";
 
 interface CartDrawerProps {

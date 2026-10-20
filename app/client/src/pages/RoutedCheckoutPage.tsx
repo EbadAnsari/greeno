@@ -1,14 +1,13 @@
-import { Order } from "@shared/types";
+import { Address, Order } from "@shared/types";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { CheckoutPage as CheckoutComponent } from "../components/checkout/CheckoutPage";
-import { DeliveryAddress } from "../types";
 
 interface RoutedCheckoutPageProps {
-	savedAddresses: DeliveryAddress[];
-	selectedAddress: DeliveryAddress | null;
-	onSelectAddress: (addr: DeliveryAddress) => void;
-	onSaveAddress: (addr: DeliveryAddress) => void;
+	savedAddresses: Address[];
+	selectedAddress: Address | null;
+	onSelectAddress: (addr: Address) => void;
+	onSaveAddress: (addr: Address) => void;
 	onRequestArea: (areaName: string) => void;
 	onPlaceOrderSuccess: (order: Order) => void;
 	currentArea: string;
