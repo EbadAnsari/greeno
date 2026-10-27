@@ -1,4 +1,4 @@
-import { Order, OrderType, SubCollections } from "@shared/types";
+import { Collections, Order, OrderType } from "@shared/types";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
 import { FirestoreWrapper } from "../services/firebase/firestore.utils";
@@ -6,7 +6,7 @@ import { timestampToDate } from "../utils/time.utils";
 import { useCart } from "./cart.store";
 import { useProduct } from "./product.store";
 
-export const orderCollection = new FirestoreWrapper(SubCollections.Order, [""]);
+export const orderCollection = new FirestoreWrapper(Collections.Order);
 
 export interface OrderStoreState {
 	orders: Order[];
@@ -15,13 +15,9 @@ export interface OrderStoreState {
 
 	initializeOrder(orders: Order[]): void;
 
-	setOrders(orders: Order[]): void;
-
-	// Place order from payload or directly converting current cart
 	placeOrder(payload: Order): Promise<Order>;
 	cancelOrder(oid: Order["oid"]): Promise<void>;
 
-	// Selectors / Helpers
 	getOrderByID(oid: string): Order | null;
 	getRecentOrder(): Order | null;
 	getOrdersByStatus(status: Order["status"]): Order[];
@@ -35,14 +31,12 @@ export const useOrder = create<OrderStoreState>((set, get) => ({
 	uid: null,
 
 	initializeOrder(orders) {
-		const { products } = useProduct.getState();
-		if (products.length)
+		const { productMap } = useProduct.getState();
+		if (productMap.size)
 			set({
 				orders: orders.map((order) => {
 					const cartItems = order.items.map((cartItem) => {
-						const product = products.find(
-							(product) => product.pid === cartItem.pid,
-						);
+						const product = productMap.get(cartItem.pid);
 						if (!product) throw new Error("Product not found");
 						return { ...cartItem, product: { ...product } };
 					});
@@ -50,10 +44,6 @@ export const useOrder = create<OrderStoreState>((set, get) => ({
 					return { ...order, items: { ...cartItems } };
 				}),
 			});
-	},
-
-	setOrders(orders) {
-		set({ orders, loading: false });
 	},
 
 	async placeOrder(order) {

@@ -1,3 +1,5 @@
+import { Category } from "../types";
+
 export type ProfileTabs =
 	| "address"
 	| "notifications"
@@ -10,9 +12,12 @@ export type ProfileTabs =
 	| "edit";
 
 export const AppRoute = {
-	index: "/",
-	privacyPolicy: "/privacy-policy",
-	terms: "/terms-and-conditions",
+	landing: "/",
+	about: "/about",
+	help: "/help",
+	faq: "/faq",
+	terms: "/terms",
+	privacy: "/privacy",
 
 	auth: {
 		login: "/auth/login",
@@ -25,7 +30,7 @@ export const AppRoute = {
 		home: "/app/home",
 		shop: {
 			index: "/app/shop",
-			category(category: string) {
+			category(category: Category["category"]) {
 				return `${this.index}?category=${category}`;
 			},
 			search(query: string) {

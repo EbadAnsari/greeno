@@ -9,6 +9,8 @@ export function Overview() {
 
 	const { address } = useAddress();
 
+	console.log(address);
+
 	return (
 		<div className="space-y-6">
 			{/* Section Title */}
@@ -31,42 +33,26 @@ export function Overview() {
 
 			{/* Personal Profile Details Card */}
 			<div className="gap-4 grid grid-cols-1 sm:grid-cols-2">
-				<div className="space-y-1 bg-gray-50/80 p-4 border border-gray-100 rounded-2xl">
-					<span className="font-bold text-[10px] text-gray-400 uppercase tracking-widest">
-						Full Name
-					</span>
-					<p className="font-extrabold text-gray-900 text-sm">
-						{profile?.fullName || "Not set yet"}
-					</p>
-				</div>
-
-				<div className="space-y-1 bg-gray-50/80 p-4 border border-gray-100 rounded-2xl">
-					<span className="font-bold text-[10px] text-gray-400 uppercase tracking-widest">
-						Mobile Number
-					</span>
-					<p className="font-extrabold text-gray-900 text-sm">
-						{profile.mobileNumber}
-					</p>
-				</div>
-
-				<div className="space-y-1 bg-gray-50/80 p-4 border border-gray-100 rounded-2xl">
-					<span className="font-bold text-[10px] text-gray-400 uppercase tracking-widest">
-						Email Address
-					</span>
-					<p className="font-extrabold text-gray-900 text-sm">
-						{profile.email ?? "Not registered"}
-					</p>
-				</div>
-
-				<div className="space-y-1 bg-gray-50/80 p-4 border border-gray-100 rounded-2xl">
-					<span className="font-bold text-[10px] text-gray-400 uppercase tracking-widest">
-						Primary Health Goal
-					</span>
-					<p className="font-extrabold text-emerald-800 text-sm">
-						{profile?.primaryHealthGoal ||
-							"General Family Nutrition"}
-					</p>
-				</div>
+				{[
+					{ label: "Full Name", text: profile.fullName },
+					{ label: "Mobile Number", text: profile.mobileNumber },
+					{ label: "Email Address", text: profile.email },
+					{
+						label: "Primary Health Goal",
+						text:
+							profile.primaryHealthGoal ??
+							"General Family Nutrition",
+					},
+				].map(({ label, text }) => (
+					<div className="space-y-1 bg-gray-50/80 p-4 border border-gray-100 rounded-2xl">
+						<span className="font-bold text-[10px] text-gray-400 uppercase tracking-widest">
+							{label}
+						</span>
+						<p className="font-extrabold text-gray-900 text-sm">
+							{text}
+						</p>
+					</div>
+				))}
 			</div>
 
 			{/* Active Order Banner / Recent Order */}
@@ -171,15 +157,17 @@ export function Overview() {
 					<div className="bg-gray-50/70 p-4 border border-gray-100 rounded-2xl text-xs">
 						<div className="flex items-center gap-2 mb-1">
 							<span className="bg-emerald-100 px-2 py-0.5 rounded-md font-bold text-[10px] text-emerald-800 uppercase">
-								{address[0].type}
+								{address[0].details.type}
 							</span>
 							<span className="font-bold text-gray-900">
-								{address[0].fullName}
+								{address[0].details.fullName}
 							</span>
 						</div>
 						<p className="text-gray-600 leading-relaxed">
-							{address[0].houseBuilding}, {address[0].streetArea},{" "}
-							{address[0].city} - {address[0].pincode}
+							{address[0].location.houseBuilding},{" "}
+							{address[0].location.streetArea},{" "}
+							{address[0].location.city} -{" "}
+							{address[0].location.pincode}
 						</p>
 					</div>
 				)}

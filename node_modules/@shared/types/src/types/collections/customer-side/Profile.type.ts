@@ -1,4 +1,4 @@
-import { DocID, FieldValue } from "../../../utils";
+import { DocID, FieldValue } from "../../../utils/firestore.utils";
 
 export interface Profile {
 	uid: DocID;

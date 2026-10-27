@@ -2,9 +2,9 @@ import { FirestoreWrapper } from "@fb/firestore.utils";
 import { Address, SubCollections } from "@shared/types";
 import { create } from "zustand";
 
-export const addressCollection = new FirestoreWrapper(SubCollections.Address, [
-	"",
-]);
+export const addressCollection = new FirestoreWrapper(SubCollections.Address, {
+	subID: [""],
+});
 
 export interface AddressStoreState {
 	loading: boolean;

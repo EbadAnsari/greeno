@@ -47,6 +47,15 @@ export class FirestoreWrapper<
 > {
 	private readonly collectionName: Collections | SubCollections;
 	private collectionPath: string | undefined;
+	private _constraint: QueryConstraint | undefined;
+
+	public get constraint(): QueryConstraint | undefined {
+		return this._constraint;
+	}
+
+	public set constraint(constraint: QueryConstraint) {
+		this._constraint = constraint;
+	}
 
 	private pathGenerator(ids?: DocID[]) {
 		if (this.collectionName.includes(":") && ids)
@@ -59,16 +68,20 @@ export class FirestoreWrapper<
 		return ids ? undefined : this.collectionName;
 	}
 
-	set ids(ids: DocID[] | undefined) {
+	set subID(ids: DocID[] | undefined) {
 		this.collectionPath = this.pathGenerator(ids);
 	}
 
 	constructor(
 		collection: Type extends Collections | SubCollections ? Type : never,
-		...ids: Type extends SubCollections ? [ids: DocID[]] : []
+		config?: {
+			subID?: Type extends SubCollections ? DocID[] : undefined;
+			queryConstraint?: FirestoreWrapper<Type, Key>["constraint"];
+		},
 	) {
 		this.collectionName = collection;
-		this.ids = ids[0];
+		this.subID = config?.subID;
+		if (config?.queryConstraint) this.constraint = config?.queryConstraint;
 	}
 
 	doc(path: string) {
@@ -80,7 +93,10 @@ export class FirestoreWrapper<
 	}
 
 	collection() {
-		if (!this.collectionPath) throw new Error("Path not set.");
+		if (!this.collectionPath)
+			throw new Error(
+				`Path not set for ${this.collectionName} and path ${this.collectionPath}.`,
+			);
 		return firestoreCollection(
 			firestore,
 			this.collectionPath,
@@ -130,7 +146,10 @@ export class FirestoreWrapper<
 	}
 
 	query(...queryConstraints: QueryConstraint[]) {
-		return firestoreQuery(this.collection(), ...queryConstraints);
+		const constraints = this.constraint
+			? [this.constraint].concat(queryConstraints)
+			: queryConstraints;
+		return firestoreQuery(this.collection(), ...constraints);
 	}
 
 	where<Op extends WhereFilterOp>(

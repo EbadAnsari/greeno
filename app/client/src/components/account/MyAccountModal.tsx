@@ -2,13 +2,10 @@ import { Address, Order, Profile } from "@shared/types";
 import { useWishlist } from "@stores";
 import React, { useState } from "react";
 import { useProfile } from "../../stores/profile.store";
-import { AboutView } from "../profile/AboutView";
 import { AddressesView } from "../profile/Addresses.component";
 import { COUPON_LIST, CouponsView } from "../profile/CouponsView";
 import { Edit } from "../profile/Edit";
-import { HelpSupportView } from "../profile/HelpSupportView";
 import { NotificationsView } from "../profile/NotificationsView";
-import { TermsPrivacyView } from "../profile/TermsPrivacyView";
 import { WishlistView } from "../profile/WishlistView";
 import { LogoutModal } from "./LogoutModal";
 
@@ -457,13 +454,7 @@ export const MyAccountModal: React.FC<MyAccountModalProps> = ({
 						<CouponsView />
 					) : activeSubView === "notifications" ? (
 						<NotificationsView />
-					) : activeSubView === "help" ? (
-						<HelpSupportView />
-					) : activeSubView === "about" ? (
-						<AboutView />
-					) : (
-						<TermsPrivacyView />
-					)}
+					) : null}
 				</div>
 			</div>
 

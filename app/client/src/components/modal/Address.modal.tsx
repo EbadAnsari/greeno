@@ -7,6 +7,7 @@ import { Input } from "../ui/Input.ui";
 import {
 	AddressFormData,
 	INITIAL_ADDRESS_FORM,
+	SUPPORTED_NAGPUR_AREAS,
 	addressFormSchema,
 	checkIsAreaSupported,
 } from "./address.utils";
@@ -149,10 +150,15 @@ export function AddressModal() {
 					<div className="gap-3 grid grid-cols-1 sm:grid-cols-2">
 						<div>
 							<Input
-								type="text"
+								options={SUPPORTED_NAGPUR_AREAS.map(
+									(location) => ({
+										label: location,
+										value: location,
+									}),
+								)}
+								type="select"
 								{...register("location.streetArea")}
 								label="Street / Area *"
-								placeholder="e.g. Dharampeth"
 								error={errors.location?.streetArea?.message}
 							/>
 						</div>

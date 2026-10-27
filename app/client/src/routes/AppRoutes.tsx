@@ -1,7 +1,8 @@
-import { Address, Order } from "@shared/types";
-import { Dispatch, SetStateAction } from "react";
-import { Outlet, Route, Routes, useNavigate } from "react-router-dom";
+import { Outlet, Route, Routes } from "react-router-dom";
 import { Overview } from "../components/profile";
+import { AboutPage } from "../pages/client/About.page";
+import { CheckoutPage } from "../pages/client/Checkout.page";
+import { HelpFaqPage } from "../pages/HelpFaq.page";
 import {
 	Auth,
 	callerURL,
@@ -10,56 +11,32 @@ import {
 } from "../pages/index.page";
 import { LandingPage } from "../pages/LandingPage";
 import { LazyLoadingWrapper } from "../pages/LazyLoading";
-import { RoutedCheckoutPage } from "../pages/RoutedCheckoutPage";
 import { RoutedOrderConfirmationPage } from "../pages/RoutedOrderConfirmationPage";
+import { TermsPrivacyPage } from "../pages/TermsPrivacy.page";
 import PrivateRoute from "./PrivateRoute";
 import PublicRoute from "./PublicRoute";
 
 export interface AppRoutesProps {
-	currentArea: string;
-	appliedCoupon: string | null;
-	savedAddresses: Address[];
 	discountPercent: number;
-	selectedAddress: Address | null;
 
 	onOpenAiExpert: (prompt?: string) => void;
-	onOpenLocationModal: () => void;
 	onOpenAppStoreModal: (platform: "android" | "ios") => void;
 	showToast: (msg: string) => void;
-	setCurrentArea: (area: string) => void;
-	setSelectedAddress: (addr: Address) => void;
-	setSavedAddresses: Dispatch<SetStateAction<Address[]>>;
-	onPlaceOrderSuccess: (order: Order) => Promise<void>;
-	onApplyCoupon: (code: string, pct: number) => void;
-	onRemoveCoupon: () => void;
 	onOpenOrderHistory: () => void;
 	onOpenAddressModal?: () => void;
 	onDeleteAddress?: (id: string) => void;
 }
 
 export function AppRoutes({
-	currentArea,
-	appliedCoupon,
-	savedAddresses,
-	selectedAddress,
 	discountPercent,
 
 	onOpenAiExpert,
-	onOpenLocationModal,
 	onOpenAppStoreModal,
 	showToast,
-	setCurrentArea,
-	setSelectedAddress,
-	setSavedAddresses,
-	onPlaceOrderSuccess,
-	onApplyCoupon,
-	onRemoveCoupon,
 	onOpenOrderHistory,
 	onOpenAddressModal,
 	onDeleteAddress,
 }: AppRoutesProps) {
-	const navigate = useNavigate();
-
 	return (
 		<Routes>
 			<Route path="/" element={<Outlet />}>
@@ -68,13 +45,18 @@ export function AppRoutes({
 					element={
 						<LandingPage
 							onOpenAiExpert={onOpenAiExpert}
-							onOpenLocationModal={onOpenLocationModal}
 							onOpenAppStoreModal={onOpenAppStoreModal}
-							showToast={showToast}
-							setCurrentArea={setCurrentArea}
 						/>
 					}
 				/>
+
+				{/* Standalone Information & Legal Pages */}
+				<Route path="about" element={<AboutPage />} />
+				<Route path="help" element={<HelpFaqPage />} />
+				<Route path="faq" element={<HelpFaqPage />} />
+				<Route path="terms" element={<TermsPrivacyPage />} />
+				<Route path="privacy" element={<TermsPrivacyPage />} />
+
 				<Route path="auth" element={<PublicRoute />}>
 					<Route path="login" element={<Auth.LoginPage />} />
 					<Route path="otp" element={<Auth.OtpVerificationPage />} />
@@ -109,36 +91,7 @@ export function AppRoutes({
 					<Route
 						path="checkout"
 						element={
-							<RoutedCheckoutPage
-								savedAddresses={savedAddresses}
-								selectedAddress={selectedAddress}
-								onSelectAddress={(addr) =>
-									setSelectedAddress(addr)
-								}
-								onSaveAddress={(newAddr) => {
-									setSavedAddresses((prev) => {
-										const nextAddrs = [
-											newAddr,
-											...prev.filter(
-												(a) => a.aid !== newAddr.aid,
-											),
-										];
-										return nextAddrs;
-									});
-									setSelectedAddress(newAddr);
-								}}
-								onRequestArea={(areaName) => {
-									showToast(
-										`Request noted for ${areaName}! Expanding soon.`,
-									);
-								}}
-								onPlaceOrderSuccess={onPlaceOrderSuccess}
-								currentArea={currentArea}
-								appliedCoupon={appliedCoupon}
-								discountPercent={discountPercent}
-								onApplyCoupon={onApplyCoupon}
-								onRemoveCoupon={onRemoveCoupon}
-							/>
+							<CheckoutPage discountPercent={discountPercent} />
 						}
 					/>
 

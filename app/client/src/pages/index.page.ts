@@ -1,2 +1,2 @@
 export * from "./auth/auth";
-export * from "./client";
+export * from "./client/client";

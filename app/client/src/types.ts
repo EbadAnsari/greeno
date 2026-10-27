@@ -53,7 +53,14 @@ export interface CartItem {
 }
 
 export interface Category {
-	id: string;
+	category:
+		| "all"
+		| "ready"
+		| "fresh"
+		| "premium"
+		| "boxes"
+		| "bouquets"
+		| "immunity";
 	name: string;
 	icon: string;
 	colorClass?: string;

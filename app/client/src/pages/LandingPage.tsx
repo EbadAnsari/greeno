@@ -7,18 +7,12 @@ import { UpgradeStandard } from "../components/UpgradeStandard";
 
 interface LandingPageProps {
 	onOpenAiExpert: (prompt?: string) => void;
-	onOpenLocationModal: () => void;
 	onOpenAppStoreModal: (platform: "ios" | "android") => void;
-	showToast: (msg: string) => void;
-	setCurrentArea: (area: string) => void;
 }
 
 export function LandingPage({
 	onOpenAiExpert,
-	onOpenLocationModal,
 	onOpenAppStoreModal,
-	showToast,
-	setCurrentArea,
 }: LandingPageProps) {
 	return (
 		<>
@@ -33,13 +27,7 @@ export function LandingPage({
 			/>
 
 			{/* Delivery Areas */}
-			<DeliveryAreas
-				onSelectArea={(area) => {
-					setCurrentArea(area);
-					showToast(`Location set to ${area}, Nagpur`);
-				}}
-				onRequestAreaModal={onOpenLocationModal}
-			/>
+			<DeliveryAreas />
 
 			{/* The Upgrade Standard */}
 			<UpgradeStandard />

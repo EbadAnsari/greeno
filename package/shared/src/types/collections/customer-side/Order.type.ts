@@ -1,4 +1,5 @@
-import { FieldValue } from "../../../utils";
+import { DocID, FieldValue } from "@utils/firestore.utils";
+import { Vomit } from "../../../utility";
 import { Address } from "./Address.type";
 import { Cart } from "./Cart.type";
 
@@ -17,13 +18,16 @@ export namespace OrderType {
 	}
 
 	export interface Pricing {
+		// including discount
 		totalAmount: number;
-		subtotal: number;
 
+		// discount should be percentage on totalAmount
 		discount: number;
-		couponCode?: string;
+
+		// delivery fee should be amount
 		deliveryFee: number;
 
+		couponCode?: string;
 		paymentMethod: OrderType.PaymentMethod;
 	}
 
@@ -35,8 +39,9 @@ export namespace OrderType {
 }
 
 export interface Order {
-	oid: string;
-	items: Cart[];
+	oid: DocID;
+	uid: DocID;
+	items: Vomit<Cart, "createdAt">[];
 
 	status: OrderType.Status;
 

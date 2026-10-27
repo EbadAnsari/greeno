@@ -12,6 +12,10 @@ export default defineConfig(() => {
 				"@fb": path.resolve(__dirname, "./src/services/firebase"),
 				"@utils": path.resolve(__dirname, "./src/utils"),
 				"@stores": path.resolve(__dirname, "./src/stores/index.ts"),
+				"@skeleton": path.resolve(
+					__dirname,
+					"./src/components/skeleton/index.skeleton.ts",
+				),
 			},
 		},
 		server: {

@@ -8,38 +8,43 @@ export const HERO_IMAGE =
 	"https://lh3.googleusercontent.com/aida/AP1WRLuE5KzDs7TgDxF2OcOwQbLUN98t2S8gcJn0Ed8HZQL611-sOMO6WaDdsT1Iz5qnU0WpDfE_EN_bc0yFt0xRJsDu-Xzo_Q0Y0w76zkTfSP68XZHTTZKeyg4UcxkBwjN6uXPLte2gzBFHsK81uXNKQQ5r_Ho5bNI19a_sRTHJ8SpNddiIMnSZBXzWQj-YU4utuUCct6VfxX6ooj7z8OhRFhY3EFHiGLMUpUE1C_sSSC2r1nYtP17X5CyhpZM";
 
 export const CATEGORIES: Category[] = [
-	{ id: "fresh", name: "Fresh", icon: "eco", colorClass: "text-primary" },
 	{
-		id: "ready",
+		category: "fresh",
+		name: "Fresh",
+		icon: "eco",
+		colorClass: "text-primary",
+	},
+	{
+		category: "ready",
 		name: "Ready",
 		icon: "restaurant",
 		colorClass: "text-secondary",
 	},
 	{
-		id: "premium",
+		category: "premium",
 		name: "Premium",
 		icon: "diamond",
 		colorClass: "text-primary",
 	},
 	{
-		id: "boxes",
+		category: "boxes",
 		name: "Boxes",
 		icon: "inventory_2",
 		colorClass: "text-gray-500",
 	},
 	{
-		id: "bouquets",
+		category: "bouquets",
 		name: "Bouquets",
 		icon: "redeem",
 		colorClass: "text-gray-500",
 	},
 	{
-		id: "immunity",
+		category: "immunity",
 		name: "Immunity",
 		icon: "health_and_safety",
 		colorClass: "text-primary",
 	},
-];
+] as const;
 
 export const HEALTH_BOXES: HealthBox[] = [
 	{

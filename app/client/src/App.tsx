@@ -5,10 +5,10 @@ import MediaQuery from "./MediaQuery";
 import { AiNutritionistModal } from "./components/AiNutritionistModal";
 import { BoxDetailModal } from "./components/BoxDetailModal";
 import { GenericModal } from "./components/GenericModal";
-import { Layout } from "./components/Layout";
 import { LocationModal } from "./components/LocationModal";
 import { MyAccountModal } from "./components/account/MyAccountModal";
 import AuthWrapper from "./components/auth/AuthWrapper";
+import { Layout } from "./components/layout/Layout";
 import Modal from "./components/modal/Modal.ui";
 import { OrderHistoryModal } from "./components/modal/OrderHistory.modal";
 import { AppRoutes } from "./routes/AppRoutes";
@@ -93,10 +93,6 @@ function AppContent() {
 					content: `Upgrade Mandi Mobile App is coming to Nagpur! Scan or tap below to join our early access list for exclusive ₹200 off vouchers on 1-tap fresh grocery checkout.\n\nPincode priority: Khamla, Dharampeth, Gokulpeth, Civil Lines.`,
 				})
 			}
-			onOpenAiExpert={() => {
-				setAiInitialPrompt("");
-				setIsAiModalOpen(true);
-			}}
 		>
 			{/* Toast Notification */}
 			{toastMessage && (

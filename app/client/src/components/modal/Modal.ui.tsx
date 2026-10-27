@@ -2,7 +2,7 @@ import { useModal } from "@stores";
 import { useEffect } from "react";
 
 export default function Modal() {
-	const { status, type, map, open } = useModal();
+	const { status, type, map } = useModal();
 
 	useEffect(() => {
 		if (status && type) document.body.style.overflow = "hidden";

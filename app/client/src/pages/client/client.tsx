@@ -1,0 +1,54 @@
+import { Skeleton } from "@skeleton";
+import { ProfileTabs } from "../../routes/route";
+import { LazyLoadingWrapper } from "../LazyLoading";
+
+export const callerURL = import.meta.url;
+
+export const tabComponentPathMap: [ProfileTabs, string][] = [
+	["edit", "./../../components/profile/Edit.tsx"],
+	["orders", "./../../components/profile/OrdersView.tsx"],
+	["address", "./../../components/profile/Addresses.component.tsx"],
+	["wishlist", "./../../components/profile/WishlistView.tsx"],
+	["offer", "./../../components/profile/CouponsView.tsx"],
+	["notifications", "./../../components/profile/NotificationsView.tsx"],
+];
+
+export namespace Client {
+	export const HomePage = () => (
+		<LazyLoadingWrapper callerUrl={callerURL} path="Home.page.tsx" />
+	);
+	export const ProductListingPage = () => (
+		<LazyLoadingWrapper
+			callerUrl={callerURL}
+			path="ProductListing.page.tsx"
+			fallback={<Skeleton.ProductListing />}
+		/>
+	);
+	export const ProductDescriptionPageLayout = () => (
+		<LazyLoadingWrapper
+			callerUrl={callerURL}
+			path="ProductDescriptionLayout.page.tsx"
+		/>
+	);
+	export const ProductDescriptionPage = () => (
+		<LazyLoadingWrapper
+			callerUrl={callerURL}
+			path="ProductDescription.page.tsx"
+		/>
+	);
+	export const CartPage = () => (
+		<LazyLoadingWrapper
+			callerUrl={callerURL}
+			path="Cart.page.tsx"
+			fallback={<Skeleton.Cart />}
+		/>
+	);
+	export const ProfilePage = (props: any) => (
+		<LazyLoadingWrapper
+			callerUrl={callerURL}
+			path="Profile.page.tsx"
+			fallback={<Skeleton.Profile />}
+			{...props}
+		/>
+	);
+}

@@ -1,4 +1,4 @@
-import { Address, Cart, Order, Product, Profile } from ".";
+import { Address, Cart, Order, Product, Profile, Wishlist } from ".";
 
 type SubCollectionInitials = "p" | "a";
 
@@ -6,22 +6,24 @@ type CollectionInitials = "o" | "p" | "u";
 
 export enum SubCollections {
 	Cart = "profiles:carts",
-	Order = "profiles:orders",
 	Address = "profiles:address",
+	Wishlist = "profiles:wishlist",
 }
 
 export enum Collections {
 	Product = "products",
 	Profile = "profiles",
+	Order = "orders",
 }
 
 export interface CollectionType {
 	[Collections.Product]: Product;
 	[Collections.Profile]: Profile;
+	[Collections.Order]: Order;
 
 	[SubCollections.Cart]: Cart;
-	[SubCollections.Order]: Order;
 	[SubCollections.Address]: Address;
+	[SubCollections.Wishlist]: Wishlist;
 }
 
 export const CollectionIDs: Record<
@@ -30,8 +32,9 @@ export const CollectionIDs: Record<
 > = {
 	[Collections.Product]: "pid",
 	[Collections.Profile]: "uid",
+	[Collections.Order]: "oid",
 
 	[SubCollections.Cart]: "pid",
-	[SubCollections.Order]: "oid",
 	[SubCollections.Address]: "aid",
+	[SubCollections.Wishlist]: "pid",
 } as const;

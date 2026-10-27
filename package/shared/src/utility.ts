@@ -5,3 +5,4 @@ export type ArrayElement<T> = T extends readonly (infer U)[]
 	: T extends infer U
 		? U
 		: never;
+export type CExtract<T, K extends T> = Extract<T, K>;

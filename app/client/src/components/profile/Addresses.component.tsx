@@ -1,5 +1,6 @@
 import { AppRoute } from "@/src/routes/route";
 import { useAddress, useModal } from "@stores";
+import { Verified } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "../ui/Button";
 
@@ -54,11 +55,13 @@ export function AddressesView() {
 							</div>
 
 							<div className="flex items-center gap-2">
-								<button className="flex items-center gap-0.5 font-extrabold text-[#2e7d32] text-xs hover:underline">
-									<span className="text-sm material-symbols-outlined">
-										edit
-									</span>
-									<span>Edit</span>
+								<button
+									onClick={() => {
+										open("address", { aid: addr.aid });
+									}}
+									className="font-extrabold text-[#2e7d32] text-xs hover:underline"
+								>
+									Edit
 								</button>
 
 								{address.length > 1 && (
@@ -105,9 +108,7 @@ export function AddressesView() {
 			</div>
 
 			<div className="flex items-start gap-2.5 bg-gray-50 p-3.5 border border-gray-100 rounded-2xl text-gray-600 text-xs">
-				<span className="mt-0.5 text-[#2e7d32] text-lg shrink-0 material-symbols-outlined">
-					verified
-				</span>
+				<Verified className="stroke-[#2e7d32]" size={16} />
 				<p className="font-medium text-[11px] leading-snug">
 					Addresses saved here will automatically be available at
 					1-tap checkout for your next-morning harvest orders in

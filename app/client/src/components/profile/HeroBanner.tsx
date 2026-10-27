@@ -51,12 +51,12 @@ export function HeroBanner() {
 		},
 		{
 			title: "Active Delivery",
-			description: `${activeOrdersCount} In Progress`,
+			description: `${activeOrdersCount} In Progress, dummy`,
 			tab: "orders",
 		},
 		{
 			title: "Wishlist Items",
-			description: wishlist.length.toString(),
+			description: wishlist.size.toString(),
 			tab: "wishlist",
 		},
 		{

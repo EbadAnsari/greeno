@@ -25,6 +25,9 @@
 			"@stores": [
 				"./src/stores/index.ts"
 			],
+			"@skeleton": [
+				"./src/components/skeleton/index.skeleton.ts"
+			],
 			"@/*": [
 				"./*"
 			]

@@ -5,20 +5,20 @@ type ModalStoreState = {
 	status: boolean;
 	type: string | null;
 	map: Record<string, ComponentType<any>>;
-	state: any;
+	state: Record<string, any>;
 
 	register(type: string, component: ComponentType<any>): void;
 
-	open(type: string): void;
+	open(type: string, state?: Record<string, any>): void;
 	close(cb?: () => void): void;
 };
 
 export const useModal = create<ModalStoreState>((set, get) => {
 	return {
-		status: false,
-		type: null,
 		map: {},
 		state: {},
+		type: null,
+		status: false,
 
 		register(type, component) {
 			set({
@@ -29,12 +29,12 @@ export const useModal = create<ModalStoreState>((set, get) => {
 			});
 		},
 
-		open(type) {
-			set({ status: true, type });
+		open(type, state) {
+			set({ status: true, type, state });
 		},
 		close(cb = () => {}) {
 			cb();
-			set({ type: null, status: false });
+			set({ status: false, type: null, state: {} });
 		},
 	};
 });

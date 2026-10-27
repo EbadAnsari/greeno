@@ -24,8 +24,8 @@ export function Categories() {
 				{CATEGORIES.map((category) => {
 					return (
 						<Link
-							key={category.id}
-							to={AppRoute.app.shop.category(category.id)}
+							key={category.category}
+							to={AppRoute.app.shop.category(category.category)}
 							className="group flex flex-col items-center gap-3 focus:outline-none min-w-19.5"
 						>
 							<div className="flex justify-center items-center bg-white premium-shadow border border-gray-100/80 hover:border-gray-200 rounded-4xl w-18 sm:w-20 h-18 sm:h-20 text-gray-700 transition-all card-interaction">

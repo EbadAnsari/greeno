@@ -1,11 +1,11 @@
 import {
 	CollectionIDs,
-	CollectionType,
 	Collections,
+	CollectionType,
 	SubCollections,
-} from "./types/collections/collection.utils.ts";
-import { DocID, removeUndefined } from "./utils";
-import { prepareForFirestore } from "./utils/prepareForFirestore.ts";
+} from "./types/collections/collection.utils";
+import { DocID, removeUndefined } from "./utils/firestore.utils";
+import { prepareForFirestore } from "./utils/prepareForFirestore";
 
 export namespace Convertor {
 	interface DocumentData {
@@ -42,21 +42,21 @@ export namespace Convertor {
 		return removeUndefined(data) as DocumentData;
 	}
 
-	function fromFirestoreDocument<T extends keyof CollectionType>(
-		collection: T extends Collections | SubCollections ? T : never,
+	function fromFirestoreDocument<Type extends Collections | SubCollections>(
+		collection: Type,
 		snapshot: QueryDocumentSnapshot,
 		options?: SnapshotOptions,
-	): CollectionType[T] {
+	): CollectionType[Type] {
 		return {
 			...snapshot.data(options),
 			[CollectionIDs[collection]]: snapshot.id,
-		} as CollectionType[T];
+		} as CollectionType[Type];
 	}
 
-	export function clientConverter<T extends keyof CollectionType>(
-		collection: T extends Collections | SubCollections ? T : never,
-	): ClientFirestoreDataConverter<CollectionType[T]> {
-		function toFirestore(schema: CollectionType[T]) {
+	export function clientConverter<Type extends Collections | SubCollections>(
+		collection: Type,
+	): ClientFirestoreDataConverter<CollectionType[Type]> {
+		function toFirestore(schema: CollectionType[Type]) {
 			return toFirestoreDocument(collection, schema);
 		}
 
@@ -73,10 +73,10 @@ export namespace Convertor {
 		};
 	}
 
-	export function serverConverter<T extends keyof CollectionType>(
-		collection: T extends Collections ? T : never,
-	): ServerFirestoreDataConverter<CollectionType[T]> {
-		function toFirestore(schema: CollectionType[T]) {
+	export function serverConverter<Type extends Collections | SubCollections>(
+		collection: Type,
+	): ServerFirestoreDataConverter<CollectionType[Type]> {
+		function toFirestore(schema: CollectionType[Type]) {
 			return toFirestoreDocument(collection, schema);
 		}
 

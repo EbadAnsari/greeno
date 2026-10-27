@@ -66,7 +66,8 @@ export function BoxDetailModal({ box, onClose }: BoxDetailModalProps) {
 								Health Goal
 							</span>
 							<p className="font-extrabold text-[#2e7d32] text-xs">
-								{box.goal}
+								{/* TODO */}
+								{/* {box.goal} */}
 							</p>
 						</div>
 						<div className="bg-orange-50/80 p-4 border border-orange-100 rounded-2xl">
@@ -85,7 +86,8 @@ export function BoxDetailModal({ box, onClose }: BoxDetailModalProps) {
 							Included Harvest Items
 						</h4>
 						<div className="space-y-2">
-							{box.itemsIncluded.map((item, idx) => (
+							{/* TODO */}
+							{/* {box.itemsIncluded.map((item, idx) => (
 								<div
 									key={idx}
 									className="flex items-center gap-3 bg-gray-50 p-3 border border-gray-100 rounded-xl font-bold text-gray-800 text-xs"
@@ -95,7 +97,7 @@ export function BoxDetailModal({ box, onClose }: BoxDetailModalProps) {
 									</span>
 									<span>{item}</span>
 								</div>
-							))}
+							))} */}
 						</div>
 					</div>
 
@@ -116,7 +118,7 @@ export function BoxDetailModal({ box, onClose }: BoxDetailModalProps) {
 				<div className="bg-white p-6 border-gray-100 border-t shrink-0">
 					<button
 						onClick={() => {
-							addToCart(box.pid, 1);
+							addToCart(box, 1);
 							onClose();
 						}}
 						className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256628] shadow-lg py-4 rounded-full w-full font-bold text-white text-base card-interaction"

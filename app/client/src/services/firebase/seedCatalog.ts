@@ -49,7 +49,7 @@ export async function seedCatalogToFirestore(): Promise<SeedReport> {
 
 	// 1. Seed Categories (6 items)
 	for (const cat of CATEGORIES) {
-		await setDoc(doc(firestore, "categories", cat.id), cat, {
+		await setDoc(doc(firestore, "categories", cat.category), cat, {
 			merge: true,
 		});
 	}
@@ -63,7 +63,7 @@ export async function seedCatalogToFirestore(): Promise<SeedReport> {
 
 	// 3. Seed Products (14 items)
 	for (const prod of INDIVIDUAL_PRODUCTS) {
-		await setDoc(doc(firestore, "products", prod.id), prod, {
+		await setDoc(doc(firestore, "products", prod.pid), prod, {
 			merge: true,
 		});
 	}

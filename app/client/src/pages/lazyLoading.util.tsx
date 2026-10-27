@@ -45,9 +45,9 @@ export function lazyLoading(
 
 			if (componentName) return { default: mod[componentName] };
 
-			return { default: onError() };
+			return { default: onError };
 		} catch {
-			return { default: onError() };
+			return { default: onError };
 		}
 	});
 

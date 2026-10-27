@@ -19,7 +19,7 @@ export function ProductCard({ product }: ProductCardProps) {
 			: 0;
 
 	const { addToCart, getItemQuantity } = useCart();
-	const { isInWishlist, toggleWishlist } = useWishlist();
+	const { isInWishlist, toggleWishItem: toggleWishlist } = useWishlist();
 
 	const isWishlisted = isInWishlist(product.pid);
 	const quantityInCart = getItemQuantity(product.pid);

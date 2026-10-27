@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 export function WishlistView() {
 	const { addToCart } = useCart();
-	const { wishlist, toggleWishlist } = useWishlist();
+	const { wishlist, toggleWishItem: toggleWishlist } = useWishlist();
 
 	const totalWishlisted = wishlist.length;
 

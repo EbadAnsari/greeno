@@ -50,7 +50,7 @@ export const addressFormSchema = z.object({
 			.string()
 			.trim()
 			.min(1, "House / Building details required"),
-		streetArea: z.string().trim().min(1, "Street / Area is required"),
+		streetArea: z.enum(SUPPORTED_NAGPUR_AREAS),
 		city: z.string().trim().min(1, "City is required"),
 		pincode: z
 			.string()

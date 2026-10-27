@@ -1,15 +1,18 @@
-import { Wishlist } from "@shared/types";
+import { FirestoreWrapper } from "@fb/firestore.utils";
+import { Product, SubCollections, Wishlist } from "@shared/types";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
-import { profileCollection, useProfile } from "./profile.store";
+import { useProduct } from "./product.store";
+
+export const wishlistCollection = new FirestoreWrapper(SubCollections.Wishlist);
 
 interface WishlistStoreState {
-	wishlist: Wishlist[];
+	wishlist: Map<string, Wishlist>;
 
-	setWishlist(wishlist: Wishlist[]): Promise<void>;
-	addToWishlist(product: Wishlist["product"]): Promise<void>;
-	removeFromWishlist(pid: string): Promise<void>;
-	toggleWishlist(product: Wishlist["product"]): Promise<void>;
+	toggleWishItem(product: Wishlist["product"]): Promise<void>;
+
+	initializeWishlist(wishlist: Wishlist[]): void;
+
 	clearWishlist(): Promise<void>;
 
 	isInWishlist(pid: string): boolean;
@@ -18,93 +21,57 @@ interface WishlistStoreState {
 }
 
 export const useWishlist = create<WishlistStoreState>((set, get) => {
+	const createWishItem = (product: Product): Wishlist => ({
+		createdAt: serverTimestamp(),
+		pid: product.pid,
+		product,
+	});
+
 	return {
-		wishlist: [],
+		wishlist: new Map(),
 		uid: null,
 
-		async setWishlist(wishlist) {
-			const { uid } = get();
-			if (!uid) return;
-			set({ wishlist: [...wishlist] });
-			await profileCollection.updateDoc(uid, { wishlist });
+		initializeWishlist(wishlist) {
+			const { productMap } = useProduct.getState();
+			if (productMap.size)
+				set({
+					wishlist: new Map(
+						wishlist.map((wishItem) => [wishItem.pid, wishItem]),
+					),
+				});
 		},
 
-		async addToWishlist(product) {
-			const { uid, wishlist } = get();
-			if (!uid) return;
+		async toggleWishItem(product) {
+			const { wishlist } = get();
 
-			const isExisting = wishlist.some(
-				(item) => item.product.pid === product.pid,
-			);
-			if (isExisting) return;
+			if (wishlist.get(product.pid)) {
+				const wishItem = createWishItem(product);
+				await wishlistCollection.setDoc(product.pid, wishItem);
+				wishlist.set(wishItem.pid, wishItem);
+			} else {
+				await wishlistCollection.deleteDoc(product.pid);
+				wishlist.delete(product.pid);
+			}
 
-			const wishlistItem: Wishlist = {
-				product: product,
-				addedAt: serverTimestamp(),
-			};
-
-			const nextWishlist = [...wishlist, wishlistItem];
-
-			await profileCollection.updateDoc(uid, {
-				wishlist: nextWishlist,
-			});
-
-			set({ wishlist: nextWishlist });
-		},
-
-		async removeFromWishlist(pid) {
-			const { uid, wishlist } = get();
-			if (!uid) return;
-
-			const nextWishlist = wishlist.filter(
-				(item) => item.product.pid !== pid,
-			);
-
-			await profileCollection.updateDoc(uid, {
-				wishlist: nextWishlist,
-			});
-
-			set({ wishlist: nextWishlist });
-		},
-
-		async toggleWishlist(product) {
-			const { isInWishlist, addToWishlist, removeFromWishlist } = get();
-			if (isInWishlist(product.pid))
-				await removeFromWishlist(product.pid);
-			else await addToWishlist(product);
+			set({ wishlist: { ...wishlist } });
 		},
 
 		async clearWishlist() {
-			const { uid } = get();
-			if (!uid) return;
-
-			await profileCollection.updateDoc(uid, {
-				wishlist: [],
-			});
-
-			set({ wishlist: [] });
+			const { wishlist } = get();
+			await wishlistCollection.deleteDocs(Object.keys(wishlist));
+			set({ wishlist: new Map() });
 		},
 
 		isInWishlist(pid) {
-			return get().wishlist.some((item) => item.product.pid === pid);
+			return Boolean(get().wishlist.get(pid));
 		},
 
 		getWishlistCount() {
-			return get().wishlist.length;
+			return Object.keys(get().wishlist).length;
 		},
 
 		getProductByID(pid) {
-			return (
-				get().wishlist.find((item) => item.product.pid === pid) || null
-			);
+			return get().wishlist.get(pid) ?? null;
 		},
 	};
-});
-
-useProfile.subscribe(({ profile }) => {
-	if (!profile?.uid) return;
-	useWishlist.setState({
-		uid: profile.uid,
-		wishlist: profile.wishlist || [],
-	});
 });

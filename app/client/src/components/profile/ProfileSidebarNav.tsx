@@ -69,20 +69,6 @@ export function ProfileSidebarNav() {
 							activeTab={activeTab === props.tab}
 						/>
 					))}
-
-					<div className="my-2 border-gray-100 border-t" />
-
-					<p className="px-3 pt-1 pb-1 font-extrabold text-[10px] text-gray-400 uppercase tracking-widest">
-						Support & Legal
-					</p>
-
-					<Tab
-						tab="help"
-						title="Help & FAQs"
-						icon="CircleQuestionMark"
-					/>
-					<Tab tab="about" title="About Upgrade Mandi" icon="Info" />
-					<Tab tab="terms" title="Terms & Privacy" icon="Shield" />
 				</nav>
 			</div>
 

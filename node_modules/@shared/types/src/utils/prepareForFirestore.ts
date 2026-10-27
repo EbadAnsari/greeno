@@ -9,9 +9,7 @@ import {
 import { CollectionType } from "../types/collections/collection.utils";
 
 function profiles(profile: Profile): Profile {
-	return {
-		...profile,
-	};
+	return profile;
 }
 function orders(order: Order): Order {
 	return order;
@@ -30,7 +28,8 @@ function address(address: Address): Address {
 }
 
 function wishlist(wishlist: Wishlist): Wishlist {
-	return wishlist;
+	const { product, ...restWishlistItem } = wishlist;
+	return restWishlistItem as Wishlist;
 }
 
 export const prepareForFirestore: {
@@ -40,7 +39,8 @@ export const prepareForFirestore: {
 } = {
 	profiles,
 	products,
+	orders,
 	"profiles:address": address,
-	"profiles:orders": orders,
 	"profiles:carts": cart,
+	"profiles:wishlist": wishlist,
 };

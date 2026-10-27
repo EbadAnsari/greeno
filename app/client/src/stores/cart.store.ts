@@ -4,7 +4,9 @@ import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
 import { useProduct } from "./product.store";
 
-export const cartCollection = new FirestoreWrapper(SubCollections.Cart, [""]);
+export const cartCollection = new FirestoreWrapper(SubCollections.Cart, {
+	subID: [""],
+});
 
 interface CartStoreState {
 	cartItems: Cart[];
@@ -63,13 +65,11 @@ export const useCart = create<CartStoreState>((set, get) => {
 		cartItems: [],
 
 		initializeCart(cartItems) {
-			const { products } = useProduct.getState();
-			if (products.length)
+			const { productMap } = useProduct.getState();
+			if (productMap.size)
 				set({
 					cartItems: cartItems.map((cartItem) => {
-						const product = products.find(
-							(product) => product.pid === cartItem.pid,
-						);
+						const product = productMap.get(cartItem.pid);
 						if (!product) throw new Error("Product not found");
 						return { ...cartItem, product: { ...product } };
 					}),

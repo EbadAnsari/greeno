@@ -6,6 +6,8 @@ import {
 	useCart,
 	useOrder,
 	useProfile,
+	useWishlist,
+	wishlistCollection,
 } from "../stores";
 import { addressCollection, useAddress } from "../stores/address.store";
 import { AppRoute } from "./route";
@@ -16,6 +18,7 @@ export default function PrivateRoute() {
 	const { initializeAddress } = useAddress();
 	const { initializeCart } = useCart();
 	const { initializeOrder } = useOrder();
+	const { initializeWishlist } = useWishlist();
 
 	useEffect(() => {
 		if (profile) {
@@ -31,6 +34,10 @@ export default function PrivateRoute() {
 				{
 					collection: orderCollection,
 					initializer: initializeOrder,
+				},
+				{
+					collection: wishlistCollection,
+					initializer: initializeWishlist,
 				},
 			];
 			const unSubscribeList = listnersList.map((listner) =>
@@ -57,9 +64,15 @@ export default function PrivateRoute() {
 	if (!user) return <Navigate to={AppRoute.auth.login} />;
 	if (!profile) return <Navigate to={AppRoute.auth.setup} />;
 
-	addressCollection.ids = [profile?.uid];
-	cartCollection.ids = [profile?.uid];
-	orderCollection.ids = [profile?.uid];
+	addressCollection.subID = [profile.uid];
+	cartCollection.subID = [profile.uid];
+	wishlistCollection.subID = [profile.uid];
+
+	orderCollection.constraint = orderCollection.where(
+		"uid",
+		"==",
+		profile.uid,
+	);
 
 	return <Outlet />;
 }
