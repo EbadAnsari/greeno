@@ -1,7 +1,6 @@
-import { Profile } from "@shared/types";
+import { Order, Profile } from "@shared/types";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
-import { Order } from "../types";
 
 export const generateInvoicePDF = (
 	order: Order,
@@ -13,7 +12,7 @@ export const generateInvoicePDF = (
 		format: "a4",
 	});
 
-	const rawId = order.id.replace("#", "");
+	const rawId = order.oid.replace("#", "");
 	const invoiceNumber = `INV-${rawId}`;
 
 	// Top Banner Accent
@@ -68,14 +67,16 @@ export const generateInvoicePDF = (
 	doc.setFontSize(9.5);
 	doc.setTextColor(31, 41, 55);
 	const custName =
-		order.address?.fullName || userProfile?.fullName || "Valued Customer";
+		order.deliveryDetails.address?.details.fullName ||
+		userProfile?.fullName ||
+		"Valued Customer";
 	doc.text(custName, 18, y + 12);
 
 	doc.setFont("helvetica", "normal");
 	doc.setFontSize(8.5);
 	doc.setTextColor(75, 85, 99);
 	doc.text(
-		`Mobile: ${order.address?.mobileNumber || userProfile?.mobileNumber || "Not provided"}`,
+		`Mobile: ${order.deliveryDetails.address?.details.mobileNumber || userProfile?.mobileNumber || "Not provided"}`,
 		18,
 		y + 17,
 	);
@@ -100,20 +101,38 @@ export const generateInvoicePDF = (
 	doc.setFont("helvetica", "bold");
 	doc.setFontSize(9);
 	doc.setTextColor(31, 41, 55);
-	const addrType = order.address?.type ? ` (${order.address.type})` : "";
-	doc.text(`${order.address?.houseBuilding || ""}${addrType}`, 112, y + 12);
+	const addrType = order.deliveryDetails.address?.details.type
+		? ` (${order.deliveryDetails.address.details.type})`
+		: "";
+	doc.text(
+		`${order.deliveryDetails.address?.location.houseBuilding || ""}${addrType}`,
+		112,
+		y + 12,
+	);
 
 	doc.setFont("helvetica", "normal");
 	doc.setFontSize(8.5);
 	doc.setTextColor(75, 85, 99);
-	doc.text(`${order.address?.streetArea || ""}`, 112, y + 17);
-	if (order.address?.landmark) {
-		doc.text(`Landmark: ${order.address.landmark}`, 112, y + 22);
+	doc.text(
+		`${order.deliveryDetails.address?.location.streetArea || ""}`,
+		112,
+		y + 17,
+	);
+	if (order.deliveryDetails.address?.location.landmark) {
+		doc.text(
+			`Landmark: ${order.deliveryDetails.address.location.landmark}`,
+			112,
+			y + 22,
+		);
 	} else {
-		doc.text(`City: ${order.address?.city || "Nagpur"}`, 112, y + 22);
+		doc.text(
+			`City: ${order.deliveryDetails.address?.location.city || "Nagpur"}`,
+			112,
+			y + 22,
+		);
 	}
 	doc.text(
-		`${order.address?.city || "Nagpur"} - ${order.address?.pincode || "440001"}`,
+		`${order.deliveryDetails.address?.location.city || "Nagpur"} - ${order.deliveryDetails.address?.location.pincode || "440001"}`,
 		112,
 		y + 27,
 	);
@@ -134,7 +153,7 @@ export const generateInvoicePDF = (
 	doc.setFontSize(8);
 	doc.setTextColor(22, 101, 52);
 	doc.text(
-		`Slot: ${order.deliverySlot || "MORNING RUSH (9:00 AM – 12:00 PM)"}`,
+		`Slot: ${order.deliveryDetails.deliverySlot || "MORNING RUSH (9:00 AM – 12:00 PM)"}`,
 		18,
 		y + 10,
 	);
@@ -148,12 +167,13 @@ export const generateInvoicePDF = (
 	y += 21;
 
 	const tableData = order.items.map((item, index) => {
-		const unitPrice = item.product.price;
+		const unitPrice = item.product.pricing.price;
 		const amount = unitPrice * item.quantity;
 		return [
 			(index + 1).toString(),
 			item.product.name,
-			item.type === "box" ? "Health Box" : "Produce",
+			// TODO
+			// item.type === "box" ? "Health Box" : "Produce",
 			item.quantity.toString(),
 			`INR ${unitPrice}`,
 			"INR 0",
@@ -224,9 +244,14 @@ export const generateInvoicePDF = (
 	doc.text("Subtotal:", summaryBoxX + 4, sy);
 	doc.setFont("helvetica", "bold");
 	doc.setTextColor(31, 41, 55);
-	doc.text(`INR ${order.subtotal}`, summaryBoxX + summaryBoxWidth - 4, sy, {
-		align: "right",
-	});
+	doc.text(
+		`INR ${order.price.subTotal}`,
+		summaryBoxX + summaryBoxWidth - 4,
+		sy,
+		{
+			align: "right",
+		},
+	);
 
 	// Coupon
 	sy += 6;
@@ -234,10 +259,10 @@ export const generateInvoicePDF = (
 	doc.setTextColor(75, 85, 99);
 	doc.text("Coupon Applied:", summaryBoxX + 4, sy);
 	doc.setFont("helvetica", "bold");
-	if (order.couponCode && order.discount > 0) {
+	if (order.price.couponCode && order.price.discount > 0) {
 		doc.setTextColor(46, 125, 50);
 		doc.text(
-			`${order.couponCode} (-INR ${order.discount})`,
+			`${order.price.couponCode} (-INR ${order.price.discount})`,
 			summaryBoxX + summaryBoxWidth - 4,
 			sy,
 			{ align: "right" },
@@ -255,7 +280,7 @@ export const generateInvoicePDF = (
 	doc.setTextColor(75, 85, 99);
 	doc.text("Delivery Fee:", summaryBoxX + 4, sy);
 	doc.setFont("helvetica", "bold");
-	if (order.deliveryFee === 0) {
+	if (order.price.deliveryFee === 0) {
 		doc.setTextColor(46, 125, 50);
 		doc.text("FREE", summaryBoxX + summaryBoxWidth - 4, sy, {
 			align: "right",
@@ -263,7 +288,7 @@ export const generateInvoicePDF = (
 	} else {
 		doc.setTextColor(31, 41, 55);
 		doc.text(
-			`INR ${order.deliveryFee}`,
+			`INR ${order.price.deliveryFee}`,
 			summaryBoxX + summaryBoxWidth - 4,
 			sy,
 			{
@@ -279,7 +304,7 @@ export const generateInvoicePDF = (
 	doc.text("Payment Mode:", summaryBoxX + 4, sy);
 	doc.setFont("helvetica", "bold");
 	doc.setTextColor(31, 41, 55);
-	doc.text(order.paymentMethod, summaryBoxX + summaryBoxWidth - 4, sy, {
+	doc.text(order.price.paymentMethod, summaryBoxX + summaryBoxWidth - 4, sy, {
 		align: "right",
 	});
 
@@ -294,9 +319,14 @@ export const generateInvoicePDF = (
 	doc.setFontSize(10.5);
 	doc.setTextColor(46, 125, 50);
 	doc.text("Grand Total:", summaryBoxX + 4, sy);
-	doc.text(`INR ${order.total}`, summaryBoxX + summaryBoxWidth - 4, sy, {
-		align: "right",
-	});
+	doc.text(
+		`INR ${order.price.totalAmount}`,
+		summaryBoxX + summaryBoxWidth - 4,
+		sy,
+		{
+			align: "right",
+		},
+	);
 
 	// Payment Status Note on Left
 	doc.setFont("helvetica", "bold");

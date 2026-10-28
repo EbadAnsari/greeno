@@ -1,5 +1,5 @@
-import { DocID, FieldValue } from "@utils/firestore.utils";
 import { Vomit } from "../../../utility";
+import { DocID, FieldValue } from "../../../utils/firestore.utils";
 import { Address } from "./Address.type";
 import { Cart } from "./Cart.type";
 
@@ -20,6 +20,9 @@ export namespace OrderType {
 	export interface Pricing {
 		// including discount
 		totalAmount: number;
+
+		// excluding dicsount
+		subTotal: number;
 
 		// discount should be percentage on totalAmount
 		discount: number;
@@ -44,7 +47,6 @@ export interface Order {
 	items: Vomit<Cart, "createdAt">[];
 
 	status: OrderType.Status;
-
 	price: OrderType.Pricing;
 
 	deliveryDetails: OrderType.DeliveryDetails;

@@ -1,5 +1,5 @@
 import { AppRoute } from "@/src/routes/route";
-import { useCart, useWishlist } from "@stores";
+import { useCart, useWishlist } from "@/src/stores/index.store";
 import { Link } from "react-router-dom";
 
 export function WishlistView() {

@@ -12,6 +12,8 @@ import {
 	deleteDoc,
 	doc,
 	DocumentData,
+	DocumentReference,
+	DocumentSnapshot,
 	FieldValue,
 	collection as firestoreCollection,
 	onSnapshot as firestoreOnSnapshot,
@@ -25,6 +27,7 @@ import {
 	QueryConstraint,
 	QuerySnapshot,
 	setDoc,
+	Unsubscribe,
 	UpdateData,
 	updateDoc,
 	WhereFilterOp,
@@ -59,12 +62,10 @@ export class FirestoreWrapper<
 
 	private pathGenerator(ids?: DocID[]) {
 		if (this.collectionName.includes(":") && ids)
-			return this.collectionName
-				.split(":")
-				.reduce((previousValue, currentValue, index) => {
-					return `${previousValue}/${currentValue}/${ids[index] ?? ""}`;
-				}, "")
-				.slice(1, -1);
+			return ids.reduce(
+				(prev, curr) => prev.replace(":", "/" + curr + "/"),
+				this.collectionName,
+			);
 		return ids ? undefined : this.collectionName;
 	}
 
@@ -164,12 +165,34 @@ export class FirestoreWrapper<
 		return firestoreOrderBy(fieldPath as string, directionStr);
 	}
 
-	onSnapshot(
+	onSnapshot<
+		Ref extends
+			| Query<CollectionType[Type], DocumentData>
+			| DocumentReference<CollectionType[Type], DocumentData> = Query<
+			CollectionType[Type],
+			DocumentData
+		>,
+	>(
 		cb: (
-			snapshot: QuerySnapshot<CollectionType[Type], DocumentData>,
+			snapshot: Ref extends Query<CollectionType[Type], DocumentData>
+				? QuerySnapshot<CollectionType[Type], DocumentData>
+				: DocumentSnapshot<DocumentData, DocumentData>,
 		) => void,
-		query: Query<CollectionType[Type], DocumentData> = this.query(),
-	) {
-		return firestoreOnSnapshot(query, cb);
+		ref?: Ref,
+	): Unsubscribe {
+		if (!ref || ref.type === "query")
+			return firestoreOnSnapshot(
+				this.query(),
+				cb as (
+					snapshot: QuerySnapshot<CollectionType[Type], DocumentData>,
+				) => void,
+			);
+
+		return firestoreOnSnapshot(
+			ref as DocumentReference<CollectionType[Type], DocumentData>,
+			cb as (
+				snapshot: DocumentSnapshot<DocumentData, DocumentData>,
+			) => void,
+		);
 	}
 }

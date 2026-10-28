@@ -1,4 +1,4 @@
-import { useCart, useProduct } from "@stores";
+import { useCart, useProduct } from "@/src/stores/index.store";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ProductGallery } from "../../components/product/ProductGallery";

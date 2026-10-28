@@ -79,6 +79,14 @@ class CollectionFactory<
 		return this.collectionRef.doc();
 	}
 
+	get(id: DocID) {
+		return this.doc(id).get();
+	}
+
+	update(id: DocID, data: Partial<CollectionType[Type]>) {
+		return this.doc(id).update({ ...data });
+	}
+
 	where<Op extends WhereFilterOp>(
 		fieldPath: Key | FieldValue,
 		opStr: Op,
@@ -99,3 +107,4 @@ class CollectionFactory<
 export const productCollection = new CollectionFactory(Collections.Product);
 export const orderCollection = new CollectionFactory(Collections.Order);
 export const cartCollection = new CollectionFactory(SubCollections.Cart);
+export const profileCollection = new CollectionFactory(Collections.Profile);

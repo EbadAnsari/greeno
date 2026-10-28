@@ -55,6 +55,7 @@ export interface Product {
 		inStock: boolean;
 		popular?: boolean;
 		recommended?: boolean;
+		isDeactivated?: boolean;
 	};
 
 	source?: {

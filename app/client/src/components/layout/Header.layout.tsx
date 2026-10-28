@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { LOGO_URL } from "../../data/mockData";
 import { AppRoute } from "../../routes/route";
-import { useCart, useProfile } from "../../stores";
+import { useCart, useProfile } from "../../stores/index.store";
 
 export function Header() {
 	const navigate = useNavigate();

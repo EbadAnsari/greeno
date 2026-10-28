@@ -1,6 +1,6 @@
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { OrderConfirmationPage as OrderConfirmationComponent } from "../components/checkout/OrderConfirmationPage";
-import { useOrder } from "../stores";
+import { useOrder } from "../stores/index.store";
 
 interface RoutedOrderConfirmationPageProps {
 	onOpenOrderHistory: () => void;

@@ -1,8 +1,8 @@
 import { FirestoreWrapper } from "@fb/firestore.utils";
 import { Product, SubCollections, Wishlist } from "@shared/types";
+import { useProduct } from "@stores";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
-import { useProduct } from "./product.store";
 
 export const wishlistCollection = new FirestoreWrapper(SubCollections.Wishlist);
 

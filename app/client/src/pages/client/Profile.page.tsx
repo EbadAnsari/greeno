@@ -1,4 +1,4 @@
-import { useProfile } from "@stores";
+import { useProfile } from "@/src/stores/index.store";
 import { useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import { LogoutModal } from "../../components/account/LogoutModal";

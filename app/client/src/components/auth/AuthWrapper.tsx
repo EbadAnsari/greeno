@@ -1,7 +1,7 @@
-import { auth } from "@fb/config";
+import { auth } from "@services";
+import { useProfile } from "@stores";
 import { onAuthStateChanged } from "firebase/auth";
 import { PropsWithChildren, useEffect } from "react";
-import { useProfile } from "../../stores/profile.store";
 
 export default function AuthWrapper({ children }: PropsWithChildren) {
 	const { setUser } = useProfile();

@@ -6,8 +6,6 @@ import { Header } from "./Header.layout";
 interface LayoutProps {
 	onOpenPageModal: (title: string, content: string) => void;
 	onShare: () => void;
-	onOpenOrdersModal: () => void;
-	onOpenAppStoreModal: (platform: "android" | "ios") => void;
 	children?: ReactNode;
 }
 

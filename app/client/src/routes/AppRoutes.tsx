@@ -23,8 +23,6 @@ export interface AppRoutesProps {
 	onOpenAppStoreModal: (platform: "android" | "ios") => void;
 	showToast: (msg: string) => void;
 	onOpenOrderHistory: () => void;
-	onOpenAddressModal?: () => void;
-	onDeleteAddress?: (id: string) => void;
 }
 
 export function AppRoutes({
@@ -34,8 +32,6 @@ export function AppRoutes({
 	onOpenAppStoreModal,
 	showToast,
 	onOpenOrderHistory,
-	onOpenAddressModal,
-	onDeleteAddress,
 }: AppRoutesProps) {
 	return (
 		<Routes>
@@ -106,14 +102,7 @@ export function AppRoutes({
 
 					<Route
 						path="profile"
-						element={
-							<Client.ProfilePage
-								onOpenAddressModal={onOpenAddressModal}
-								onDeleteAddress={onDeleteAddress}
-								onOpenOrderHistory={onOpenOrderHistory}
-								showToast={showToast}
-							/>
-						}
+						element={<Client.ProfilePage showToast={showToast} />}
 					>
 						<Route index element={<Overview />} />
 						{tabComponentPathMap.map(([tab, path]) => (

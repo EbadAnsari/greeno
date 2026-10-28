@@ -1,5 +1,9 @@
+import {
+	useAddress,
+	useOrder,
+	useProfilePrivate,
+} from "@/src/stores/index.store";
 import { timeAgo } from "@/src/utils/time.utils";
-import { useAddress, useOrder, useProfilePrivate } from "@stores";
 import { Link } from "react-router-dom";
 import { AppRoute } from "../../routes/route";
 

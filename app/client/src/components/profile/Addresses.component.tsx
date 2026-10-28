@@ -1,5 +1,5 @@
 import { AppRoute } from "@/src/routes/route";
-import { useAddress, useModal } from "@stores";
+import { useAddress, useModal } from "@/src/stores/index.store";
 import { Verified } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "../ui/Button";

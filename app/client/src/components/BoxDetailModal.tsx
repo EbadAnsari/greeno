@@ -1,5 +1,5 @@
 import { Product } from "@shared/types";
-import { useCart } from "../stores";
+import { useCart } from "../stores/index.store";
 
 interface BoxDetailModalProps {
 	box: Product | null;

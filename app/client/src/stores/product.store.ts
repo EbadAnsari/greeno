@@ -1,6 +1,8 @@
-import { Product } from "@shared/types";
+import { FirestoreWrapper } from "@fb/firestore.utils";
+import { Collections, Product } from "@shared/types";
 import { create } from "zustand";
-import { productCollection } from "../services/firebase/productService";
+
+export const productCollection = new FirestoreWrapper(Collections.Product);
 
 export interface ProductStoreState {
 	loading: boolean;

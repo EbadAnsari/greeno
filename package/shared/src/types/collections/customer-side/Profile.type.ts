@@ -11,5 +11,10 @@ export interface Profile {
 
 	createdAt?: FieldValue;
 
+	admin: boolean;
+
 	emailVarified: boolean;
+
+	isBlocked?: boolean;
 }
+

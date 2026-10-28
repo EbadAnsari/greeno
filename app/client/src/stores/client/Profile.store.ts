@@ -1,9 +1,9 @@
 import { Authentication, PhoneNumber } from "@fb/auth.utils";
+import { FirestoreWrapper } from "@fb/firestore.utils";
 import { Collections, Profile } from "@shared/types";
 import { UserCredential, type User as FirebaseUser } from "firebase/auth";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
-import { FirestoreWrapper } from "../services/firebase/firestore.utils";
 
 export const profileCollection = new FirestoreWrapper(Collections.Profile);
 
@@ -87,6 +87,7 @@ export const useProfile = create<ProfileStoreState>((set, get) => {
 				mobileNumber: user.phoneNumber,
 				email,
 				createdAt: serverTimestamp(),
+				admin: false,
 				emailVarified: false,
 			};
 

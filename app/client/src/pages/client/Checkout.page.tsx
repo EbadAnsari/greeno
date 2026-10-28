@@ -1,8 +1,8 @@
 import { AppRoute } from "@/src/routes/route";
-import { useAddress, useCart } from "@stores";
+import { useAddress, useCart } from "@/src/stores/index.store";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { getDeliverySlotInfo } from "../../utils/deliveryUtils";
+import { getDeliverySlotInfo } from "../../utils/delivery.utils";
 
 interface CheckoutPageProps {
 	discountPercent?: number;

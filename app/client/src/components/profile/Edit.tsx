@@ -1,5 +1,5 @@
 import { AppRoute } from "@/src/routes/route";
-import { useProfile } from "@stores";
+import { useProfile } from "@/src/stores/index.store";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 

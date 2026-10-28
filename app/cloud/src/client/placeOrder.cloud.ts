@@ -1,11 +1,11 @@
-import { db, serverConfig } from "@/utils/config";
-import { userAuthenticated } from "@/utils/error/error.utils";
-import { sanitizeOrder } from "@/utils/error/validOrder.error";
-import { cartCollection, orderCollection } from "@/utils/firestore.utils";
-import { PlaceOrder, PlaceOrderResponse } from "@shared/types";
+import { PlaceOrderPayload, PlaceOrderResponse } from "@shared/types";
+import { db, serverConfig } from "@utils/config";
+import { userAuthenticated } from "@utils/error/error.utils";
+import { cartCollection, orderCollection } from "@utils/firestore.utils";
+import { Sanitize } from "@utils/sanitize";
 import { onCall } from "firebase-functions/https";
 
-export const placeOrder = onCall<PlaceOrder, PlaceOrderResponse>(
+export const placeOrder = onCall<PlaceOrderPayload, PlaceOrderResponse>(
 	serverConfig,
 	async (request) => {
 		userAuthenticated(request.auth);
@@ -14,7 +14,7 @@ export const placeOrder = onCall<PlaceOrder, PlaceOrderResponse>(
 		const { orderPayload } = request.data;
 
 		// Sanitize the order object.
-		const sanitizedOrder = await sanitizeOrder(orderPayload, uid);
+		const sanitizedOrder = await Sanitize.Order(orderPayload, uid);
 
 		const orderDocumentRef = orderCollection.doc();
 

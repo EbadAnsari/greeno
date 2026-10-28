@@ -1,14 +1,14 @@
+import { useOrder } from "@/src/stores/index.store";
+import { orderService } from "@services";
 import { Order } from "@shared/types";
-import { useOrder } from "@stores";
 import { timeAgo } from "@utils/time.utils";
 import { useEffect } from "react";
-import { orderService } from "../../services/firebase";
 import { InvoiceButton } from "../checkout/InvoiceButton";
 
 interface OrderHistoryModalProps {
 	isOpen: boolean;
 	onClose: () => void;
-	activeOrder?: Order | null;
+	currentOrder: Order;
 	onContinueShopping: () => void;
 	onOrderUpdate?: (updatedOrder: Order) => void;
 }
@@ -16,20 +16,21 @@ interface OrderHistoryModalProps {
 export function OrderHistoryModal({
 	isOpen,
 	onClose,
-	activeOrder,
+	currentOrder,
 	onContinueShopping,
 	onOrderUpdate,
 }: OrderHistoryModalProps) {
 	const { orders } = useOrder();
+
 	// Real-time Logistics Order Status Subscription
 	useEffect(() => {
 		if (!isOpen || !orders || orders.length === 0) return;
 
 		const unsubscribes = orders.map((order) => {
-			const cleanId = order.oid.replace("#", "");
 			console.log(
-				`📡 [Order Tracker Audit] Subscribing to real-time status updates for Order ID: ${order.oid} (orders/${cleanId})`,
+				`📡 [Order Tracker Audit] Subscribing to real-time status updates for Order ID: (${order.oid})`,
 			);
+
 			return orderService.subscribeToOrderUpdates(
 				order.oid,
 				(updatedOrder) => {
@@ -50,8 +51,8 @@ export function OrderHistoryModal({
 
 	if (!isOpen) return null;
 
-	const displayOrders = activeOrder
-		? [activeOrder, ...orders.filter((o) => o.oid !== activeOrder.oid)]
+	const displayOrders = currentOrder
+		? [currentOrder, ...orders.filter((o) => o.oid !== currentOrder.oid)]
 		: orders;
 
 	return (
@@ -210,12 +211,19 @@ export function OrderHistoryModal({
 											Address:
 										</span>{" "}
 										{
-											ord.deliveryDetails.address
+											ord.deliveryDetails.address.location
 												.houseBuilding
 										}
 										,{" "}
-										{ord.deliveryDetails.address.streetArea}
-										, {ord.deliveryDetails.address.city}
+										{
+											ord.deliveryDetails.address.location
+												.streetArea
+										}
+										,{" "}
+										{
+											ord.deliveryDetails.address.location
+												.city
+										}
 									</p>
 									<p>
 										<span className="font-bold text-gray-900">

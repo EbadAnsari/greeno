@@ -1,7 +1,6 @@
+import { useProfile, useWishlist } from "@/src/stores/index.store";
 import { Address, Order, Profile } from "@shared/types";
-import { useWishlist } from "@stores";
 import React, { useState } from "react";
-import { useProfile } from "../../stores/profile.store";
 import { AddressesView } from "../profile/Addresses.component";
 import { COUPON_LIST, CouponsView } from "../profile/CouponsView";
 import { Edit } from "../profile/Edit";
@@ -30,9 +29,6 @@ export interface MyAccountModalProps {
 	orders?: Order[];
 
 	savedAddresses?: Address[];
-	onOpenAddressModal?: () => void;
-	onDeleteAddress?: (id: string) => void;
-	onNavigateToShop?: () => void;
 	showToast?: (msg: string) => void;
 	onLogout?: () => void;
 	onOpenAuthModal?: () => void;
@@ -45,9 +41,6 @@ export const MyAccountModal: React.FC<MyAccountModalProps> = ({
 	onOpenOrders,
 	orders = [],
 	savedAddresses = [],
-	onOpenAddressModal,
-	onDeleteAddress,
-	onNavigateToShop,
 
 	showToast,
 	onLogout,

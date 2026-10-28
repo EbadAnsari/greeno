@@ -1,8 +1,8 @@
 import { Order, OrderType, Product } from "@shared/types";
 import { FieldValue } from "firebase-admin/firestore";
+import { ServerError } from "../error/error.utils";
 import { productCollection } from "../firestore.utils";
 import { discountCalculator } from "../math.utils";
-import { ServerError } from "./error.utils";
 
 export async function sanitizeOrder(order: Order, uid: string): Promise<Order> {
 	// 1. Validate payload existence
@@ -80,7 +80,7 @@ export async function sanitizeOrder(order: Order, uid: string): Promise<Order> {
 	});
 
 	// 7. Verify availability, compute trusted subtotal, and sanitize items
-	let computedTotal = 0;
+	let computedSubTotal = 0;
 	const sanitizedItems = order.items.map((item, index) => {
 		if (
 			!item.pid ||
@@ -102,7 +102,7 @@ export async function sanitizeOrder(order: Order, uid: string): Promise<Order> {
 				`Product "${dbProduct.name}" is currently out of stock.`,
 			);
 
-		computedTotal += dbProduct.pricing.price * item.quantity;
+		computedSubTotal += dbProduct.pricing.price * item.quantity;
 
 		return {
 			pid: item.pid,
@@ -118,15 +118,24 @@ export async function sanitizeOrder(order: Order, uid: string): Promise<Order> {
 			: 0;
 	const discount =
 		typeof price.discount === "number" && price.discount >= 0
-			? discountCalculator(price.discount, computedTotal)
+			? discountCalculator(price.discount, computedSubTotal)
 			: 0;
 
-	const expectedTotal = Math.max(0, computedTotal - discount + deliveryFee);
+	const expectedTotal = Math.max(
+		0,
+		computedSubTotal - discount + deliveryFee,
+	);
+
+	if (price.couponCode)
+		throw ServerError.invalidArgument("Coupon is not given to anyone.");
 
 	// 9. Discrepancy check: Allow at most a tiny floating-point rounding difference (e.g. 0.01)
-	if (Math.abs(price.totalAmount - expectedTotal) > 0.05)
+	if (
+		Math.abs(price.subTotal - computedSubTotal) > 0.05 ||
+		Math.abs(price.totalAmount - expectedTotal) > 0.05
+	)
 		throw ServerError.invalidArgument(
-			`Pricing mismatch: calculated total ₹${expectedTotal}; received total ₹${price.totalAmount}.`,
+			`Pricing mismatch: calculated subtotal  total ₹${expectedTotal}; received total ₹${price.totalAmount}.`,
 		);
 
 	return {

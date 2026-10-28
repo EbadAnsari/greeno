@@ -1,6 +1,5 @@
 import { Order } from "@shared/types";
 import React, { useState } from "react";
-import { useProfile } from "../../stores/profile.store";
 
 interface InvoiceButtonProps {
 	order: Order;
@@ -15,7 +14,6 @@ export const InvoiceButton: React.FC<InvoiceButtonProps> = ({
 	variant = "secondary",
 	buttonText = "DOWNLOAD INVOICE PDF",
 }) => {
-	const { profile } = useProfile();
 	const [isGenerating, setIsGenerating] = useState(false);
 	const [isDownloaded, setIsDownloaded] = useState(false);
 	const [errorMessage, setErrorMessage] = useState<string | null>(null);

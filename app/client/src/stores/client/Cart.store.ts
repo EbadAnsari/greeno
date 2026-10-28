@@ -1,12 +1,8 @@
-import { FirestoreWrapper } from "@fb/firestore.utils";
-import { Cart, Product, SubCollections } from "@shared/types";
+import { CartService } from "@services";
+import { Cart, Product } from "@shared/types";
+import { useProduct } from "@stores";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
-import { useProduct } from "./product.store";
-
-export const cartCollection = new FirestoreWrapper(SubCollections.Cart, {
-	subID: [""],
-});
 
 interface CartStoreState {
 	cartItems: Cart[];
@@ -50,11 +46,8 @@ export const useCart = create<CartStoreState>((set, get) => {
 
 		cart.quantity += quantity;
 
-		if (cart.quantity > 0)
-			await cartCollection.setDoc(cart.pid, {
-				...cart,
-			});
-		else await cartCollection.deleteDoc(cart.pid);
+		if (cart.quantity > 0) await CartService.setItem(cart);
+		else await CartService.deleteItem(cart.pid);
 
 		set({
 			cartItems: get().cartItems.filter((item) => item.quantity > 0),
@@ -81,9 +74,7 @@ export const useCart = create<CartStoreState>((set, get) => {
 		},
 
 		async clearCart() {
-			await cartCollection.deleteDocs(
-				get().cartItems.map((cart) => cart.pid),
-			);
+			await CartService.clear(get().cartItems);
 			set({ cartItems: [] });
 		},
 

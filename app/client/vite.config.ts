@@ -9,9 +9,15 @@ export default defineConfig(() => {
 		resolve: {
 			alias: {
 				"@": path.resolve(__dirname, "."),
-				"@fb": path.resolve(__dirname, "./src/services/firebase"),
 				"@utils": path.resolve(__dirname, "./src/utils"),
-				"@stores": path.resolve(__dirname, "./src/stores/index.ts"),
+				"@stores": path.resolve(
+					__dirname,
+					"./src/stores/index.store.ts",
+				),
+				"@services": path.resolve(
+					__dirname,
+					"./src/services/index.service.ts",
+				),
 				"@skeleton": path.resolve(
 					__dirname,
 					"./src/components/skeleton/index.skeleton.ts",

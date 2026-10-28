@@ -1,4 +1,4 @@
-import { DocID } from "@utils/firestore.utils";
+import { DocID } from "../../utils/firestore.utils";
 import { Order } from "../collections";
 
 export type Response<T = null | undefined> = Promise<
@@ -7,7 +7,7 @@ export type Response<T = null | undefined> = Promise<
 	} & T
 >;
 
-export interface PlaceOrder {
+export interface PlaceOrderPayload {
 	orderPayload: Order;
 }
 export type PlaceOrderResponse = Response<{ oid: DocID }>;

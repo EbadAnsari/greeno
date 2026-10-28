@@ -1,5 +1,10 @@
 import { AppRoute, ProfileTabs } from "@/src/routes/route";
-import { useAddress, useOrder, useProfilePrivate, useWishlist } from "@stores";
+import {
+	useAddress,
+	useOrder,
+	useProfilePrivate,
+	useWishlist,
+} from "@/src/stores/index.store";
 import { Link } from "react-router-dom";
 import { Button } from "../ui/Button";
 

@@ -16,14 +16,14 @@
 		"allowJs": true,
 		"jsx": "react-jsx",
 		"paths": {
-			"@fb/*": [
-				"./src/services/firebase/*"
-			],
 			"@utils/*": [
 				"./src/utils/*"
 			],
 			"@stores": [
-				"./src/stores/index.ts"
+				"./src/stores/index.store.ts"
+			],
+			"@services": [
+				"./src/services/index.service.ts"
 			],
 			"@skeleton": [
 				"./src/components/skeleton/index.skeleton.ts"

@@ -24,6 +24,11 @@ export const AppRoute = {
 		otp: "/auth/otp",
 		setup: "/auth/setup",
 	},
+
+	admin: {
+		dashboard: "/admin/dashboard",
+	},
+
 	blocked: "/blocked",
 
 	app: {

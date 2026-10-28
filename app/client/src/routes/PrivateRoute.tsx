@@ -1,15 +1,15 @@
-import { useEffect } from "react";
-import { Navigate, Outlet } from "react-router-dom";
+import { cartCollection, orderCollection } from "@services";
 import {
-	cartCollection,
-	orderCollection,
+	addressCollection,
+	useAddress,
 	useCart,
 	useOrder,
 	useProfile,
 	useWishlist,
 	wishlistCollection,
-} from "../stores";
-import { addressCollection, useAddress } from "../stores/address.store";
+} from "@stores";
+import { useEffect } from "react";
+import { Navigate, Outlet } from "react-router-dom";
 import { AppRoute } from "./route";
 
 export default function PrivateRoute() {
@@ -60,9 +60,9 @@ export default function PrivateRoute() {
 				<div className="border-2 border-green border-t-transparent rounded-full w-6 h-6 animate-spin" />
 			</div>
 		);
-
-	if (!user) return <Navigate to={AppRoute.auth.login} />;
-	if (!profile) return <Navigate to={AppRoute.auth.setup} />;
+	else if (!user) return <Navigate to={AppRoute.auth.login} />;
+	else if (!profile) return <Navigate to={AppRoute.auth.setup} />;
+	else if (profile.admin) return <Navigate to={AppRoute.admin.dashboard} />;
 
 	addressCollection.subID = [profile.uid];
 	cartCollection.subID = [profile.uid];

@@ -5,7 +5,7 @@ import { HealthBoxes } from "../../components/HealthBoxes";
 import { Offers } from "../../components/Offers";
 import { SearchBar } from "../../components/SearchBar";
 import { AppRoute } from "../../routes/route";
-import { useCart, useProduct } from "../../stores";
+import { useCart, useProduct } from "../../stores/index.store";
 
 export function HomePage() {
 	const { addToCart } = useCart();

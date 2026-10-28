@@ -1,12 +1,10 @@
-import { Collections, Order, OrderType } from "@shared/types";
+import { CartService, OrderService } from "@services";
+import { Order, OrderType } from "@shared/types";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
-import { FirestoreWrapper } from "../services/firebase/firestore.utils";
-import { timestampToDate } from "../utils/time.utils";
-import { useCart } from "./cart.store";
-import { useProduct } from "./product.store";
-
-export const orderCollection = new FirestoreWrapper(Collections.Order);
+import { timestampToDate } from "../../utils/time.utils";
+import { useProduct } from "../product.store";
+import { useCart } from "./Cart.store";
 
 export interface OrderStoreState {
 	orders: Order[];
@@ -56,8 +54,8 @@ export const useOrder = create<OrderStoreState>((set, get) => ({
 		};
 
 		try {
-			await orderCollection.setDoc(orderData.oid, orderData);
-			await useCart.getState().clearCart();
+			await OrderService.set(orderData);
+			await CartService.clear(useCart.getState().cartItems);
 
 			return orderData;
 		} catch (err: any) {
@@ -73,7 +71,7 @@ export const useOrder = create<OrderStoreState>((set, get) => ({
 	async cancelOrder(oid) {
 		set({ loading: true, error: null });
 		try {
-			await orderCollection.updateDoc(oid, {
+			await OrderService.update(oid, {
 				status: OrderType.Status.PLACED,
 			});
 		} catch (err: any) {

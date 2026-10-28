@@ -1,5 +1,5 @@
+import { useAddress, useModal } from "@/src/stores/index.store";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useAddress, useModal } from "@stores";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "../ui/Button";

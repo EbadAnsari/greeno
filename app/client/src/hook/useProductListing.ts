@@ -7,7 +7,7 @@ import {
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { SortOption } from "../components/shop/ShopFilterBar";
-import { useProduct } from "../stores";
+import { useProduct } from "../stores/index.store";
 import {
 	buildColumnFilters,
 	getProductListingColumns,

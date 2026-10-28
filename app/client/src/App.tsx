@@ -1,4 +1,5 @@
 import { Address, Order, Product } from "@shared/types";
+import { useProfile } from "@stores";
 import { useState } from "react";
 import { BrowserRouter, useNavigate } from "react-router-dom";
 import MediaQuery from "./MediaQuery";
@@ -12,33 +13,27 @@ import { Layout } from "./components/layout/Layout";
 import Modal from "./components/modal/Modal.ui";
 import { OrderHistoryModal } from "./components/modal/OrderHistory.modal";
 import { AppRoutes } from "./routes/AppRoutes";
-import { addressService, cartService, orderService } from "./services/firebase";
-import { useProfile } from "./stores/profile.store";
 
 function AppContent() {
 	const navigate = useNavigate();
 
-	const { user, profile } = useProfile();
+	const { profile } = useProfile();
 
 	const [currentArea, setCurrentArea] = useState("Main City");
 
-	const [savedAddresses, setSavedAddresses] = useState<Address[]>([]);
+	const [savedAddresses] = useState<Address[]>([]);
 
-	const [selectedAddress, setSelectedAddress] = useState<Address | null>(
-		null,
-	);
 	const [activePlacedOrder, setActivePlacedOrder] = useState<Order | null>(
 		null,
 	);
-	const [isOrderHistoryOpen, setIsOrderHistoryOpen] = useState(false);
+	const [isOrderHistoryOpen, setIsOrderHistoryOpen] = useState(true);
 
 	// Shared Coupon State
-	const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
-	const [discountPercent, setDiscountPercent] = useState<number>(0);
+	const [discountPercent] = useState<number>(0);
 
 	// Modals state
 	const [isLocationOpen, setIsLocationOpen] = useState(false);
-	const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
+	const [] = useState(false);
 	const [isAiModalOpen, setIsAiModalOpen] = useState(false);
 	const [aiInitialPrompt, setAiInitialPrompt] = useState("");
 	const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -82,17 +77,6 @@ function AppContent() {
 					showToast("Link copied to clipboard!");
 				}
 			}}
-			onOpenOrdersModal={() => setIsOrderHistoryOpen(true)}
-			onOpenAppStoreModal={(platform) =>
-				setGenericModal({
-					isOpen: true,
-					title:
-						platform === "android"
-							? "Google Play Store"
-							: "Apple App Store",
-					content: `Upgrade Mandi Mobile App is coming to Nagpur! Scan or tap below to join our early access list for exclusive ₹200 off vouchers on 1-tap fresh grocery checkout.\n\nPincode priority: Khamla, Dharampeth, Gokulpeth, Civil Lines.`,
-				})
-			}
 		>
 			{/* Toast Notification */}
 			{toastMessage && (
@@ -109,7 +93,6 @@ function AppContent() {
 					setAiInitialPrompt(prompt || "");
 					setIsAiModalOpen(true);
 				}}
-				onOpenLocationModal={() => setIsLocationOpen(true)}
 				onOpenAppStoreModal={(platform) => {
 					setGenericModal({
 						isOpen: true,
@@ -121,61 +104,8 @@ function AppContent() {
 					});
 				}}
 				showToast={showToast}
-				currentArea={currentArea}
-				setCurrentArea={setCurrentArea}
-				savedAddresses={savedAddresses}
-				selectedAddress={selectedAddress}
-				setSelectedAddress={setSelectedAddress}
-				setSavedAddresses={setSavedAddresses}
-				onPlaceOrderSuccess={async (order) => {
-					try {
-						if (user?.uid && !user.isAnonymous) {
-							await orderService.createOrder(order, user.uid);
-							await cartService.clearUserCart(user.uid);
-						}
-						// setOrders((prev) => [order, ...prev]);
-						setActivePlacedOrder(order);
-						showToast("✓ Order Placed Successfully!");
-						window.scrollTo({ top: 0, behavior: "smooth" });
-					} catch (err) {
-						console.error(
-							"❌ [Checkout Audit Error] Failed to place order:",
-							err,
-						);
-						showToast(
-							"Failed to complete order. Please try again.",
-						);
-					}
-				}}
-				appliedCoupon={appliedCoupon}
 				discountPercent={discountPercent}
-				onApplyCoupon={(code, pct) => {
-					setAppliedCoupon(code);
-					setDiscountPercent(pct);
-				}}
-				onRemoveCoupon={() => {
-					setAppliedCoupon(null);
-					setDiscountPercent(0);
-				}}
 				onOpenOrderHistory={() => setIsOrderHistoryOpen(true)}
-				onOpenAddressModal={() => setIsAddressModalOpen(true)}
-				onDeleteAddress={(id) => {
-					setSavedAddresses((prev) =>
-						prev.filter((a) => a.aid !== id),
-					);
-					if (selectedAddress?.aid === id) {
-						setSelectedAddress((prevAddrs) => {
-							const remaining = savedAddresses.filter(
-								(a) => a.aid !== id,
-							);
-							return remaining.length > 0 ? remaining[0] : null;
-						});
-					}
-					if (user?.uid && !user.isAnonymous) {
-						addressService.deleteAddress(id);
-					}
-					showToast("Address deleted");
-				}}
 			/>
 
 			<AiNutritionistModal
@@ -226,37 +156,14 @@ function AppContent() {
 				}}
 				onOpenOrders={() => setIsOrderHistoryOpen(true)}
 				savedAddresses={savedAddresses}
-				onOpenAddressModal={() => {
-					setIsAddressModalOpen(true);
-				}}
-				onDeleteAddress={(id) => {
-					setSavedAddresses((prev) =>
-						prev.filter((a) => a.aid !== id),
-					);
-					if (selectedAddress?.aid === id) {
-						setSelectedAddress((prevAddrs) => {
-							const remaining = savedAddresses.filter(
-								(a) => a.aid !== id,
-							);
-							return remaining.length > 0 ? remaining[0] : null;
-						});
-					}
-					if (user?.uid && !user.isAnonymous) {
-						addressService.deleteAddress(id);
-					}
-					showToast("Address deleted");
-				}}
-				onNavigateToShop={() => {
-					setIsProfileOpen(false);
-					navigate("/shop");
-				}}
 				showToast={showToast}
 			/>
 
 			<OrderHistoryModal
 				isOpen={isOrderHistoryOpen}
 				onClose={() => setIsOrderHistoryOpen(false)}
-				activeOrder={activePlacedOrder}
+				// TODO
+				currentOrder={activePlacedOrder ?? ({} as Order)}
 				onOrderUpdate={(updatedOrder) => {
 					// setOrders((prev) =>
 					// 	prev.map((o) =>

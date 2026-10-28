@@ -1,7 +1,7 @@
 import { Button } from "@/src/components/ui/Button";
 import { AppRoute } from "@/src/routes/route";
+import { useProfile } from "@/src/stores/index.store";
 import { PhoneNumber } from "@fb/auth.utils";
-import { useProfile } from "@stores";
 import { MouseEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
