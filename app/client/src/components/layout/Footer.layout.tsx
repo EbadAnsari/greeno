@@ -1,4 +1,4 @@
-import { AppRoute } from "@/src/routes/route";
+import { AppRoute } from "@/src/pages/routes/route";
 import { Category } from "@/src/types";
 import { Link } from "react-router-dom";
 

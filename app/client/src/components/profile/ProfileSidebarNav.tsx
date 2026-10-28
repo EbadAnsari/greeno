@@ -1,4 +1,4 @@
-import { AppRoute, ProfileTabs } from "@/src/routes/route";
+import { AppRoute, ProfileTabs } from "@/src/pages/routes/route";
 import { BellDot, ChevronRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { DynamicIcon, IconName } from "../icons/DynamicIcon";

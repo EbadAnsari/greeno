@@ -1,9 +1,6 @@
-import { AdminService } from "@/src/services/Admin.service";
-import { FirestoreWrapper } from "@fb/firestore.utils";
-import { Collections, Product } from "@shared/types";
+import { AdminService } from "@services";
+import { Product } from "@shared/types";
 import { create } from "zustand";
-
-export const adminProductCollection = new FirestoreWrapper(Collections.Product);
 
 export interface AdminProductStoreState {
 	products: Product[];
@@ -11,7 +8,8 @@ export interface AdminProductStoreState {
 	error: string | null;
 	actionLoading: boolean;
 
-	initProductListener(): () => void;
+	initProduct(products: Product[]): void;
+
 	createProduct(product: Omit<Product, "pid">): Promise<string>;
 	updateProduct(pid: string, product: Partial<Product>): Promise<void>;
 	toggleStock(pid: string, inStock: boolean): Promise<void>;
@@ -19,22 +17,14 @@ export interface AdminProductStoreState {
 	deleteProduct(pid: string): Promise<void>;
 }
 
-export const useAdminProduct = create<AdminProductStoreState>((set, get) => ({
+export const useAdminProduct = create<AdminProductStoreState>((set) => ({
 	products: [],
 	loading: true,
 	error: null,
 	actionLoading: false,
 
-	initProductListener() {
-		set({ loading: true });
-		return adminProductCollection.onSnapshot((snapshot) => {
-			const productArray = snapshot.docs.map((doc) => doc.data());
-			set({
-				products: productArray,
-				loading: false,
-				error: null,
-			});
-		});
+	initProduct(products) {
+		set({ products, loading: true, error: null });
 	},
 
 	async createProduct(product) {

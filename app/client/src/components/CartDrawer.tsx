@@ -1,4 +1,4 @@
-import { useCart } from "@stores";
+import { useCart } from "@stores/client";
 import { FormEvent, useState } from "react";
 import { getDeliverySlotInfo } from "../utils/delivery.utils";
 

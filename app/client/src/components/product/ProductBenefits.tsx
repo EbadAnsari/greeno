@@ -24,9 +24,10 @@ export const ProductBenefits: React.FC<ProductBenefitsProps> = ({
 			</div>
 
 			{/* Nutrition / Health Highlights */}
-			{(product.nutritionHighlights &&
-				product.nutritionHighlights.length > 0) ||
-			(product.healthTags && product.healthTags.length > 0) ? (
+			{(product.nutrition.highlights &&
+				product.nutrition.highlights.length > 0) ||
+			(product.category.healthTags &&
+				product.category.healthTags.length > 0) ? (
 				<div className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 shadow-sm">
 					<h3 className="text-sm font-black text-gray-900 uppercase tracking-wider mb-3 flex items-center gap-2">
 						<span className="material-symbols-outlined text-[#ff9800] text-lg">
@@ -35,10 +36,10 @@ export const ProductBenefits: React.FC<ProductBenefitsProps> = ({
 						Nutrition & Health Benefits
 					</h3>
 
-					{product.nutritionHighlights &&
-						product.nutritionHighlights.length > 0 && (
+					{product.nutrition.highlights &&
+						product.nutrition.highlights.length > 0 && (
 							<div className="flex flex-wrap gap-2 mb-3">
-								{product.nutritionHighlights.map(
+								{product.nutrition.highlights.map(
 									(highlight, idx) => (
 										<span
 											key={idx}
@@ -52,18 +53,19 @@ export const ProductBenefits: React.FC<ProductBenefitsProps> = ({
 							</div>
 						)}
 
-					{product.healthTags && product.healthTags.length > 0 && (
-						<div className="flex flex-wrap gap-1.5">
-							{product.healthTags.map((tag, idx) => (
-								<span
-									key={idx}
-									className="bg-gray-100 text-gray-700 text-[11px] font-semibold px-2.5 py-1 rounded-lg uppercase tracking-wider"
-								>
-									#{tag}
-								</span>
-							))}
-						</div>
-					)}
+					{product.category.healthTags &&
+						product.category.healthTags.length > 0 && (
+							<div className="flex flex-wrap gap-1.5">
+								{product.category.healthTags.map((tag, idx) => (
+									<span
+										key={idx}
+										className="bg-gray-100 text-gray-700 text-[11px] font-semibold px-2.5 py-1 rounded-lg uppercase tracking-wider"
+									>
+										{tag}
+									</span>
+								))}
+							</div>
+						)}
 				</div>
 			) : null}
 
@@ -75,7 +77,9 @@ export const ProductBenefits: React.FC<ProductBenefitsProps> = ({
 							Freshness Guarantee
 						</div>
 						<div className="text-lg font-black flex items-center gap-2">
-							<span>{product.freshnessScore}/100 Grade</span>
+							<span>
+								{product.freshness.score || 95}/100 Grade
+							</span>
 							<span className="text-xs font-semibold bg-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded-full">
 								Verified Fresh
 							</span>
@@ -86,12 +90,15 @@ export const ProductBenefits: React.FC<ProductBenefitsProps> = ({
 							Expected Life
 						</div>
 						<div className="text-base font-bold text-white">
-							{product.expectedShelfLife}
+							{product.freshness.shelfLife &&
+							"min" in product.freshness.shelfLife
+								? `${product.freshness.shelfLife.min}-${product.freshness.shelfLife.max} ${product.freshness.shelfLife.unit}s`
+								: "3-5 days"}
 						</div>
 					</div>
 				</div>
 
-				{product.storageInstructions && (
+				{product.nutrition.storageInstructions && (
 					<div className="flex items-start gap-2.5 text-xs text-emerald-100/90 bg-white/5 p-3 rounded-xl border border-white/10">
 						<span className="material-symbols-outlined text-emerald-400 text-base flex-shrink-0 mt-0.5">
 							ac_unit
@@ -100,7 +107,7 @@ export const ProductBenefits: React.FC<ProductBenefitsProps> = ({
 							<span className="font-bold text-white block mb-0.5">
 								Storage & Care:
 							</span>
-							<span>{product.storageInstructions}</span>
+							<span>{product.nutrition.storageInstructions}</span>
 						</div>
 					</div>
 				)}

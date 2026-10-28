@@ -1,6 +1,6 @@
-import { useProfile, useWishlist } from "@/src/stores/index.store";
 import { Address, Order, Profile } from "@shared/types";
-import React, { useState } from "react";
+import { useProfile, useWishlist } from "@stores/client";
+import { useState } from "react";
 import { AddressesView } from "../profile/Addresses.component";
 import { COUPON_LIST, CouponsView } from "../profile/CouponsView";
 import { Edit } from "../profile/Edit";
@@ -34,7 +34,7 @@ export interface MyAccountModalProps {
 	onOpenAuthModal?: () => void;
 }
 
-export const MyAccountModal: React.FC<MyAccountModalProps> = ({
+export function MyAccountModal({
 	isOpen,
 	onClose,
 
@@ -45,7 +45,7 @@ export const MyAccountModal: React.FC<MyAccountModalProps> = ({
 	showToast,
 	onLogout,
 	onOpenAuthModal,
-}) => {
+}: MyAccountModalProps) {
 	const { profile } = useProfile();
 	const { getWishlistCount } = useWishlist();
 
@@ -459,4 +459,4 @@ export const MyAccountModal: React.FC<MyAccountModalProps> = ({
 			/>
 		</div>
 	);
-};
+}

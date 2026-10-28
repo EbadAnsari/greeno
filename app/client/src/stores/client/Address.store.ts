@@ -1,10 +1,6 @@
-import { FirestoreWrapper } from "@fb/firestore.utils";
-import { Address, SubCollections } from "@shared/types";
+import { AddressService } from "@services";
+import { Address } from "@shared/types";
 import { create } from "zustand";
-
-export const addressCollection = new FirestoreWrapper(SubCollections.Address, {
-	subID: [""],
-});
 
 export interface AddressStoreState {
 	loading: boolean;
@@ -23,9 +19,8 @@ export const useAddress = create<AddressStoreState>((set, get) => {
 		address: [],
 
 		async addAddress(address) {
-			if (address.aid)
-				await addressCollection.setDoc(address.aid, address);
-			else await addressCollection.addDoc(address);
+			if (address.aid) await AddressService.set(address.aid, address);
+			else await AddressService.add(address);
 		},
 
 		initializeAddress(address) {

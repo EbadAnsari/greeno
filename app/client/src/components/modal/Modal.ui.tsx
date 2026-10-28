@@ -1,4 +1,4 @@
-import { useModal } from "@/src/stores/index.store";
+import { useModal } from "@modal";
 import { useEffect } from "react";
 
 export default function Modal() {

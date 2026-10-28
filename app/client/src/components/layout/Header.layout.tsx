@@ -1,7 +1,7 @@
+import { AppRoute } from "@routes";
+import { useCart, useProfile } from "@stores/client";
 import { Link, useNavigate } from "react-router-dom";
 import { LOGO_URL } from "../../data/mockData";
-import { AppRoute } from "../../routes/route";
-import { useCart, useProfile } from "../../stores/index.store";
 
 export function Header() {
 	const navigate = useNavigate();
@@ -40,13 +40,13 @@ export function Header() {
 					<nav className="hidden md:flex items-center gap-1 pl-2">
 						<Link
 							to={AppRoute.about}
-							className="px-3 py-1.5 rounded-full text-xs font-bold text-gray-600 hover:text-[#2e7d32] hover:bg-[#2e7d32]/5 transition-colors"
+							className="hover:bg-[#2e7d32]/5 px-3 py-1.5 rounded-full font-bold text-gray-600 hover:text-[#2e7d32] text-xs transition-colors"
 						>
 							About Us
 						</Link>
 						<Link
 							to={AppRoute.help}
-							className="px-3 py-1.5 rounded-full text-xs font-bold text-gray-600 hover:text-[#2e7d32] hover:bg-[#2e7d32]/5 transition-colors"
+							className="hover:bg-[#2e7d32]/5 px-3 py-1.5 rounded-full font-bold text-gray-600 hover:text-[#2e7d32] text-xs transition-colors"
 						>
 							Help & FAQ
 						</Link>

@@ -1,10 +1,11 @@
 import { Skeleton } from "@skeleton";
-import { ProfileTabs } from "../../routes/route";
 import { LazyLoadingWrapper } from "../LazyLoading";
+import { ProfileTabs } from "../routes/route";
 
 export const callerURL = import.meta.url;
 
 export const tabComponentPathMap: [ProfileTabs, string][] = [
+	["overview", "./../../components/profile/Overview.tsx"],
 	["edit", "./../../components/profile/Edit.tsx"],
 	["orders", "./../../components/profile/OrdersView.tsx"],
 	["address", "./../../components/profile/Addresses.component.tsx"],

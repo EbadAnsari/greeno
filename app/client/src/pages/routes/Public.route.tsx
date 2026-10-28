@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router-dom";
-import { useProfile } from "../stores/index.store";
+import { useProfile } from "../../stores/index.store";
 import { AppRoute } from "./route";
 
 export default function PublicRoute() {

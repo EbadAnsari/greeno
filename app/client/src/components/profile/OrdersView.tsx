@@ -1,7 +1,7 @@
-import { useOrder } from "@/src/stores/index.store";
 import { timeAgo } from "@/src/utils/time.utils";
+import { AppRoute } from "@routes";
+import { useOrder } from "@stores/client";
 import { Link } from "react-router-dom";
-import { AppRoute } from "../../routes/route";
 
 export function OrdersView() {
 	const { orders } = useOrder();

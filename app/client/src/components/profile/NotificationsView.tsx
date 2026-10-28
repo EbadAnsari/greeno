@@ -1,4 +1,4 @@
-import { AppRoute } from "@/src/routes/route";
+import { AppRoute } from "@/src/pages/routes/route";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CustomerNotification } from "../../types";
@@ -62,21 +62,21 @@ export function NotificationsView() {
 	return (
 		<div className="space-y-5 animate-fade-in">
 			{/* Top Bar */}
-			<div className="flex items-center justify-between pb-3 border-b border-gray-100">
+			<div className="flex justify-between items-center pb-3 border-gray-100 border-b">
 				<div className="flex items-center gap-3">
 					<Link
 						to={AppRoute.app.profile.index}
-						className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 transition-colors"
+						className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-600 transition-colors"
 					>
-						<span className="material-symbols-outlined text-xl">
+						<span className="text-xl material-symbols-outlined">
 							arrow_back
 						</span>
 					</Link>
 					<div>
-						<h2 className="text-base font-extrabold text-gray-900 font-heading">
+						<h2 className="font-heading font-extrabold text-gray-900 text-base">
 							Notifications & Updates
 						</h2>
-						<p className="text-xs text-gray-500 font-medium">
+						<p className="font-medium text-gray-500 text-xs">
 							{unreadCount > 0
 								? `${unreadCount} unread updates`
 								: "All caught up"}
@@ -87,7 +87,7 @@ export function NotificationsView() {
 				{unreadCount > 0 && (
 					<button
 						onClick={handleMarkAllRead}
-						className="text-xs font-extrabold text-[#2e7d32] hover:underline"
+						className="font-extrabold text-[#2e7d32] text-xs hover:underline"
 					>
 						Mark all read
 					</button>
@@ -117,7 +117,7 @@ export function NotificationsView() {
 											: "bg-purple-100 text-purple-800"
 							}`}
 						>
-							<span className="material-symbols-outlined text-xl">
+							<span className="text-xl material-symbols-outlined">
 								{notif.type === "harvest"
 									? "eco"
 									: notif.type === "order"
@@ -129,21 +129,21 @@ export function NotificationsView() {
 						</div>
 
 						<div className="flex-1 space-y-1">
-							<div className="flex items-center justify-between gap-2">
+							<div className="flex justify-between items-center gap-2">
 								<h4 className="font-extrabold text-xs tracking-tight">
 									{notif.title}
 								</h4>
-								<span className="text-[10px] text-gray-400 font-semibold flex-shrink-0">
+								<span className="flex-shrink-0 font-semibold text-[10px] text-gray-400">
 									{notif.time}
 								</span>
 							</div>
-							<p className="text-xs font-medium leading-relaxed opacity-90">
+							<p className="opacity-90 font-medium text-xs leading-relaxed">
 								{notif.message}
 							</p>
 						</div>
 
 						{!notif.isRead && (
-							<span className="w-2.5 h-2.5 rounded-full bg-[#2e7d32] flex-shrink-0 mt-1" />
+							<span className="flex-shrink-0 bg-[#2e7d32] mt-1 rounded-full w-2.5 h-2.5" />
 						)}
 					</div>
 				))}

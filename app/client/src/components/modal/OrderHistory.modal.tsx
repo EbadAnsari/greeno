@@ -1,6 +1,6 @@
-import { useOrder } from "@/src/stores/index.store";
 import { orderService } from "@services";
 import { Order } from "@shared/types";
+import { useOrder } from "@stores/client";
 import { timeAgo } from "@utils/time.utils";
 import { useEffect } from "react";
 import { InvoiceButton } from "../checkout/InvoiceButton";
@@ -8,7 +8,7 @@ import { InvoiceButton } from "../checkout/InvoiceButton";
 interface OrderHistoryModalProps {
 	isOpen: boolean;
 	onClose: () => void;
-	currentOrder: Order;
+	currentOrder: Order | undefined;
 	onContinueShopping: () => void;
 	onOrderUpdate?: (updatedOrder: Order) => void;
 }
@@ -137,7 +137,7 @@ export function OrderHistoryModal({
 									<div className="flex justify-between items-center mb-2 font-extrabold text-[11px] text-gray-700 uppercase tracking-wider">
 										<span>Order Progress</span>
 										<span className="text-[#2e7d32]">
-											{ord.deliveryDetails.deliverySlot}
+											{/* {ord.deliveryDetails.deliverySlot} */}
 										</span>
 									</div>
 

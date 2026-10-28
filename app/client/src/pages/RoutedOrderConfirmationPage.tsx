@@ -1,14 +1,8 @@
+import { useOrder } from "@stores/client";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { OrderConfirmationPage as OrderConfirmationComponent } from "../components/checkout/OrderConfirmationPage";
-import { useOrder } from "../stores/index.store";
 
-interface RoutedOrderConfirmationPageProps {
-	onOpenOrderHistory: () => void;
-}
-
-export function RoutedOrderConfirmationPage({
-	onOpenOrderHistory,
-}: RoutedOrderConfirmationPageProps) {
+export function RoutedOrderConfirmationPage() {
 	const { orderId } = useParams<{ orderId: string }>();
 	const navigate = useNavigate();
 
@@ -40,7 +34,6 @@ export function RoutedOrderConfirmationPage({
 	return (
 		<OrderConfirmationComponent
 			order={order}
-			onTrackOrder={() => onOpenOrderHistory()}
 			onContinueShopping={() => {
 				navigate("/shop");
 				window.scrollTo({ top: 0, behavior: "smooth" });

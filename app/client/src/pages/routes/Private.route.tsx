@@ -1,13 +1,12 @@
-import { cartCollection, orderCollection } from "@services";
+import { addressCollection, cartCollection, orderCollection } from "@services";
 import {
-	addressCollection,
 	useAddress,
 	useCart,
 	useOrder,
 	useProfile,
 	useWishlist,
 	wishlistCollection,
-} from "@stores";
+} from "@stores/client";
 import { useEffect } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { AppRoute } from "./route";
@@ -22,34 +21,25 @@ export default function PrivateRoute() {
 
 	useEffect(() => {
 		if (profile) {
-			const listnersList = [
-				{
-					collection: addressCollection,
-					initializer: initializeAddress,
-				},
-				{
-					collection: cartCollection,
-					initializer: initializeCart,
-				},
-				{
-					collection: orderCollection,
-					initializer: initializeOrder,
-				},
-				{
-					collection: wishlistCollection,
-					initializer: initializeWishlist,
-				},
-			];
-			const unSubscribeList = listnersList.map((listner) =>
-				listner.collection.onSnapshot((snapshot) =>
-					listner.initializer(
-						snapshot.docs.map((doc) => doc.data()) as any,
-					),
-				),
+			const unSubAddress = addressCollection.onSnapshot((snapshot) =>
+				initializeAddress(snapshot.docs.map((doc) => doc.data())),
+			);
+			const unSubCart = cartCollection.onSnapshot((snapshot) =>
+				initializeCart(snapshot.docs.map((doc) => doc.data())),
+			);
+			const unSubOrder = orderCollection.onSnapshot((snapshot) =>
+				initializeOrder(snapshot.docs.map((doc) => doc.data())),
+			);
+			const unSubWishlist = wishlistCollection.onSnapshot((snapshot) =>
+				initializeWishlist(snapshot.docs.map((doc) => doc.data())),
 			);
 
 			return () => {
-				unSubscribeList.forEach((unSubscribe) => unSubscribe());
+				unSubAddress();
+				unSubCart();
+				unSubOrder();
+				unSubWishlist();
+				orderCollection.constraint = undefined;
 			};
 		}
 	}, [profile]);

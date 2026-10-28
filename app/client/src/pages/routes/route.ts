@@ -1,4 +1,5 @@
-import { Category } from "../types";
+import { Order } from "@shared/types";
+import { Category } from "../../types";
 
 export type ProfileTabs =
 	| "address"
@@ -6,9 +7,7 @@ export type ProfileTabs =
 	| "offer"
 	| "orders"
 	| "wishlist"
-	| "help"
-	| "about"
-	| "terms"
+	| "overview"
 	| "edit";
 
 export const AppRoute = {
@@ -27,6 +26,15 @@ export const AppRoute = {
 
 	admin: {
 		dashboard: "/admin/dashboard",
+		products: "/admin/products",
+		orders: {
+			index: "/admin/orders",
+			detail(oid: Order["oid"]) {
+				return `/admin/orders/${oid}`;
+			},
+		},
+		users: "/admin/users",
+		profile: "/admin/profile",
 	},
 
 	blocked: "/blocked",

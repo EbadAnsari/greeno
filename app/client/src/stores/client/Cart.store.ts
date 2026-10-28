@@ -1,6 +1,6 @@
 import { CartService } from "@services";
 import { Cart, Product } from "@shared/types";
-import { useProduct } from "@stores";
+import { useProduct } from "@stores/client";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
 

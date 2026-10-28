@@ -3,13 +3,11 @@ import { InvoiceButton } from "./InvoiceButton";
 
 interface OrderConfirmationPageProps {
 	order: Order;
-	onTrackOrder: (order: Order) => void;
 	onContinueShopping: () => void;
 }
 
 export function OrderConfirmationPage({
 	order,
-	onTrackOrder,
 	onContinueShopping,
 }: OrderConfirmationPageProps) {
 	return (
@@ -63,7 +61,8 @@ export function OrderConfirmationPage({
 							Delivery Slot
 						</span>
 						<span className="font-extrabold text-[#2e7d32]">
-							{order.deliverySlot}
+							{order.deliveryDetails.deliverySlot ||
+								"Standard Delivery"}
 						</span>
 					</div>
 
@@ -72,8 +71,11 @@ export function OrderConfirmationPage({
 							Deliver To
 						</span>
 						<span className="max-w-45 font-bold text-gray-800 truncate">
-							{order.address.type}: {order.address.streetArea},{" "}
-							{order.address.city}
+							{order.deliveryDetails.address.details.type ||
+								"Address"}
+							:{" "}
+							{order.deliveryDetails.address.location.streetArea},{" "}
+							{order.deliveryDetails.address.location.city}
 						</span>
 					</div>
 
@@ -82,9 +84,9 @@ export function OrderConfirmationPage({
 							Payment Method
 						</span>
 						<span className="font-bold text-gray-800">
-							{order.paymentMethod === "COD"
+							{order.price.paymentMethod === "COD"
 								? "Cash on Delivery"
-								: order.paymentMethod === "UPI"
+								: order.price.paymentMethod === "UPI"
 									? "UPI Paid"
 									: "Card / Net Banking"}
 						</span>
@@ -95,7 +97,7 @@ export function OrderConfirmationPage({
 							Amount Paid
 						</span>
 						<span className="font-black text-[#2e7d32] text-base">
-							₹{order.totalAmount}
+							₹{order.price.totalAmount}
 						</span>
 					</div>
 				</div>
@@ -131,10 +133,7 @@ export function OrderConfirmationPage({
 
 				{/* Primary Actions */}
 				<div className="space-y-3">
-					<button
-						onClick={() => onTrackOrder(order)}
-						className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] shadow-[#2e7d32]/20 shadow-md py-3.5 rounded-2xl w-full font-black text-white text-sm active:scale-[0.98] transition-all"
-					>
+					<button className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] shadow-[#2e7d32]/20 shadow-md py-3.5 rounded-2xl w-full font-black text-white text-sm active:scale-[0.98] transition-all">
 						<span className="text-lg material-symbols-outlined">
 							local_shipping
 						</span>

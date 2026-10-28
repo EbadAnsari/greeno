@@ -52,11 +52,11 @@ export class FirestoreWrapper<
 	private collectionPath: string | undefined;
 	private _constraint: QueryConstraint | undefined;
 
-	public get constraint(): QueryConstraint | undefined {
+	get constraint(): QueryConstraint | undefined {
 		return this._constraint;
 	}
 
-	public set constraint(constraint: QueryConstraint) {
+	set constraint(constraint: QueryConstraint | undefined) {
 		this._constraint = constraint;
 	}
 

@@ -1,5 +1,5 @@
 import { Product } from "@shared/types";
-import { useCart } from "../stores/cart.store";
+import { useCart } from "@stores/client";
 
 interface HealthBoxesProps {
 	boxes: Product[];

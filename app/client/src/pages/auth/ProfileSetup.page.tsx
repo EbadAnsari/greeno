@@ -1,19 +1,17 @@
-import { MouseEvent, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useProfile } from "@stores/client";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "../../components/ui/Button";
-import { useProfile } from "../../stores/profile.store";
 
 export function ProfileSetupPage() {
-	const navigate = useNavigate();
-
-	const { user, profile, createProfile: saveUserProfile } = useProfile();
+	const { profile, createProfile: saveUserProfile } = useProfile();
 
 	const [fullName, setFullName] = useState(profile?.fullName || "");
 	const [email, setEmail] = useState("");
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState("");
 
-	async function handleSubmit(e: MouseEvent<HTMLButtonElement>) {
+	async function handleSubmit() {
 		setError("");
 
 		const trimmedName = fullName.trim();

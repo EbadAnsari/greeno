@@ -1,5 +1,6 @@
+import { AppRoutes } from "@routes";
 import { Address, Order, Product } from "@shared/types";
-import { useProfile } from "@stores";
+import { useProfile } from "@stores/client";
 import { useState } from "react";
 import { BrowserRouter, useNavigate } from "react-router-dom";
 import MediaQuery from "./MediaQuery";
@@ -11,8 +12,6 @@ import { MyAccountModal } from "./components/account/MyAccountModal";
 import AuthWrapper from "./components/auth/AuthWrapper";
 import { Layout } from "./components/layout/Layout";
 import Modal from "./components/modal/Modal.ui";
-import { OrderHistoryModal } from "./components/modal/OrderHistory.modal";
-import { AppRoutes } from "./routes/AppRoutes";
 
 function AppContent() {
 	const navigate = useNavigate();
@@ -26,7 +25,6 @@ function AppContent() {
 	const [activePlacedOrder, setActivePlacedOrder] = useState<Order | null>(
 		null,
 	);
-	const [isOrderHistoryOpen, setIsOrderHistoryOpen] = useState(true);
 
 	// Shared Coupon State
 	const [discountPercent] = useState<number>(0);
@@ -89,23 +87,8 @@ function AppContent() {
 			)}
 
 			<AppRoutes
-				onOpenAiExpert={(prompt) => {
-					setAiInitialPrompt(prompt || "");
-					setIsAiModalOpen(true);
-				}}
-				onOpenAppStoreModal={(platform) => {
-					setGenericModal({
-						isOpen: true,
-						title:
-							platform === "android"
-								? "Google Play Store"
-								: "Apple App Store",
-						content: `Upgrade Mandi Mobile App is coming to Nagpur! Scan or tap below to join our early access list for exclusive ₹200 off vouchers on 1-tap fresh grocery checkout.\n\nPincode priority: Khamla, Dharampeth, Gokulpeth, Civil Lines.`,
-					});
-				}}
 				showToast={showToast}
 				discountPercent={discountPercent}
-				onOpenOrderHistory={() => setIsOrderHistoryOpen(true)}
 			/>
 
 			<AiNutritionistModal
@@ -154,34 +137,8 @@ function AppContent() {
 					setIsProfileOpen(false);
 					navigate("/login");
 				}}
-				onOpenOrders={() => setIsOrderHistoryOpen(true)}
 				savedAddresses={savedAddresses}
 				showToast={showToast}
-			/>
-
-			<OrderHistoryModal
-				isOpen={isOrderHistoryOpen}
-				onClose={() => setIsOrderHistoryOpen(false)}
-				// TODO
-				currentOrder={activePlacedOrder ?? ({} as Order)}
-				onOrderUpdate={(updatedOrder) => {
-					// setOrders((prev) =>
-					// 	prev.map((o) =>
-					// 		o.id === updatedOrder.id ? updatedOrder : o,
-					// 	),
-					// );
-					if (
-						activePlacedOrder &&
-						activePlacedOrder.oid === updatedOrder.oid
-					) {
-						setActivePlacedOrder(updatedOrder);
-					}
-				}}
-				onContinueShopping={() => {
-					setIsOrderHistoryOpen(false);
-					setActivePlacedOrder(null);
-					navigate("/shop");
-				}}
 			/>
 		</Layout>
 	);

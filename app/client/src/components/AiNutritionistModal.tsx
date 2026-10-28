@@ -1,6 +1,6 @@
+import { useCart, useProduct } from "@stores/client";
 import React, { useEffect, useRef, useState } from "react";
 import { askAiNutritionist } from "../services/aiService";
-import { useCart, useProduct } from "../stores/index.store";
 import { AiNutritionistResponse } from "../types";
 
 interface AiNutritionistModalProps {

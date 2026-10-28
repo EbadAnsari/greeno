@@ -1,9 +1,6 @@
-import { FirestoreWrapper } from "@fb/firestore.utils";
 import { AdminService } from "@services";
-import { Collections, Order, OrderType } from "@shared/types";
+import { Order, OrderType } from "@shared/types";
 import { create } from "zustand";
-
-export const adminOrderCollection = new FirestoreWrapper(Collections.Order);
 
 export interface AdminOrderStoreState {
 	orders: Order[];
@@ -11,7 +8,7 @@ export interface AdminOrderStoreState {
 	error: string | null;
 	actionLoading: boolean;
 
-	initOrderListener(): () => void;
+	initOrder(orders: Order[]): void;
 	updateOrderStatus(oid: string, status: OrderType.Status): Promise<void>;
 	updateOrderDetails(
 		oid: string,
@@ -26,16 +23,8 @@ export const useAdminOrder = create<AdminOrderStoreState>((set, get) => ({
 	error: null,
 	actionLoading: false,
 
-	initOrderListener() {
-		set({ loading: true });
-		return adminOrderCollection.onSnapshot((snapshot) => {
-			const orderArray = snapshot.docs.map((doc) => doc.data());
-			set({
-				orders: orderArray,
-				loading: false,
-				error: null,
-			});
-		});
+	initOrder(orders) {
+		set({ loading: true, orders, error: null });
 	},
 
 	async updateOrderStatus(oid, status) {

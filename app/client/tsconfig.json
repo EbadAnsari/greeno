@@ -19,14 +19,27 @@
 			"@utils/*": [
 				"./src/utils/*"
 			],
-			"@stores": [
-				"./src/stores/index.store.ts"
+			"@pages": [
+				"./src/pages/index.page.ts"
+			],
+			// stores
+			"@stores/client": [
+				"./src/stores/client/index.store.ts"
+			],
+			"@stores/admin": [
+				"./src/stores/admin/index.store.ts"
 			],
 			"@services": [
 				"./src/services/index.service.ts"
 			],
+			"@routes": [
+				"./src/pages/routes/index.route.tsx"
+			],
 			"@skeleton": [
 				"./src/components/skeleton/index.skeleton.ts"
+			],
+			"@modal": [
+				"./src/stores/Modal.store.ts"
 			],
 			"@/*": [
 				"./*"

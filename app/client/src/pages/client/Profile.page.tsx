@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import { LogoutModal } from "../../components/account/LogoutModal";
 import { HeroBanner, ProfileSidebarNav } from "../../components/profile";
-import { AppRoute } from "../../routes/route";
+import { AppRoute } from "../routes/route";
 
 export interface ProfilePageProps {
 	showToast?: (msg: string) => void;

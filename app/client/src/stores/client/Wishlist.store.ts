@@ -1,6 +1,6 @@
-import { FirestoreWrapper } from "@fb/firestore.utils";
+import { FirestoreWrapper } from "@services";
 import { Product, SubCollections, Wishlist } from "@shared/types";
-import { useProduct } from "@stores";
+import { useProduct } from "@stores/client";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
 

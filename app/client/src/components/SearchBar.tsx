@@ -1,6 +1,6 @@
 import { KeyboardEvent, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AppRoute } from "../routes/route";
+import { AppRoute } from "../pages/routes/route";
 import { Button } from "./ui/Button";
 
 export function SearchBar() {

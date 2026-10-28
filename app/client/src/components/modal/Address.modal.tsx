@@ -1,5 +1,6 @@
-import { useAddress, useModal } from "@/src/stores/index.store";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useModal } from "@modal";
+import { useAddress } from "@stores/client";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "../ui/Button";
@@ -39,12 +40,12 @@ export function AddressModal() {
 
 	function onSubmit(data: AddressFormData) {
 		// Check if area is supported in Nagpur
-		if (!checkIsAreaSupported(data.location)) {
+		if (!checkIsAreaSupported(data.location as any)) {
 			setAreaUnserviceable(true);
 			return;
 		}
 
-		addAddress({ ...data, aid: editingAddressId || "" });
+		addAddress({ ...data, aid: editingAddressId || "" } as any);
 		close();
 	}
 

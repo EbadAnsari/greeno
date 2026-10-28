@@ -1,4 +1,4 @@
-import { AppRoute } from "@/src/routes/route";
+import { AppRoute } from "@/src/pages/routes/route";
 import { useCart, useWishlist } from "@/src/stores/index.store";
 import { Product } from "@shared/types";
 import { Link } from "react-router-dom";

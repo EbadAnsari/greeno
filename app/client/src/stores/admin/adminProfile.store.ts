@@ -1,44 +1,26 @@
-import { FirestoreWrapper } from "@fb/firestore.utils";
 import { AdminService } from "@services";
-import { Collections, Profile } from "@shared/types";
+import { Profile } from "@shared/types";
 import { create } from "zustand";
 
-export const adminUserCollection = new FirestoreWrapper(Collections.Profile);
-
-export interface AdminUserStoreState {
-	users: Profile[];
-	loading: boolean;
-	error: string | null;
+export interface AdminProfileStoreState {
 	actionLoading: boolean;
+	error: string | null;
 
-	initUserListener(): () => void;
-	toggleUserBlock(uid: string, isBlocked: boolean): Promise<void>;
+	updateAdminProfile(profileData: Partial<Profile>): Promise<void>;
 }
 
-export const useAdminUser = create<AdminUserStoreState>((set) => ({
-	users: [],
-	loading: true,
-	error: null,
+export const useAdminProfile = create<AdminProfileStoreState>((set) => ({
 	actionLoading: false,
+	error: null,
 
-	initUserListener() {
-		set({ loading: true });
-		return adminUserCollection.onSnapshot((snapshot) => {
-			const userArray = snapshot.docs.map((doc) => doc.data());
-			set({
-				users: userArray,
-				loading: false,
-				error: null,
-			});
-		});
-	},
-
-	async toggleUserBlock(uid, isBlocked) {
+	async updateAdminProfile(profileData) {
 		set({ actionLoading: true, error: null });
 		try {
-			await AdminService.toggleUserBlock({ uid, isBlocked });
+			await AdminService.updateAdminProfile({
+				profile: profileData,
+			});
 		} catch (err: any) {
-			const msg = err.message || "Failed to update user block status";
+			const msg = err.message || "Failed to update admin profile";
 			set({ error: msg });
 			throw err;
 		} finally {

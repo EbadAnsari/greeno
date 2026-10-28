@@ -1,4 +1,4 @@
-import { AppRoute } from "@/src/routes/route";
+import { AppRoute } from "@/src/pages/routes/route";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -84,19 +84,19 @@ export function TermsPrivacyPage() {
 	const [activeTab, setActiveTab] = useState<"terms" | "privacy">(initialTab);
 
 	return (
-		<div className="space-y-10 py-4 animate-fade-in max-w-5xl mx-auto">
+		<div className="space-y-10 mx-auto py-4 max-w-5xl animate-fade-in">
 			{/* Hero Banner */}
-			<div className="bg-linear-to-br from-[#123115] via-[#1c381e] to-[#254d28] rounded-3xl p-8 sm:p-10 text-white shadow-xl space-y-4">
-				<div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3.5 py-1 rounded-full text-xs font-black tracking-wide uppercase">
-					<span className="material-symbols-outlined text-sm">
+			<div className="space-y-4 bg-linear-to-br from-[#123115] via-[#1c381e] to-[#254d28] shadow-xl p-8 sm:p-10 rounded-3xl text-white">
+				<div className="inline-flex items-center gap-2 bg-emerald-500/20 px-3.5 py-1 border border-emerald-500/30 rounded-full font-black text-emerald-300 text-xs uppercase tracking-wide">
+					<span className="text-sm material-symbols-outlined">
 						verified_user
 					</span>
 					<span>Legal, Compliance & User Trust</span>
 				</div>
-				<h1 className="text-2xl sm:text-4xl font-black font-heading tracking-tight">
+				<h1 className="font-heading font-black text-2xl sm:text-4xl tracking-tight">
 					Transparency and Trust at Upgrade Mandi
 				</h1>
-				<p className="text-xs sm:text-sm text-emerald-100/90 font-medium max-w-2xl leading-relaxed">
+				<p className="max-w-2xl font-medium text-emerald-100/90 text-xs sm:text-sm leading-relaxed">
 					Clear terms, fair farmer practices, guaranteed product
 					quality, and strict data privacy standards for all Nagpur
 					residents.
@@ -104,7 +104,7 @@ export function TermsPrivacyPage() {
 			</div>
 
 			{/* Tab Switcher */}
-			<div className="flex bg-gray-100/90 p-1.5 rounded-2xl max-w-md mx-auto shadow-inner">
+			<div className="flex bg-gray-100/90 shadow-inner mx-auto p-1.5 rounded-2xl max-w-md">
 				<button
 					onClick={() => setActiveTab("terms")}
 					className={`flex-1 py-3 rounded-xl text-xs sm:text-sm font-black transition-all ${
@@ -128,17 +128,17 @@ export function TermsPrivacyPage() {
 			</div>
 
 			{/* Content Body */}
-			<div className="bg-white rounded-3xl p-6 sm:p-10 border border-gray-200/80 shadow-xs">
+			<div className="bg-white shadow-xs p-6 sm:p-10 border border-gray-200/80 rounded-3xl">
 				{activeTab === "terms" ? (
-					<div className="space-y-8 text-gray-700 leading-relaxed text-xs sm:text-sm font-medium">
-						<div className="border-b border-gray-100 pb-4">
-							<span className="text-[10px] font-extrabold uppercase tracking-widest text-[#2e7d32]">
+					<div className="space-y-8 font-medium text-gray-700 text-xs sm:text-sm leading-relaxed">
+						<div className="pb-4 border-gray-100 border-b">
+							<span className="font-extrabold text-[#2e7d32] text-[10px] uppercase tracking-widest">
 								Effective Date: October 2026
 							</span>
-							<h2 className="text-xl sm:text-2xl font-black font-heading text-gray-900 pt-1">
+							<h2 className="pt-1 font-heading font-black text-gray-900 text-xl sm:text-2xl">
 								Upgrade Mandi Terms of Service
 							</h2>
-							<p className="text-xs text-gray-500 pt-1">
+							<p className="pt-1 text-gray-500 text-xs">
 								Please review these terms governing your
 								purchase and delivery of fresh produce in
 								Nagpur.
@@ -147,20 +147,20 @@ export function TermsPrivacyPage() {
 
 						{TERMS_SECTIONS.map((section) => (
 							<section key={section.id} className="space-y-2">
-								<h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-									<span className="w-6 h-6 rounded-full bg-emerald-100 text-[#2e7d32] text-xs font-black flex items-center justify-center">
+								<h3 className="flex items-center gap-2 font-extrabold text-gray-900 text-base">
+									<span className="flex justify-center items-center bg-emerald-100 rounded-full w-6 h-6 font-black text-[#2e7d32] text-xs">
 										{section.id}
 									</span>
 									<span>{section.title}</span>
 								</h3>
 								{section.description && (
-									<p className="text-gray-600 pl-8">
+									<p className="pl-8 text-gray-600">
 										{section.description}
 									</p>
 								)}
 								{section.points &&
 									section.points.length > 0 && (
-										<ul className="list-disc list-inside space-y-1.5 text-gray-600 pl-10 text-xs">
+										<ul className="space-y-1.5 pl-10 text-gray-600 text-xs list-disc list-inside">
 											{section.points.map((pt, idx) => (
 												<li key={idx}>{pt}</li>
 											))}
@@ -170,15 +170,15 @@ export function TermsPrivacyPage() {
 						))}
 					</div>
 				) : (
-					<div className="space-y-8 text-gray-700 leading-relaxed text-xs sm:text-sm font-medium">
-						<div className="border-b border-gray-100 pb-4">
-							<span className="text-[10px] font-extrabold uppercase tracking-widest text-[#2e7d32]">
+					<div className="space-y-8 font-medium text-gray-700 text-xs sm:text-sm leading-relaxed">
+						<div className="pb-4 border-gray-100 border-b">
+							<span className="font-extrabold text-[#2e7d32] text-[10px] uppercase tracking-widest">
 								Effective Date: October 2026
 							</span>
-							<h2 className="text-xl sm:text-2xl font-black font-heading text-gray-900 pt-1">
+							<h2 className="pt-1 font-heading font-black text-gray-900 text-xl sm:text-2xl">
 								Upgrade Mandi Privacy Policy
 							</h2>
-							<p className="text-xs text-gray-500 pt-1">
+							<p className="pt-1 text-gray-500 text-xs">
 								Learn how we protect and honor your personal
 								information and delivery details.
 							</p>
@@ -186,20 +186,20 @@ export function TermsPrivacyPage() {
 
 						{PRIVACY_SECTIONS.map((section) => (
 							<section key={section.id} className="space-y-2">
-								<h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-									<span className="w-6 h-6 rounded-full bg-emerald-100 text-[#2e7d32] text-xs font-black flex items-center justify-center">
+								<h3 className="flex items-center gap-2 font-extrabold text-gray-900 text-base">
+									<span className="flex justify-center items-center bg-emerald-100 rounded-full w-6 h-6 font-black text-[#2e7d32] text-xs">
 										{section.id}
 									</span>
 									<span>{section.title}</span>
 								</h3>
 								{section.description && (
-									<p className="text-gray-600 pl-8">
+									<p className="pl-8 text-gray-600">
 										{section.description}
 									</p>
 								)}
 								{section.points &&
 									section.points.length > 0 && (
-										<ul className="list-disc list-inside space-y-1 text-gray-600 pl-10 text-xs">
+										<ul className="space-y-1 pl-10 text-gray-600 text-xs list-disc list-inside">
 											{section.points.map((pt, idx) => (
 												<li key={idx}>{pt}</li>
 											))}
@@ -212,7 +212,7 @@ export function TermsPrivacyPage() {
 			</div>
 
 			{/* Contact legal box */}
-			<div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 text-center text-xs space-y-1">
+			<div className="space-y-1 bg-gray-50 p-5 border border-gray-200 rounded-2xl text-xs text-center">
 				<p className="font-extrabold text-gray-800">
 					Have questions regarding our policies or local agricultural
 					compliance?
@@ -221,7 +221,7 @@ export function TermsPrivacyPage() {
 					Write to our legal & compliance desk at{" "}
 					<a
 						href="mailto:legal@upgrademandi.com"
-						className="text-[#2e7d32] font-bold hover:underline"
+						className="font-bold text-[#2e7d32] hover:underline"
 					>
 						legal@upgrademandi.com
 					</a>

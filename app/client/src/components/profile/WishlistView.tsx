@@ -1,12 +1,13 @@
-import { AppRoute } from "@/src/routes/route";
-import { useCart, useWishlist } from "@/src/stores/index.store";
+import { AppRoute } from "@/src/pages/routes/route";
+import { useCart, useWishlist } from "@stores/client";
 import { Link } from "react-router-dom";
 
 export function WishlistView() {
 	const { addToCart } = useCart();
-	const { wishlist, toggleWishItem: toggleWishlist } = useWishlist();
+	const { wishlist, toggleWishItem } = useWishlist();
 
-	const totalWishlisted = wishlist.length;
+	const wishlistItems = Array.from(wishlist.values());
+	const totalWishlisted = wishlist.size;
 
 	return (
 		<div className="space-y-5 animate-fade-in">
@@ -71,13 +72,13 @@ export function WishlistView() {
 				/* Wishlist Items List */
 				<div className="gap-3.5 grid grid-cols-1 sm:grid-cols-2">
 					{/* Health Boxes */}
-					{wishlist.map(({ product }) => (
+					{wishlistItems.map(({ product }) => (
 						<div
 							key={product.pid}
 							className="group relative flex flex-col justify-between bg-white shadow-xs p-3.5 border border-gray-100 hover:border-emerald-200 rounded-2xl transition-all"
 						>
 							<button
-								onClick={() => toggleWishlist(product)}
+								onClick={() => toggleWishItem(product)}
 								className="top-3 right-3 z-10 absolute flex justify-center items-center bg-rose-50 hover:bg-rose-100 shadow-xs rounded-full w-8 h-8 text-rose-500 transition-colors"
 								title="Remove from wishlist"
 							>
@@ -129,13 +130,13 @@ export function WishlistView() {
 					))}
 
 					{/* Individual Products */}
-					{wishlist.map(({ product }) => (
+					{wishlistItems.map(({ product }) => (
 						<div
 							key={product.pid}
 							className="group relative flex flex-col justify-between bg-white shadow-xs p-3.5 border border-gray-100 hover:border-emerald-200 rounded-2xl transition-all"
 						>
 							<button
-								onClick={() => toggleWishlist(product)}
+								onClick={() => toggleWishItem(product)}
 								className="top-3 right-3 z-10 absolute flex justify-center items-center bg-rose-50 hover:bg-rose-100 shadow-xs rounded-full w-8 h-8 text-rose-500 transition-colors"
 								title="Remove from wishlist"
 							>

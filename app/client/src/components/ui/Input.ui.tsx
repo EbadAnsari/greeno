@@ -98,8 +98,8 @@ export const Input = forwardRef<
 			props.className,
 		);
 
-		function handleKeyDown(event: KeyboardEvent) {
-			onKeyDown?.(event);
+		function handleKeyDown(event: KeyboardEvent<HTMLInputElement | HTMLSelectElement>) {
+			(onKeyDown as any)?.(event);
 			if (event.key === "Enter" && onEnterKeyHit) onEnterKeyHit();
 		}
 
@@ -120,16 +120,16 @@ export const Input = forwardRef<
 					)}
 					{props.type === "select" ? (
 						<SelectValue
-							{...props}
-							ref={ref}
-							onKeyDown={handleKeyDown}
+							{...(props as any)}
+							ref={ref as ForwardedRef<HTMLSelectElement>}
+							onKeyDown={handleKeyDown as any}
 						/>
 					) : (
 						<InputValue
-							{...props}
+							{...(props as any)}
 							eyeToggle={eyeToggle}
-							ref={ref}
-							onKeyDown={handleKeyDown}
+							ref={ref as ForwardedRef<HTMLInputElement>}
+							onKeyDown={handleKeyDown as any}
 						/>
 					)}
 					{suffix && (

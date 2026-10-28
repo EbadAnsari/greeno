@@ -1,4 +1,4 @@
-import { FirestoreWrapper } from "@fb/firestore.utils";
+import { FirestoreWrapper } from "@services";
 import { Collections, Product } from "@shared/types";
 import { create } from "zustand";
 

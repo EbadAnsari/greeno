@@ -1,10 +1,10 @@
-import { AppRoute, ProfileTabs } from "@/src/routes/route";
+import { AppRoute, ProfileTabs } from "@/src/pages/routes/route";
 import {
 	useAddress,
 	useOrder,
 	useProfilePrivate,
 	useWishlist,
-} from "@/src/stores/index.store";
+} from "@stores/client";
 import { Link } from "react-router-dom";
 import { Button } from "../ui/Button";
 

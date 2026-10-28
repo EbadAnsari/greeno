@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { AppRoute } from "../routes/route";
+import { AppRoute } from "../pages/routes/route";
 import { RecommendationModal } from "./RecommendationModal";
 import { DynamicIcon, IconName } from "./icons/DynamicIcon";
 

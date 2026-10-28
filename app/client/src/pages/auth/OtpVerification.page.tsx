@@ -1,7 +1,7 @@
 import { Button } from "@/src/components/ui/Button";
-import { AppRoute } from "@/src/routes/route";
+import { AppRoute } from "@/src/pages/routes/route";
 import { useProfile } from "@/src/stores/index.store";
-import { PhoneNumber } from "@fb/auth.utils";
+import { PhoneNumber } from "@services";
 import { KeyboardEvent, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -131,7 +131,6 @@ export function OtpVerificationPage() {
 									key={index}
 									ref={(el) => {
 										inputRef.current[index] = el!;
-										return inputRef.current[index];
 									}}
 									type="text"
 									inputMode="numeric"

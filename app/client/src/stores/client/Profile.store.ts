@@ -1,5 +1,4 @@
-import { Authentication, PhoneNumber } from "@fb/auth.utils";
-import { FirestoreWrapper } from "@fb/firestore.utils";
+import { Authentication, FirestoreWrapper, PhoneNumber } from "@services";
 import { Collections, Profile } from "@shared/types";
 import { UserCredential, type User as FirebaseUser } from "firebase/auth";
 import { serverTimestamp } from "firebase/firestore";
@@ -13,6 +12,7 @@ interface ProfileStoreState {
 	user: FirebaseUser | null;
 	loading: boolean;
 	profile: Profile | null;
+	admin: boolean;
 
 	initCaptcha(): void;
 	setUser(user: FirebaseUser | null | undefined): Promise<void>;
@@ -39,6 +39,7 @@ export const useProfile = create<ProfileStoreState>((set, get) => {
 		user: null,
 		loading: true,
 		profile: null,
+		admin: false,
 
 		initCaptcha() {
 			return userAuth.initializeCaptcha("recaptcha-container");
@@ -46,8 +47,11 @@ export const useProfile = create<ProfileStoreState>((set, get) => {
 
 		async setUser(user) {
 			const updates: Partial<
-				Pick<ProfileStoreState, "user" | "profile" | "loading">
-			> = { user, profile: null, loading: true };
+				Pick<
+					ProfileStoreState,
+					"user" | "profile" | "loading" | "admin"
+				>
+			> = { user, profile: null, loading: true, admin: false };
 
 			set({ ...updates });
 			if (!user) return;
@@ -55,6 +59,7 @@ export const useProfile = create<ProfileStoreState>((set, get) => {
 			try {
 				updates.profile =
 					(await profileCollection.getDoc(user.uid)).data() ?? null;
+				updates.admin = updates.profile?.admin ?? false;
 			} catch (err) {
 				console.error("Failed to load user profile:", err);
 			} finally {

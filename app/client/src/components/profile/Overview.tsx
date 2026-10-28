@@ -1,11 +1,7 @@
-import {
-	useAddress,
-	useOrder,
-	useProfilePrivate,
-} from "@/src/stores/index.store";
-import { timeAgo } from "@/src/utils/time.utils";
+import { AppRoute } from "@routes";
+import { useAddress, useOrder, useProfilePrivate } from "@stores/client";
+import { timeAgo } from "@utils/time.utils";
 import { Link } from "react-router-dom";
-import { AppRoute } from "../../routes/route";
 
 export function Overview() {
 	const { profile } = useProfilePrivate();
