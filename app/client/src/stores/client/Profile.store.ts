@@ -51,7 +51,7 @@ export const useProfile = create<ProfileStoreState>((set, get) => {
 					ProfileStoreState,
 					"user" | "profile" | "loading" | "admin"
 				>
-			> = { user, profile: null, loading: true, admin: false };
+			> = { user, profile: null, loading: Boolean(user), admin: false };
 
 			set({ ...updates });
 			if (!user) return;
@@ -62,11 +62,9 @@ export const useProfile = create<ProfileStoreState>((set, get) => {
 				updates.admin = updates.profile?.admin ?? false;
 			} catch (err) {
 				console.error("Failed to load user profile:", err);
-			} finally {
-				updates.loading = false;
 			}
 
-			set({ ...updates });
+			set({ ...updates, loading: false });
 		},
 
 		async updateUserProfile(profile) {

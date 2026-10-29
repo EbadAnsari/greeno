@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { AppRoute } from "../pages/routes/route";
+import { AppRoutes } from "../pages/router/route";
 import { RecommendationModal } from "./RecommendationModal";
 import { DynamicIcon, IconName } from "./icons/DynamicIcon";
 
@@ -34,7 +34,7 @@ export function Hero({}: HeroProps) {
 			title: "Shop Fresh",
 			description: "Farm-fresh fruits & vegetables",
 			onClick: () => {
-				navigate(AppRoute.app.shop.index);
+				navigate(AppRoutes.app.shop.index);
 			},
 		},
 		{
@@ -43,7 +43,7 @@ export function Hero({}: HeroProps) {
 			title: "Health Boxes",
 			description: "Curated boxes for wellness goals",
 			onClick: () => {
-				navigate(AppRoute.app.shop.index);
+				navigate(AppRoutes.app.shop.index);
 			},
 		},
 		{
@@ -119,7 +119,7 @@ export function Hero({}: HeroProps) {
 					{/* Primary CTA & AI Assist button */}
 					<div className="flex items-center gap-3 w-full sm:w-auto">
 						<Link
-							to={AppRoute.app.shop.index}
+							to={AppRoutes.app.shop.index}
 							className="group flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256628] shadow-[#2e7d32]/25 shadow-lg px-8 py-3.5 rounded-full font-extrabold text-white text-sm sm:text-base tracking-wide cursor-pointer card-interaction"
 						>
 							<span>Start Shopping</span>

@@ -22,12 +22,12 @@ export const ProductTable: React.FC<ProductTableProps> = ({
 }) => {
 	if (products.length === 0) {
 		return (
-			<div className="bg-card/40 border border-border/60 rounded-2xl p-12 text-center">
-				<Package className="w-12 h-12 mx-auto text-muted-foreground/50 mb-3" />
-				<h3 className="font-semibold text-foreground text-base">
+			<div className="bg-white ring-1 ring-slate-100 rounded-2xl p-12 text-center shadow-xs">
+				<Package className="w-12 h-12 mx-auto text-slate-300 mb-3" />
+				<h3 className="font-semibold text-slate-800 text-base">
 					No products found
 				</h3>
-				<p className="text-sm text-muted-foreground mt-1">
+				<p className="text-sm text-slate-500 mt-1">
 					No products match the filter or search criteria.
 				</p>
 			</div>
@@ -35,11 +35,11 @@ export const ProductTable: React.FC<ProductTableProps> = ({
 	}
 
 	return (
-		<div className="bg-card/70 border border-border/60 rounded-2xl shadow-sm backdrop-blur-md overflow-hidden">
+		<div className="bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.03),0_1px_2px_-1px_rgba(0,0,0,0.02)] ring-1 ring-slate-100 rounded-2xl overflow-hidden">
 			<div className="overflow-x-auto">
 				<table className="w-full text-left border-collapse">
 					<thead>
-						<tr className="border-b border-border/60 bg-muted/30 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+						<tr className="border-b border-slate-100 bg-slate-50/80 text-xs font-semibold text-slate-500 uppercase tracking-wider">
 							<th className="py-3.5 px-4 sm:px-6">Product</th>
 							<th className="py-3.5 px-4">Category</th>
 							<th className="py-3.5 px-4">Price</th>
@@ -48,7 +48,7 @@ export const ProductTable: React.FC<ProductTableProps> = ({
 							<th className="py-3.5 px-4 sm:px-6 text-right">Actions</th>
 						</tr>
 					</thead>
-					<tbody className="divide-y divide-border/40 text-sm">
+					<tbody className="divide-y divide-slate-100 text-sm">
 						{products.map((p) => {
 							const inStock = p.availability?.inStock ?? true;
 							const isDeactivated = p.availability?.isDeactivated ?? false;
@@ -56,12 +56,12 @@ export const ProductTable: React.FC<ProductTableProps> = ({
 							return (
 								<tr
 									key={p.pid}
-									className="hover:bg-muted/30 transition-colors duration-150"
+									className="hover:bg-slate-50/70 transition-colors duration-150"
 								>
 									{/* Product Thumbnail & Details */}
 									<td className="py-3.5 px-4 sm:px-6">
 										<div className="flex items-center gap-3">
-											<div className="w-12 h-12 rounded-xl bg-muted/60 overflow-hidden flex-shrink-0 border border-border/60">
+											<div className="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden shrink-0 ring-1 ring-slate-200/50">
 												{p.media?.image ? (
 													<img
 														src={p.media.image}
@@ -69,16 +69,16 @@ export const ProductTable: React.FC<ProductTableProps> = ({
 														className="w-full h-full object-cover"
 													/>
 												) : (
-													<div className="w-full h-full flex items-center justify-center text-muted-foreground">
+													<div className="w-full h-full flex items-center justify-center text-slate-400">
 														<Package className="w-5 h-5" />
 													</div>
 												)}
 											</div>
 											<div className="min-w-0">
-												<div className="font-semibold text-foreground truncate max-w-[200px] sm:max-w-[280px]">
+												<div className="font-bold text-slate-900 truncate max-w-[200px] sm:max-w-[280px]">
 													{p.name}
 												</div>
-												<div className="text-xs text-muted-foreground truncate max-w-[180px]">
+												<div className="text-xs text-slate-500 truncate max-w-[180px]">
 													{p.tag || p.source?.farm || `ID: ${p.pid}`}
 												</div>
 											</div>
@@ -86,21 +86,21 @@ export const ProductTable: React.FC<ProductTableProps> = ({
 									</td>
 
 									{/* Category */}
-									<td className="py-3.5 px-4 text-muted-foreground whitespace-nowrap capitalize">
+									<td className="py-3.5 px-4 text-slate-600 whitespace-nowrap capitalize font-medium">
 										{p.category?.name || p.category?.type || "General"}
 									</td>
 
 									{/* Price */}
-									<td className="py-3.5 px-4 whitespace-nowrap font-medium text-foreground">
+									<td className="py-3.5 px-4 whitespace-nowrap font-extrabold text-slate-900">
 										₹{p.pricing?.price}
-										<span className="text-xs text-muted-foreground ml-1">
+										<span className="text-xs font-normal text-slate-500 ml-1">
 											/{p.pricing?.unit || "kg"}
 										</span>
 									</td>
 
 									{/* Freshness */}
 									<td className="py-3.5 px-4 whitespace-nowrap">
-										<div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 font-semibold text-xs border border-emerald-500/20">
+										<div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-xs ring-1 ring-inset ring-emerald-600/15">
 											{p.freshness?.score || 95}% fresh
 										</div>
 									</td>
@@ -125,10 +125,10 @@ export const ProductTable: React.FC<ProductTableProps> = ({
 														? "Mark as Out of Stock"
 														: "Mark as In Stock"
 												}
-												className={`p-1.5 rounded-lg border transition-all text-xs font-medium ${
+												className={`px-2.5 py-1 rounded-lg transition-all text-xs font-semibold ${
 													inStock
-														? "border-amber-500/30 text-amber-500 hover:bg-amber-500/10"
-														: "border-emerald-500/30 text-emerald-500 hover:bg-emerald-500/10"
+														? "bg-amber-50 text-amber-700 hover:bg-amber-100/80 ring-1 ring-amber-600/15"
+														: "bg-emerald-50 text-emerald-700 hover:bg-emerald-100/80 ring-1 ring-emerald-600/15"
 												}`}
 											>
 												{inStock ? "Stock Out" : "Restock"}
@@ -145,10 +145,10 @@ export const ProductTable: React.FC<ProductTableProps> = ({
 														? "Reactivate Product"
 														: "Deactivate Product"
 												}
-												className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-all"
+												className="p-1.5 rounded-lg bg-slate-50 text-slate-600 hover:text-slate-900 hover:bg-slate-100 ring-1 ring-slate-200/60 transition-all"
 											>
 												{isDeactivated ? (
-													<Eye className="w-4 h-4 text-emerald-500" />
+													<Eye className="w-4 h-4 text-emerald-600" />
 												) : (
 													<EyeOff className="w-4 h-4" />
 												)}
@@ -157,7 +157,7 @@ export const ProductTable: React.FC<ProductTableProps> = ({
 											{/* Edit Product */}
 											<button
 												onClick={() => onEdit(p)}
-												className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-all"
+												className="p-1.5 rounded-lg bg-slate-50 text-slate-600 hover:text-slate-900 hover:bg-slate-100 ring-1 ring-slate-200/60 transition-all"
 												title="Edit"
 											>
 												<Edit2 className="w-4 h-4" />
@@ -166,7 +166,7 @@ export const ProductTable: React.FC<ProductTableProps> = ({
 											{/* Delete Product */}
 											<button
 												onClick={() => onDelete(p)}
-												className="p-1.5 rounded-lg border border-rose-500/20 text-rose-500 hover:bg-rose-500/10 transition-all"
+												className="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100/80 ring-1 ring-rose-600/15 transition-all"
 												title="Delete"
 											>
 												<Trash2 className="w-4 h-4" />

@@ -2,7 +2,7 @@ import { useCart, useWishlist } from "@/src/stores/index.store";
 import { Cart } from "@shared/types";
 import { getDeliverySlotInfo } from "@utils/delivery.utils";
 import { Link, useNavigate } from "react-router-dom";
-import { AppRoute } from "../routes/route";
+import { AppRoutes } from "../router/route";
 
 interface CartItemProps {
 	item: Cart;
@@ -25,7 +25,7 @@ function CartItem({ item }: CartItemProps) {
 			{/* Product details and image */}
 			<div className="flex flex-1 items-center gap-4 min-w-0">
 				<Link
-					to={AppRoute.app.product.pdp(product.pid)}
+					to={AppRoutes.app.product.pdp(product.pid)}
 					className="group bg-gray-50 border border-gray-100 rounded-xl w-20 sm:w-22 h-20 sm:h-22 overflow-hidden shrink-0"
 				>
 					<img
@@ -51,7 +51,7 @@ function CartItem({ item }: CartItemProps) {
 					</div>
 
 					<Link
-						to={AppRoute.app.product.pdp(product.pid)}
+						to={AppRoutes.app.product.pdp(product.pid)}
 						className="block font-bold text-gray-900 hover:text-[#2e7d32] text-base sm:text-lg truncate transition-colors"
 					>
 						{product.name}
@@ -188,7 +188,7 @@ export default function CartPage() {
 				</p>
 				<div className="flex flex-wrap justify-center gap-3 mt-8">
 					<Link
-						to={AppRoute.app.shop.index}
+						to={AppRoutes.app.shop.index}
 						className="inline-flex items-center gap-2 bg-[#2e7d32] hover:bg-[#256628] shadow-[#2e7d32]/25 shadow-lg px-6 py-3.5 rounded-full font-bold text-white text-sm hover:scale-[1.02] active:scale-95 transition-all"
 					>
 						<span className="text-[20px] material-symbols-outlined">

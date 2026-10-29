@@ -1,5 +1,5 @@
+import { AppRoutes } from "@/src/pages/router/index.router";
 import { timeAgo } from "@/src/utils/time.utils";
-import { AppRoute } from "@routes";
 import { useOrder } from "@stores/client";
 import { Link } from "react-router-dom";
 
@@ -31,7 +31,7 @@ export function OrdersView() {
 						details appear here.
 					</p>
 					<Link
-						to={AppRoute.app.shop.index}
+						to={AppRoutes.app.shop.index}
 						className="inline-block bg-[#2e7d32] px-5 py-2.5 rounded-full font-bold text-white text-xs"
 					>
 						Start Shopping

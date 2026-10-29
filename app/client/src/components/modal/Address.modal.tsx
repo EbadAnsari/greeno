@@ -13,8 +13,6 @@ import {
 	checkIsAreaSupported,
 } from "./address.utils";
 
-useModal.getState().register("address", AddressModal);
-
 export function AddressModal() {
 	const { address, getAddressById, addAddress } = useAddress();
 	const { state, close } = useModal();

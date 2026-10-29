@@ -1,6 +1,6 @@
+import { OrderConfirmationPage } from "@components/checkout/OrderConfirmationPage";
 import { useOrder } from "@stores/client";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-import { OrderConfirmationPage as OrderConfirmationComponent } from "../components/checkout/OrderConfirmationPage";
 
 export function RoutedOrderConfirmationPage() {
 	const { orderId } = useParams<{ orderId: string }>();
@@ -32,7 +32,7 @@ export function RoutedOrderConfirmationPage() {
 	}
 
 	return (
-		<OrderConfirmationComponent
+		<OrderConfirmationPage
 			order={order}
 			onContinueShopping={() => {
 				navigate("/shop");

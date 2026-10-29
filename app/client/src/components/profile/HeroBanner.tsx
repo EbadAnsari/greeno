@@ -1,4 +1,4 @@
-import { AppRoute, ProfileTabs } from "@/src/pages/routes/route";
+import { AppRoutes, ProfileTabs } from "@/src/pages/router/route";
 import {
 	useAddress,
 	useOrder,
@@ -17,7 +17,7 @@ interface HeroCardsProps {
 function HeroCards({ tab, title, description }: HeroCardsProps) {
 	return (
 		<Link
-			to={AppRoute.app.profile.tab(tab)}
+			to={AppRoutes.app.profile.tab(tab)}
 			className="bg-white/10 hover:bg-white/15 p-3 rounded-2xl transition-all cursor-pointer"
 		>
 			<p className="font-semibold text-[10px] text-emerald-200/80 uppercase tracking-wider">
@@ -127,7 +127,7 @@ export function HeroBanner() {
 
 				<div className="flex flex-row sm:flex-col gap-2 shrink-0">
 					<Link
-						to={AppRoute.app.profile.tab("edit")}
+						to={AppRoutes.app.profile.tab("edit")}
 						className="inline-flex justify-center items-center gap-1.5 bg-white hover:bg-emerald-50 shadow-md px-4 py-2.5 rounded-xl font-bold text-[#2e7d32] text-xs transition-colors cursor-pointer"
 					>
 						<span className="text-base material-symbols-outlined">

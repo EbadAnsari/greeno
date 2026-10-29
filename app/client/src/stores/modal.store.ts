@@ -1,40 +1,43 @@
 import { ComponentType } from "react";
 import { create } from "zustand";
 
-type ModalStoreState = {
-	status: boolean;
-	type: string | null;
-	map: Record<string, ComponentType<any>>;
+export interface GenericModalType {
+	title: string;
+	content: string;
+}
+
+interface ModalStoreState {
+	type: string | GenericModalType | null;
+	map: Map<string, ComponentType<any>>;
 	state: Record<string, any>;
 
-	register(type: string, component: ComponentType<any>): void;
+	initModal<T extends string>(modals: Record<T, ComponentType<any>>): void;
 
-	open(type: string, state?: Record<string, any>): void;
+	open(type: string | GenericModalType, state?: Record<string, any>): void;
+
 	close(cb?: () => void): void;
-};
+}
 
-export const useModal = create<ModalStoreState>((set, get) => {
+export const useModal = create<ModalStoreState>((set) => {
 	return {
-		map: {},
+		map: new Map(),
 		state: {},
 		type: null,
-		status: false,
 
-		register(type, component) {
+		initModal(modals) {
 			set({
-				map: {
-					...get().map,
-					[type]: component,
-				},
+				map: new Map(Object.entries(modals)),
 			});
 		},
 
 		open(type, state) {
-			set({ status: true, type, state });
+			if (typeof type === "string") set({ type, state });
+			else set({ type });
 		},
+
 		close(cb = () => {}) {
 			cb();
-			set({ status: false, type: null, state: {} });
+			set({ type: null, state: {} });
 		},
 	};
 });

@@ -24,22 +24,25 @@
 			],
 			// stores
 			"@stores/client": [
-				"./src/stores/client/index.store.ts"
+				"./src/stores/client/client.store.ts"
 			],
 			"@stores/admin": [
-				"./src/stores/admin/index.store.ts"
+				"./src/stores/admin/admin.store.ts"
 			],
 			"@services": [
 				"./src/services/index.service.ts"
 			],
 			"@routes": [
-				"./src/pages/routes/index.route.tsx"
+				"./src/pages/router/index.router.tsx"
 			],
 			"@skeleton": [
 				"./src/components/skeleton/index.skeleton.ts"
 			],
 			"@modal": [
-				"./src/stores/Modal.store.ts"
+				"./src/stores/Modal.store.ts",
+			],
+			"@components/*": [
+				"./src/components/*"
 			],
 			"@/*": [
 				"./*"

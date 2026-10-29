@@ -1,4 +1,4 @@
-import { AdminLayout, AdminProfileForm } from "@/src/components/admin";
+import { AdminProfileForm } from "@components/admin";
 import { useAdminProfile } from "@stores/admin";
 import { useProfile } from "@stores/client";
 import { useState } from "react";
@@ -19,20 +19,19 @@ export default function ProfilePage() {
 	};
 
 	return (
-		<AdminLayout title="Admin Profile & Settings">
-			<div className="space-y-4">
-				{message && (
-					<div className="bg-emerald-500/10 p-3.5 border border-emerald-500/20 rounded-xl font-semibold text-emerald-500 text-sm animate-in fade-in">
-						{message}
-					</div>
-				)}
+		<div className="space-y-4">
+			{message && (
+				<div className="flex items-center gap-2 bg-emerald-50 shadow-xs p-3.5 rounded-xl ring-1 ring-emerald-600/15 font-semibold text-emerald-700 text-sm animate-in fade-in">
+					<span>✓</span>
+					<span>{message}</span>
+				</div>
+			)}
 
-				<AdminProfileForm
-					profile={profile}
-					isSaving={actionLoading}
-					onSave={handleSave}
-				/>
-			</div>
-		</AdminLayout>
+			<AdminProfileForm
+				profile={profile}
+				isSaving={actionLoading}
+				onSave={handleSave}
+			/>
+		</div>
 	);
 }

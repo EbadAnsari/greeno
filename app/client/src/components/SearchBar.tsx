@@ -1,6 +1,6 @@
 import { KeyboardEvent, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AppRoute } from "../pages/routes/route";
+import { AppRoutes } from "../pages/router/route";
 import { Button } from "./ui/Button";
 
 export function SearchBar() {
@@ -11,7 +11,7 @@ export function SearchBar() {
 		e.preventDefault();
 		if (e.key === "Enter" && query.trim())
 			navigate(
-				AppRoute.app.shop.search(encodeURIComponent(query.trim())),
+				AppRoutes.app.shop.search(encodeURIComponent(query.trim())),
 			);
 	}
 

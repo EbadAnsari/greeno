@@ -1,10 +1,9 @@
 import {
 	AdminFilterBar,
-	AdminLayout,
 	ProductDeleteDialog,
 	ProductModal,
 	ProductTable,
-} from "@/src/components/admin";
+} from "@components/admin";
 import { Product } from "@shared/types";
 import { useAdminProduct } from "@stores/admin";
 import { Plus } from "lucide-react";
@@ -119,7 +118,7 @@ export default function ProductsPage() {
 	};
 
 	return (
-		<AdminLayout title="Products Catalog">
+		<>
 			<AdminFilterBar
 				searchPlaceholder="Search by name, SKU or tag..."
 				searchValue={search}
@@ -133,7 +132,7 @@ export default function ProductsPage() {
 				actionButton={
 					<button
 						onClick={handleOpenCreate}
-						className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 shadow-emerald-500/20 shadow-md px-4 py-2 rounded-xl font-semibold text-white text-sm transition-all"
+						className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/25 shadow-sm hover:shadow px-4 py-2 rounded-xl font-semibold text-white text-sm transition-all"
 					>
 						<Plus className="w-4 h-4" />
 						<span>Add Product</span>
@@ -166,6 +165,6 @@ export default function ProductsPage() {
 				onClose={() => setDeleteDialogOpen(false)}
 				onConfirm={handleConfirmDelete}
 			/>
-		</AdminLayout>
+		</>
 	);
 }

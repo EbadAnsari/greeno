@@ -1,6 +1,6 @@
+import { ProfileTabs } from "@routes";
 import { Skeleton } from "@skeleton";
 import { LazyLoadingWrapper } from "../LazyLoading";
-import { ProfileTabs } from "../routes/route";
 
 export const callerURL = import.meta.url;
 
@@ -22,7 +22,7 @@ export namespace Client {
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="ProductListing.page.tsx"
-			fallback={<Skeleton.ProductListing />}
+			fallback={<Skeleton.Client.ProductListing />}
 		/>
 	);
 	export const ProductDescriptionPageLayout = () => (
@@ -41,14 +41,14 @@ export namespace Client {
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="Cart.page.tsx"
-			fallback={<Skeleton.Cart />}
+			fallback={<Skeleton.Client.Cart />}
 		/>
 	);
 	export const ProfilePage = (props: any) => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="Profile.page.tsx"
-			fallback={<Skeleton.Profile />}
+			fallback={<Skeleton.Client.Profile />}
 			{...props}
 		/>
 	);

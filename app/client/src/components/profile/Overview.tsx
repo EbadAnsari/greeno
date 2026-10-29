@@ -1,4 +1,4 @@
-import { AppRoute } from "@routes";
+import { AppRoutes } from "@/src/pages/router/index.router";
 import { useAddress, useOrder, useProfilePrivate } from "@stores/client";
 import { timeAgo } from "@utils/time.utils";
 import { Link } from "react-router-dom";
@@ -24,7 +24,7 @@ export function Overview() {
 					</p>
 				</div>
 				<Link
-					to={AppRoute.app.profile.tab("edit")}
+					to={AppRoutes.app.profile.tab("edit")}
 					className="flex items-center gap-1 font-bold text-[#2e7d32] text-xs hover:underline cursor-pointer"
 				>
 					<span>Edit Profile</span>
@@ -62,7 +62,7 @@ export function Overview() {
 						Recent Harvest Order
 					</h3>
 					<Link
-						to={AppRoute.app.profile.tab("orders")}
+						to={AppRoutes.app.profile.tab("orders")}
 						className="font-bold text-[#2e7d32] text-xs hover:underline cursor-pointer"
 					>
 						View All
@@ -82,7 +82,7 @@ export function Overview() {
 							next-morning delivery!
 						</p>
 						<Link
-							to={AppRoute.app.shop.index}
+							to={AppRoutes.app.shop.index}
 							className="inline-block bg-[#2e7d32] hover:bg-[#256828] mt-3 px-4 py-2 rounded-xl font-bold text-white text-xs transition-colors"
 						>
 							Explore Produce
@@ -111,7 +111,7 @@ export function Overview() {
 								</strong>
 							</span>
 							<Link
-								to={AppRoute.app.profile.tab("orders")}
+								to={AppRoutes.app.profile.tab("orders")}
 								className="font-bold text-[#2e7d32] hover:underline cursor-pointer"
 							>
 								Track Order →
@@ -128,7 +128,7 @@ export function Overview() {
 						Default Delivery Address
 					</h3>
 					<Link
-						to={AppRoute.app.profile.tab("address")}
+						to={AppRoutes.app.profile.tab("address")}
 						className="font-bold text-[#2e7d32] text-xs hover:underline cursor-pointer"
 					>
 						Manage Addresses
@@ -147,7 +147,7 @@ export function Overview() {
 							</span>
 						</div>
 						<Link
-							to={AppRoute.app.profile.tab("address")}
+							to={AppRoutes.app.profile.tab("address")}
 							className="bg-amber-600 hover:bg-amber-700 px-3 py-1.5 rounded-lg font-bold text-white text-xs transition-colors shrink-0"
 						>
 							+ Add Address

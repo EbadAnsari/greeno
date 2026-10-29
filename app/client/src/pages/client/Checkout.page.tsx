@@ -1,16 +1,10 @@
-import { AppRoute } from "@/src/pages/routes/route";
+import { AppRoutes } from "@/src/pages/router/route";
 import { useAddress, useCart } from "@stores/client";
 import { getDeliverySlotInfo } from "@utils/delivery.utils";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-interface CheckoutPageProps {
-	discountPercent?: number;
-}
-
-export function CheckoutPage({
-	discountPercent: propDiscountPercent = 0,
-}: CheckoutPageProps) {
+export function CheckoutPage() {
 	// Address Modal state
 	const { cartItems } = useCart();
 	const { address } = useAddress();
@@ -28,7 +22,7 @@ export function CheckoutPage({
 	// Coupon state
 	const [] = useState<string>("");
 
-	const discountPercent = propDiscountPercent;
+	const discountPercent = 0;
 
 	// Payment Method state
 	const [paymentMethod, setPaymentMethod] = useState<"UPI" | "Card" | "COD">(
@@ -89,7 +83,7 @@ export function CheckoutPage({
 					before checking out.
 				</p>
 				<Link
-					to={AppRoute.app.home}
+					to={AppRoutes.app.home}
 					replace
 					className="bg-[#2e7d32] hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-extrabold text-white text-sm transition-all"
 				>
@@ -138,7 +132,7 @@ export function CheckoutPage({
 								</h2>
 							</div>
 							<Link
-								to={AppRoute.app.cart.index}
+								to={AppRoutes.app.cart.index}
 								className="font-extrabold text-[#2e7d32] text-xs hover:underline"
 							>
 								Modify Basket

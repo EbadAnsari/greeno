@@ -1,4 +1,4 @@
-import { AppRoute } from "@/src/pages/routes/route";
+import { AppRoutes } from "@/src/pages/router/route";
 import { useProfile } from "@stores/client";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -54,7 +54,7 @@ export function Edit() {
 				dateOfBirth: dateOfBirth.trim() || undefined,
 				primaryHealthGoal: primaryHealthGoal.trim() || undefined,
 			});
-			navigate(AppRoute.app.profile.index);
+			navigate(AppRoutes.app.profile.index);
 		} catch (err: any) {
 			console.error("Failed to update profile:", err);
 			setErrors({
@@ -72,7 +72,7 @@ export function Edit() {
 			{/* Top Bar */}
 			<div className="flex items-center gap-3 pb-3 border-gray-100 border-b">
 				<Link
-					to={AppRoute.app.profile.index}
+					to={AppRoutes.app.profile.index}
 					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-600 transition-colors"
 				>
 					<span className="text-xl material-symbols-outlined">
@@ -197,7 +197,7 @@ export function Edit() {
 
 				<div className="flex items-center gap-2 pt-2">
 					<Link
-						to={AppRoute.app.profile.index}
+						to={AppRoutes.app.profile.index}
 						type="button"
 						className="bg-gray-100 py-3 rounded-2xl w-1/3 font-extrabold text-gray-700 text-xs"
 					>

@@ -1,6 +1,6 @@
-import { AppRoute } from "@routes";
+import { AppRoutes } from "@/src/pages/router/index.router";
+import { useAdminOrder } from "@/src/stores/admin/admin.store";
 import { Order } from "@shared/types";
-import { useAdminOrder } from "@stores/admin";
 import { ChevronRight, Clock, MapPin, ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
 import { OrderStatusSelect } from "./OrderStatusSelect";
@@ -13,12 +13,12 @@ export function OrderTable({ orders }: OrderTableProps) {
 	const { updateOrderStatus, actionLoading } = useAdminOrder();
 	if (orders.length === 0) {
 		return (
-			<div className="bg-card/40 p-12 border border-border/60 rounded-2xl text-center">
-				<ShoppingBag className="mx-auto mb-3 w-12 h-12 text-muted-foreground/50" />
-				<h3 className="font-semibold text-foreground text-base">
+			<div className="bg-white shadow-xs p-12 rounded-2xl ring-1 ring-slate-100 text-center">
+				<ShoppingBag className="mx-auto mb-3 w-12 h-12 text-slate-300" />
+				<h3 className="font-semibold text-slate-800 text-base">
 					No orders found
 				</h3>
-				<p className="mt-1 text-muted-foreground text-sm">
+				<p className="mt-1 text-slate-500 text-sm">
 					Orders will appear here once customers complete purchases.
 				</p>
 			</div>
@@ -26,11 +26,11 @@ export function OrderTable({ orders }: OrderTableProps) {
 	}
 
 	return (
-		<div className="bg-card/70 shadow-sm backdrop-blur-md border border-border/60 rounded-2xl overflow-hidden">
+		<div className="bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.03),0_1px_2px_-1px_rgba(0,0,0,0.02)] rounded-2xl ring-1 ring-slate-100 overflow-hidden">
 			<div className="overflow-x-auto">
 				<table className="w-full text-left border-collapse">
 					<thead>
-						<tr className="bg-muted/30 border-border/60 border-b font-semibold text-muted-foreground text-xs uppercase tracking-wider">
+						<tr className="bg-slate-50/80 border-slate-100 border-b font-semibold text-slate-500 text-xs uppercase tracking-wider">
 							<th className="px-4 sm:px-6 py-3.5">Order ID</th>
 							<th className="px-4 py-3.5">Customer</th>
 							<th className="px-4 py-3.5">Items</th>
@@ -42,7 +42,7 @@ export function OrderTable({ orders }: OrderTableProps) {
 							</th>
 						</tr>
 					</thead>
-					<tbody className="divide-y divide-border/40 text-sm">
+					<tbody className="divide-y divide-slate-100 text-sm">
 						{orders.map((order) => {
 							const customerName =
 								order.deliveryDetails?.address?.details
@@ -57,19 +57,19 @@ export function OrderTable({ orders }: OrderTableProps) {
 							return (
 								<tr
 									key={order.oid}
-									className="hover:bg-muted/30 transition-colors duration-150"
+									className="hover:bg-slate-50/70 transition-colors duration-150"
 								>
 									{/* Order ID & slot */}
 									<td className="px-4 sm:px-6 py-3.5">
 										<Link
-											to={AppRoute.admin.orders.detail(
+											to={AppRoutes.admin.orders.detail(
 												order.oid,
 											)}
-											className="font-mono font-semibold text-primary hover:underline"
+											className="font-mono font-bold text-emerald-600 hover:text-emerald-700 hover:underline"
 										>
 											#{order.oid.slice(-8).toUpperCase()}
 										</Link>
-										<div className="flex items-center gap-1 mt-0.5 text-muted-foreground text-xs">
+										<div className="flex items-center gap-1 mt-0.5 text-slate-400 text-xs">
 											<Clock className="w-3 h-3" />
 											{order.deliveryDetails
 												?.deliverySlot || "Standard"}
@@ -78,11 +78,11 @@ export function OrderTable({ orders }: OrderTableProps) {
 
 									{/* Customer */}
 									<td className="px-4 py-3.5">
-										<div className="font-medium text-foreground">
+										<div className="font-semibold text-slate-900">
 											{customerName}
 										</div>
 										{addressCity && (
-											<div className="flex items-center gap-1 text-muted-foreground text-xs">
+											<div className="flex items-center gap-1 text-slate-400 text-xs">
 												<MapPin className="w-3 h-3" />
 												{addressCity}
 											</div>
@@ -90,21 +90,21 @@ export function OrderTable({ orders }: OrderTableProps) {
 									</td>
 
 									{/* Items */}
-									<td className="px-4 py-3.5 text-muted-foreground whitespace-nowrap">
-										<span className="font-semibold text-foreground">
+									<td className="px-4 py-3.5 text-slate-500 whitespace-nowrap">
+										<span className="font-semibold text-slate-900">
 											{order.items?.length || 0}
 										</span>{" "}
 										items
 									</td>
 
 									{/* Total */}
-									<td className="px-4 py-3.5 font-bold text-foreground whitespace-nowrap">
+									<td className="px-4 py-3.5 font-extrabold text-slate-900 whitespace-nowrap">
 										₹{order.price?.totalAmount?.toFixed(2)}
 									</td>
 
 									{/* Payment Method */}
 									<td className="px-4 py-3.5 whitespace-nowrap">
-										<span className="bg-muted px-2 py-0.5 border border-border rounded-full font-semibold text-xs">
+										<span className="bg-slate-100 px-2.5 py-0.5 rounded-full font-semibold text-slate-600 text-xs tracking-wide">
 											{order.price?.paymentMethod ||
 												"COD"}
 										</span>
@@ -127,10 +127,10 @@ export function OrderTable({ orders }: OrderTableProps) {
 									{/* View Details Link */}
 									<td className="px-4 sm:px-6 py-3.5 text-right whitespace-nowrap">
 										<Link
-											to={AppRoute.admin.orders.detail(
+											to={AppRoutes.admin.orders.detail(
 												order.oid,
 											)}
-											className="inline-flex items-center gap-1 hover:bg-muted/60 px-3 py-1.5 border border-border rounded-xl font-medium text-muted-foreground hover:text-foreground text-xs transition-all"
+											className="inline-flex items-center gap-1 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 rounded-xl ring-1 ring-slate-200/60 font-medium text-slate-600 hover:text-slate-900 text-xs transition-all"
 										>
 											<span>View</span>
 											<ChevronRight className="w-3.5 h-3.5" />

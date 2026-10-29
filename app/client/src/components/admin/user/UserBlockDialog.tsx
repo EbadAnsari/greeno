@@ -22,14 +22,14 @@ export const UserBlockDialog: React.FC<UserBlockDialogProps> = ({
 	const isCurrentlyBlocked = !!user.isBlocked;
 
 	return (
-		<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-			<div className="bg-card border border-border/80 rounded-2xl max-w-md w-full p-6 shadow-2xl relative overflow-hidden">
+		<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
+			<div className="bg-white ring-1 ring-slate-100 rounded-2xl max-w-md w-full p-6 shadow-2xl relative overflow-hidden">
 				<div className="flex items-start gap-4">
 					<div
-						className={`p-3 rounded-xl border flex-shrink-0 ${
+						className={`p-3 rounded-xl flex-shrink-0 ${
 							isCurrentlyBlocked
-								? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500"
-								: "bg-rose-500/10 border-rose-500/20 text-rose-500"
+								? "bg-emerald-50 text-emerald-600"
+								: "bg-rose-50 text-rose-600"
 						}`}
 					>
 						{isCurrentlyBlocked ? (
@@ -39,10 +39,10 @@ export const UserBlockDialog: React.FC<UserBlockDialogProps> = ({
 						)}
 					</div>
 					<div className="flex-1">
-						<h3 className="text-lg font-bold text-foreground">
+						<h3 className="text-lg font-bold text-slate-900">
 							{isCurrentlyBlocked ? "Unblock Customer" : "Block Customer"}
 						</h3>
-						<p className="text-sm text-muted-foreground mt-1">
+						<p className="text-sm text-slate-500 mt-1">
 							{isCurrentlyBlocked
 								? `Restore full account access for ${user.fullName || "this user"}? They will be able to place new orders.`
 								: `Are you sure you want to block ${user.fullName || "this user"}? They will be restricted from logging in and ordering.`}
@@ -55,7 +55,7 @@ export const UserBlockDialog: React.FC<UserBlockDialogProps> = ({
 						type="button"
 						onClick={onClose}
 						disabled={isLoading}
-						className="px-4 py-2 rounded-xl text-sm font-medium border border-border hover:bg-muted/60 transition-all text-muted-foreground hover:text-foreground"
+						className="px-4 py-2 rounded-xl text-sm font-medium bg-slate-50 hover:bg-slate-100 ring-1 ring-slate-200/60 transition-all text-slate-600 hover:text-slate-900"
 					>
 						Cancel
 					</button>
@@ -63,10 +63,10 @@ export const UserBlockDialog: React.FC<UserBlockDialogProps> = ({
 						type="button"
 						onClick={onConfirm}
 						disabled={isLoading}
-						className={`px-4 py-2 rounded-xl text-sm font-semibold text-white shadow-md flex items-center gap-2 transition-all disabled:opacity-50 ${
+						className={`px-4 py-2 rounded-xl text-sm font-semibold text-white shadow-sm hover:shadow flex items-center gap-2 transition-all disabled:opacity-50 ${
 							isCurrentlyBlocked
-								? "bg-emerald-500 hover:bg-emerald-600 shadow-emerald-500/20"
-								: "bg-rose-500 hover:bg-rose-600 shadow-rose-500/20"
+								? "bg-emerald-600 hover:bg-emerald-700"
+								: "bg-rose-600 hover:bg-rose-700"
 						}`}
 					>
 						{isLoading ? (

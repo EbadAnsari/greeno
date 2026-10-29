@@ -1,10 +1,5 @@
-import {
-	AdminLayout,
-	MetricCard,
-	MetricCardProps,
-	OrderTable,
-} from "@/src/components/admin";
-import { AppRoute } from "@/src/pages/routes/route";
+import { MetricCard, MetricCardProps, OrderTable } from "@components/admin";
+import { AppRoutes } from "@routes";
 import { OrderType } from "@shared/types";
 import { useAdminOrder, useAdminProduct, useAdminUser } from "@stores/admin";
 import { DollarSign, Package, ShoppingBag, Users } from "lucide-react";
@@ -66,7 +61,7 @@ export default function DashboardPage() {
 	];
 
 	return (
-		<AdminLayout title="Overview">
+		<>
 			{/* Metric KPI cards */}
 			<div className="gap-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
 				{metricCardList.map(
@@ -88,27 +83,28 @@ export default function DashboardPage() {
 			</div>
 
 			{/* Quick Actions & Recent Orders */}
-			<div className="space-y-4">
+			<div className="space-y-3 pt-2">
 				<div className="flex justify-between items-center">
 					<div>
-						<h3 className="font-bold text-foreground text-base">
+						<h3 className="font-bold text-slate-900 text-base">
 							Recent Orders
 						</h3>
-						<p className="text-muted-foreground text-xs">
+						<p className="text-slate-500 text-xs">
 							Latest customer orders requiring immediate
 							processing
 						</p>
 					</div>
 					<Link
-						to={AppRoute.admin.orders.index}
-						className="font-semibold text-emerald-500 hover:text-emerald-400 text-xs hover:underline"
+						to={AppRoutes.admin.orders.index}
+						className="inline-flex items-center gap-1 font-semibold text-emerald-600 hover:text-emerald-700 text-xs hover:underline transition-colors"
 					>
-						View all orders →
+						<span>View all orders</span>
+						<span aria-hidden="true">→</span>
 					</Link>
 				</div>
 
 				<OrderTable orders={recentOrders} />
 			</div>
-		</AdminLayout>
+		</>
 	);
 }

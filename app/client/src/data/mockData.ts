@@ -1,5 +1,5 @@
 import { Product } from "@shared/types";
-import { Category, HealthBox, LocationArea } from "../types";
+import { Category, HealthBox } from "../types";
 
 export const LOGO_URL =
 	"https://lh3.googleusercontent.com/aida-public/AB6AXuDWoDIBSz8IUH5Y5d8jYWRS0cDCSlq1UfMDgDGGs-aojQMRc7TeUjOLozDdWHaDhzrluy8C-0L0ttAwEoaFghFj7zeRylIb35BV9kPQEiaRcvomJwvPm1MZtQJVhD07EUXWFrFfX3oIDRllyac7sV8W95PtcVq_q9EJjN2ChFgaNqjevl68kTMjycUHwcv83EaM01EI3P_wC8hvQJptn_Dg1YxQ0u5EysTO0ysqL3xjFV_2TkIXapTe";
@@ -744,7 +744,7 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 	},
 ];
 
-export const NAGPUR_AREAS: LocationArea[] = [
+export const NAGPUR_AREAS = [
 	{ name: "Main City", isAvailable: true, pincode: "440001" },
 	{ name: "Khamla", isAvailable: true, pincode: "440025" },
 	{ name: "Gokulpeth", isAvailable: true, pincode: "440010" },
@@ -755,4 +755,4 @@ export const NAGPUR_AREAS: LocationArea[] = [
 	{ name: "Besa", isAvailable: false, pincode: "440037" },
 	{ name: "Manish Nagar", isAvailable: false, pincode: "440015" },
 	{ name: "Wardha Road", isAvailable: true, pincode: "440015" },
-];
+] as const;

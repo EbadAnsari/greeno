@@ -1,4 +1,4 @@
-import { AppRoute } from "@/src/pages/routes/route";
+import { AppRoutes } from "@/src/pages/router/route";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CustomerNotification } from "../../types";
@@ -65,7 +65,7 @@ export function NotificationsView() {
 			<div className="flex justify-between items-center pb-3 border-gray-100 border-b">
 				<div className="flex items-center gap-3">
 					<Link
-						to={AppRoute.app.profile.index}
+						to={AppRoutes.app.profile.index}
 						className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-600 transition-colors"
 					>
 						<span className="text-xl material-symbols-outlined">

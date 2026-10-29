@@ -1,4 +1,4 @@
-import { AppRoute } from "@/src/pages/routes/route";
+import { AppRoutes } from "@/src/pages/router/route";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -80,7 +80,7 @@ const PRIVACY_SECTIONS: PolicySectionItem[] = [
 export function TermsPrivacyPage() {
 	const location = useLocation();
 	const initialTab =
-		location.pathname === AppRoute.privacy ? "privacy" : "terms";
+		location.pathname === AppRoutes.privacy ? "privacy" : "terms";
 	const [activeTab, setActiveTab] = useState<"terms" | "privacy">(initialTab);
 
 	return (

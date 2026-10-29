@@ -29,12 +29,6 @@ export interface Category {
 	colorClass?: string;
 }
 
-export interface LocationArea {
-	name: string;
-	isAvailable: boolean;
-	pincode?: string;
-}
-
 export interface CustomerNotification {
 	id: string;
 	title: string;

@@ -1,4 +1,4 @@
-import { AppRoute } from "@routes";
+import { AppRoutes } from "@/src/pages/router/index.router";
 import {
 	BarChart3,
 	Box,
@@ -22,27 +22,27 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 	const navItems = [
 		{
 			label: "Overview",
-			href: AppRoute.admin.dashboard,
+			href: AppRoutes.admin.dashboard,
 			icon: <BarChart3 className="w-5 h-5" />,
 		},
 		{
 			label: "Products",
-			href: AppRoute.admin.products,
+			href: AppRoutes.admin.products,
 			icon: <Package className="w-5 h-5" />,
 		},
 		{
 			label: "Orders",
-			href: AppRoute.admin.orders.index,
+			href: AppRoutes.admin.orders.index,
 			icon: <ShoppingBag className="w-5 h-5" />,
 		},
 		{
 			label: "Customers",
-			href: AppRoute.admin.users,
+			href: AppRoutes.admin.users,
 			icon: <Users className="w-5 h-5" />,
 		},
 		{
 			label: "Profile",
-			href: AppRoute.admin.profile,
+			href: AppRoutes.admin.profile,
 			icon: <User className="w-5 h-5" />,
 		},
 	];
@@ -58,7 +58,7 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 			)}
 
 			<aside
-				className={`fixed lg:sticky top-0 left-0 h-screen w-64 bg-card/80 border-r border-border/60 backdrop-blur-xl z-50 flex flex-col justify-between transition-transform duration-300 ${
+				className={`fixed lg:sticky top-0 left-0 h-screen w-64 bg-white border-r border-slate-200/60 shadow-[1px_0_3px_0_rgba(0,0,0,0.01)] z-50 flex flex-col justify-between transition-transform duration-300 ${
 					isOpen
 						? "translate-x-0"
 						: "-translate-x-full lg:translate-x-0"
@@ -66,15 +66,15 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 			>
 				{/* Header / Logo */}
 				<div>
-					<div className="flex items-center gap-3 px-6 border-border/50 border-b h-16">
-						<div className="flex justify-center items-center bg-gradient-to-tr from-emerald-600 to-green-400 shadow-emerald-500/20 shadow-md rounded-xl w-9 h-9 text-white">
+					<div className="flex items-center gap-3 px-6 border-slate-200/60 border-b h-16">
+						<div className="flex justify-center items-center bg-gradient-to-tr from-emerald-600 to-emerald-500 shadow-emerald-600/25 shadow-sm rounded-xl w-9 h-9 text-white">
 							<ShieldCheck className="w-5 h-5" />
 						</div>
 						<div>
-							<h1 className="font-bold text-foreground text-base tracking-tight">
+							<h1 className="font-bold text-slate-900 text-base tracking-tight">
 								Upgrade Mandi
 							</h1>
-							<p className="font-semibold text-[10px] text-emerald-500 uppercase tracking-wider">
+							<p className="font-semibold text-[10px] text-emerald-600 uppercase tracking-wider">
 								Control Center
 							</p>
 						</div>
@@ -85,7 +85,7 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 						{navItems.map((item) => {
 							const isActive =
 								location.pathname === item.href ||
-								(item.href !== AppRoute.admin.dashboard &&
+								(item.href !== AppRoutes.admin.dashboard &&
 									location.pathname.startsWith(item.href));
 
 							return (
@@ -93,10 +93,10 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 									key={item.href}
 									to={item.href}
 									onClick={onClose}
-									className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 ${
+									className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 ${
 										isActive
-											? "bg-emerald-500 text-white shadow-md shadow-emerald-500/25"
-											: "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+											? "bg-emerald-600 text-white shadow-sm shadow-emerald-600/20"
+											: "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
 									}`}
 								>
 									<div className="flex items-center gap-3">
@@ -113,10 +113,10 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 				</div>
 
 				{/* Footer Quick Links */}
-				<div className="p-4 border-border/50 border-t">
+				<div className="p-4 border-slate-200/60 border-t">
 					<Link
-						to={AppRoute.app.home}
-						className="flex items-center gap-3 hover:bg-muted/60 px-3.5 py-2.5 rounded-xl font-medium text-muted-foreground hover:text-foreground text-sm transition-all"
+						to={AppRoutes.app.home}
+						className="flex items-center gap-3 hover:bg-slate-50 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 text-sm transition-all"
 					>
 						<Box className="w-5 h-5" />
 						<span>Storefront</span>

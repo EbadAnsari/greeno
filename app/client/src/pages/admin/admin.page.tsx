@@ -1,12 +1,14 @@
+import { Skeleton } from "@skeleton";
 import { LazyLoadingWrapper } from "../LazyLoading";
 
-export const adminCallerURL = import.meta.url;
+const adminCallerURL = import.meta.url;
 
 export namespace Admin {
 	export const DashboardPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
 			path="Dashboard.page.tsx"
+			fallback={<Skeleton.Admin.Dashboard />}
 		/>
 	);
 
@@ -14,6 +16,7 @@ export namespace Admin {
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
 			path="Products.page.tsx"
+			fallback={<Skeleton.Admin.Products />}
 		/>
 	);
 
@@ -21,6 +24,7 @@ export namespace Admin {
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
 			path="Orders.page.tsx"
+			fallback={<Skeleton.Admin.Orders />}
 		/>
 	);
 
@@ -28,6 +32,7 @@ export namespace Admin {
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
 			path="OrderDetail.page.tsx"
+			fallback={<Skeleton.Admin.OrderDetail />}
 		/>
 	);
 
@@ -35,6 +40,7 @@ export namespace Admin {
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
 			path="Users.page.tsx"
+			fallback={<Skeleton.Admin.Users />}
 		/>
 	);
 
@@ -42,6 +48,7 @@ export namespace Admin {
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
 			path="Profile.page.tsx"
+			fallback={<Skeleton.Admin.Profile />}
 		/>
 	);
 }

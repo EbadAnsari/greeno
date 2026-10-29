@@ -1,4 +1,5 @@
-export * from "./admin/index.admin";
-export * from "./auth/index.auth";
-export * from "./client/index.client";
-export * from "./public/index.public";
+// all are lazy loaded
+export * from "./admin/admin.page";
+export * from "./auth/auth.page";
+export * from "./client/client.page";
+export * from "./public/public.page";

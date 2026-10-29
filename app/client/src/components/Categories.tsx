@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { CATEGORIES } from "../data/mockData";
-import { AppRoute } from "../pages/routes/route";
+import { AppRoutes } from "../pages/router/route";
 
 export function Categories() {
 	return (
@@ -10,7 +10,7 @@ export function Categories() {
 					Categories
 				</h2>
 				<Link
-					to={AppRoute.app.shop.index}
+					to={AppRoutes.app.shop.index}
 					className="flex items-center gap-1 font-bold text-[#2e7d32] text-sm hover:underline"
 				>
 					<span>View All</span>
@@ -25,7 +25,7 @@ export function Categories() {
 					return (
 						<Link
 							key={category.category}
-							to={AppRoute.app.shop.category(category.category)}
+							to={AppRoutes.app.shop.category(category.category)}
 							className="group flex flex-col items-center gap-3 focus:outline-none min-w-19.5"
 						>
 							<div className="flex justify-center items-center bg-white premium-shadow border border-gray-100/80 hover:border-gray-200 rounded-4xl w-18 sm:w-20 h-18 sm:h-20 text-gray-700 transition-all card-interaction">

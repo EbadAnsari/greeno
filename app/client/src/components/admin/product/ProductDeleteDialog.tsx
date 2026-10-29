@@ -20,19 +20,19 @@ export const ProductDeleteDialog: React.FC<ProductDeleteDialogProps> = ({
 	if (!isOpen || !product) return null;
 
 	return (
-		<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-			<div className="bg-card border border-border/80 rounded-2xl max-w-md w-full p-6 shadow-2xl relative overflow-hidden">
+		<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
+			<div className="bg-white ring-1 ring-slate-100 rounded-2xl max-w-md w-full p-6 shadow-2xl relative overflow-hidden">
 				<div className="flex items-start gap-4">
-					<div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 flex-shrink-0">
+					<div className="p-3 rounded-xl bg-rose-50 text-rose-600 flex-shrink-0">
 						<AlertTriangle className="w-6 h-6" />
 					</div>
 					<div className="flex-1">
-						<h3 className="text-lg font-bold text-foreground">
+						<h3 className="text-lg font-bold text-slate-900">
 							Delete Product
 						</h3>
-						<p className="text-sm text-muted-foreground mt-1">
+						<p className="text-sm text-slate-500 mt-1">
 							Are you sure you want to permanently delete{" "}
-							<span className="font-semibold text-foreground">
+							<span className="font-semibold text-slate-800">
 								"{product.name}"
 							</span>
 							? This action cannot be undone.
@@ -45,7 +45,7 @@ export const ProductDeleteDialog: React.FC<ProductDeleteDialogProps> = ({
 						type="button"
 						onClick={onClose}
 						disabled={isDeleting}
-						className="px-4 py-2 rounded-xl text-sm font-medium border border-border hover:bg-muted/60 transition-all text-muted-foreground hover:text-foreground"
+						className="px-4 py-2 rounded-xl text-sm font-medium bg-slate-50 hover:bg-slate-100 ring-1 ring-slate-200/60 transition-all text-slate-600 hover:text-slate-900"
 					>
 						Cancel
 					</button>
@@ -53,7 +53,7 @@ export const ProductDeleteDialog: React.FC<ProductDeleteDialogProps> = ({
 						type="button"
 						onClick={onConfirm}
 						disabled={isDeleting}
-						className="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-500 hover:bg-rose-600 text-white shadow-md shadow-rose-500/20 flex items-center gap-2 transition-all disabled:opacity-50"
+						className="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm hover:shadow flex items-center gap-2 transition-all disabled:opacity-50"
 					>
 						{isDeleting ? (
 							<div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

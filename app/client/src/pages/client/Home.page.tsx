@@ -1,11 +1,11 @@
+import { AppRoutes } from "@/src/pages/router/index.router";
+import { Categories } from "@components/Categories";
+import { HealthBoxes } from "@components/HealthBoxes";
+import { Offers } from "@components/Offers";
+import { SearchBar } from "@components/SearchBar";
 import { Product } from "@shared/types";
+import { useCart, useProduct } from "@stores/client";
 import { Link, useNavigate } from "react-router-dom";
-import { Categories } from "../../components/Categories";
-import { HealthBoxes } from "../../components/HealthBoxes";
-import { Offers } from "../../components/Offers";
-import { SearchBar } from "../../components/SearchBar";
-import { useCart, useProduct } from "../../stores/index.store";
-import { AppRoute } from "../routes/route";
 
 export function HomePage() {
 	const { addToCart } = useCart();
@@ -15,7 +15,7 @@ export function HomePage() {
 	const navigate = useNavigate();
 
 	function handlePDPNavigation(product: Product) {
-		navigate(AppRoute.app.product.pdp(product.pid));
+		navigate(AppRoutes.app.product.pdp(product.pid));
 	}
 
 	return (
@@ -43,7 +43,7 @@ export function HomePage() {
 						</p>
 					</div>
 					<Link
-						to={AppRoute.app.shop.index}
+						to={AppRoutes.app.shop.index}
 						className="flex items-center gap-0.5 font-bold text-[#2e7d32] text-xs cursor-pointer"
 					>
 						<span className="hover:underline">See All</span>

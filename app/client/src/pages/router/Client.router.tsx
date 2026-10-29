@@ -1,3 +1,5 @@
+import { AppRoutes } from "@/src/pages/router/index.router";
+import { Layout } from "@components/layout/index.layout";
 import { addressCollection, cartCollection, orderCollection } from "@services";
 import {
 	useAddress,
@@ -8,10 +10,9 @@ import {
 	wishlistCollection,
 } from "@stores/client";
 import { useEffect } from "react";
-import { Navigate, Outlet } from "react-router-dom";
-import { AppRoute } from "./route";
+import { Navigate } from "react-router-dom";
 
-export default function PrivateRoute() {
+export default function ClientRouter() {
 	const { user, profile, loading } = useProfile();
 
 	const { initializeAddress } = useAddress();
@@ -50,9 +51,9 @@ export default function PrivateRoute() {
 				<div className="border-2 border-green border-t-transparent rounded-full w-6 h-6 animate-spin" />
 			</div>
 		);
-	else if (!user) return <Navigate to={AppRoute.auth.login} />;
-	else if (!profile) return <Navigate to={AppRoute.auth.setup} />;
-	else if (profile.admin) return <Navigate to={AppRoute.admin.dashboard} />;
+	else if (!user) return <Navigate to={AppRoutes.auth.login} />;
+	else if (!profile) return <Navigate to={AppRoutes.auth.setup} />;
+	else if (profile.admin) return <Navigate to={AppRoutes.admin.dashboard} />;
 
 	addressCollection.subID = [profile.uid];
 	cartCollection.subID = [profile.uid];
@@ -64,5 +65,5 @@ export default function PrivateRoute() {
 		profile.uid,
 	);
 
-	return <Outlet />;
+	return <Layout.Client />;
 }

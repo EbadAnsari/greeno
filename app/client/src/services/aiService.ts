@@ -1,16 +1,16 @@
 import { GoogleGenAI, Type } from "@google/genai";
-import { Product } from "@shared/types";
+import { Product, Profile } from "@shared/types";
 import { AiNutritionistResponse } from "../types";
 
 export interface CatalogContext {
 	products: Product[];
 }
 
-export const askAiNutritionist = async (
+export async function askAiNutritionist(
 	queryText: string,
 	catalog?: CatalogContext,
-	userProfile?: Record<string, any>,
-): Promise<AiNutritionistResponse> => {
+	profile?: Profile,
+) {
 	if (import.meta.env.DEV) {
 		console.log("🤖 [Nutrition AI Audit] Request started");
 		console.log("🤖 [Nutrition AI Audit] User question:", queryText);
@@ -24,7 +24,7 @@ export const askAiNutritionist = async (
 			body: JSON.stringify({
 				query: queryText,
 				catalog,
-				userProfile,
+				userProfile: profile,
 			}),
 		});
 
@@ -85,7 +85,7 @@ Respond in JSON format:
 
 			const response = await ai.models.generateContent({
 				model: "gemini-2.5-flash",
-				contents: `User Query: "${queryText}". Profile: ${JSON.stringify(userProfile || {})}`,
+				contents: `User Query: "${queryText}". Profile: ${JSON.stringify(profile || {})}`,
 				config: {
 					systemInstruction,
 					responseMimeType: "application/json",
@@ -141,4 +141,4 @@ Respond in JSON format:
 		quickTip:
 			"Focus on eating fresh, whole produce every day for optimal health.",
 	};
-};
+}

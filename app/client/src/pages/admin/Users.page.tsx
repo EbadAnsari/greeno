@@ -1,6 +1,5 @@
 import {
 	AdminFilterBar,
-	AdminLayout,
 	UserBlockDialog,
 	UserTable,
 } from "@/src/components/admin";
@@ -22,6 +21,9 @@ export default function UsersPage() {
 	// Block confirmation modal
 	const [selectedUser, setSelectedUser] = useState<Profile | null>(null);
 	const [dialogOpen, setDialogOpen] = useState(false);
+
+	const activeCount = users.filter((u) => !u.isBlocked).length;
+	const blockedCount = users.filter((u) => !!u.isBlocked).length;
 
 	const filteredUsers = useMemo(() => {
 		return users.filter((u) => {
@@ -60,7 +62,43 @@ export default function UsersPage() {
 	};
 
 	return (
-		<AdminLayout title="Customer Directory">
+		<>
+			{/* Quick Filter Tabs */}
+			<div className="flex items-center gap-2 pb-1 overflow-x-auto no-scrollbar">
+				<button
+					onClick={() => setStatus("")}
+					className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+						!status
+							? "bg-slate-900 text-white shadow-xs"
+							: "bg-white text-slate-600 hover:bg-slate-50 ring-1 ring-slate-100"
+					}`}
+				>
+					All Customers ({users.length})
+				</button>
+				<button
+					onClick={() => setStatus("active")}
+					className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+						status === "active"
+							? "bg-emerald-600 text-white shadow-xs"
+							: "bg-emerald-50 text-emerald-700 hover:bg-emerald-100/80 ring-1 ring-emerald-600/15"
+					}`}
+				>
+					Active ({activeCount})
+				</button>
+				{blockedCount > 0 && (
+					<button
+						onClick={() => setStatus("blocked")}
+						className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+							status === "blocked"
+								? "bg-rose-600 text-white shadow-xs"
+								: "bg-rose-50 text-rose-700 hover:bg-rose-100/80 ring-1 ring-rose-600/15"
+						}`}
+					>
+						Blocked ({blockedCount})
+					</button>
+				)}
+			</div>
+
 			<AdminFilterBar
 				searchPlaceholder="Search customers by name, phone or email..."
 				searchValue={search}
@@ -83,6 +121,6 @@ export default function UsersPage() {
 				onClose={() => setDialogOpen(false)}
 				onConfirm={handleConfirmToggleBlock}
 			/>
-		</AdminLayout>
+		</>
 	);
 }

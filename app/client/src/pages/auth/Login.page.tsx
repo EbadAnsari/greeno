@@ -1,7 +1,7 @@
-import { Button } from "@/src/components/ui/Button";
-import { AppRoute } from "@/src/pages/routes/route";
-import { useProfile } from "@/src/stores/index.store";
-import { PhoneNumber } from "@fb/auth.utils";
+import { Button } from "@components/ui/Button";
+import { AppRoutes } from "@routes";
+import { PhoneNumber } from "@services";
+import { useProfile } from "@stores/client";
 import { MouseEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -29,7 +29,7 @@ export function LoginPage() {
 
 		loginWithOtp(formattedPhone)
 			.then(() => {
-				navigate(AppRoute.auth.otp, {
+				navigate(AppRoutes.auth.otp, {
 					state: { phoneNumber: formattedPhone },
 				});
 			})

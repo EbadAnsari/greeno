@@ -1,4 +1,4 @@
-import { AppRoute } from "@/src/pages/routes/route";
+import { AppRoutes } from "@/src/pages/router/route";
 import { useCart, useWishlist } from "@stores/client";
 import { Link } from "react-router-dom";
 
@@ -15,7 +15,7 @@ export function WishlistView() {
 			<div className="flex justify-between items-center pb-3 border-gray-100 border-b">
 				<div className="flex items-center gap-3">
 					<Link
-						to={AppRoute.app.profile.index}
+						to={AppRoutes.app.profile.index}
 						className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-600 transition-colors"
 					>
 						<span className="text-xl material-symbols-outlined">
@@ -59,7 +59,7 @@ export function WishlistView() {
 						</p>
 					</div>
 					<Link
-						to={AppRoute.app.shop.index}
+						to={AppRoutes.app.shop.index}
 						className="inline-flex items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-black text-white text-xs transition-colors"
 					>
 						<span className="text-base material-symbols-outlined">

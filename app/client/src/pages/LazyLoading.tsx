@@ -1,5 +1,5 @@
-import { lazyLoading } from "@/src/pages/lazyLoading.util";
 import { Suspense, type ReactNode } from "react";
+import { lazyLoading } from "./lazyLoading.util";
 
 interface LazyLoadingWrapperProps {
 	callerUrl: string;

@@ -1,13 +1,10 @@
-import { AppRoute } from "@/src/pages/routes/route";
+import { AppRoutes } from "@/src/pages/router/route";
 import { Category } from "@/src/types";
+import { useModal } from "@modal";
 import { Link } from "react-router-dom";
 
-export interface FooterProps {
-	onOpenPageModal: (title: string, content: string) => void;
-	onShare: () => void;
-}
-
-export function Footer({ onOpenPageModal, onShare }: FooterProps) {
+export function Footer() {
+	const { open } = useModal();
 	const exploreProduce: { label: string; category: Category["category"] }[] =
 		[
 			{ label: "Shop Fresh Produce", category: "all" },
@@ -101,7 +98,7 @@ export function Footer({ onOpenPageModal, onShare }: FooterProps) {
 								({ label, category }, index) => (
 									<li key={index}>
 										<Link
-											to={AppRoute.app.shop.category(
+											to={AppRoutes.app.shop.category(
 												category,
 											)}
 											className="hover:text-[#2e7d32] text-left transition-colors"
@@ -123,19 +120,19 @@ export function Footer({ onOpenPageModal, onShare }: FooterProps) {
 							{[
 								{
 									label: "About UPGRADE MANDI",
-									route: AppRoute.about,
+									route: AppRoutes.about,
 								},
 								{
 									label: "Help & FAQs",
-									route: AppRoute.help,
+									route: AppRoutes.help,
 								},
 								{
 									label: "Order Tracking",
-									route: AppRoute.app.profile.tab("orders"),
+									route: AppRoutes.app.profile.tab("orders"),
 								},
 								{
 									label: "My Account",
-									route: AppRoute.app.profile.index,
+									route: AppRoutes.app.profile.index,
 								},
 							].map(({ label, route }, index) => (
 								<li key={index}>
@@ -151,10 +148,11 @@ export function Footer({ onOpenPageModal, onShare }: FooterProps) {
 							<li>
 								<button
 									onClick={() =>
-										onOpenPageModal(
-											"Delivery Information",
-											"Upgrade Mandi operates on a Next-Morning Harvest Delivery model in Nagpur.\n\nCutoff Time: 6:00 PM Daily\nDelivery Window: 9:00 AM – 12:00 PM Next Morning\nService Areas: Dharampeth, Gokulpeth, Khamla, Civil Lines, Ramdaspeth, and surrounding areas.",
-										)
+										open({
+											title: "Delivery Information",
+											content:
+												"Upgrade Mandi operates on a Next-Morning Harvest Delivery model in Nagpur.\n\nCutoff Time: 6:00 PM Daily\nDelivery Window: 9:00 AM – 12:00 PM Next Morning\nService Areas: Dharampeth, Gokulpeth, Khamla, Civil Lines, Ramdaspeth, and surrounding areas.",
+										})
 									}
 									className="hover:text-[#2e7d32] text-left transition-colors"
 								>
@@ -176,10 +174,11 @@ export function Footer({ onOpenPageModal, onShare }: FooterProps) {
 						<div className="flex items-center gap-3">
 							<button
 								onClick={() =>
-									onOpenPageModal(
-										"Scan QR Code",
-										"Scan this QR code with your mobile camera to instantly open Upgrade Mandi or share with family across Nagpur.",
-									)
+									open({
+										title: "Scan QR Code",
+										content:
+											"Scan this QR code with your mobile camera to instantly open Upgrade Mandi or share with family across Nagpur.",
+									})
 								}
 								className="flex justify-center items-center bg-gray-100 hover:bg-[#2e7d32] shadow-xs rounded-xl w-10 h-10 text-gray-700 hover:text-white transition-colors"
 								title="Scan QR Code"
@@ -191,7 +190,20 @@ export function Footer({ onOpenPageModal, onShare }: FooterProps) {
 							</button>
 
 							<button
-								onClick={onShare}
+								onClick={() => {
+									if (navigator.share) {
+										navigator
+											.share({
+												title: "Upgrade Mandi Nagpur",
+												text: "Fresh today, healthy tomorrow. AI-curated groceries delivered to your doorstep in Nagpur!",
+												url: window.location.href,
+											})
+											.catch(() => {});
+									} else {
+										// TODO
+										// showToast("Link copied to clipboard!");
+									}
+								}}
 								className="flex justify-center items-center bg-gray-100 hover:bg-[#2e7d32] shadow-xs rounded-xl w-10 h-10 text-gray-700 hover:text-white transition-colors"
 								title="Share Upgrade Mandi App"
 								aria-label="Share Upgrade Mandi App"
@@ -215,10 +227,11 @@ export function Footer({ onOpenPageModal, onShare }: FooterProps) {
 						<div className="space-y-2">
 							<button
 								onClick={() => {
-									onOpenPageModal(
-										"Google Play Store",
-										"Upgrade Mandi Android App coming soon to Nagpur! Join our early access list for ₹200 off vouchers.",
-									);
+									open({
+										title: "Google Play Store",
+										content:
+											"Upgrade Mandi Android App coming soon to Nagpur! Join our early access list for ₹200 off vouchers.",
+									});
 								}}
 								className="flex items-center gap-2.5 bg-gray-900 hover:bg-black px-3 py-2 rounded-xl w-full text-white text-left transition-colors"
 							>
@@ -237,10 +250,11 @@ export function Footer({ onOpenPageModal, onShare }: FooterProps) {
 
 							<button
 								onClick={() => {
-									onOpenPageModal(
-										"Apple App Store",
-										"Upgrade Mandi iOS App coming soon to Nagpur! Join our early access list for ₹200 off vouchers.",
-									);
+									open({
+										title: "Apple App Store",
+										content:
+											"Upgrade Mandi iOS App coming soon to Nagpur! Join our early access list for ₹200 off vouchers.",
+									});
 								}}
 								className="flex items-center gap-2.5 bg-gray-900 hover:bg-black px-3 py-2 rounded-xl w-full text-white text-left transition-colors"
 							>
@@ -272,7 +286,7 @@ export function Footer({ onOpenPageModal, onShare }: FooterProps) {
 						</p>
 					</div>
 					<Link
-						to={AppRoute.app.shop.index}
+						to={AppRoutes.app.shop.index}
 						className="bg-white hover:bg-emerald-50 shadow-md px-6 py-3 rounded-full font-black text-[#2e7d32] text-xs transition-all cursor-pointer shrink-0 card-interaction"
 					>
 						SHOP FRESH PRODUCE
@@ -283,14 +297,14 @@ export function Footer({ onOpenPageModal, onShare }: FooterProps) {
 				<div className="flex sm:flex-row flex-col justify-between items-center gap-3 pt-4 border-gray-100 border-t text-gray-500 text-xs">
 					<div className="flex items-center gap-4 font-semibold text-[11px]">
 						<Link
-							to={AppRoute.terms}
+							to={AppRoutes.terms}
 							className="hover:text-[#2e7d32] transition-colors"
 						>
 							Terms of Service
 						</Link>
 						<span>•</span>
 						<Link
-							to={AppRoute.privacy}
+							to={AppRoutes.privacy}
 							className="hover:text-[#2e7d32] transition-colors"
 						>
 							Privacy Policy

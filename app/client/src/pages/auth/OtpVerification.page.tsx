@@ -1,7 +1,7 @@
-import { Button } from "@/src/components/ui/Button";
-import { AppRoute } from "@/src/pages/routes/route";
-import { useProfile } from "@/src/stores/index.store";
+import { Button } from "@components/ui/Button";
+import { AppRoutes } from "@routes";
 import { PhoneNumber } from "@services";
+import { useProfile } from "@stores/client";
 import { KeyboardEvent, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -59,7 +59,7 @@ export function OtpVerificationPage() {
 
 		try {
 			await verifyOTP(code);
-			navigate(AppRoute.auth.setup);
+			navigate(AppRoutes.auth.setup);
 		} catch (err: any) {
 			setError("Invalid OTP. Please try again.");
 		} finally {
@@ -104,7 +104,7 @@ export function OtpVerificationPage() {
 						</span>
 					</p>
 					<Link
-						to={AppRoute.auth.login}
+						to={AppRoutes.auth.login}
 						className="inline-block mt-1 font-bold text-[#2e7d32] text-[11px] hover:underline"
 					>
 						Change Number

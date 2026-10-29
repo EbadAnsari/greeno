@@ -1,7 +1,7 @@
-import { AppRoute } from "@routes";
+import { LOGO_URL } from "@/src/data/mockData";
+import { AppRoutes } from "@/src/pages/router/index.router";
 import { useCart, useProfile } from "@stores/client";
 import { Link, useNavigate } from "react-router-dom";
-import { LOGO_URL } from "../../data/mockData";
 
 export function Header() {
 	const navigate = useNavigate();
@@ -39,13 +39,13 @@ export function Header() {
 					{/* Navigation Links for Desktop */}
 					<nav className="hidden md:flex items-center gap-1 pl-2">
 						<Link
-							to={AppRoute.about}
+							to={AppRoutes.about}
 							className="hover:bg-[#2e7d32]/5 px-3 py-1.5 rounded-full font-bold text-gray-600 hover:text-[#2e7d32] text-xs transition-colors"
 						>
 							About Us
 						</Link>
 						<Link
-							to={AppRoute.help}
+							to={AppRoutes.help}
 							className="hover:bg-[#2e7d32]/5 px-3 py-1.5 rounded-full font-bold text-gray-600 hover:text-[#2e7d32] text-xs transition-colors"
 						>
 							Help & FAQ
@@ -57,7 +57,7 @@ export function Header() {
 				<div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
 					{/* Cart Button */}
 					<Link
-						to={AppRoute.app.cart.index}
+						to={AppRoutes.app.cart.index}
 						className="relative flex justify-center items-center bg-gray-50/90 hover:bg-[#2e7d32]/10 shadow-2xs border border-gray-200/60 hover:border-[#2e7d32]/30 rounded-full w-9 sm:w-10 h-9 sm:h-10 text-gray-700 hover:text-[#2e7d32] transition-all cursor-pointer card-interaction"
 						aria-label="Shopping Cart"
 					>
@@ -74,8 +74,8 @@ export function Header() {
 					<Link
 						to={
 							profile
-								? AppRoute.app.profile.index
-								: AppRoute.auth.login
+								? AppRoutes.app.profile.index
+								: AppRoutes.auth.login
 						}
 						className="flex justify-center items-center bg-gray-50/90 hover:bg-[#2e7d32]/10 shadow-2xs border border-gray-200/60 hover:border-[#2e7d32]/30 rounded-full w-9 sm:w-10 h-9 sm:h-10 text-gray-700 hover:text-[#2e7d32] transition-all cursor-pointer card-interaction"
 						aria-label="User Profile"

@@ -10,7 +10,7 @@ export type ProfileTabs =
 	| "overview"
 	| "edit";
 
-export const AppRoute = {
+export const AppRoutes = {
 	landing: "/",
 	about: "/about",
 	help: "/help",

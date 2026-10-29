@@ -2,11 +2,6 @@
 export * from "./common/AdminFilterBar";
 export * from "./common/MetricCard";
 
-// Layout
-export * from "./layout/AdminHeader";
-export * from "./layout/AdminLayout";
-export * from "./layout/AdminSidebar";
-
 // Products
 export * from "./product/ProductDeleteDialog";
 export * from "./product/ProductModal";

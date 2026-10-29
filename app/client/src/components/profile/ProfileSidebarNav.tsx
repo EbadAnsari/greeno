@@ -1,4 +1,4 @@
-import { AppRoute, ProfileTabs } from "@/src/pages/routes/route";
+import { AppRoutes, ProfileTabs } from "@/src/pages/router/route";
 import { BellDot, ChevronRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { DynamicIcon, IconName } from "../icons/DynamicIcon";
@@ -16,8 +16,8 @@ function Tab({ tab, activeTab, title, badge, icon }: TabProps) {
 		<Link
 			to={
 				tab === "root"
-					? AppRoute.app.profile.index
-					: AppRoute.app.profile.tab(tab)
+					? AppRoutes.app.profile.index
+					: AppRoutes.app.profile.tab(tab)
 			}
 			className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-bold text-xs transition-all text-left cursor-pointer ${
 				activeTab
@@ -41,7 +41,7 @@ function Tab({ tab, activeTab, title, badge, icon }: TabProps) {
 export function ProfileSidebarNav() {
 	const { pathname } = useLocation();
 	const activeTab =
-		pathname.startsWith(AppRoute.app.profile.index) &&
+		pathname.startsWith(AppRoutes.app.profile.index) &&
 		(pathname.split("/")[3] as ProfileTabs);
 
 	const tabs: TabProps[] = [

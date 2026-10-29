@@ -1,4 +1,4 @@
-import { AppRoute } from "@/src/pages/routes/route";
+import { AppRoutes } from "@/src/pages/router/route";
 import { useCart, useWishlist } from "@/src/stores/index.store";
 import { Product } from "@shared/types";
 import { Link } from "react-router-dom";
@@ -28,7 +28,7 @@ export function ProductCard({ product }: ProductCardProps) {
 		<div className="group relative flex flex-col justify-between bg-white shadow-sm hover:shadow-md p-3 sm:p-4 border border-gray-100 rounded-2xl transition-all">
 			{/* Image Container & Badges */}
 			<Link
-				to={AppRoute.app.product.pdp(product.pid)}
+				to={AppRoutes.app.product.pdp(product.pid)}
 				className="relative bg-gray-50 mb-3 rounded-xl w-full aspect-square overflow-hidden group-hover:scale-[1.01] transition-transform cursor-pointer"
 			>
 				<img

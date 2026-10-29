@@ -1,5 +1,5 @@
+import { useAdminProduct } from "@/src/stores/admin/admin.store";
 import { Product } from "@shared/types";
-import { useAdminProduct } from "@stores/admin";
 import { Check, X } from "lucide-react";
 import React, { useEffect, useState } from "react";
 
@@ -138,15 +138,15 @@ export function ProductModal({
 	};
 
 	return (
-		<div className="z-50 fixed inset-0 flex justify-center items-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto animate-in duration-200 fade-in">
-			<div className="relative bg-card shadow-2xl my-8 p-6 border border-border/80 rounded-2xl w-full max-w-2xl">
-				<div className="flex justify-between items-center pb-4 border-border/60 border-b">
-					<h3 className="font-bold text-foreground text-xl">
+		<div className="z-50 fixed inset-0 flex justify-center items-center bg-black/50 backdrop-blur-sm p-4 overflow-y-auto animate-in duration-200 fade-in">
+			<div className="relative bg-white shadow-2xl my-8 p-6 rounded-2xl ring-1 ring-slate-100 w-full max-w-2xl">
+				<div className="flex justify-between items-center pb-4 border-slate-100 border-b">
+					<h3 className="font-bold text-slate-900 text-xl">
 						{isEdit ? "Edit Product" : "New Farm-Fresh Product"}
 					</h3>
 					<button
 						onClick={onClose}
-						className="hover:bg-muted/60 p-1 rounded-xl text-muted-foreground hover:text-foreground transition-all"
+						className="hover:bg-slate-100 p-1 rounded-xl text-slate-400 hover:text-slate-700 transition-all"
 					>
 						<X className="w-5 h-5" />
 					</button>
@@ -156,7 +156,7 @@ export function ProductModal({
 					<div className="gap-4 grid grid-cols-1 sm:grid-cols-2">
 						{/* Product Name */}
 						<div className="space-y-1.5 sm:col-span-2">
-							<label className="font-semibold text-muted-foreground text-xs">
+							<label className="font-semibold text-slate-600 text-xs">
 								Product Name *
 							</label>
 							<input
@@ -170,13 +170,13 @@ export function ProductModal({
 									})
 								}
 								placeholder="e.g. Farm Fresh Hydroponic Spinach"
-								className="bg-background/80 px-3.5 py-2 border border-border focus:border-primary rounded-xl outline-none w-full text-foreground text-sm"
+								className="bg-slate-50/70 hover:bg-slate-50 focus:bg-white px-3.5 py-2 rounded-xl outline-none ring-1 ring-slate-200/60 focus:ring-2 focus:ring-emerald-500/20 w-full text-slate-800 placeholder:text-slate-400 text-sm transition-all"
 							/>
 						</div>
 
 						{/* Tagline / Subtitle */}
 						<div className="space-y-1.5 sm:col-span-2">
-							<label className="font-semibold text-muted-foreground text-xs">
+							<label className="font-semibold text-slate-600 text-xs">
 								Badge / Tag
 							</label>
 							<input
@@ -189,13 +189,13 @@ export function ProductModal({
 									})
 								}
 								placeholder="e.g. Chemical-Free, 100% Organic"
-								className="bg-background/80 px-3.5 py-2 border border-border focus:border-primary rounded-xl outline-none w-full text-foreground text-sm"
+								className="bg-slate-50/70 hover:bg-slate-50 focus:bg-white px-3.5 py-2 rounded-xl outline-none ring-1 ring-slate-200/60 focus:ring-2 focus:ring-emerald-500/20 w-full text-slate-800 placeholder:text-slate-400 text-sm transition-all"
 							/>
 						</div>
 
 						{/* Price */}
 						<div className="space-y-1.5">
-							<label className="font-semibold text-muted-foreground text-xs">
+							<label className="font-semibold text-slate-600 text-xs">
 								Selling Price (₹) *
 							</label>
 							<input
@@ -210,13 +210,13 @@ export function ProductModal({
 										price: parseFloat(e.target.value) || 0,
 									})
 								}
-								className="bg-background/80 px-3.5 py-2 border border-border focus:border-primary rounded-xl outline-none w-full text-foreground text-sm"
+								className="bg-slate-50/70 hover:bg-slate-50 focus:bg-white px-3.5 py-2 rounded-xl outline-none ring-1 ring-slate-200/60 focus:ring-2 focus:ring-emerald-500/20 w-full text-slate-800 placeholder:text-slate-400 text-sm transition-all"
 							/>
 						</div>
 
 						{/* Original Price */}
 						<div className="space-y-1.5">
-							<label className="font-semibold text-muted-foreground text-xs">
+							<label className="font-semibold text-slate-600 text-xs">
 								Original / MRP (₹)
 							</label>
 							<input
@@ -231,13 +231,13 @@ export function ProductModal({
 											parseFloat(e.target.value) || 0,
 									})
 								}
-								className="bg-background/80 px-3.5 py-2 border border-border focus:border-primary rounded-xl outline-none w-full text-foreground text-sm"
+								className="bg-slate-50/70 hover:bg-slate-50 focus:bg-white px-3.5 py-2 rounded-xl outline-none ring-1 ring-slate-200/60 focus:ring-2 focus:ring-emerald-500/20 w-full text-slate-800 placeholder:text-slate-400 text-sm transition-all"
 							/>
 						</div>
 
 						{/* Unit */}
 						<div className="space-y-1.5">
-							<label className="font-semibold text-muted-foreground text-xs">
+							<label className="font-semibold text-slate-600 text-xs">
 								Unit *
 							</label>
 							<input
@@ -251,13 +251,13 @@ export function ProductModal({
 									})
 								}
 								placeholder="e.g. 500g, 1kg, 1 bunch, piece"
-								className="bg-background/80 px-3.5 py-2 border border-border focus:border-primary rounded-xl outline-none w-full text-foreground text-sm"
+								className="bg-slate-50/70 hover:bg-slate-50 focus:bg-white px-3.5 py-2 rounded-xl outline-none ring-1 ring-slate-200/60 focus:ring-2 focus:ring-emerald-500/20 w-full text-slate-800 placeholder:text-slate-400 text-sm transition-all"
 							/>
 						</div>
 
 						{/* Category Type */}
 						<div className="space-y-1.5">
-							<label className="font-semibold text-muted-foreground text-xs">
+							<label className="font-semibold text-slate-600 text-xs">
 								Category Type
 							</label>
 							<select
@@ -268,7 +268,7 @@ export function ProductModal({
 										categoryType: e.target.value as any,
 									})
 								}
-								className="bg-background/80 px-3.5 py-2 border border-border focus:border-primary rounded-xl outline-none w-full text-foreground text-sm"
+								className="bg-slate-50/70 hover:bg-slate-50 focus:bg-white px-3.5 py-2 rounded-xl outline-none ring-1 ring-slate-200/60 focus:ring-2 focus:ring-emerald-500/20 w-full text-slate-800 text-sm transition-all cursor-pointer"
 							>
 								<option value="vegetable">Vegetable</option>
 								<option value="fruit">Fruit</option>
@@ -281,7 +281,7 @@ export function ProductModal({
 
 						{/* Image URL */}
 						<div className="space-y-1.5 sm:col-span-2">
-							<label className="font-semibold text-muted-foreground text-xs">
+							<label className="font-semibold text-slate-600 text-xs">
 								Image URL *
 							</label>
 							<input
@@ -295,13 +295,13 @@ export function ProductModal({
 									})
 								}
 								placeholder="https://images.unsplash.com/..."
-								className="bg-background/80 px-3.5 py-2 border border-border focus:border-primary rounded-xl outline-none w-full text-foreground text-sm"
+								className="bg-slate-50/70 hover:bg-slate-50 focus:bg-white px-3.5 py-2 rounded-xl outline-none ring-1 ring-slate-200/60 focus:ring-2 focus:ring-emerald-500/20 w-full text-slate-800 placeholder:text-slate-400 text-sm transition-all"
 							/>
 						</div>
 
 						{/* Description */}
 						<div className="space-y-1.5 sm:col-span-2">
-							<label className="font-semibold text-muted-foreground text-xs">
+							<label className="font-semibold text-slate-600 text-xs">
 								Description *
 							</label>
 							<textarea
@@ -315,13 +315,13 @@ export function ProductModal({
 									})
 								}
 								placeholder="Nutritional highlights, freshness guarantees..."
-								className="bg-background/80 px-3.5 py-2 border border-border focus:border-primary rounded-xl outline-none w-full text-foreground text-sm resize-none"
+								className="bg-slate-50/70 hover:bg-slate-50 focus:bg-white px-3.5 py-2 rounded-xl outline-none ring-1 ring-slate-200/60 focus:ring-2 focus:ring-emerald-500/20 w-full text-slate-800 placeholder:text-slate-400 text-sm transition-all resize-none"
 							/>
 						</div>
 
 						{/* Freshness Score & Shelf Life */}
 						<div className="space-y-1.5">
-							<label className="font-semibold text-muted-foreground text-xs">
+							<label className="font-semibold text-slate-600 text-xs">
 								Freshness Score (0-100)
 							</label>
 							<input
@@ -336,12 +336,12 @@ export function ProductModal({
 											parseInt(e.target.value) || 0,
 									})
 								}
-								className="bg-background/80 px-3.5 py-2 border border-border focus:border-primary rounded-xl outline-none w-full text-foreground text-sm"
+								className="bg-slate-50/70 hover:bg-slate-50 focus:bg-white px-3.5 py-2 rounded-xl outline-none ring-1 ring-slate-200/60 focus:ring-2 focus:ring-emerald-500/20 w-full text-slate-800 placeholder:text-slate-400 text-sm transition-all"
 							/>
 						</div>
 
 						<div className="space-y-1.5">
-							<label className="font-semibold text-muted-foreground text-xs">
+							<label className="font-semibold text-slate-600 text-xs">
 								Farm Source
 							</label>
 							<input
@@ -354,13 +354,13 @@ export function ProductModal({
 									})
 								}
 								placeholder="e.g. Mandi Certified Partner Farms"
-								className="bg-background/80 px-3.5 py-2 border border-border focus:border-primary rounded-xl outline-none w-full text-foreground text-sm"
+								className="bg-slate-50/70 hover:bg-slate-50 focus:bg-white px-3.5 py-2 rounded-xl outline-none ring-1 ring-slate-200/60 focus:ring-2 focus:ring-emerald-500/20 w-full text-slate-800 placeholder:text-slate-400 text-sm transition-all"
 							/>
 						</div>
 
 						{/* Toggles */}
 						<div className="flex flex-wrap gap-4 sm:col-span-2 pt-2">
-							<label className="flex items-center gap-2 font-medium text-sm cursor-pointer">
+							<label className="flex items-center gap-2 font-medium text-slate-700 text-sm cursor-pointer">
 								<input
 									type="checkbox"
 									checked={formData.inStock}
@@ -370,12 +370,12 @@ export function ProductModal({
 											inStock: e.target.checked,
 										})
 									}
-									className="rounded focus:ring-emerald-500 w-4 h-4 text-emerald-500"
+									className="rounded focus:ring-emerald-500 w-4 h-4 text-emerald-600"
 								/>
 								<span>In Stock</span>
 							</label>
 
-							<label className="flex items-center gap-2 font-medium text-sm cursor-pointer">
+							<label className="flex items-center gap-2 font-medium text-slate-700 text-sm cursor-pointer">
 								<input
 									type="checkbox"
 									checked={formData.popular}
@@ -385,12 +385,12 @@ export function ProductModal({
 											popular: e.target.checked,
 										})
 									}
-									className="rounded focus:ring-emerald-500 w-4 h-4 text-emerald-500"
+									className="rounded focus:ring-emerald-500 w-4 h-4 text-emerald-600"
 								/>
 								<span>Popular</span>
 							</label>
 
-							<label className="flex items-center gap-2 font-medium text-sm cursor-pointer">
+							<label className="flex items-center gap-2 font-medium text-slate-700 text-sm cursor-pointer">
 								<input
 									type="checkbox"
 									checked={formData.recommended}
@@ -400,12 +400,12 @@ export function ProductModal({
 											recommended: e.target.checked,
 										})
 									}
-									className="rounded focus:ring-emerald-500 w-4 h-4 text-emerald-500"
+									className="rounded focus:ring-emerald-500 w-4 h-4 text-emerald-600"
 								/>
 								<span>Recommended</span>
 							</label>
 
-							<label className="flex items-center gap-2 font-medium text-rose-500 text-sm cursor-pointer">
+							<label className="flex items-center gap-2 font-medium text-rose-600 text-sm cursor-pointer">
 								<input
 									type="checkbox"
 									checked={formData.isDeactivated}
@@ -415,26 +415,26 @@ export function ProductModal({
 											isDeactivated: e.target.checked,
 										})
 									}
-									className="rounded focus:ring-rose-500 w-4 h-4 text-rose-500"
+									className="rounded focus:ring-rose-500 w-4 h-4 text-rose-600"
 								/>
 								<span>Deactivated</span>
 							</label>
 						</div>
 					</div>
 
-					<div className="flex justify-end items-center gap-3 pt-4 border-border/60 border-t">
+					<div className="flex justify-end items-center gap-3 pt-4 border-slate-100 border-t">
 						<button
 							type="button"
 							onClick={onClose}
 							disabled={actionLoading}
-							className="hover:bg-muted/60 px-4 py-2 border border-border rounded-xl font-medium text-muted-foreground hover:text-foreground text-sm transition-all"
+							className="bg-slate-50 hover:bg-slate-100 px-4 py-2 rounded-xl ring-1 ring-slate-200/60 font-medium text-slate-600 hover:text-slate-900 text-sm transition-all"
 						>
 							Cancel
 						</button>
 						<button
 							type="submit"
 							disabled={actionLoading}
-							className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 shadow-emerald-500/20 shadow-md px-5 py-2 rounded-xl font-semibold text-white text-sm transition-all"
+							className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 shadow-sm hover:shadow px-5 py-2 rounded-xl font-semibold text-white text-sm transition-all"
 						>
 							{actionLoading ? (
 								<div className="border-2 border-white border-t-transparent rounded-full w-4 h-4 animate-spin" />

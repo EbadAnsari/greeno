@@ -1,4 +1,4 @@
-import { AppRoute } from "@/src/pages/routes/route";
+import { AppRoutes } from "@/src/pages/router/route";
 import { Link } from "react-router-dom";
 
 export function AboutPage() {
@@ -7,7 +7,7 @@ export function AboutPage() {
 			{/* Breadcrumb / Top bar */}
 			<div className="flex items-center gap-2 font-medium text-gray-500 text-xs">
 				<Link
-					to={AppRoute.landing}
+					to={AppRoutes.landing}
 					className="hover:text-[#2e7d32] transition-colors"
 				>
 					Home
@@ -38,7 +38,7 @@ export function AboutPage() {
 					</p>
 					<div className="flex flex-wrap items-center gap-4 pt-2">
 						<Link
-							to={AppRoute.app.shop.index}
+							to={AppRoutes.app.shop.index}
 							className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 shadow-md px-6 py-3 rounded-full font-black text-[#0c220e] text-xs uppercase tracking-wider active:scale-95 transition-all"
 						>
 							<span>Explore Fresh Produce</span>
@@ -47,7 +47,7 @@ export function AboutPage() {
 							</span>
 						</Link>
 						<Link
-							to={AppRoute.help}
+							to={AppRoutes.help}
 							className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-3 border border-white/15 rounded-full font-bold text-white text-xs transition-colors"
 						>
 							<span>How It Works</span>
@@ -261,7 +261,7 @@ export function AboutPage() {
 					</p>
 				</div>
 				<Link
-					to={AppRoute.app.shop.index}
+					to={AppRoutes.app.shop.index}
 					className="bg-[#2e7d32] hover:bg-[#256629] shadow-sm px-6 py-3 rounded-full font-black text-white text-xs uppercase tracking-wider transition-colors shrink-0"
 				>
 					Start Your Daily Basket

@@ -1,29 +1,26 @@
-import { useProfile } from "@/src/stores/index.store";
+import { AppRoutes } from "@/src/pages/router/index.router";
+import { LogoutModal } from "@components/account/LogoutModal";
+import { HeroBanner, ProfileSidebarNav } from "@components/profile";
+import { useToast } from "@components/toast/Toast.component";
+import { useProfile } from "@stores/client";
 import { useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
-import { LogoutModal } from "../../components/account/LogoutModal";
-import { HeroBanner, ProfileSidebarNav } from "../../components/profile";
-import { AppRoute } from "../routes/route";
 
-export interface ProfilePageProps {
-	showToast?: (msg: string) => void;
-}
-
-// TODO copy address modal ui in the address edit profile
-
-export function ProfileLayout({ showToast }: ProfilePageProps) {
+export function ProfileLayout() {
 	const navigate = useNavigate();
 	const { logOut } = useProfile();
+
+	const { success, error } = useToast();
 
 	const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
 
 	async function handleConfirmLogout() {
 		try {
 			await logOut();
-			showToast?.("✓ Logged out successfully. Welcome back anytime!");
-			navigate(AppRoute.auth.login);
+			success("✓ Logged out successfully. Welcome back anytime!");
+			navigate(AppRoutes.auth.login);
 		} catch (err: any) {
-			showToast?.(err?.message || "Failed to log out");
+			error(err?.message || "Failed to log out");
 		}
 	}
 
