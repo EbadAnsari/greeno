@@ -8,7 +8,7 @@ export default defineConfig(() => {
 		build: {
 			chunkSizeWarningLimit: 500,
 			rollupOptions: {
-				preserveEntrySignatures: "strict",
+				preserveEntrySignatures: "strict" as const,
 				output: {
 					preserveModules: true,
 					// manualChunks: {
