@@ -3,15 +3,15 @@ import { Input } from "@components/ui/Input.ui";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useModal } from "@modal";
 import { useAddress } from "@stores/client";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
 import {
 	AddressFormData,
 	INITIAL_ADDRESS_FORM,
 	SUPPORTED_NAGPUR_AREAS,
 	addressFormSchema,
 	checkIsAreaSupported,
-} from "./address.utils";
+} from "@utils/address.utils";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 export function AddressModal() {
 	const { address, getAddressById, addAddress } = useAddress();

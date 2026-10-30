@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+
+app/client/src/stores/Modal.store.ts
