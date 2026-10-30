@@ -1,7 +1,7 @@
-import { AppRoutes } from "@/src/pages/router/index.router";
 import { LogoutModal } from "@components/account/LogoutModal";
 import { HeroBanner, ProfileSidebarNav } from "@components/profile";
 import { useToast } from "@components/toast/Toast.toast";
+import { AppRoutes } from "@routes";
 import { useProfile } from "@stores/client";
 import { useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";

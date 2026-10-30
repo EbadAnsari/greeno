@@ -1,6 +1,6 @@
-import { AppRoutes } from "@/src/pages/router/index.router";
-import { timeAgo } from "@/src/utils/time.utils";
+import { AppRoutes } from "@routes";
 import { useOrder } from "@stores/client";
+import { timeAgo } from "@utils/time.utils";
 import { Link } from "react-router-dom";
 
 export function OrdersView() {

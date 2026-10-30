@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from "react";
+import { GenericLoading } from "./GenericLoading.component";
 import { lazyLoading } from "./lazyLoading.util";
 
 interface LazyLoadingWrapperProps {
@@ -11,7 +12,7 @@ interface LazyLoadingWrapperProps {
 export function LazyLoadingWrapper({
 	callerUrl,
 	path,
-	fallback = <div>Loading...</div>,
+	fallback = <GenericLoading />,
 	...lazyComponentProps
 }: LazyLoadingWrapperProps) {
 	const LazyComponent = lazyLoading(callerUrl, path);

@@ -1,4 +1,4 @@
-import { AppRoutes } from "@/src/pages/router/index.router";
+import { AppRoutes } from "@routes";
 import { useAddress, useOrder, useProfilePrivate } from "@stores/client";
 import { timeAgo } from "@utils/time.utils";
 import { Link } from "react-router-dom";

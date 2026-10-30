@@ -1,3 +1,4 @@
+import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
 import { AppRoutes, ProfileTabs } from "@routes";
 import { BellDot, ChevronRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -25,7 +26,7 @@ function Tab({ tab, activeTab, title, badge, icon }: TabProps) {
 			}`}
 		>
 			<div className="flex items-center gap-2.5">
-				<DynamicIcon iconName={icon} />
+				<DynamicIcon name={icon} />
 				<span>{title}</span>
 			</div>
 			{badge ? (
@@ -44,13 +45,13 @@ export function ProfileSidebarNav() {
 		(pathname.split("/")[3] as ProfileTabs);
 
 	const tabs: TabProps[] = [
-		{ tab: "root", title: "Overview", icon: "LayoutDashboard" },
-		{ tab: "edit", title: "Personal Info", icon: "UserRoundPen" },
-		{ tab: "orders", title: "My Orders", icon: "Package" },
-		{ tab: "address", title: "Address", icon: "MapPin" },
-		{ tab: "wishlist", title: "Wishlist", icon: "Heart" },
-		{ tab: "offer", title: "Offers & Voucher", icon: "TicketPercent" },
-		{ tab: "notifications", title: "Notifications", icon: "Bell" },
+		{ tab: "root", title: "Overview", icon: "layout-dashboard" },
+		{ tab: "edit", title: "Personal Info", icon: "user-round-pen" },
+		{ tab: "orders", title: "My Orders", icon: "package" },
+		{ tab: "address", title: "Address", icon: "map-pin" },
+		{ tab: "wishlist", title: "Wishlist", icon: "heart" },
+		{ tab: "offer", title: "Offers & Voucher", icon: "ticket-percent" },
+		{ tab: "notifications", title: "Notifications", icon: "bell" },
 	];
 
 	return (
