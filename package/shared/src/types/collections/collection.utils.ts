@@ -1,4 +1,4 @@
-import { Address, Cart, Order, Product, Profile, Wishlist } from ".";
+import { Address, Cart, Order, Product, Profile, Wishlist } from "./index.type";
 
 type SubCollectionInitials = "p" | "a";
 

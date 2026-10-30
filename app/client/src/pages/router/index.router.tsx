@@ -1,7 +1,7 @@
+import { LazyLoadingWrapper } from "@components/lazy/LazyLoading.component";
+
 export * from "./route";
 export * from "./Routing";
-
-import { LazyLoadingWrapper } from "../LazyLoading";
 
 export const callerURL = import.meta.url;
 

@@ -1,5 +1,5 @@
+import { LazyLoadingWrapper } from "@components/lazy/LazyLoading.component";
 import { Skeleton } from "@skeleton";
-import { LazyLoadingWrapper } from "../LazyLoading";
 
 const adminCallerURL = import.meta.url;
 

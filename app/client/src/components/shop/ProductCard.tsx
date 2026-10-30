@@ -1,6 +1,6 @@
-import { AppRoutes } from "@/src/pages/router/route";
-import { useCart, useWishlist } from "@/src/stores/index.store";
+import { AppRoutes } from "@routes";
 import { Product } from "@shared/types";
+import { useCart, useWishlist } from "@stores/client";
 import { Link } from "react-router-dom";
 
 interface ProductCardProps {

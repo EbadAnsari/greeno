@@ -1,5 +1,5 @@
 import { Order, OrderType } from "@shared/types";
-import { ServerError } from "../error/error.utils";
+import { ServerError } from "@utils/error/error.utils";
 
 export function sanitizeOrderUpdate(
 	payload: unknown,

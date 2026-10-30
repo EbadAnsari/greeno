@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { AppRoutes } from "@routes";
+import { MouseEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { AppRoutes } from "../pages/router/route";
 import { RecommendationModal } from "./RecommendationModal";
 import { DynamicIcon, IconName } from "./icons/DynamicIcon";
 
@@ -13,7 +13,7 @@ export function Hero({}: HeroProps) {
 	const navigate = useNavigate();
 
 	// Mouse move parallax calculations
-	function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+	function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
 		if (window.innerWidth < 768) return; // Disable parallax on mobile
 		const { clientX, clientY } = e;
 		const x = (clientX / window.innerWidth - 0.5) * 16;
@@ -30,7 +30,7 @@ export function Hero({}: HeroProps) {
 	}[] = [
 		{
 			iconLabel: "🥬",
-			icon: "ArrowRight",
+			icon: "arrow-right",
 			title: "Shop Fresh",
 			description: "Farm-fresh fruits & vegetables",
 			onClick: () => {
@@ -39,7 +39,7 @@ export function Hero({}: HeroProps) {
 		},
 		{
 			iconLabel: "❤️",
-			icon: "ArrowRight",
+			icon: "arrow-right",
 			title: "Health Boxes",
 			description: "Curated boxes for wellness goals",
 			onClick: () => {
@@ -48,7 +48,7 @@ export function Hero({}: HeroProps) {
 		},
 		{
 			iconLabel: "✨",
-			icon: "Sparkles",
+			icon: "sparkles",
 			title: "Explore For Me",
 			description: "Personalized picks experience",
 			onClick: () => {
@@ -100,7 +100,7 @@ export function Hero({}: HeroProps) {
 											{iconLabel}
 										</span>
 										<span className="text-gray-400 group-hover:text-[#2e7d32] text-lg transition-all group-hover:translate-x-1 material-symbols-outlined">
-											<DynamicIcon iconName={icon} />
+											<DynamicIcon name={icon} />
 										</span>
 									</div>
 									<div>

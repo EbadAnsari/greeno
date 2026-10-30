@@ -1,6 +1,6 @@
+import { ProductSection } from "@components/shop/ProductSection";
+import { useProduct } from "@stores/client";
 import { Outlet, useParams } from "react-router-dom";
-import { ProductSection } from "../../components/shop/ProductSection";
-import { useProduct } from "../../stores/index.store";
 
 export function ProductDescriptionPageLayout() {
 	const { pid } = useParams<{ pid: string }>();

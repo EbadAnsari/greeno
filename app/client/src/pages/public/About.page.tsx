@@ -1,4 +1,4 @@
-import { AppRoutes } from "@/src/pages/router/route";
+import { AppRoutes } from "@routes";
 import { Link } from "react-router-dom";
 
 export function AboutPage() {

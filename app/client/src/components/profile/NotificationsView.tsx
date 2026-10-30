@@ -1,7 +1,7 @@
-import { AppRoutes } from "@/src/pages/router/route";
+import { CustomerNotification } from "@/src/types";
+import { AppRoutes } from "@routes";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { CustomerNotification } from "../../types";
 
 const DEFAULT_NOTIFICATIONS: CustomerNotification[] = [
 	{
@@ -107,7 +107,7 @@ export function NotificationsView() {
 						}`}
 					>
 						<div
-							className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
+							className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
 								notif.type === "harvest"
 									? "bg-emerald-100 text-[#2e7d32]"
 									: notif.type === "order"
@@ -133,7 +133,7 @@ export function NotificationsView() {
 								<h4 className="font-extrabold text-xs tracking-tight">
 									{notif.title}
 								</h4>
-								<span className="flex-shrink-0 font-semibold text-[10px] text-gray-400">
+								<span className="font-semibold text-[10px] text-gray-400 shrink-0">
 									{notif.time}
 								</span>
 							</div>
@@ -143,7 +143,7 @@ export function NotificationsView() {
 						</div>
 
 						{!notif.isRead && (
-							<span className="flex-shrink-0 bg-[#2e7d32] mt-1 rounded-full w-2.5 h-2.5" />
+							<span className="bg-[#2e7d32] mt-1 rounded-full w-2.5 h-2.5 shrink-0" />
 						)}
 					</div>
 				))}

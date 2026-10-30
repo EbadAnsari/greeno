@@ -1,9 +1,9 @@
-import { AppRoutes } from "@/src/pages/router/route";
+import { Button } from "@components/ui/Button";
 import { useModal } from "@modal";
+import { AppRoutes } from "@routes";
 import { useAddress } from "@stores/client";
 import { Verified } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "../ui/Button";
 
 export function AddressesView() {
 	const { address } = useAddress();
@@ -98,7 +98,7 @@ export function AddressesView() {
 					onClick={() => {
 						open("address");
 					}}
-					iconPrefix="MapPinPlus"
+					iconPrefix="map-pin-plus"
 					className="flex justify-center items-center gap-2 bg-emerald-50/40 hover:bg-emerald-50 py-3.5 border-2 border-emerald-600 border-dashed rounded-2xl w-full font-black text-[#2e7d32] text-xs transition-colors"
 				>
 					{/* <span className="text-base material-symbols-outlined">

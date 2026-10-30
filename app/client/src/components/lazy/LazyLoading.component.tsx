@@ -12,13 +12,13 @@ export function LazyLoadingWrapper({
 	callerUrl,
 	path,
 	fallback = <div>Loading...</div>,
-	...restProps
+	...lazyComponentProps
 }: LazyLoadingWrapperProps) {
 	const LazyComponent = lazyLoading(callerUrl, path);
 
 	return (
 		<Suspense fallback={fallback}>
-			<LazyComponent.Component {...restProps} />
+			<LazyComponent.Component {...lazyComponentProps} />
 		</Suspense>
 	);
 }

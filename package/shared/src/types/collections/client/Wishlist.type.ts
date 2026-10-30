@@ -1,9 +1,8 @@
 import { DocID, FieldValue } from "../../../utils/firestore.utils";
-import { Product } from "../admin-side/Product.type";
+import { Product } from "../admin/Product.type";
 
-export interface Cart {
+export interface Wishlist {
 	pid: DocID;
 	product: Product;
-	quantity: number;
 	createdAt: FieldValue;
 }

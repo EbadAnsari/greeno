@@ -1,4 +1,4 @@
-import { ServerError } from "../error/error.utils";
+import { ServerError } from "@utils/error/error.utils";
 
 export function sanitizeUserBlock(payload: unknown): {
 	uid: string;

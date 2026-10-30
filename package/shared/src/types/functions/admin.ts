@@ -1,5 +1,5 @@
-import { DocID } from "../../utils/firestore.utils";
-import { Order, OrderType, Product, Profile } from "../collections";
+import { DocID } from "@utils/firestore.utils";
+import { Order, OrderType, Product, Profile } from "../collections/index.type";
 import { Response } from "./client";
 
 export interface CreateProductPayload {
@@ -44,7 +44,10 @@ export interface ToggleUserBlockPayload {
 	uid: DocID;
 	isBlocked: boolean;
 }
-export type ToggleUserBlockResponse = Response<{ uid: DocID; isBlocked: boolean }>;
+export type ToggleUserBlockResponse = Response<{
+	uid: DocID;
+	isBlocked: boolean;
+}>;
 
 export interface UpdateAdminProfilePayload {
 	profile: Partial<Profile>;

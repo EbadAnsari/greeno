@@ -1,8 +1,8 @@
-import { useCart, useWishlist } from "@/src/stores/index.store";
+import { AppRoutes } from "@routes";
 import { Cart } from "@shared/types";
+import { useCart, useWishlist } from "@stores/client";
 import { getDeliverySlotInfo } from "@utils/delivery.utils";
 import { Link, useNavigate } from "react-router-dom";
-import { AppRoutes } from "../router/route";
 
 interface CartItemProps {
 	item: Cart;

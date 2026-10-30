@@ -1,5 +1,5 @@
 import { Product } from "@shared/types";
-import { ServerError } from "../error/error.utils";
+import { ServerError } from "@utils/error/error.utils";
 
 export function sanitizeProduct(
 	payload: unknown,

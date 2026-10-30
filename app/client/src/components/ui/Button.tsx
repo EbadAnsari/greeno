@@ -1,6 +1,6 @@
+import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
 import { ButtonHTMLAttributes } from "react";
 import { twMerge } from "tailwind-merge";
-import { DynamicIcon, IconName } from "../icons/DynamicIcon";
 
 export type LoadingState = number | boolean;
 
@@ -50,9 +50,9 @@ export function Button({
 				</>
 			) : (
 				<>
-					{iconPrefix && <DynamicIcon iconName={iconPrefix} />}
+					{iconPrefix && <DynamicIcon name={iconPrefix} />}
 					{children}
-					{iconSuffix && <DynamicIcon iconName={iconSuffix} />}
+					{iconSuffix && <DynamicIcon name={iconSuffix} />}
 				</>
 			)}
 		</button>

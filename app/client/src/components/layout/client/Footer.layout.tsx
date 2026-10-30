@@ -1,6 +1,6 @@
-import { AppRoutes } from "@/src/pages/router/route";
 import { Category } from "@/src/types";
 import { useModal } from "@modal";
+import { AppRoutes } from "@routes";
 import { Link } from "react-router-dom";
 
 export function Footer() {

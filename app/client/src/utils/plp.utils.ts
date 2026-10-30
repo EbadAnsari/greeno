@@ -1,3 +1,4 @@
+import { SortOption } from "@components/shop/ShopFilterBar";
 import { Product } from "@shared/types";
 import {
 	ColumnDef,
@@ -8,7 +9,6 @@ import {
 	SortingFn,
 	SortingState,
 } from "@tanstack/react-table";
-import { SortOption } from "../components/shop/ShopFilterBar";
 
 const columnHelper = createColumnHelper<Product>();
 

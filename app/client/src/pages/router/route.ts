@@ -1,5 +1,5 @@
+import { Category } from "@/src/types";
 import { Order } from "@shared/types";
-import { Category } from "../../types";
 
 export type ProfileTabs =
 	| "address"

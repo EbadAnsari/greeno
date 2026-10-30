@@ -1,5 +1,5 @@
 import { Profile } from "@shared/types";
-import { ServerError } from "../error/error.utils";
+import { ServerError } from "@utils/error/error.utils";
 
 export function sanitizeProfile(payload: unknown): Partial<Profile> {
 	if (!payload || typeof payload !== "object")

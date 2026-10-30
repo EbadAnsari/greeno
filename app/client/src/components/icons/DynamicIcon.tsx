@@ -1,12 +1,13 @@
-import { icons, LucideProps } from "lucide-react";
+import { LucideProps } from "lucide-react";
+import { DynamicIcon as Icon } from "lucide-react/dynamic";
+import dynamicIconImports from "lucide-react/dynamicIconImports";
 
-export type IconName = keyof typeof icons;
+export type IconName = keyof typeof dynamicIconImports;
 
-interface DynamicIconProps extends LucideProps {
-	iconName: IconName;
+interface DynamicIconProps extends Omit<LucideProps, "ref"> {
+	name: IconName;
 }
 
-export function DynamicIcon({ iconName, ...props }: DynamicIconProps) {
-	const Icon = icons[iconName];
+export function DynamicIcon({ ...props }: DynamicIconProps) {
 	return <Icon {...props} />;
 }

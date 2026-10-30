@@ -1,9 +1,9 @@
+import { InvoiceButton } from "@components/checkout/InvoiceButton";
 import { orderService } from "@services";
 import { Order } from "@shared/types";
 import { useOrder } from "@stores/client";
 import { timeAgo } from "@utils/time.utils";
 import { useEffect } from "react";
-import { InvoiceButton } from "../checkout/InvoiceButton";
 
 interface OrderHistoryModalProps {
 	isOpen: boolean;

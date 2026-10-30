@@ -1,4 +1,4 @@
-import { AppRoutes } from "@/src/pages/router/route";
+import { AppRoutes } from "@routes";
 import { useProfile } from "@stores/client";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";

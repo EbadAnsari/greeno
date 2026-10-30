@@ -1,8 +1,8 @@
 import { CartService, OrderService } from "@services";
 import { Order, OrderType } from "@shared/types";
+import { timestampToDate } from "@utils/time.utils";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
-import { timestampToDate } from "../../utils/time.utils";
 import { useCart } from "./Cart.store";
 import { useProduct } from "./Product.store";
 

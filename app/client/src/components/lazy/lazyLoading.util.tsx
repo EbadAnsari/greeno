@@ -1,6 +1,19 @@
 import { ComponentType, JSX, lazy, LazyExoticComponent } from "react";
 
-const modules = import.meta.glob(["/src/**/*.tsx"]);
+const modules = import.meta.glob([
+	"/src/**/*.router.tsx",
+	"/src/**/*.page.tsx",
+	"/src/**/*.component.tsx",
+
+	"!/src/**/index.router.tsx",
+
+	"!/src/**/admin.page.tsx",
+	"!/src/**/auth.page.tsx",
+	"!/src/**/client.page.tsx",
+	"!/src/**/public.page.tsx",
+
+	"!/src/**/LazyLoading.component.tsx",
+]);
 
 const cache = new Map<string, LazyExoticComponent<ComponentType<any>>>();
 

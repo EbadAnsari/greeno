@@ -1,6 +1,6 @@
+import { LazyLoadingWrapper } from "@components/lazy/LazyLoading.component";
 import { ProfileTabs } from "@routes";
 import { Skeleton } from "@skeleton";
-import { LazyLoadingWrapper } from "../LazyLoading";
 
 export const callerURL = import.meta.url;
 
@@ -43,6 +43,9 @@ export namespace Client {
 			path="Cart.page.tsx"
 			fallback={<Skeleton.Client.Cart />}
 		/>
+	);
+	export const CheckoutPage = () => (
+		<LazyLoadingWrapper callerUrl={callerURL} path="Checkout.page.tsx" />
 	);
 	export const ProfilePage = (props: any) => (
 		<LazyLoadingWrapper

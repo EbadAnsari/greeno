@@ -1,8 +1,8 @@
 import { Order, OrderType, Product } from "@shared/types";
+import { ServerError } from "@utils/error/error.utils";
+import { productCollection } from "@utils/firestore.utils";
+import { discountCalculator } from "@utils/math.utils";
 import { FieldValue } from "firebase-admin/firestore";
-import { ServerError } from "../error/error.utils";
-import { productCollection } from "../firestore.utils";
-import { discountCalculator } from "../math.utils";
 
 export async function sanitizeOrder(order: Order, uid: string): Promise<Order> {
 	// 1. Validate payload existence

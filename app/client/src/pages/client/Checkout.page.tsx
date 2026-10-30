@@ -1,4 +1,4 @@
-import { AppRoutes } from "@/src/pages/router/route";
+import { AppRoutes } from "@routes";
 import { useAddress, useCart } from "@stores/client";
 import { getDeliverySlotInfo } from "@utils/delivery.utils";
 import { useState } from "react";

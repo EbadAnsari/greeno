@@ -1,11 +1,11 @@
-import { HealthBoxes } from "../../components/HealthBoxes";
-import { CategoryScroller } from "../../components/shop/CategoryScroller.component";
-import { ProductGrid } from "../../components/shop/ProductGrid";
-import { ProductSection } from "../../components/shop/ProductSection";
-import { ShopFilterBar } from "../../components/shop/ShopFilterBar";
-import { ShopFilterModal } from "../../components/shop/ShopFilterModal";
-import { ShopSearch } from "../../components/shop/ShopSearch.component";
-import { useProductListing } from "../../hook";
+import { useProductListing } from "@/src/hook";
+import { HealthBoxes } from "@components/HealthBoxes";
+import { CategoryScroller } from "@components/shop/CategoryScroller.component";
+import { ProductGrid } from "@components/shop/ProductGrid";
+import { ProductSection } from "@components/shop/ProductSection";
+import { ShopFilterBar } from "@components/shop/ShopFilterBar";
+import { ShopFilterModal } from "@components/shop/ShopFilterModal";
+import { ShopSearch } from "@components/shop/ShopSearch.component";
 
 export default function ProductListingPage() {
 	const {

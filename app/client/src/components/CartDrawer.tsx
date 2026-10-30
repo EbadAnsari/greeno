@@ -1,6 +1,6 @@
 import { useCart } from "@stores/client";
+import { getDeliverySlotInfo } from "@utils/delivery.utils";
 import { FormEvent, useState } from "react";
-import { getDeliverySlotInfo } from "../utils/delivery.utils";
 
 interface CartDrawerProps {
 	isOpen: boolean;

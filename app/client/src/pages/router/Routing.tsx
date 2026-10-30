@@ -1,3 +1,4 @@
+import { LazyLoadingWrapper } from "@components/lazy/LazyLoading.component";
 import {
 	Admin,
 	Auth,
@@ -8,8 +9,6 @@ import {
 } from "@pages";
 import { AppRoutes, Router } from "@routes";
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
-import { CheckoutPage } from "../client/Checkout.page";
-import { LazyLoadingWrapper } from "../LazyLoading";
 import { RoutedOrderConfirmationPage } from "../RoutedOrderConfirmationPage";
 
 export function Routing() {
@@ -55,7 +54,7 @@ export function Routing() {
 						/>
 					</Route>
 					<Route path="cart" element={<Client.CartPage />} />
-					<Route path="checkout" element={<CheckoutPage />} />
+					<Route path="checkout" element={<Client.CheckoutPage />} />
 					<Route
 						path="order-confirmed/:orderId"
 						element={<RoutedOrderConfirmationPage />}

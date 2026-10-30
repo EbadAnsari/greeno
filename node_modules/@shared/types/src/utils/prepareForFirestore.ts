@@ -1,3 +1,4 @@
+import { CollectionType } from "../types/collections/collection.utils";
 import {
 	Address,
 	Cart,
@@ -5,8 +6,7 @@ import {
 	Product,
 	Profile,
 	Wishlist,
-} from "../types/collections";
-import { CollectionType } from "../types/collections/collection.utils";
+} from "../types/collections/index.type";
 
 function profiles(profile: Profile): Profile {
 	return profile;

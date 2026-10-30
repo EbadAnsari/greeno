@@ -1,4 +1,4 @@
-import { LazyLoadingWrapper } from "../LazyLoading";
+import { LazyLoadingWrapper } from "@components/lazy/LazyLoading.component";
 
 export namespace Auth {
 	export const LoginPage = () => (

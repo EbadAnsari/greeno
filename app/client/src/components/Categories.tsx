@@ -1,6 +1,6 @@
+import { AppRoutes } from "@routes";
 import { Link } from "react-router-dom";
 import { CATEGORIES } from "../data/mockData";
-import { AppRoutes } from "../pages/router/route";
 
 export function Categories() {
 	return (

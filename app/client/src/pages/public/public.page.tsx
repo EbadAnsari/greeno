@@ -1,4 +1,4 @@
-import { LazyLoadingWrapper } from "../LazyLoading";
+import { LazyLoadingWrapper } from "@components/lazy/LazyLoading.component";
 
 const callerURL = import.meta.url;
 

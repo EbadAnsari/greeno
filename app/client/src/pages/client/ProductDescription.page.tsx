@@ -1,7 +1,7 @@
-import { useCart, useProduct } from "@/src/stores/index.store";
+import { ProductGallery } from "@components/product/ProductGallery";
+import { useCart, useProduct } from "@stores/client";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ProductGallery } from "../../components/product/ProductGallery";
 
 export function ProductDescriptionPage() {
 	const { pid } = useParams<{ pid: string }>();

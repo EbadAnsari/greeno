@@ -1,4 +1,5 @@
-import { AppRoutes, ProfileTabs } from "@/src/pages/router/route";
+import { Button } from "@components/ui/Button";
+import { AppRoutes, ProfileTabs } from "@routes";
 import {
 	useAddress,
 	useOrder,
@@ -6,7 +7,6 @@ import {
 	useWishlist,
 } from "@stores/client";
 import { Link } from "react-router-dom";
-import { Button } from "../ui/Button";
 
 interface HeroCardsProps {
 	tab: ProfileTabs;

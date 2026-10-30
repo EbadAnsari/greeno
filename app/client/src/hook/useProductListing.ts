@@ -1,20 +1,20 @@
+import { SortOption } from "@components/shop/ShopFilterBar";
+import { useProduct } from "@stores/client";
 import {
 	getCoreRowModel,
 	getFilteredRowModel,
 	getSortedRowModel,
 	useReactTable,
 } from "@tanstack/react-table";
-import { useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { SortOption } from "../components/shop/ShopFilterBar";
-import { useProduct } from "../stores/index.store";
 import {
 	buildColumnFilters,
 	getProductListingColumns,
 	mapSortOptionToSorting,
 	PlpFilterParams,
 	plpGlobalFilterFn,
-} from "../utils/plp.utils";
+} from "@utils/plp.utils";
+import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 export function useProductListing() {
 	const { products } = useProduct();
