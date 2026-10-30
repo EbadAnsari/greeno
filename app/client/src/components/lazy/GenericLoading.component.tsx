@@ -1,3 +1,5 @@
+import { DynamicIcon } from "@components/icons/DynamicIcon";
+
 export function GenericLoading() {
 	return (
 		<div className="flex flex-col items-center justify-center min-h-[50vh] w-full p-8 text-center animate-fade-in">
@@ -5,9 +7,11 @@ export function GenericLoading() {
 			<div className="relative flex items-center justify-center mb-4">
 				<div className="absolute w-14 h-14 bg-emerald-50 rounded-full animate-ping opacity-60" />
 				<div className="w-12 h-12 rounded-full border-3 border-emerald-100 border-t-emerald-600 animate-spin" />
-				<span className="material-symbols-outlined text-emerald-600 text-lg absolute">
-					eco
-				</span>
+				<DynamicIcon
+					name="leaf"
+					className="absolute stroke-emerald-600"
+					size={20}
+				/>
 			</div>
 
 			{/* Label */}
