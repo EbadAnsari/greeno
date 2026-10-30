@@ -16,7 +16,11 @@ export const tabComponentPathMap: [ProfileTabs, string][] = [
 
 export namespace Client {
 	export const HomePage = () => (
-		<LazyLoadingWrapper callerUrl={callerURL} path="Home.page.tsx" />
+		<LazyLoadingWrapper
+			callerUrl={callerURL}
+			path="Home.page.tsx"
+			fallback={<Skeleton.Client.Home />}
+		/>
 	);
 	export const ProductListingPage = () => (
 		<LazyLoadingWrapper
@@ -29,12 +33,14 @@ export namespace Client {
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="ProductDescriptionLayout.page.tsx"
+			fallback={<Skeleton.Client.ProductDescriptionLayout />}
 		/>
 	);
 	export const ProductDescriptionPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="ProductDescription.page.tsx"
+			fallback={<Skeleton.Client.ProductDescription />}
 		/>
 	);
 	export const CartPage = () => (
@@ -45,7 +51,11 @@ export namespace Client {
 		/>
 	);
 	export const CheckoutPage = () => (
-		<LazyLoadingWrapper callerUrl={callerURL} path="Checkout.page.tsx" />
+		<LazyLoadingWrapper
+			callerUrl={callerURL}
+			path="Checkout.page.tsx"
+			fallback={<Skeleton.Client.Checkout />}
+		/>
 	);
 	export const ProfilePage = (props: any) => (
 		<LazyLoadingWrapper
