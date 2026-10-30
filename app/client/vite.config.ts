@@ -6,17 +6,15 @@ import { defineConfig } from "vite";
 export default defineConfig(() => {
 	return {
 		build: {
-			assetsDir: "",
+			// assetsDir: "",
 			chunkSizeWarningLimit: 500,
 			rollupOptions: {
 				preserveEntrySignatures: "strict" as const,
 				output: {
-					preserveModules: true,
-					preserveModulesRoot: ".",
-
+					// preserveModules: true,
+					// preserveModulesRoot: ".",
 					// manualChunks: {
 					// 	react: ["react", "react-dom"],
-
 					// 	firebase: [
 					// 		"firebase/app",
 					// 		"firebase/auth",
