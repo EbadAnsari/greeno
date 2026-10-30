@@ -1,31 +1,92 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
-import { defineConfig } from "vite";
+import { defineConfig, Plugin } from "vite";
+
+/**
+ * Extracts the original source path from a Vite module ID.
+ *
+ * Example:
+ * Input:
+ *   D:/project/client/src/pages/router/index.router.tsx
+ *
+ * Output:
+ *   /src/pages/router/index.router.tsx
+ *
+ * Returns null if the module is not inside the src directory.
+ */
+export function getSourceUrlPath(id: string): string | null {
+	// Remove Vite query parameters, e.g. ?import, ?v=123
+	const cleanId = id.split("?")[0];
+
+	// Normalize Windows path separators.
+	// converts Windows backslashes into forward slashes.
+	const normalizedId = cleanId.replace(/\\/g, "/");
+
+	// Find the last /src/ segment.
+	const srcIndex = normalizedId.lastIndexOf("/src/");
+
+	if (srcIndex === -1) return null;
+
+	return normalizedId.slice(srcIndex);
+}
+
+/**
+ * Vite plugin that replaces:
+ *
+ *   import.meta.sourceUrl
+ *
+ * With the original source file path.
+ *
+ * This avoids relying on import.meta.url, which points to
+ * a generated JavaScript chunk in production builds.
+ */
+export function sourceUrlPath(): Plugin {
+	return {
+		name: "source-url-path",
+
+		// Run before other transformation plugins.
+		enforce: "pre",
+
+		transform(code, id) {
+			const marker = "import.meta.url";
+
+			// Skip modules that don't use the marker.
+			if (!code.includes(marker)) return null;
+
+			const sourcePath = getSourceUrlPath(id);
+
+			// Don't transform files outside src.
+			if (!sourcePath) return null;
+
+			return {
+				code: code.replaceAll(marker, JSON.stringify(sourcePath)),
+				// No custom source map is generated.
+				map: null,
+			};
+		},
+	};
+}
 
 export default defineConfig(() => {
 	return {
+		plugins: [sourceUrlPath(), react(), tailwindcss()],
 		build: {
-			// assetsDir: "",
 			chunkSizeWarningLimit: 500,
 			rollupOptions: {
-				preserveEntrySignatures: "strict" as const,
 				output: {
-					// preserveModules: true,
-					// preserveModulesRoot: ".",
-					// manualChunks: {
-					// 	react: ["react", "react-dom"],
-					// 	firebase: [
-					// 		"firebase/app",
-					// 		"firebase/auth",
-					// 		"firebase/firestore",
-					// 		"firebase/storage",
-					// 	],
-					// },
+					manualChunks: {
+						react: ["react", "react-dom"],
+						firebase: [
+							"firebase/app",
+							"firebase/auth",
+							"firebase/firestore",
+							"firebase/storage",
+						],
+					},
 				},
 			},
 		},
-		plugins: [react(), tailwindcss()],
 		resolve: {
 			alias: {
 				"@": path.resolve(__dirname, "."),

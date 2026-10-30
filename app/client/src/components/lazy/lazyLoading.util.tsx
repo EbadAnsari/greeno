@@ -26,12 +26,7 @@ export function lazyLoading(
 	path: string,
 	onError: () => JSX.Element = () => <div>Failed to load module</div>,
 ): LazyComponent {
-	// const resolvedPath = new URL(path, callerUrl).pathname;
-
-	const resolvedPath = new URL(path, new URL(callerUrl, "https://vite.local"))
-		.pathname;
-
-	console.log(resolvedPath);
+	const resolvedPath = new URL(path, callerUrl).pathname;
 
 	const modulePath = Object.keys(modules).find(
 		(key) => new URL(key, window.location.origin).pathname === resolvedPath,
