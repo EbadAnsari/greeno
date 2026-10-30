@@ -51,9 +51,10 @@ export default function ClientRouter() {
 				<div className="border-2 border-green border-t-transparent rounded-full w-6 h-6 animate-spin" />
 			</div>
 		);
-	else if (!user) return <Navigate to={AppRoutes.auth.login} />;
-	else if (!profile) return <Navigate to={AppRoutes.auth.setup} />;
-	else if (profile.admin) return <Navigate to={AppRoutes.admin.dashboard} />;
+	else if (!user) return <Navigate to={AppRoutes.auth.login} replace />;
+	else if (!profile) return <Navigate to={AppRoutes.auth.setup} replace />;
+	else if (profile.admin)
+		return <Navigate to={AppRoutes.admin.dashboard} replace />;
 
 	addressCollection.subID = [profile.uid];
 	cartCollection.subID = [profile.uid];

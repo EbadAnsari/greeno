@@ -4,6 +4,6 @@ import { AppRoutes } from "./route";
 
 export default function AuthRouter() {
 	const { profile } = useProfile();
-	if (profile) return <Navigate to={AppRoutes.app.home} />;
+	if (profile) return <Navigate to={AppRoutes.app.home} replace />;
 	return <Outlet />;
 }
