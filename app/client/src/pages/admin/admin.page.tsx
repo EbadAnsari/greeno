@@ -47,7 +47,7 @@ export namespace Admin {
 	export const ProfilePage = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
-			path="Profile.page.tsx"
+			path="Profile.admin.page.tsx"
 			fallback={<Skeleton.Admin.Profile />}
 		/>
 	);

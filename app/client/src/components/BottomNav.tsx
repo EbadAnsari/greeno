@@ -18,7 +18,7 @@ export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
 	const isBoxes = currentPath === "/boxes";
 
 	return (
-		<nav className="bottom-5 z-40 fixed inset-x-0 mx-auto px-6 max-w-md pointer-events-none">
+		<nav className="bottom-5 z-30 fixed inset-x-0 mx-auto px-6 max-w-md pointer-events-none">
 			<div className="flex justify-around items-center bg-white/90 premium-shadow px-4 border-white/60 rounded-full h-20 pointer-events-auto glass">
 				{/* Home */}
 				<button

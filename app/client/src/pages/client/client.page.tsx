@@ -60,7 +60,7 @@ export namespace Client {
 	export const ProfilePage = (props: any) => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
-			path="Profile.page.tsx"
+			path="Profile.client.page.tsx"
 			fallback={<Skeleton.Client.Profile />}
 			{...props}
 		/>

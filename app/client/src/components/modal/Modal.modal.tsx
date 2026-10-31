@@ -23,7 +23,7 @@ export default function Modal() {
 		);
 
 	return (
-		<div className="z-50 fixed inset-0 flex justify-center items-center bg-black/60 backdrop-blur-xs p-4 w-screen h-screen animate-fade-in">
+		<div className="z-40 fixed inset-0 flex justify-center items-center bg-black/60 backdrop-blur-xs p-4 w-screen h-screen animate-fade-in">
 			{<Component />}
 		</div>
 	);
