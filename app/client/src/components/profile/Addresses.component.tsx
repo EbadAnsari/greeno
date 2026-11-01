@@ -98,7 +98,7 @@ export function AddressesView() {
 					onClick={() => {
 						open("address");
 					}}
-					iconPrefix="map-pin-plus"
+					prefix="map-pin-plus"
 					className="flex justify-center items-center gap-2 bg-emerald-50/40 hover:bg-emerald-50 py-3.5 border-2 border-emerald-600 border-dashed rounded-2xl w-full font-black text-[#2e7d32] text-xs transition-colors"
 				>
 					{/* <span className="text-base material-symbols-outlined">

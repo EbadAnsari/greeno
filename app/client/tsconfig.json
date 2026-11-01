@@ -39,7 +39,7 @@
 				"./src/components/skeleton/index.skeleton.ts"
 			],
 			"@modal": [
-				"./src/stores/Modal.store.ts",
+				"./src/components/modal/index.modal.ts",
 			],
 			"@components/*": [
 				"./src/components/*"

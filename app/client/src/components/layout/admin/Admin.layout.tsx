@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { ProductEntryFormModal, useModal } from "@modal";
+import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import { AdminHeader } from "./AdminHeader.layout";
 import { AdminSidebar } from "./AdminSidebar.layout";
@@ -9,6 +10,13 @@ interface AdminLayoutProps {
 
 export function AdminLayout({ title = "Overview" }: AdminLayoutProps) {
 	const [sidebarOpen, setSidebarOpen] = useState(false);
+	const { initModal } = useModal();
+
+	useEffect(() => {
+		initModal({
+			product: ProductEntryFormModal,
+		});
+	}, []);
 
 	return (
 		<div className="flex bg-[#f8fafc] selection:bg-emerald-500 min-h-screen font-sans text-slate-800 selection:text-white">

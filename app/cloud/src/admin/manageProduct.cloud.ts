@@ -27,17 +27,11 @@ export const createProduct = onCall<
 	const { product } = request.data || {};
 	const sanitized = Sanitize.Product(product, false);
 
-	const docRef = productCollection.doc();
-	const newProduct = {
-		...sanitized,
-		pid: docRef.id,
-	};
-
-	await docRef.set(newProduct as any);
+	const addedDocRef = await productCollection.add(sanitized);
 
 	return {
 		success: true,
-		pid: docRef.id,
+		pid: addedDocRef.id,
 	};
 });
 

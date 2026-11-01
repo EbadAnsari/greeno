@@ -26,10 +26,7 @@ export interface CollectionType {
 	[SubCollections.Wishlist]: Wishlist;
 }
 
-export const CollectionIDs: Record<
-	keyof CollectionType,
-	`${CollectionInitials | SubCollectionInitials}id`
-> = {
+export const CollectionIDs = {
 	[Collections.Product]: "pid",
 	[Collections.Profile]: "uid",
 	[Collections.Order]: "oid",
@@ -38,3 +35,7 @@ export const CollectionIDs: Record<
 	[SubCollections.Address]: "aid",
 	[SubCollections.Wishlist]: "pid",
 } as const;
+
+type Type = Collections.Product;
+
+const a: (typeof CollectionIDs)[Type] = "pid";

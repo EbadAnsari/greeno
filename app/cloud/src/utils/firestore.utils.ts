@@ -1,9 +1,11 @@
 import {
 	ArrayElement,
+	CollectionIDs,
 	Collections,
 	CollectionType,
 	Convertor,
 	DocID,
+	Product,
 	SubCollections,
 } from "@shared/types";
 import {
@@ -35,11 +37,9 @@ class CollectionFactory<
 		CollectionType[Type],
 		DocumentData
 	>;
-	private collectionPath: string | undefined;
 
 	constructor(collection: Type) {
 		this.collectionName = collection;
-		this.collectionPath = "";
 		this.collectionRef = db
 			.collection(collection)
 			.withConverter(Convertor.serverConverter(collection));
@@ -83,6 +83,12 @@ class CollectionFactory<
 		return this.doc(id).get();
 	}
 
+	async add(data: Omit<CollectionType[Type], (typeof CollectionIDs)[Type]>) {
+		const docRef = this.doc();
+		await docRef.set(data as CollectionType[Type]);
+		return docRef;
+	}
+
 	update(id: DocID, data: Partial<CollectionType[Type]>) {
 		return this.doc(id).update({ ...data });
 	}
@@ -104,7 +110,10 @@ class CollectionFactory<
 	}
 }
 
-export const productCollection = new CollectionFactory(Collections.Product);
+export const productCollection = new CollectionFactory<
+	Collections.Product,
+	keyof Product
+>(Collections.Product);
 export const orderCollection = new CollectionFactory(Collections.Order);
 export const cartCollection = new CollectionFactory(SubCollections.Cart);
 export const profileCollection = new CollectionFactory(Collections.Profile);

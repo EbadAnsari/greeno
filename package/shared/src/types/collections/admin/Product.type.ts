@@ -3,7 +3,7 @@ export namespace ProductsType {
 		price: number;
 		unit: string;
 
-		originalPrice?: number;
+		originalPrice: number;
 	}
 
 	export interface Media {

@@ -1,6 +1,6 @@
 import AuthWrapper from "@components/auth/AuthWrapper";
-import Modal from "@components/modal/Modal.modal";
 import Toast from "@components/toast/Toast.toast";
+import { ModalComponent } from "@modal";
 import { Routing } from "@routes";
 import { BrowserRouter } from "react-router-dom";
 import MediaQuery from "./MediaQuery";
@@ -10,7 +10,7 @@ export default function App() {
 		<BrowserRouter>
 			<MediaQuery />
 			<AuthWrapper>
-				<Modal />
+				<ModalComponent />
 				<Toast />
 				<Routing />
 			</AuthWrapper>

@@ -1,9 +1,9 @@
 import {
 	AdminFilterBar,
 	ProductDeleteDialog,
-	ProductModal,
 	ProductTable,
 } from "@components/admin";
+import { useModal } from "@modal";
 import { Product } from "@shared/types";
 import { useAdminProduct } from "@stores/admin";
 import { Plus } from "lucide-react";
@@ -28,8 +28,6 @@ export default function ProductsPage() {
 	const {
 		products,
 		actionLoading,
-		createProduct,
-		updateProduct,
 		toggleStock,
 		toggleDeactivated,
 		deleteProduct,
@@ -39,9 +37,7 @@ export default function ProductsPage() {
 	const [category, setCategory] = useState("");
 	const [status, setStatus] = useState("");
 
-	// Modal states
-	const [modalOpen, setModalOpen] = useState(false);
-	const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+	const { open } = useModal();
 
 	// Delete dialog states
 	const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -81,28 +77,16 @@ export default function ProductsPage() {
 
 	// Handlers
 	const handleOpenCreate = () => {
-		setEditingProduct(null);
-		setModalOpen(true);
+		open("product", { product: null });
 	};
 
 	const handleOpenEdit = (prod: Product) => {
-		setEditingProduct(prod);
-		setModalOpen(true);
+		open("product", { product: prod });
 	};
 
 	const handleOpenDelete = (prod: Product) => {
 		setDeletingProduct(prod);
 		setDeleteDialogOpen(true);
-	};
-
-	const handleSaveProduct = async (data: any) => {
-		if (editingProduct) {
-			await updateProduct(editingProduct.pid, data);
-		} else {
-			await createProduct(data);
-		}
-		setModalOpen(false);
-		setEditingProduct(null);
 	};
 
 	const handleConfirmDelete = async () => {
@@ -147,14 +131,6 @@ export default function ProductsPage() {
 				onToggleStock={toggleStock}
 				onToggleDeactivated={toggleDeactivated}
 				actionLoading={actionLoading}
-			/>
-
-			{/* Create/Edit Modal */}
-			<ProductModal
-				isOpen={modalOpen}
-				product={editingProduct}
-				onClose={() => setModalOpen(false)}
-				onSave={handleSaveProduct}
 			/>
 
 			{/* Delete Confirmation Dialog */}

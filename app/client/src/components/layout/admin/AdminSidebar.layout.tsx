@@ -58,7 +58,7 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 			)}
 
 			<aside
-				className={`fixed lg:sticky top-0 left-0 h-screen w-64 bg-white border-r border-slate-200/60 shadow-[1px_0_3px_0_rgba(0,0,0,0.01)] z-50 flex flex-col justify-between transition-transform duration-300 ${
+				className={`fixed lg:sticky top-0 left-0 h-screen w-64 bg-white border-r border-slate-200/60 shadow-[1px_0_3px_0_rgba(0,0,0,0.01)] z-30 flex flex-col justify-between transition-transform duration-300 ${
 					isOpen
 						? "translate-x-0"
 						: "-translate-x-full lg:translate-x-0"
@@ -67,7 +67,7 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 				{/* Header / Logo */}
 				<div>
 					<div className="flex items-center gap-3 px-6 border-slate-200/60 border-b h-16">
-						<div className="flex justify-center items-center bg-gradient-to-tr from-emerald-600 to-emerald-500 shadow-emerald-600/25 shadow-sm rounded-xl w-9 h-9 text-white">
+						<div className="flex justify-center items-center bg-linear-to-tr from-emerald-600 to-emerald-500 shadow-emerald-600/25 shadow-sm rounded-xl w-9 h-9 text-white">
 							<ShieldCheck className="w-5 h-5" />
 						</div>
 						<div>

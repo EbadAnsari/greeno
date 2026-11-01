@@ -1,8 +1,10 @@
-import { AddressModal } from "@components/modal/Address.modal";
-import { AiNutritionistModal } from "@components/modal/AiNutritionist.modal";
-import { LocationModal } from "@components/modal/Location.modal";
-import { OrderHistoryModal } from "@components/modal/OrderHistory.modal";
-import { useModal } from "@modal";
+import {
+	AddressModal,
+	AiNutritionistModal,
+	LocationModal,
+	OrderHistoryModal,
+	useModal,
+} from "@modal";
 import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import { Footer } from "./Footer.layout";

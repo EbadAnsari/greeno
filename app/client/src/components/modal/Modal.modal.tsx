@@ -2,7 +2,7 @@ import { GenericModal } from "@components/GenericModal";
 import { useModal } from "@modal";
 import { useEffect } from "react";
 
-export default function Modal() {
+export function ModalComponent() {
 	const { type, map } = useModal();
 
 	useEffect(() => {

@@ -1,15 +1,19 @@
 import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
+import { Vomit } from "@shared/types";
 import { ButtonHTMLAttributes } from "react";
 import { twMerge } from "tailwind-merge";
 
 export type LoadingState = number | boolean;
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends Vomit<
+	ButtonHTMLAttributes<HTMLButtonElement>,
+	"prefix"
+> {
 	variant?: "primary" | "outline" | "ghost" | "danger";
 	loading?: LoadingState;
 	loadingText?: string;
-	iconPrefix?: IconName;
-	iconSuffix?: IconName;
+	prefix?: IconName;
+	suffix?: IconName;
 }
 
 export function Button({
@@ -19,8 +23,8 @@ export function Button({
 	disabled,
 	loading = false,
 	loadingText = "Loading",
-	iconPrefix,
-	iconSuffix,
+	prefix,
+	suffix,
 	...props
 }: ButtonProps) {
 	const isLoading =
@@ -50,9 +54,9 @@ export function Button({
 				</>
 			) : (
 				<>
-					{iconPrefix && <DynamicIcon name={iconPrefix} />}
+					{prefix && <DynamicIcon name={prefix} />}
 					{children}
-					{iconSuffix && <DynamicIcon name={iconSuffix} />}
+					{suffix && <DynamicIcon name={suffix} />}
 				</>
 			)}
 		</button>

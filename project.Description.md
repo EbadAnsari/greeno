@@ -1,7 +1,10 @@
 ### File naming
 
-- \* component, page, store any name
+```
+star : name of the file
+```
 
 ```
 *.{admin,client,delivery}.{page,component,store}.{ts,tsx}
+
 ```

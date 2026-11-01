@@ -110,7 +110,7 @@ export default defineConfig(() => {
 
 				"@modal": path.resolve(
 					__dirname,
-					"./src/stores/Modal.store.ts",
+					"./src/components/modal/index.modal.ts",
 				),
 
 				"@services": path.resolve(
