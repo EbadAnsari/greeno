@@ -7,6 +7,7 @@ export namespace OrderType {
 	export enum Status {
 		PLACED = "PLACED",
 		PREPARING = "PREPARING",
+		SHIPPED = "SHIPPED",
 		OUT_FOR_DELIVERY = "OUT_FOR_DELIVERY",
 		DELIVERED = "DELIVERED",
 	}

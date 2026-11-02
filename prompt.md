@@ -1,5 +1,8 @@
-[Products.page.tsx#L0-170](fileLineRange;file:///d%3A/Programming/Project/upgrade-mandi/app/client/src/pages/admin/Products.page.tsx#L0-170) the modal used in this component is not good [Products.page.tsx#L152-157](fileLineRange;file:///d%3A/Programming/Project/upgrade-mandi/app/client/src/pages/admin/Products.page.tsx#L152-157) i have created modal component [Modal.modal.tsx#L0-30](fileLineRange;file:///d%3A/Programming/Project/upgrade-mandi/app/client/src/components/modal/Modal.modal.tsx#L0-30) to handle all the modals in the application with it's hook [Modal.store.ts#L0-43](fileLineRange;file:///d%3A/Programming/Project/upgrade-mandi/app/client/src/stores/Modal.store.ts#L0-43) and created modal components like this[Address.modal.tsx#L0-252](fileLineRange;file:///d%3A/Programming/Project/upgrade-mandi/app/client/src/components/modal/Address.modal.tsx#L0-252) and resigter these modal using this function here [Client.layout.tsx#L14-19](fileLineRange;file:///d%3A/Programming/Project/upgrade-mandi/app/client/src/components/layout/client/Client.layout.tsx#L14-19) so to seprate the client modal and admin modal
+Now i have admin panel and now i have to build the delivery partner sided application.
 
-So now your task is to create modal component for this component [Products.page.tsx#L0-170](fileLineRange;file:///d%3A/Programming/Project/upgrade-mandi/app/client/src/pages/admin/Products.page.tsx#L0-170) [Products.page.tsx#L152-157](fileLineRange;file:///d%3A/Programming/Project/upgrade-mandi/app/client/src/pages/admin/Products.page.tsx#L152-157) this modal and register that modal in this file [Admin.layout.tsx#L11-11](fileLineRange;file:///d%3A/Programming/Project/upgrade-mandi/app/client/src/components/layout/admin/Admin.layout.tsx#L11-11) here so that i dont hjave to work
+Consider company have ability that they can transport the products in the city any where.
 
-And this is the modal which is loaded whenever Products.page.ts open model[ProductModal.tsx#L0-453](fileLineRange;file:///d%3A/Programming/Project/upgrade-mandi/app/client/src/components/admin/product/ProductModal.tsx#L0-453)
+So i have to build application that manage:
+
+- delivery boys
+- delivery orders

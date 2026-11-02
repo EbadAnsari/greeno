@@ -3,7 +3,7 @@ import { Navigate, Outlet } from "react-router-dom";
 import { AppRoutes } from "./route";
 
 export default function AuthRouter() {
-	const { profile } = useProfile();
+	const { profile, user } = useProfile();
 	if (profile) return <Navigate to={AppRoutes.app.home} replace />;
 	return <Outlet />;
 }
