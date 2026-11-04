@@ -1,10 +1,10 @@
 import { AppRoutes } from "@routes";
-import { useAddress, useOrder, useProfilePrivate } from "@stores/client";
+import { useAddress, useClientProfile, useOrder } from "@stores/client";
 import { timeAgo } from "@utils/time.utils";
 import { Link } from "react-router-dom";
 
 export function Overview() {
-	const { profile } = useProfilePrivate();
+	const { profile } = useClientProfile();
 	const { orders } = useOrder();
 
 	const { address } = useAddress();

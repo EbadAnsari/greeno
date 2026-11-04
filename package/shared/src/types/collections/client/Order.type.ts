@@ -1,5 +1,5 @@
+import { DocID, FieldValue } from "@utils/firestore.utils";
 import { Vomit } from "../../../utility";
-import { DocID, FieldValue } from "../../../utils/firestore.utils";
 import { Address } from "./Address.type";
 import { Cart } from "./Cart.type";
 
@@ -10,6 +10,7 @@ export namespace OrderType {
 		SHIPPED = "SHIPPED",
 		OUT_FOR_DELIVERY = "OUT_FOR_DELIVERY",
 		DELIVERED = "DELIVERED",
+		CANCELLED = "CANCELLED",
 	}
 
 	export enum PaymentMethod {
@@ -39,6 +40,13 @@ export namespace OrderType {
 		address: Address;
 		deliverySlot: string;
 		estimatedDelivery: string;
+
+		// TODO create delivery boy type
+		deliveryBoyId?: string;
+		deliveryBoyName?: string;
+		deliveryBoyPhone?: string;
+		deliveryNotes?: string;
+		deliveryOtp?: string;
 	}
 }
 

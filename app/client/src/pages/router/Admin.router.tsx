@@ -1,12 +1,8 @@
-import {
-	useAdminOrder,
-	useAdminProduct,
-	useAdminUser,
-} from "@/src/stores/admin/admin.store";
 import { Layout } from "@components/layout/index.layout";
 import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
 import { orderCollection } from "@services";
+import { useAdminOrder, useAdminProduct, useAdminUser } from "@stores/admin";
 import {
 	productCollection,
 	profileCollection,

@@ -19,7 +19,9 @@ export default function UsersPage() {
 	const [status, setStatus] = useState("");
 
 	// Block confirmation modal
-	const [selectedUser, setSelectedUser] = useState<Profile | null>(null);
+	const [selectedUser, setSelectedUser] = useState<Profile.Profile | null>(
+		null,
+	);
 	const [dialogOpen, setDialogOpen] = useState(false);
 
 	const activeCount = users.filter((u) => !u.isBlocked).length;
@@ -45,7 +47,7 @@ export default function UsersPage() {
 		});
 	}, [users, search, status]);
 
-	const handleOpenBlockDialog = (u: Profile) => {
+	const handleOpenBlockDialog = (u: Profile.Profile) => {
 		setSelectedUser(u);
 		setDialogOpen(true);
 	};

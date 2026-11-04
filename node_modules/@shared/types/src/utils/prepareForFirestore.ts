@@ -4,7 +4,6 @@ import {
 	Cart,
 	Order,
 	Product,
-	Profile,
 	Wishlist,
 } from "../types/collections/index.type";
 

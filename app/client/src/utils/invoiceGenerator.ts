@@ -1,4 +1,4 @@
-import { Order, Profile } from "@shared/types";
+import { Order } from "@shared/types";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 

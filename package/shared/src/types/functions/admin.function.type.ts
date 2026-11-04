@@ -1,6 +1,6 @@
 import { DocID } from "@utils/firestore.utils";
 import { Vomit } from "../../utility";
-import { Order, OrderType, Product, Profile } from "../collections/index.type";
+import { Order, Product, Profile } from "../collections/index.type";
 import { Response } from "./client.function.type";
 
 export interface CreateProductPayload {
@@ -26,31 +26,30 @@ export interface DeleteProductPayload {
 }
 export type DeleteProductResponse = Response<{ pid: DocID }>;
 
+export interface ToggleUserBlockPayload {
+	uid: DocID;
+	isBlocked: boolean;
+}
+export type ToggleUserBlockResponse = Response<{ uid: DocID }>;
+
+export interface UpdateAdminProfilePayload {
+	profile: Partial<Profile.Admin>;
+}
+export type UpdateAdminProfileResponse = Response<{ success: true }>;
+
 export interface UpdateOrderStatusPayload {
 	oid: DocID;
-	status: OrderType.Status;
+	status: Order["status"];
 }
 export type UpdateOrderStatusResponse = Response<{ oid: DocID }>;
 
 export interface UpdateOrderDetailsPayload {
 	oid: DocID;
-	deliveryDetails?: Order["deliveryDetails"];
-	status?: OrderType.Status;
-	items?: Order["items"];
-	price?: Partial<Order["price"]>;
+	deliverySlot?: string;
+	estimatedDelivery?: string;
+	paymentMethod?: Order["price"]["paymentMethod"];
+	deliveryBoyId?: string;
+	deliveryBoyName?: string;
+	deliveryBoyPhone?: string;
 }
 export type UpdateOrderDetailsResponse = Response<{ oid: DocID }>;
-
-export interface ToggleUserBlockPayload {
-	uid: DocID;
-	isBlocked: boolean;
-}
-export type ToggleUserBlockResponse = Response<{
-	uid: DocID;
-	isBlocked: boolean;
-}>;
-
-export interface UpdateAdminProfilePayload {
-	profile: Partial<Profile>;
-}
-export type UpdateAdminProfileResponse = Response<{ uid: DocID }>;

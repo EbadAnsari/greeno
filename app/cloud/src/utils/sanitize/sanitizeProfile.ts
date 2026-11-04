@@ -1,12 +1,12 @@
-import { Profile } from "@shared/types";
+import { ClientProfile } from "@shared/types/src/types/collections/client/Profile.type";
 import { ServerError } from "@utils/error/error.utils";
 
-export function sanitizeProfile(payload: unknown): Partial<Profile> {
+export function sanitizeProfile(payload: unknown): Partial<ClientProfile> {
 	if (!payload || typeof payload !== "object")
 		throw ServerError.invalidArgument("Profile payload must be an object.");
 
 	const data = payload as Record<string, any>;
-	const sanitized: Partial<Profile> = {};
+	const sanitized: Partial<ClientProfile> = {};
 
 	if (data.fullName !== undefined) {
 		if (typeof data.fullName !== "string" || !data.fullName.trim())

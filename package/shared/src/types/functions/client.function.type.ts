@@ -1,4 +1,4 @@
-import { DocID } from "@utils/firestore.utils";
+import { DocID } from "../../utils/firestore.utils";
 import { Order } from "../collections/index.type";
 
 export type Response<T = null | undefined> = Promise<

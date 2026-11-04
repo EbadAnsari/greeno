@@ -149,8 +149,10 @@ export function OrderHistoryModal({
 											> = {
 												PLACED: 1,
 												PREPARING: 2,
-												OUT_FOR_DELIVERY: 3,
-												DELIVERED: 4,
+												SHIPPED: 3,
+												OUT_FOR_DELIVERY: 4,
+												DELIVERED: 5,
+												CANCELLED: 0,
 											};
 											const rank =
 												statusRankMap[ord.status] || 1;

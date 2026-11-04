@@ -3,14 +3,14 @@ import { Profile } from "@shared/types";
 import { create } from "zustand";
 
 export interface AdminUserStoreState {
-	profile: Profile[];
+	profile: Profile.Profile[];
 	loading: boolean;
 	error: string | null;
 	actionLoading: boolean;
 
-	initProfile(profile: Profile[]): void;
+	initProfile(profile: Profile.Profile[]): void;
 	toggleUserBlock(uid: string, isBlocked: boolean): Promise<void>;
-	getUserByUid(uid: string): Profile | undefined;
+	getUserByUid(uid: string): Profile.Profile | undefined;
 }
 
 export const useAdminUser = create<AdminUserStoreState>((set, get) => ({

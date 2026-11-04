@@ -1,10 +1,12 @@
 import { Button } from "@components/ui/Button";
+import { Profile } from "@shared/types";
 import { useProfile } from "@stores/client";
+import { serverTimestamp } from "firebase/firestore";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
 export function ProfileSetupPage() {
-	const { profile, createProfile: saveUserProfile } = useProfile();
+	const { user, profile, createProfile } = useProfile<Profile.Client>();
 
 	const [fullName, setFullName] = useState(profile?.fullName || "");
 	const [email, setEmail] = useState("");
@@ -22,7 +24,19 @@ export function ProfileSetupPage() {
 
 		setLoading(true);
 		try {
-			await saveUserProfile(trimmedName, email.trim());
+			if (!user) throw new Error("No authenticated user found");
+			else if (!user.phoneNumber)
+				throw new Error("Phone Number not found");
+
+			await createProfile({
+				uid: user.uid,
+				type: Profile.Type.Client,
+				fullName: fullName,
+				mobileNumber: user?.phoneNumber,
+				email,
+				createdAt: serverTimestamp(),
+				emailVarified: false,
+			});
 		} catch (err: any) {
 			setError(
 				err?.message || "Failed to save profile. Please try again.",

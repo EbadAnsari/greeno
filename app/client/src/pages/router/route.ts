@@ -37,6 +37,10 @@ export const AppRoutes = {
 		profile: "/admin/profile",
 	},
 
+	delivery: {
+		index: "/delivery",
+	},
+
 	blocked: "/blocked",
 
 	app: {

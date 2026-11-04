@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type } from "@google/genai";
-import { Product, Profile } from "@shared/types";
+import { Product } from "@shared/types";
 import { AiNutritionistResponse } from "../types";
 
 export interface CatalogContext {

@@ -1,9 +1,9 @@
-import { AlertOctagon, CheckCircle2, X } from "lucide-react";
-import React from "react";
 import { Profile } from "@shared/types";
+import { AlertOctagon, CheckCircle2 } from "lucide-react";
+import React from "react";
 
 interface UserBlockDialogProps {
-	user: Profile | null;
+	user: Profile.Profile | null;
 	isOpen: boolean;
 	isLoading: boolean;
 	onClose: () => void;
@@ -22,8 +22,8 @@ export const UserBlockDialog: React.FC<UserBlockDialogProps> = ({
 	const isCurrentlyBlocked = !!user.isBlocked;
 
 	return (
-		<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-			<div className="bg-white ring-1 ring-slate-100 rounded-2xl max-w-md w-full p-6 shadow-2xl relative overflow-hidden">
+		<div className="z-50 fixed inset-0 flex justify-center items-center bg-black/50 backdrop-blur-sm p-4 animate-in duration-200 fade-in">
+			<div className="relative bg-white shadow-2xl p-6 rounded-2xl ring-1 ring-slate-100 w-full max-w-md overflow-hidden">
 				<div className="flex items-start gap-4">
 					<div
 						className={`p-3 rounded-xl flex-shrink-0 ${
@@ -39,10 +39,12 @@ export const UserBlockDialog: React.FC<UserBlockDialogProps> = ({
 						)}
 					</div>
 					<div className="flex-1">
-						<h3 className="text-lg font-bold text-slate-900">
-							{isCurrentlyBlocked ? "Unblock Customer" : "Block Customer"}
+						<h3 className="font-bold text-slate-900 text-lg">
+							{isCurrentlyBlocked
+								? "Unblock Customer"
+								: "Block Customer"}
 						</h3>
-						<p className="text-sm text-slate-500 mt-1">
+						<p className="mt-1 text-slate-500 text-sm">
 							{isCurrentlyBlocked
 								? `Restore full account access for ${user.fullName || "this user"}? They will be able to place new orders.`
 								: `Are you sure you want to block ${user.fullName || "this user"}? They will be restricted from logging in and ordering.`}
@@ -50,12 +52,12 @@ export const UserBlockDialog: React.FC<UserBlockDialogProps> = ({
 					</div>
 				</div>
 
-				<div className="mt-6 flex items-center justify-end gap-3">
+				<div className="flex justify-end items-center gap-3 mt-6">
 					<button
 						type="button"
 						onClick={onClose}
 						disabled={isLoading}
-						className="px-4 py-2 rounded-xl text-sm font-medium bg-slate-50 hover:bg-slate-100 ring-1 ring-slate-200/60 transition-all text-slate-600 hover:text-slate-900"
+						className="bg-slate-50 hover:bg-slate-100 px-4 py-2 rounded-xl ring-1 ring-slate-200/60 font-medium text-slate-600 hover:text-slate-900 text-sm transition-all"
 					>
 						Cancel
 					</button>
@@ -70,9 +72,13 @@ export const UserBlockDialog: React.FC<UserBlockDialogProps> = ({
 						}`}
 					>
 						{isLoading ? (
-							<div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+							<div className="border-2 border-white border-t-transparent rounded-full w-4 h-4 animate-spin" />
 						) : null}
-						<span>{isCurrentlyBlocked ? "Unblock Account" : "Block Account"}</span>
+						<span>
+							{isCurrentlyBlocked
+								? "Unblock Account"
+								: "Block Account"}
+						</span>
 					</button>
 				</div>
 			</div>

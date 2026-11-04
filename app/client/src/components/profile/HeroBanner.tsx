@@ -2,8 +2,8 @@ import { Button } from "@components/ui/Button";
 import { AppRoutes, ProfileTabs } from "@routes";
 import {
 	useAddress,
+	useClientProfile,
 	useOrder,
-	useProfilePrivate,
 	useWishlist,
 } from "@stores/client";
 import { Link } from "react-router-dom";
@@ -31,7 +31,7 @@ function HeroCards({ tab, title, description }: HeroCardsProps) {
 }
 
 export function HeroBanner() {
-	const { profile, logOut } = useProfilePrivate();
+	const { profile, logOut } = useClientProfile();
 	const { getTotalOrderCount } = useOrder();
 	const { address } = useAddress();
 	const { wishlist } = useWishlist();

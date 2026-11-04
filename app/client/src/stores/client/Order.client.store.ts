@@ -3,8 +3,8 @@ import { Order, OrderType } from "@shared/types";
 import { timestampToDate } from "@utils/time.utils";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
-import { useCart } from "./Cart.store";
-import { useProduct } from "./Product.store";
+import { useCart } from "./Cart.client.store";
+import { useProduct } from "./Product.client.store";
 
 export interface OrderStoreState {
 	orders: Order[];

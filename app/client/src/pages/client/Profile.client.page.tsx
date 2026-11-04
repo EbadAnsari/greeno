@@ -1,4 +1,3 @@
-import { LogoutModal } from "@components/account/LogoutModal";
 import { HeroBanner, ProfileSidebarNav } from "@components/profile";
 import { useToast } from "@components/toast/Toast.toast";
 import { AppRoutes } from "@routes";
@@ -12,7 +11,7 @@ export function ProfileLayout() {
 
 	const { success, error } = useToast();
 
-	const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+	const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(true);
 
 	async function handleConfirmLogout() {
 		try {
@@ -37,12 +36,6 @@ export function ProfileLayout() {
 					</div>
 				</main>
 			</div>
-
-			<LogoutModal
-				isOpen={isLogoutModalOpen}
-				onClose={() => setIsLogoutModalOpen(false)}
-				onConfirmLogout={handleConfirmLogout}
-			/>
 		</div>
 	);
 }

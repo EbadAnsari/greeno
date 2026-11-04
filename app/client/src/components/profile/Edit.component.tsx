@@ -1,3 +1,4 @@
+import { Input } from "@components/ui/Input.ui";
 import { AppRoutes } from "@routes";
 import { useProfile } from "@stores/client";
 import React, { useState } from "react";
@@ -5,7 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 export function Edit() {
 	const navigate = useNavigate();
-	const { profile, updateUserProfile } = useProfile();
+	const { profile, updateProfile: updateUserProfile } = useProfile();
 	const [fullName, setFullName] = useState(profile?.fullName || "");
 	const [mobileNumber, setMobileNumber] = useState(
 		profile?.mobileNumber || "",
@@ -92,77 +93,54 @@ export function Edit() {
 			<form onSubmit={handleSubmit} className="space-y-4">
 				{/* Full Name */}
 				<div>
-					<label className="block mb-1 font-extrabold text-[11px] text-gray-400 uppercase tracking-widest">
-						Full Name
-					</label>
-					<input
+					<Input
 						type="text"
 						value={fullName}
+						label="Full Name"
 						onChange={(e) => setFullName(e.target.value)}
 						placeholder="e.g. Priya Sharma"
-						className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
+						error={errors.fullName}
 					/>
-					{errors.fullName && (
-						<p className="mt-1 font-bold text-[10px] text-rose-500">
-							{errors.fullName}
-						</p>
-					)}
 				</div>
 
 				{/* Mobile Number */}
 				<div>
-					<label className="block mb-1 font-extrabold text-[11px] text-gray-400 uppercase tracking-widest">
-						Mobile Number
-					</label>
-					<div className="relative">
-						<span className="top-3 left-3.5 absolute font-extrabold text-gray-400 text-xs">
-							+91
-						</span>
-						<input
-							type="tel"
-							maxLength={10}
-							value={mobileNumber}
-							onChange={(e) => setMobileNumber(e.target.value)}
-							placeholder="9876543210"
-							className="bg-gray-50 py-3 pr-4 pl-12 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
-						/>
-					</div>
-					{errors.mobileNumber && (
-						<p className="mt-1 font-bold text-[10px] text-rose-500">
-							{errors.mobileNumber}
-						</p>
-					)}
+					<Input
+						type="tel"
+						label="Mobile Number"
+						prefix="phone"
+						maxLength={10}
+						value={mobileNumber}
+						onChange={(e) => setMobileNumber(e.target.value)}
+						placeholder="9876543210"
+						error={errors.mobileNumber}
+						// className="bg-gray-50 py-3 pr-4 pl-12 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
+					/>
 				</div>
 
 				{/* Email Address */}
 				<div>
-					<label className="block mb-1 font-extrabold text-[11px] text-gray-400 uppercase tracking-widest">
-						Email Address
-					</label>
-					<input
+					<Input
 						type="email"
 						value={email}
+						prefix="at-sign"
+						label="Email"
 						onChange={(e) => setEmail(e.target.value)}
 						placeholder="name@example.com"
-						className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
+						error={errors.email}
+						// className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
 					/>
-					{errors.email && (
-						<p className="mt-1 font-bold text-[10px] text-rose-500">
-							{errors.email}
-						</p>
-					)}
 				</div>
 
 				{/* Date of Birth */}
 				<div>
-					<label className="block mb-1 font-extrabold text-[11px] text-gray-400 uppercase tracking-widest">
-						Date of Birth (Optional)
-					</label>
-					<input
+					<Input
 						type="date"
+						label="date of Birth (Optional)"
+						prefix="calendar-heart"
 						value={dateOfBirth}
 						onChange={(e) => setDateOfBirth(e.target.value)}
-						className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
+						// className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
 					/>
 				</div>
 
@@ -171,42 +149,48 @@ export function Edit() {
 					<label className="block mb-1 font-extrabold text-[11px] text-gray-400 uppercase tracking-widest">
 						Primary Health Goal (Optional)
 					</label>
-					<select
+					<Input
+						type="select"
 						value={primaryHealthGoal}
+						options={[
+							{
+								label: "Iron & Hemoglobin Boost",
+								value: "Iron & Hemoglobin Boost",
+							},
+							{
+								label: "Weight Loss & Fiber",
+								value: "Weight Loss & Fiber",
+							},
+							{
+								label: "Diabetic Care & Low GI",
+								value: "Diabetic Care & Low GI",
+							},
+							{
+								label: "Glowing Skin & Antioxidants",
+								value: "Glowing Skin & Antioxidants",
+							},
+							{
+								label: "General Family Nutrition",
+								value: "General Family Nutrition",
+							},
+						]}
 						onChange={(e) => setPrimaryHealthGoal(e.target.value)}
-						className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
-					>
-						<option value="">Select a Health Goal</option>
-						<option value="Iron & Hemoglobin Boost">
-							Iron & Hemoglobin Boost
-						</option>
-						<option value="Weight Loss & Fiber">
-							Weight Loss & Fiber
-						</option>
-						<option value="Diabetic Care & Low GI">
-							Diabetic Care & Low GI
-						</option>
-						<option value="Glowing Skin & Antioxidants">
-							Glowing Skin & Antioxidants
-						</option>
-						<option value="General Family Nutrition">
-							General Family Nutrition
-						</option>
-					</select>
+						// className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
+					/>
 				</div>
 
-				<div className="flex items-center gap-2 pt-2">
+				<div className="flex justify-center items-center gap-2 pt-2">
 					<Link
 						to={AppRoutes.app.profile.index}
 						type="button"
-						className="bg-gray-100 py-3 rounded-2xl w-1/3 font-extrabold text-gray-700 text-xs"
+						className="bg-gray-100 py-3 rounded-2xl w-1/2 font-extrabold text-gray-700 text-xs text-center"
 					>
 						Cancel
 					</Link>
 					<button
 						type="submit"
 						disabled={isSaving}
-						className="flex-1 bg-[#2e7d32] hover:bg-[#256828] shadow-md py-3.5 rounded-2xl font-extrabold text-white text-xs transition-colors"
+						className="flex-1 bg-[#2e7d32] hover:bg-[#256828] shadow-md py-3.5 rounded-2xl w-1/2 font-extrabold text-white text-xs transition-colors"
 					>
 						{isSaving ? "Saving Changes..." : "Save Profile"}
 					</button>

@@ -23,6 +23,9 @@
 				"./src/pages/index.page.ts"
 			],
 			// stores
+			"@stores": [
+				"./src/stores/store.ts"
+			],
 			"@stores/client": [
 				"./src/stores/client/client.store.ts"
 			],

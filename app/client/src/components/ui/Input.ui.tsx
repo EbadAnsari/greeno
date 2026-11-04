@@ -35,7 +35,7 @@ export interface InputProps
 		Vomit<InputHTMLAttributes<HTMLInputElement>, "prefix"> {
 	type: CExtract<
 		HTMLInputTypeAttribute,
-		"text" | "email" | "number" | "search" | "tel" | "checkbox"
+		"text" | "email" | "number" | "search" | "tel" | "checkbox" | "date"
 	>;
 	eyeToggle?: undefined;
 	options?: null;

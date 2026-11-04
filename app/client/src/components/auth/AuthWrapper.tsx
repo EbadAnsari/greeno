@@ -1,5 +1,5 @@
 import { auth } from "@services";
-import { useProfile } from "@stores/client";
+import { useProfile } from "@stores";
 import { onAuthStateChanged } from "firebase/auth";
 import { PropsWithChildren, useEffect } from "react";
 

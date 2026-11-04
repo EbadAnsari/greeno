@@ -1,11 +1,9 @@
 import { AdminProfileForm } from "@components/admin";
 import { useAdminProfile } from "@stores/admin";
-import { useProfile } from "@stores/client";
 import { useState } from "react";
 
 export default function ProfilePage() {
-	const { profile } = useProfile();
-	const { updateAdminProfile, actionLoading } = useAdminProfile();
+	const { profile, loading, updateAdminProfile } = useAdminProfile();
 	const [message, setMessage] = useState<string | null>(null);
 
 	const handleSave = async (data: any) => {
@@ -29,7 +27,7 @@ export default function ProfilePage() {
 
 			<AdminProfileForm
 				profile={profile}
-				isSaving={actionLoading}
+				isSaving={loading}
 				onSave={handleSave}
 			/>
 		</div>

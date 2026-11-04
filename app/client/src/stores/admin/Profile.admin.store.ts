@@ -1,30 +1,17 @@
-import { AdminService } from "@services";
 import { Profile } from "@shared/types";
-import { create } from "zustand";
+import { useProfile } from "../Profile.store";
 
-export interface AdminProfileStoreState {
-	actionLoading: boolean;
-	error: string | null;
+export function useAdminProfile() {
+	const {
+		user,
+		profile,
+		loading,
+		updateProfile: updateAdminProfile,
+	} = useProfile<Profile.Admin>();
 
-	updateAdminProfile(profileData: Partial<Profile>): Promise<void>;
+	if (!user || !profile) throw new Error("Hook used after authentication");
+	else if (profile.type !== Profile.Type.Admin)
+		throw new Error("Hook only for Client Admin");
+
+	return { user, profile, loading, updateAdminProfile };
 }
-
-export const useAdminProfile = create<AdminProfileStoreState>((set) => ({
-	actionLoading: false,
-	error: null,
-
-	async updateAdminProfile(profileData) {
-		set({ actionLoading: true, error: null });
-		try {
-			await AdminService.updateAdminProfile({
-				profile: profileData,
-			});
-		} catch (err: any) {
-			const msg = err.message || "Failed to update admin profile";
-			set({ error: msg });
-			throw err;
-		} finally {
-			set({ actionLoading: false });
-		}
-	},
-}));

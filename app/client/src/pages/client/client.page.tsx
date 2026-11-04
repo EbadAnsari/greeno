@@ -5,13 +5,16 @@ import { Skeleton } from "@skeleton";
 export const callerURL = import.meta.url;
 
 export const tabComponentPathMap: [ProfileTabs, string][] = [
-	["overview", "./../../components/profile/Overview.tsx"],
-	["edit", "./../../components/profile/Edit.tsx"],
-	["orders", "./../../components/profile/OrdersView.tsx"],
+	["overview", "./../../components/profile/Overview.component.tsx"],
+	["edit", "./../../components/profile/Edit.component.tsx"],
+	["orders", "./../../components/profile/OrdersView.component.tsx"],
 	["address", "./../../components/profile/Addresses.component.tsx"],
-	["wishlist", "./../../components/profile/WishlistView.tsx"],
-	["offer", "./../../components/profile/CouponsView.tsx"],
-	["notifications", "./../../components/profile/NotificationsView.tsx"],
+	["wishlist", "./../../components/profile/WishlistView.component.tsx"],
+	["offer", "./../../components/profile/CouponsView.component.tsx"],
+	[
+		"notifications",
+		"./../../components/profile/NotificationsView.component.tsx",
+	],
 ];
 
 export namespace Client {
