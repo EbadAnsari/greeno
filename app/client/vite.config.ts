@@ -107,6 +107,11 @@ export default defineConfig(() => {
 					__dirname,
 					"./src/stores/admin/admin.store.ts",
 				),
+				"@stores/delivery": path.resolve(
+					__dirname,
+					"./src/stores/delivery/index.delivery.ts",
+				),
+				"@stores": path.resolve(__dirname, "./src/stores/store.ts"),
 
 				"@modal": path.resolve(
 					__dirname,

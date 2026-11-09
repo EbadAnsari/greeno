@@ -12,8 +12,8 @@ const USER_STATUSES = [
 	{ label: "Blocked", value: "blocked" },
 ];
 
-export default function UsersPage() {
-	const { profile: users, actionLoading, toggleUserBlock } = useAdminUser();
+export default function CustomerPage() {
+	const { profile, loading, toggleUserBlock } = useAdminUser();
 
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState("");
@@ -24,38 +24,38 @@ export default function UsersPage() {
 	);
 	const [dialogOpen, setDialogOpen] = useState(false);
 
-	const activeCount = users.filter((u) => !u.isBlocked).length;
-	const blockedCount = users.filter((u) => !!u.isBlocked).length;
+	const activeCount = profile.filter((u) => !u.details.isBlocked).length;
+	const blockedCount = profile.filter((u) => !!u.details.isBlocked).length;
 
 	const filteredUsers = useMemo(() => {
-		return users.filter((u) => {
+		return profile.filter((u) => {
 			const matchesSearch =
 				!search ||
-				u.fullName?.toLowerCase().includes(search.toLowerCase()) ||
-				u.email?.toLowerCase().includes(search.toLowerCase()) ||
-				u.mobileNumber?.includes(search) ||
+				u.details.fullName
+					?.toLowerCase()
+					.includes(search.toLowerCase()) ||
+				u.details.email?.toLowerCase().includes(search.toLowerCase()) ||
+				u.details.mobileNumber?.includes(search) ||
 				u.uid?.toLowerCase().includes(search.toLowerCase());
 
 			let matchesStatus = true;
 			if (status === "active") {
-				matchesStatus = !u.isBlocked;
+				matchesStatus = !u.details.isBlocked;
 			} else if (status === "blocked") {
-				matchesStatus = !!u.isBlocked;
+				matchesStatus = !!u.details.isBlocked;
 			}
 
 			return matchesSearch && matchesStatus;
 		});
-	}, [users, search, status]);
-
-	const handleOpenBlockDialog = (u: Profile.Profile) => {
-		setSelectedUser(u);
-		setDialogOpen(true);
-	};
+	}, [profile, search, status]);
 
 	const handleConfirmToggleBlock = async () => {
 		if (!selectedUser) return;
 		try {
-			await toggleUserBlock(selectedUser.uid, !selectedUser.isBlocked);
+			await toggleUserBlock(
+				selectedUser.uid,
+				!selectedUser.details.isBlocked,
+			);
 			setDialogOpen(false);
 			setSelectedUser(null);
 		} catch (err) {
@@ -66,7 +66,7 @@ export default function UsersPage() {
 	return (
 		<>
 			{/* Quick Filter Tabs */}
-			<div className="flex items-center gap-2 pb-1 overflow-x-auto no-scrollbar">
+			<div className="flex items-center gap-2 py-1 overflow-x-auto no-scrollbar">
 				<button
 					onClick={() => setStatus("")}
 					className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
@@ -75,7 +75,7 @@ export default function UsersPage() {
 							: "bg-white text-slate-600 hover:bg-slate-50 ring-1 ring-slate-100"
 					}`}
 				>
-					All Customers ({users.length})
+					All Customers ({profile.length})
 				</button>
 				<button
 					onClick={() => setStatus("active")}
@@ -110,16 +110,12 @@ export default function UsersPage() {
 				statuses={USER_STATUSES}
 			/>
 
-			<UserTable
-				users={filteredUsers}
-				onToggleBlock={handleOpenBlockDialog}
-				actionLoading={actionLoading}
-			/>
+			<UserTable filteredUsers={filteredUsers} />
 
 			<UserBlockDialog
 				user={selectedUser}
 				isOpen={dialogOpen}
-				isLoading={actionLoading}
+				isLoading={loading}
 				onClose={() => setDialogOpen(false)}
 				onConfirm={handleConfirmToggleBlock}
 			/>

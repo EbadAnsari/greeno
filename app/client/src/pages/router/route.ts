@@ -34,11 +34,15 @@ export const AppRoutes = {
 			},
 		},
 		users: "/admin/users",
+		staff: "/admin/staff",
 		profile: "/admin/profile",
 	},
 
 	delivery: {
 		index: "/delivery",
+		dashboard: "/delivery/dashboard",
+		orders: "/delivery/orders",
+		profile: "/delivery/profile",
 	},
 
 	blocked: "/blocked",

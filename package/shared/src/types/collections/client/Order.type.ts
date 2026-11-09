@@ -1,5 +1,6 @@
 import { DocID, FieldValue } from "@utils/firestore.utils";
 import { Vomit } from "../../../utility";
+import { Profile } from "../index.type";
 import { Address } from "./Address.type";
 import { Cart } from "./Cart.type";
 
@@ -36,17 +37,21 @@ export namespace OrderType {
 		paymentMethod: OrderType.PaymentMethod;
 	}
 
+	export interface DeliveryBoyDetails
+		extends
+			Pick<Profile.Profile["details"], "fullName" | "mobileNumber">,
+			Pick<Profile.Profile, "uid"> {
+		notes?: string;
+		otp?: string;
+	}
+
 	export interface DeliveryDetails {
 		address: Address;
 		deliverySlot: string;
 		estimatedDelivery: string;
 
 		// TODO create delivery boy type
-		deliveryBoyId?: string;
-		deliveryBoyName?: string;
-		deliveryBoyPhone?: string;
-		deliveryNotes?: string;
-		deliveryOtp?: string;
+		boy: DeliveryBoyDetails;
 	}
 }
 
@@ -58,7 +63,7 @@ export interface Order {
 	status: OrderType.Status;
 	price: OrderType.Pricing;
 
-	deliveryDetails: OrderType.DeliveryDetails;
+	delivery: OrderType.DeliveryDetails;
 
 	createdAt: FieldValue;
 }

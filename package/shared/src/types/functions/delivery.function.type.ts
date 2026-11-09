@@ -1,13 +1,13 @@
 import { DocID } from "../../utils/firestore.utils";
+import { AssignmentType } from "../collections/delivery/DeliveryAssignment.type";
 import {
-	DeliveryBoy,
+	DeliveryBoyProfile,
 	DeliveryBoyType,
 } from "../collections/delivery/DeliveryBoyProfile.type";
-import { DeliveryOrderType } from "../collections/delivery/DeliveryOrder.type";
 import { Response } from "./client.function.type";
 
 export interface RegisterDeliveryBoyPayload {
-	deliveryBoy: Omit<DeliveryBoy, "did" | "createdAt" | "updatedAt">;
+	deliveryBoy: Omit<DeliveryBoyProfile, "did" | "createdAt" | "updatedAt">;
 }
 export type RegisterDeliveryBoyResponse = Response<{ did: DocID }>;
 
@@ -28,8 +28,8 @@ export type AssignDeliveryOrderResponse = Response<{ assignmentId: DocID }>;
 
 export interface UpdateAssignmentStatusPayload {
 	assignmentId: DocID;
-	status: DeliveryOrderType.AssignmentStatus;
-	proof?: DeliveryOrderType.ProofOfDelivery;
+	status: AssignmentType.Status;
+	proof?: AssignmentType.ProofOfDelivery;
 	failedReason?: string;
 }
 export type UpdateAssignmentStatusResponse = Response<{ assignmentId: DocID }>;

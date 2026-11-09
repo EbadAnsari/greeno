@@ -68,8 +68,8 @@ const SHELF_LIFE_UNIT_OPTIONS = [
 ];
 
 export function ProductEntryFormModal() {
-	const { state, close } = useModal();
-	const product: Product | null = state?.product || null;
+	const { event } = useModal();
+	const product: Product | null = event.state?.product || null;
 	const isEdit = !!product;
 
 	const DEFAULT_VALUES: ProductFormData = {
@@ -99,7 +99,11 @@ export function ProductEntryFormModal() {
 		farmSource: product?.source?.farm ?? "",
 	};
 
-	const { actionLoading, createProduct, updateProduct } = useAdminProduct();
+	const {
+		loading: actionLoading,
+		createProduct,
+		updateProduct,
+	} = useAdminProduct();
 
 	const {
 		register,
@@ -302,7 +306,7 @@ export function ProductEntryFormModal() {
 		if (isEdit && product) await updateProduct(product.pid, payload);
 		else await createProduct(payload);
 
-		close();
+		event.onClose();
 	}
 
 	return (
@@ -321,7 +325,7 @@ export function ProductEntryFormModal() {
 				</div>
 				<button
 					type="button"
-					onClick={() => close()}
+					onClick={() => event.onClose()}
 					className="flex justify-center items-center hover:bg-gray-100 rounded-full w-8 h-8 text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
 				>
 					<X className="w-5 h-5" />
@@ -366,7 +370,7 @@ export function ProductEntryFormModal() {
 				<div className="flex justify-end items-center gap-3 pt-4 border-gray-100 border-t shrink-0">
 					<Button
 						type="button"
-						onClick={() => close()}
+						onClick={() => event.onClose()}
 						disabled={actionLoading}
 						className="bg-slate-50 hover:bg-slate-100 px-4 py-2 rounded-xl ring-1 ring-slate-200/60 font-medium text-slate-600 hover:text-slate-900 text-sm transition-all cursor-pointer"
 					>

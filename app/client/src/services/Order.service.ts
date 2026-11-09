@@ -1,5 +1,5 @@
 import { Collections, Order } from "@shared/types";
-import { FirestoreWrapper } from "./firebase/firestore.utils";
+import { FirestoreWrapper, UpdateData } from "./firebase/firestore.utils";
 
 export const orderCollection = new FirestoreWrapper(Collections.Order);
 
@@ -8,7 +8,7 @@ export namespace OrderService {
 		return orderCollection.setDoc(order.oid, order);
 	}
 
-	export async function update(oid: Order["oid"], order: Partial<Order>) {
+	export async function update(oid: Order["oid"], order: UpdateData<Order>) {
 		return orderCollection.updateDoc(oid, order);
 	}
 }
@@ -25,7 +25,7 @@ export const orderService = {
 		onUpdate: (order: Order) => void,
 	): () => void {
 		return orderCollection.onSnapshot((snapshot) => {
-			if (snapshot.exists()) onUpdate(snapshot.data() as Order);
+			if (snapshot.exists()) onUpdate(snapshot.data());
 		}, orderCollection.doc(oid));
 	},
 };

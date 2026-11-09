@@ -4,12 +4,14 @@ import { create } from "zustand";
 
 export interface AdminUserStoreState {
 	profile: Profile.Profile[];
-	loading: boolean;
 	error: string | null;
-	actionLoading: boolean;
+	loading: boolean;
 
 	initProfile(profile: Profile.Profile[]): void;
 	toggleUserBlock(uid: string, isBlocked: boolean): Promise<void>;
+	changeUserRole(
+		payload: Parameters<typeof AdminService.Profile.chanegUserRole>[0],
+	): Promise<void>;
 	getUserByUid(uid: string): Profile.Profile | undefined;
 }
 
@@ -17,16 +19,28 @@ export const useAdminUser = create<AdminUserStoreState>((set, get) => ({
 	profile: [],
 	loading: true,
 	error: null,
-	actionLoading: false,
 
 	initProfile(profile) {
 		set({ loading: true, profile, error: null });
 	},
 
-	async toggleUserBlock(uid: string, isBlocked: boolean) {
-		set({ actionLoading: true, error: null });
+	async changeUserRole(payload) {
+		set({ loading: true, error: null });
 		try {
-			await AdminService.toggleUserBlock({ uid, isBlocked });
+			await AdminService.Profile.chanegUserRole(payload);
+		} catch (err: any) {
+			const msg = err.message || "Failed to update user role";
+			set({ error: msg });
+			throw err;
+		} finally {
+			set({ loading: false });
+		}
+	},
+
+	async toggleUserBlock(uid: string, isBlocked: boolean) {
+		set({ loading: true, error: null });
+		try {
+			await AdminService.User.toggleBlock({ uid, isBlocked });
 			// Optimistically or reactively update local user state if needed
 			set((state) => ({
 				profile: state.profile.map((u) =>
@@ -38,7 +52,7 @@ export const useAdminUser = create<AdminUserStoreState>((set, get) => ({
 			set({ error: msg });
 			throw err;
 		} finally {
-			set({ actionLoading: false });
+			set({ loading: false });
 		}
 	},
 

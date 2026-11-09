@@ -61,8 +61,7 @@ export function OrderConfirmationPage({
 							Delivery Slot
 						</span>
 						<span className="font-extrabold text-[#2e7d32]">
-							{order.deliveryDetails.deliverySlot ||
-								"Standard Delivery"}
+							{order.delivery.deliverySlot || "Standard Delivery"}
 						</span>
 					</div>
 
@@ -71,11 +70,9 @@ export function OrderConfirmationPage({
 							Deliver To
 						</span>
 						<span className="max-w-45 font-bold text-gray-800 truncate">
-							{order.deliveryDetails.address.details.type ||
-								"Address"}
-							:{" "}
-							{order.deliveryDetails.address.location.streetArea},{" "}
-							{order.deliveryDetails.address.location.city}
+							{order.delivery.address.details.type || "Address"}:{" "}
+							{order.delivery.address.location.streetArea},{" "}
+							{order.delivery.address.location.city}
 						</span>
 					</div>
 

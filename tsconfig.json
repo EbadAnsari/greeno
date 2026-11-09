@@ -1,0 +1,8 @@
+{
+	"files": [],
+	"references": [
+		{ "path": "./package/shared" },
+		{ "path": "./app/client" },
+		{ "path": "./app/cloud" }
+	]
+}

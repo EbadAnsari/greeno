@@ -1,28 +1,84 @@
+import { Variant } from "@components/ui/Button";
+import { IconName } from "lucide-react/dynamic";
 import { ComponentType } from "react";
 import { create } from "zustand";
 
-export interface GenericModalType {
+interface AlertModalConfig {
+	type: "alert";
 	title: string;
-	content: string;
+	description: string;
+	icon: IconName;
+	variant: Extract<
+		Variant,
+		"primary" | "danger" | "success" | "warning" | "info"
+	>;
+	successButtonLabel: string;
+}
+
+interface PromptModalConfig {
+	type: "prompt";
+	title: string;
+	description: string;
+	icon: IconName;
+	variant: Extract<
+		Variant,
+		"primary" | "danger" | "success" | "warning" | "info"
+	>;
+	successButtonLabel: string;
+}
+
+export type GenericModalConfig = AlertModalConfig | PromptModalConfig;
+
+interface ModalConfig {
+	type: "modal";
+	name: string;
+}
+
+interface ModalEvent {
+	state: Record<string, any>;
+	onClose: () => void;
+	onConfirm: (data?: any) => void | Promise<void>;
 }
 
 interface ModalStoreState {
-	type: string | GenericModalType | null;
 	map: Map<string, ComponentType<any>>;
-	state: Record<string, any>;
+	loading: boolean;
+
+	event: ModalEvent;
+	config:
+		| AlertModalConfig
+		| PromptModalConfig
+		| ModalConfig
+		| { type: "none" };
 
 	initModal<T extends string>(modals: Record<T, ComponentType<any>>): void;
-
-	open(type: string | GenericModalType, state?: Record<string, any>): void;
-
-	close(cb?: () => void): void;
+	modal(
+		config: AlertModalConfig | PromptModalConfig | ModalConfig,
+		event?: Partial<ModalEvent>,
+	): void;
 }
 
-export const useModal = create<ModalStoreState>((set) => {
+export const useModal = create<ModalStoreState>((set, get) => {
+	function beforeClose() {
+		set({ loading: true });
+	}
+	function afterClose() {
+		set({
+			config: {
+				type: "none",
+			},
+			event: { onClose: () => {}, onConfirm: () => {}, state: {} },
+			loading: false,
+		});
+	}
 	return {
 		map: new Map(),
 		state: {},
-		type: null,
+		config: {
+			type: "none",
+		},
+		event: { onClose: () => {}, onConfirm: () => {}, state: {} },
+		loading: false,
 
 		initModal(modals) {
 			set({
@@ -30,14 +86,22 @@ export const useModal = create<ModalStoreState>((set) => {
 			});
 		},
 
-		open(type, state) {
-			if (typeof type === "string") set({ type, state });
-			else set({ type });
-		},
-
-		close(cb = () => {}) {
-			cb();
-			set({ type: null, state: {} });
+		modal(config, event) {
+			set({
+				config,
+				event: {
+					onClose() {
+						event?.onClose?.();
+						afterClose();
+					},
+					async onConfirm(data) {
+						beforeClose();
+						await event?.onConfirm?.(data);
+						afterClose();
+					},
+					state: event?.state ?? {},
+				},
+			});
 		},
 	};
 });

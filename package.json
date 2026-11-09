@@ -5,7 +5,9 @@
 	"main": "index.ts",
 	"scripts": {
 		"dev": "npm run dev --prefix app/client",
-		"build": "npm run build --prefix app/client"
+		"build": "npm run build --prefix app/client",
+		"check": "npm --prefix app/client run lint",
+		"check:cloud": "tsc -p app/cloud/tsconfig.json --noEmit"
 	},
 	"workspaces": [
 		"package/*"

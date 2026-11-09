@@ -1,10 +1,5 @@
-import {
-	AdminFilterBar,
-	ProductDeleteDialog,
-	ProductTable,
-} from "@components/admin";
+import { AdminFilterBar, ProductsAdminTable } from "@components/admin";
 import { useModal } from "@modal";
-import { Product } from "@shared/types";
 import { useAdminProduct } from "@stores/admin";
 import { Plus } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -25,26 +20,13 @@ const STATUSES = [
 ];
 
 export default function ProductsPage() {
-	const {
-		products,
-		actionLoading,
-		toggleStock,
-		toggleDeactivated,
-		deleteProduct,
-	} = useAdminProduct();
+	const { products } = useAdminProduct();
 
 	const [search, setSearch] = useState("");
 	const [category, setCategory] = useState("");
 	const [status, setStatus] = useState("");
 
-	const { open } = useModal();
-
-	// Delete dialog states
-	const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-	const [deletingProduct, setDeletingProduct] = useState<Product | null>(
-		null,
-	);
-	const [isDeleting, setIsDeleting] = useState(false);
+	const { modal } = useModal();
 
 	// Filtered products list
 	const filteredProducts = useMemo(() => {
@@ -75,32 +57,6 @@ export default function ProductsPage() {
 		});
 	}, [products, search, category, status]);
 
-	// Handlers
-	const handleOpenCreate = () => {
-		open("product", { product: null });
-	};
-
-	const handleOpenEdit = (prod: Product) => {
-		open("product", { product: prod });
-	};
-
-	const handleOpenDelete = (prod: Product) => {
-		setDeletingProduct(prod);
-		setDeleteDialogOpen(true);
-	};
-
-	const handleConfirmDelete = async () => {
-		if (!deletingProduct) return;
-		try {
-			setIsDeleting(true);
-			await deleteProduct(deletingProduct.pid);
-			setDeleteDialogOpen(false);
-			setDeletingProduct(null);
-		} finally {
-			setIsDeleting(false);
-		}
-	};
-
 	return (
 		<>
 			<AdminFilterBar
@@ -115,7 +71,12 @@ export default function ProductsPage() {
 				statuses={STATUSES}
 				actionButton={
 					<button
-						onClick={handleOpenCreate}
+						onClick={() =>
+							modal(
+								{ type: "modal", name: "product" },
+								{ state: { product: null } },
+							)
+						}
 						className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/25 shadow-sm hover:shadow px-4 py-2 rounded-xl font-semibold text-white text-sm transition-all"
 					>
 						<Plus className="w-4 h-4" />
@@ -124,23 +85,7 @@ export default function ProductsPage() {
 				}
 			/>
 
-			<ProductTable
-				products={filteredProducts}
-				onEdit={handleOpenEdit}
-				onDelete={handleOpenDelete}
-				onToggleStock={toggleStock}
-				onToggleDeactivated={toggleDeactivated}
-				actionLoading={actionLoading}
-			/>
-
-			{/* Delete Confirmation Dialog */}
-			<ProductDeleteDialog
-				isOpen={deleteDialogOpen}
-				product={deletingProduct}
-				isDeleting={isDeleting}
-				onClose={() => setDeleteDialogOpen(false)}
-				onConfirm={handleConfirmDelete}
-			/>
+			<ProductsAdminTable filteredProducts={filteredProducts} />
 		</>
 	);
 }

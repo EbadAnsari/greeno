@@ -19,14 +19,14 @@ export const UserBlockDialog: React.FC<UserBlockDialogProps> = ({
 }) => {
 	if (!isOpen || !user) return null;
 
-	const isCurrentlyBlocked = !!user.isBlocked;
+	const isCurrentlyBlocked = !!user.details.isBlocked;
 
 	return (
 		<div className="z-50 fixed inset-0 flex justify-center items-center bg-black/50 backdrop-blur-sm p-4 animate-in duration-200 fade-in">
 			<div className="relative bg-white shadow-2xl p-6 rounded-2xl ring-1 ring-slate-100 w-full max-w-md overflow-hidden">
 				<div className="flex items-start gap-4">
 					<div
-						className={`p-3 rounded-xl flex-shrink-0 ${
+						className={`p-3 rounded-xl shrink-0 ${
 							isCurrentlyBlocked
 								? "bg-emerald-50 text-emerald-600"
 								: "bg-rose-50 text-rose-600"
@@ -46,8 +46,8 @@ export const UserBlockDialog: React.FC<UserBlockDialogProps> = ({
 						</h3>
 						<p className="mt-1 text-slate-500 text-sm">
 							{isCurrentlyBlocked
-								? `Restore full account access for ${user.fullName || "this user"}? They will be able to place new orders.`
-								: `Are you sure you want to block ${user.fullName || "this user"}? They will be restricted from logging in and ordering.`}
+								? `Restore full account access for ${user.details.fullName || "this user"}? They will be able to place new orders.`
+								: `Are you sure you want to block ${user.details.fullName || "this user"}? They will be restricted from logging in and ordering.`}
 						</p>
 					</div>
 				</div>

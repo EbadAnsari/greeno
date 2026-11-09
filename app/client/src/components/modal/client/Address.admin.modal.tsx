@@ -2,6 +2,7 @@ import { Button } from "@components/ui/Button";
 import { Input } from "@components/ui/Input.ui";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useModal } from "@modal";
+import { DocID } from "@shared/types";
 import { useAddress } from "@stores/client";
 import {
 	AddressFormData,
@@ -15,12 +16,16 @@ import { useForm } from "react-hook-form";
 
 export function AddressModal() {
 	const { address, getAddressById, addAddress } = useAddress();
-	const { state, close } = useModal();
+	const { event } = useModal();
 
 	const [areaUnserviceable, setAreaUnserviceable] = useState(false);
 
-	const initialAddress = getAddressById(state.aid) ?? INITIAL_ADDRESS_FORM;
-	const editingAddressId = state.aid;
+	const aid: DocID | undefined = event.state.aid;
+
+	if (!aid) return null;
+
+	const initialAddress = getAddressById(aid) ?? INITIAL_ADDRESS_FORM;
+	const editingAddressId = aid;
 
 	const {
 		register,
@@ -44,7 +49,7 @@ export function AddressModal() {
 		}
 
 		addAddress({ ...data, aid: editingAddressId || "" } as any);
-		close();
+		event.onClose();
 	}
 
 	return (
@@ -69,7 +74,7 @@ export function AddressModal() {
 					</div>
 				</div>
 				<Button
-					onClick={() => close()}
+					onClick={() => event.onClose()}
 					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-8 h-8 text-gray-500 transition-colors"
 				>
 					<span className="text-lg material-symbols-outlined">
@@ -232,7 +237,7 @@ export function AddressModal() {
 						{address.length > 0 && (
 							<Button
 								type="button"
-								onClick={() => close()}
+								onClick={() => event.onClose()}
 								className="bg-gray-100 py-2.5 rounded-xl w-1/3 font-extrabold text-gray-700 text-xs"
 							>
 								Cancel

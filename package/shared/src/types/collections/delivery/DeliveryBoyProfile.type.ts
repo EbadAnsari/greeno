@@ -38,11 +38,13 @@ export namespace DeliveryBoyType {
 }
 
 export interface DeliveryBoyProfile extends Profile.BaseProfile {
-	type: Profile.Type.DeliveryBoy;
+	details: Profile.ProfileDetails;
+	role: Profile.Role.DeliveryBoy;
 
 	vehicleDetails: DeliveryBoyType.VehicleDetails;
 
 	status: DeliveryBoyType.Status;
+	metrics: DeliveryBoyType.Metrics;
 
 	currentLocation?: {
 		location: AddressType.Location;
@@ -50,8 +52,6 @@ export interface DeliveryBoyProfile extends Profile.BaseProfile {
 	};
 
 	assignedZone?: string;
-
-	metrics: DeliveryBoyType.Metrics;
 
 	isActive: boolean;
 }

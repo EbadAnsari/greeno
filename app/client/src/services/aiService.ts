@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type } from "@google/genai";
-import { Product } from "@shared/types";
+import { Product, Profile } from "@shared/types";
 import { AiNutritionistResponse } from "../types";
 
 export interface CatalogContext {
@@ -9,11 +9,9 @@ export interface CatalogContext {
 export async function askAiNutritionist(
 	queryText: string,
 	catalog?: CatalogContext,
-	profile?: Profile,
+	profile?: Profile.Profile,
 ) {
 	if (import.meta.env.DEV) {
-		console.log("🤖 [Nutrition AI Audit] Request started");
-		console.log("🤖 [Nutrition AI Audit] User question:", queryText);
 	}
 
 	// Path A: Try Express server backend endpoint first
@@ -30,12 +28,6 @@ export async function askAiNutritionist(
 
 		if (res.ok) {
 			const data: AiNutritionistResponse = await res.json();
-			if (import.meta.env.DEV) {
-				console.log(
-					"🤖 [Nutrition AI Audit] Server response received, reply length:",
-					data.reply?.length || 0,
-				);
-			}
 			if (data && data.reply) {
 				return data;
 			}

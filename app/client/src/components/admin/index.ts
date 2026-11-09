@@ -3,10 +3,7 @@ export * from "./common/AdminFilterBar";
 export * from "./common/MetricCard";
 
 // Products
-export * from "./product/ProductDeleteDialog";
-export * from "./product/ProductModal";
-export * from "./product/ProductStatusBadge";
-export * from "./product/ProductTable";
+export * from "./product/ProductsAdminTable";
 
 // Orders
 export * from "./order/OrderItemsEditor";
@@ -16,7 +13,5 @@ export * from "./order/OrderTable";
 
 // Users
 export * from "./user/UserBlockDialog";
+export * from "./user/UserRoleModal";
 export * from "./user/UserTable";
-
-// Profile
-export * from "./profile/AdminProfileForm";

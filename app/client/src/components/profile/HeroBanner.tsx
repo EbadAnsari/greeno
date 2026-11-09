@@ -37,8 +37,8 @@ export function HeroBanner() {
 	const { wishlist } = useWishlist();
 
 	const initials =
-		profile.fullName.trim().split(" ")[0][0] +
-		profile.fullName.trim().split(" ").at(-1)?.[0];
+		profile.details.fullName.trim().split(" ")[0][0] +
+		profile.details.fullName.trim().split(" ").at(-1)?.[0];
 
 	const totalOrders = getTotalOrderCount();
 
@@ -88,7 +88,7 @@ export function HeroBanner() {
 					<div className="space-y-1">
 						<div className="flex flex-wrap items-center gap-2">
 							<h1 className="font-heading font-extrabold text-white text-xl sm:text-2xl tracking-tight">
-								{profile.fullName || "Valued Customer"}
+								{profile.details.fullName || "Valued Customer"}
 							</h1>
 							<span className="inline-flex items-center gap-1 bg-amber-400/20 px-2.5 py-0.5 border border-amber-300/30 rounded-full font-bold text-[10px] text-amber-200 uppercase tracking-wider">
 								<span className="text-xs material-symbols-outlined">
@@ -99,22 +99,18 @@ export function HeroBanner() {
 						</div>
 
 						<div className="flex sm:flex-row flex-col sm:items-center gap-1.5 sm:gap-4 text-emerald-100/90 text-xs">
-							{profile.mobileNumber && (
-								<span className="flex items-center gap-1">
-									<span className="text-sm material-symbols-outlined">
-										call
-									</span>
-									{profile.mobileNumber}
+							<span className="flex items-center gap-1">
+								<span className="text-sm material-symbols-outlined">
+									call
 								</span>
-							)}
-							{profile.email && (
-								<span className="flex items-center gap-1">
-									<span className="text-sm material-symbols-outlined">
-										mail
-									</span>
-									{profile.email}
+								{profile.details.mobileNumber}
+							</span>
+							<span className="flex items-center gap-1">
+								<span className="text-sm material-symbols-outlined">
+									mail
 								</span>
-							)}
+								{profile.details.email}
+							</span>
 							<span className="flex items-center gap-1">
 								<span className="text-sm material-symbols-outlined">
 									location_on

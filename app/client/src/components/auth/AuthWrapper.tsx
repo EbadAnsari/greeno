@@ -7,12 +7,10 @@ export default function AuthWrapper({ children }: PropsWithChildren) {
 	const { setUser } = useProfile();
 
 	useEffect(() => {
-		const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+		return onAuthStateChanged(auth, (firebaseUser) => {
 			setUser(firebaseUser);
 		});
+	}, []);
 
-		return () => unsubscribe();
-	}, [setUser]);
-
-	return <>{children}</>;
+	return children;
 }

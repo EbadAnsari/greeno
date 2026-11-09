@@ -4,9 +4,8 @@ import { create } from "zustand";
 
 export interface AdminProductStoreState {
 	products: Product[];
-	loading: boolean;
 	error: string | null;
-	actionLoading: boolean;
+	loading: boolean;
 
 	initProduct(products: Product[]): void;
 
@@ -28,9 +27,9 @@ export const useAdminProduct = create<AdminProductStoreState>((set) => ({
 	},
 
 	async createProduct(product) {
-		set({ actionLoading: true, error: null });
+		set({ loading: true, error: null });
 		try {
-			const res = await AdminService.createProduct({
+			const res = await AdminService.Product.create({
 				product,
 			});
 			return res.pid;
@@ -39,27 +38,27 @@ export const useAdminProduct = create<AdminProductStoreState>((set) => ({
 			set({ error: msg });
 			throw err;
 		} finally {
-			set({ actionLoading: false });
+			set({ loading: false });
 		}
 	},
 
 	async updateProduct(pid, product) {
-		set({ actionLoading: true, error: null });
+		set({ loading: true, error: null });
 		try {
-			await AdminService.updateProduct({ pid, product });
+			await AdminService.Product.update({ pid, product });
 		} catch (err: any) {
 			const msg = err.message || "Failed to update product";
 			set({ error: msg });
 			throw err;
 		} finally {
-			set({ actionLoading: false });
+			set({ loading: false });
 		}
 	},
 
 	async toggleStock(pid, inStock) {
-		set({ actionLoading: true, error: null });
+		set({ loading: true, error: null });
 		try {
-			await AdminService.toggleProductStatus({
+			await AdminService.Product.toggleStatus({
 				pid,
 				inStock,
 			});
@@ -68,14 +67,14 @@ export const useAdminProduct = create<AdminProductStoreState>((set) => ({
 			set({ error: msg });
 			throw err;
 		} finally {
-			set({ actionLoading: false });
+			set({ loading: false });
 		}
 	},
 
 	async toggleDeactivated(pid, isDeactivated) {
-		set({ actionLoading: true, error: null });
+		set({ loading: true, error: null });
 		try {
-			await AdminService.toggleProductStatus({
+			await AdminService.Product.toggleStatus({
 				pid,
 				isDeactivated,
 			});
@@ -84,20 +83,20 @@ export const useAdminProduct = create<AdminProductStoreState>((set) => ({
 			set({ error: msg });
 			throw err;
 		} finally {
-			set({ actionLoading: false });
+			set({ loading: false });
 		}
 	},
 
 	async deleteProduct(pid) {
-		set({ actionLoading: true, error: null });
+		set({ loading: true, error: null });
 		try {
-			await AdminService.deleteProduct({ pid });
+			await AdminService.Product.remove({ pid });
 		} catch (err: any) {
 			const msg = err.message || "Failed to delete product";
 			set({ error: msg });
 			throw err;
 		} finally {
-			set({ actionLoading: false });
+			set({ loading: false });
 		}
 	},
 }));

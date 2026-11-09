@@ -1,4 +1,4 @@
-import { CollectionType } from "@shared/types";
+import { CollectionType, Profile } from "@shared/types";
 import { HttpsError } from "firebase-functions/https";
 import { AuthData } from "firebase-functions/tasks";
 
@@ -49,8 +49,8 @@ export function userAuthenticated(
 }
 
 export function userFound(
-	user: ClientProfile | undefined,
+	user: Profile.Client | undefined,
 	userType: string,
-): asserts user is ClientProfile {
+): asserts user is Profile.Client {
 	if (user === undefined) throw ServerError.notFound(`${userType} not found`);
 }

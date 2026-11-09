@@ -36,7 +36,7 @@ export const CollectionIDs = {
 	[Collections.Product]: "pid",
 	[Collections.Profile]: "uid",
 	[Collections.Order]: "oid",
-	[Collections.DeliveryAssignment]: "assignmentId",
+	[Collections.DeliveryAssignment]: "aid",
 
 	[SubCollections.Cart]: "pid",
 	[SubCollections.Address]: "aid",

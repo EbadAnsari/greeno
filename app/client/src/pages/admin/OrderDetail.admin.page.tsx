@@ -36,7 +36,7 @@ export default function OrderDetailPage() {
 		);
 	}
 
-	const address = order.deliveryDetails?.address;
+	const address = order.delivery?.address;
 
 	return (
 		<div className="space-y-6">
@@ -122,7 +122,7 @@ export default function OrderDetailPage() {
 									Slot
 								</span>
 								<p className="font-bold text-slate-900">
-									{order.deliveryDetails?.deliverySlot ||
+									{order.delivery?.deliverySlot ||
 										"Standard Delivery"}
 								</p>
 							</div>
@@ -133,8 +133,7 @@ export default function OrderDetailPage() {
 									Estimated Delivery
 								</span>
 								<p className="font-bold text-slate-900">
-									{order.deliveryDetails?.estimatedDelivery ||
-										"N/A"}
+									{order.delivery?.estimatedDelivery || "N/A"}
 								</p>
 							</div>
 						</div>

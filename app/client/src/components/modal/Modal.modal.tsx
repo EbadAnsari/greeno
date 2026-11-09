@@ -1,21 +1,19 @@
-import { GenericModal } from "@components/GenericModal";
 import { useModal } from "@modal";
 import { useEffect } from "react";
+import GenericModal from "./Generic.modal";
 
 export function ModalComponent() {
-	const { type, map } = useModal();
+	const { config, map } = useModal();
 
 	useEffect(() => {
-		if (type) document.body.style.overflow = "hidden";
-		else document.body.style.overflow = "unset";
+		if (config.type === "none") document.body.style.overflow = "unset";
+		else document.body.style.overflow = "hidden";
 	}, []);
 
-	if (!type) return null;
+	if (config.type === "none") return null;
 
 	const Component =
-		typeof type === "string"
-			? map.get(type)
-			: () => <GenericModal {...type} />;
+		config.type === "modal" ? map.get(config.name) : () => <GenericModal />;
 
 	if (Component === undefined)
 		throw new Error(

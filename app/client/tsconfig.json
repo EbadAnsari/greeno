@@ -32,6 +32,9 @@
 			"@stores/admin": [
 				"./src/stores/admin/admin.store.ts"
 			],
+			"@stores/delivery": [
+				"./src/stores/delivery/index.delivery.ts"
+			],
 			"@services": [
 				"./src/services/index.service.ts"
 			],

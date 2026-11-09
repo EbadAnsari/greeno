@@ -4,6 +4,7 @@ import {
 	Auth,
 	callerURL,
 	Client,
+	Delivery,
 	Public,
 	tabComponentPathMap,
 } from "@pages";
@@ -100,7 +101,27 @@ export function Routing() {
 						element={<Admin.OrderDetailPage />}
 					/>
 					<Route path="users" element={<Admin.UsersPage />} />
+					<Route path="staff" element={<Admin.StaffUsersPage />} />
 					<Route path="profile" element={<Admin.ProfilePage />} />
+				</Route>
+
+				{/* Delivery Partner Portal Routes */}
+				<Route path="delivery" element={<Router.Delivery />}>
+					<Route
+						index
+						element={
+							<Navigate
+								to={AppRoutes.delivery.dashboard}
+								replace
+							/>
+						}
+					/>
+					<Route
+						path="dashboard"
+						element={<Delivery.DashboardPage />}
+					/>
+					<Route path="orders" element={<Delivery.OrdersPage />} />
+					<Route path="profile" element={<Delivery.ProfilePage />} />
 				</Route>
 			</Route>
 		</Routes>

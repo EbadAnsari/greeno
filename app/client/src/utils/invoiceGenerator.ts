@@ -1,10 +1,10 @@
-import { Order } from "@shared/types";
+import { Order, Profile } from "@shared/types";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
 export const generateInvoicePDF = (
 	order: Order,
-	userProfile?: Profile,
+	userProfile: Profile.Client,
 ): string => {
 	const doc = new jsPDF({
 		orientation: "portrait",
@@ -67,8 +67,8 @@ export const generateInvoicePDF = (
 	doc.setFontSize(9.5);
 	doc.setTextColor(31, 41, 55);
 	const custName =
-		order.deliveryDetails.address?.details.fullName ||
-		userProfile?.fullName ||
+		order.delivery.address?.details.fullName ||
+		userProfile.details.fullName ||
 		"Valued Customer";
 	doc.text(custName, 18, y + 12);
 
@@ -76,13 +76,17 @@ export const generateInvoicePDF = (
 	doc.setFontSize(8.5);
 	doc.setTextColor(75, 85, 99);
 	doc.text(
-		`Mobile: ${order.deliveryDetails.address?.details.mobileNumber || userProfile?.mobileNumber || "Not provided"}`,
+		`Mobile: ${order.delivery.address?.details.mobileNumber || userProfile.details.mobileNumber || "Not provided"}`,
 		18,
 		y + 17,
 	);
-	doc.text(`Email: ${userProfile?.email || "Not provided"}`, 18, y + 22);
 	doc.text(
-		`Goal: ${userProfile?.primaryHealthGoal || "Daily Health Produce"}`,
+		`Email: ${userProfile.details.email || "Not provided"}`,
+		18,
+		y + 22,
+	);
+	doc.text(
+		`Goal: ${userProfile.primaryHealthGoal || "Daily Health Produce"}`,
 		18,
 		y + 27,
 	);
@@ -101,11 +105,11 @@ export const generateInvoicePDF = (
 	doc.setFont("helvetica", "bold");
 	doc.setFontSize(9);
 	doc.setTextColor(31, 41, 55);
-	const addrType = order.deliveryDetails.address?.details.type
-		? ` (${order.deliveryDetails.address.details.type})`
+	const addrType = order.delivery.address?.details.type
+		? ` (${order.delivery.address.details.type})`
 		: "";
 	doc.text(
-		`${order.deliveryDetails.address?.location.houseBuilding || ""}${addrType}`,
+		`${order.delivery.address?.location.houseBuilding || ""}${addrType}`,
 		112,
 		y + 12,
 	);
@@ -114,25 +118,25 @@ export const generateInvoicePDF = (
 	doc.setFontSize(8.5);
 	doc.setTextColor(75, 85, 99);
 	doc.text(
-		`${order.deliveryDetails.address?.location.streetArea || ""}`,
+		`${order.delivery.address?.location.streetArea || ""}`,
 		112,
 		y + 17,
 	);
-	if (order.deliveryDetails.address?.location.landmark) {
+	if (order.delivery.address?.location.landmark) {
 		doc.text(
-			`Landmark: ${order.deliveryDetails.address.location.landmark}`,
+			`Landmark: ${order.delivery.address.location.landmark}`,
 			112,
 			y + 22,
 		);
 	} else {
 		doc.text(
-			`City: ${order.deliveryDetails.address?.location.city || "Nagpur"}`,
+			`City: ${order.delivery.address?.location.city || "Nagpur"}`,
 			112,
 			y + 22,
 		);
 	}
 	doc.text(
-		`${order.deliveryDetails.address?.location.city || "Nagpur"} - ${order.deliveryDetails.address?.location.pincode || "440001"}`,
+		`${order.delivery.address?.location.city || "Nagpur"} - ${order.delivery.address?.location.pincode || "440001"}`,
 		112,
 		y + 27,
 	);
@@ -153,7 +157,7 @@ export const generateInvoicePDF = (
 	doc.setFontSize(8);
 	doc.setTextColor(22, 101, 52);
 	doc.text(
-		`Slot: ${order.deliveryDetails.deliverySlot || "MORNING RUSH (9:00 AM – 12:00 PM)"}`,
+		`Slot: ${order.delivery.deliverySlot || "MORNING RUSH (9:00 AM – 12:00 PM)"}`,
 		18,
 		y + 10,
 	);

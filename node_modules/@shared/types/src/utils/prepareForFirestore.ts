@@ -2,12 +2,14 @@ import { CollectionType } from "../types/collections/collection.utils";
 import {
 	Address,
 	Cart,
+	DeliveryAssignment,
 	Order,
 	Product,
+	Profile,
 	Wishlist,
 } from "../types/collections/index.type";
 
-function profiles(profile: Profile): Profile {
+function profiles(profile: Profile.Profile): Profile.Profile {
 	return profile;
 }
 function orders(order: Order): Order {
@@ -31,6 +33,12 @@ function wishlist(wishlist: Wishlist): Wishlist {
 	return restWishlistItem as Wishlist;
 }
 
+function deliveryAssignments(
+	assignment: DeliveryAssignment,
+): DeliveryAssignment {
+	return assignment;
+}
+
 export const prepareForFirestore: {
 	[K in keyof CollectionType]: (
 		schema: CollectionType[K],
@@ -42,4 +50,5 @@ export const prepareForFirestore: {
 	"profiles:address": address,
 	"profiles:carts": cart,
 	"profiles:wishlist": wishlist,
+	deliveryAssignments,
 };

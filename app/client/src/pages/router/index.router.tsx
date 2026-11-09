@@ -21,4 +21,8 @@ export namespace Router {
 	export const Auth = () => (
 		<LazyLoadingWrapper callerUrl={callerURL} path="Auth.router.tsx" />
 	);
+
+	export const Delivery = () => (
+		<LazyLoadingWrapper callerUrl={callerURL} path="Delivery.router.tsx" />
+	);
 }

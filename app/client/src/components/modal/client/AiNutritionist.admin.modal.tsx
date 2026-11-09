@@ -1,7 +1,6 @@
 import { askAiNutritionist } from "@/src/services/aiService";
 import { AiNutritionistResponse } from "@/src/types";
 import { Button } from "@components/ui/Button";
-import { useModal } from "@modal";
 import { useCart, useProduct, useProfile } from "@stores/client";
 import { useEffect, useRef, useState } from "react";
 
@@ -12,7 +11,6 @@ interface ChatMessage {
 }
 
 export function AiNutritionistModal() {
-	const { close } = useModal();
 	const { products } = useProduct();
 
 	const { profile } = useProfile();

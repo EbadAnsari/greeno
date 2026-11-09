@@ -2,6 +2,7 @@ import { Layout } from "@components/layout/index.layout";
 import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
 import { orderCollection } from "@services";
+import { Profile } from "@shared/types";
 import { useAdminOrder, useAdminProduct, useAdminUser } from "@stores/admin";
 import {
 	productCollection,
@@ -41,9 +42,12 @@ export default function AdminRouter() {
 	if (loading) return <GenericLoading />;
 	else if (!user) return <Navigate to={AppRoutes.auth.login} replace />;
 	else if (!profile) return <Navigate to={AppRoutes.auth.setup} replace />;
-	else if (profile.isBlocked)
+	else if (profile.details.isBlocked)
 		return <Navigate to={AppRoutes.blocked} replace />;
-	// if (!profile.admin) return <Navigate to={AppRoute.app.home} replace />;
+	else if (profile.role === Profile.Role.User)
+		return <Navigate to={AppRoutes.app.home} replace />;
+	else if (profile.role === Profile.Role.DeliveryBoy)
+		return <Navigate to={AppRoutes.delivery.dashboard} replace />;
 
 	return <Layout.Admin />;
 }

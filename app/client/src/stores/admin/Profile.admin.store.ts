@@ -6,12 +6,13 @@ export function useAdminProfile() {
 		user,
 		profile,
 		loading,
+		logOut,
 		updateProfile: updateAdminProfile,
-	} = useProfile<Profile.Admin>();
+	} = useProfile();
 
 	if (!user || !profile) throw new Error("Hook used after authentication");
-	else if (profile.type !== Profile.Type.Admin)
+	else if (profile.role !== Profile.Role.Admin)
 		throw new Error("Hook only for Client Admin");
 
-	return { user, profile, loading, updateAdminProfile };
+	return { user, profile, loading, logOut, updateAdminProfile };
 }

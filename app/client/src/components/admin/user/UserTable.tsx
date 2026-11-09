@@ -1,18 +1,31 @@
-import { Profile } from "@shared/types";
-import { Check, Mail, Phone, Shield, ShieldAlert, User } from "lucide-react";
+import { Button } from "@components/ui/Button";
+import Table from "@components/ui/Table";
+import { useModal } from "@modal";
+import { ChangeUserRolePayload, Profile } from "@shared/types";
+import { useAdminUser } from "@stores/admin";
+import {
+	Bike,
+	Mail,
+	Phone,
+	ShieldAlert,
+	ShieldCheck,
+	Truck,
+	User,
+	UserCog,
+} from "lucide-react";
+
+// 1337
 
 interface UserTableProps {
-	users: Profile.Profile[];
-	onToggleBlock: (user: Profile.Profile) => void;
-	actionLoading: boolean;
+	filteredUsers: Profile.Profile[];
 }
 
-export function UserTable({
-	users,
-	onToggleBlock,
-	actionLoading,
-}: UserTableProps) {
-	if (users.length === 0) {
+export function UserTable({ filteredUsers }: UserTableProps) {
+	const { changeUserRole, toggleUserBlock } = useAdminUser();
+
+	const { modal } = useModal();
+
+	if (filteredUsers.length === 0)
 		return (
 			<div className="bg-white shadow-xs p-12 rounded-2xl ring-1 ring-slate-100 text-center">
 				<User className="mx-auto mb-3 w-12 h-12 text-slate-300" />
@@ -24,152 +37,229 @@ export function UserTable({
 				</p>
 			</div>
 		);
-	}
 
 	return (
-		<div className="bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.03),0_1px_2px_-1px_rgba(0,0,0,0.02)] rounded-2xl ring-1 ring-slate-100 overflow-hidden">
-			<div className="overflow-x-auto">
-				<table className="w-full text-left border-collapse">
-					<thead>
-						<tr className="bg-slate-50/80 border-slate-100 border-b font-semibold text-slate-500 text-xs uppercase tracking-wider">
-							<th className="px-4 sm:px-6 py-3.5">Customer</th>
-							<th className="px-4 py-3.5">Contact</th>
-							<th className="px-4 py-3.5">Health Goal</th>
-							<th className="px-4 py-3.5">Role</th>
-							<th className="px-4 py-3.5">Account Status</th>
-							<th className="px-4 sm:px-6 py-3.5 text-right">
-								Actions
-							</th>
-						</tr>
-					</thead>
-					<tbody className="divide-y divide-slate-100 text-sm">
-						{users.map((user) => {
-							const isBlocked =
-								user.type === Profile.Type.Client &&
-								!!user.isBlocked;
-
-							return (
-								<tr
-									key={user.uid}
-									className="hover:bg-slate-50/70 transition-colors duration-150"
-								>
-									{/* Customer Name & Avatar */}
-									<td className="px-4 sm:px-6 py-3.5">
-										<div className="flex items-center gap-3">
-											{user.photoURL ? (
-												<img
-													src={user.photoURL}
-													alt={user.fullName}
-													className="rounded-full ring-1 ring-slate-200/60 w-10 h-10 object-cover"
-												/>
-											) : (
-												<div className="flex justify-center items-center bg-emerald-50 rounded-full ring-1 ring-emerald-600/10 w-10 h-10 font-bold text-emerald-700 text-sm">
-													{user.fullName
-														? user.fullName[0].toUpperCase()
-														: "U"}
-												</div>
-											)}
-											<div>
-												<div className="font-bold text-slate-900">
-													{user.fullName ||
-														"Anonymous Customer"}
-												</div>
-												<div className="font-mono text-slate-400 text-xs">
-													UID: {user.uid.slice(-6)}
-												</div>
-											</div>
-										</div>
-									</td>
-
-									{/* Contact Info */}
-									<td className="px-4 py-3.5">
-										{user.mobileNumber && (
-											<div className="flex items-center gap-1.5 font-medium text-slate-800 text-xs">
-												<Phone className="w-3.5 h-3.5 text-slate-400" />
-												{user.mobileNumber}
-											</div>
-										)}
-										{user.email && (
-											<div className="flex items-center gap-1.5 mt-0.5 text-slate-500 text-xs">
-												<Mail className="w-3.5 h-3.5 text-slate-400" />
-												{user.email}
-											</div>
-										)}
-									</td>
-
-									{/* Health Goal */}
-									<td className="px-4 py-3.5 text-slate-500 text-xs whitespace-nowrap">
-										{user.type === Profile.Type.Client &&
-										user.primaryHealthGoal ? (
-											<span className="bg-emerald-50 px-2.5 py-0.5 rounded-full ring-1 ring-emerald-600/15 ring-inset font-medium text-emerald-700 text-xs">
-												{user.primaryHealthGoal}
-											</span>
-										) : (
-											<span className="text-slate-300">
-												—
-											</span>
-										)}
-									</td>
-
-									{/* Role */}
-									<td className="px-4 py-3.5 whitespace-nowrap">
-										{user.type === Profile.Type.Admin ? (
-											<span className="inline-flex items-center gap-1 bg-slate-100 px-2.5 py-0.5 rounded-full font-semibold text-slate-700 text-xs">
-												<Shield className="w-3 h-3 text-emerald-600" />
-												Admin
-											</span>
-										) : (
-											<span className="font-medium text-slate-500 text-xs">
-												Customer
-											</span>
-										)}
-									</td>
-
-									{/* Status */}
-									<td className="px-4 py-3.5 whitespace-nowrap">
-										{isBlocked ? (
-											<span className="inline-flex items-center gap-1.5 bg-rose-50 px-2.5 py-0.5 rounded-full ring-1 ring-rose-600/15 ring-inset font-semibold text-rose-700 text-xs">
-												<ShieldAlert className="w-3 h-3 text-rose-600" />
-												Blocked
-											</span>
-										) : (
-											<span className="inline-flex items-center gap-1.5 bg-emerald-50 px-2.5 py-0.5 rounded-full ring-1 ring-emerald-600/15 ring-inset font-semibold text-emerald-700 text-xs">
-												<Check className="w-3 h-3 text-emerald-600" />
-												Active
-											</span>
-										)}
-									</td>
-
-									{/* Actions */}
-									<td className="px-4 sm:px-6 py-3.5 text-right whitespace-nowrap">
-										<button
-											onClick={() => onToggleBlock(user)}
-											disabled={
-												actionLoading ||
-												user.type === Profile.Type.Admin
+		<Table
+			heading={[
+				"User",
+				"Contact",
+				"Role",
+				"Staff Details",
+				"Status",
+				"Actions",
+			]}
+			items={filteredUsers}
+			rowStructure={[
+				({ item }) => (
+					<div className="flex items-center gap-3">
+						{item.details?.photoURL ? (
+							<img
+								src={item.details.photoURL}
+								alt={item.details.fullName}
+								className="rounded-full ring-1 ring-slate-200/60 w-10 h-10 object-cover"
+							/>
+						) : (
+							<div className="flex justify-center items-center bg-slate-100 rounded-full ring-1 ring-slate-200 w-10 h-10 font-bold text-slate-700 text-sm">
+								{item.details?.fullName
+									? item.details.fullName[0].toUpperCase()
+									: "U"}
+							</div>
+						)}
+						<div>
+							<div className="flex items-center gap-1.5 font-bold text-slate-900">
+								{item.details?.fullName || "Unnamed User"}
+							</div>
+							<div className="font-mono text-slate-400 text-xs">
+								UID: {item.uid.slice(-6)}
+							</div>
+						</div>
+					</div>
+				),
+				({ item }) => (
+					<>
+						{item.details?.mobileNumber && (
+							<div className="flex items-center gap-1.5 font-medium text-slate-800 text-xs">
+								<Phone className="w-3.5 h-3.5 text-slate-400" />
+								{item.details.mobileNumber}
+							</div>
+						)}
+						{item.details?.email && (
+							<div className="flex items-center gap-1.5 mt-0.5 text-slate-500 text-xs">
+								<Mail className="w-3.5 h-3.5 text-slate-400" />
+								{item.details.email}
+							</div>
+						)}
+					</>
+				),
+				({ item }) => (
+					<>
+						{item.role === Profile.Role.Admin && (
+							<span className="inline-flex items-center gap-1 bg-purple-50 px-2.5 py-1 rounded-full ring-1 ring-purple-600/20 font-semibold text-purple-700 text-xs">
+								<ShieldCheck className="w-3.5 h-3.5" />
+								Admin
+							</span>
+						)}
+						{item.role === Profile.Role.DeliveryBoy && (
+							<span className="inline-flex items-center gap-1 bg-blue-50 px-2.5 py-1 rounded-full ring-1 ring-blue-600/20 font-semibold text-blue-700 text-xs">
+								<Truck className="w-3.5 h-3.5" />
+								Delivery Boy
+							</span>
+						)}
+						{item.role === Profile.Role.User && (
+							<span className="inline-flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-full ring-1 ring-emerald-600/20 font-semibold text-emerald-700 text-xs">
+								<User className="w-3.5 h-3.5" />
+								Customer
+							</span>
+						)}
+					</>
+				),
+				({ item }) => (
+					<>
+						{item.role === Profile.Role.DeliveryBoy ? (
+							<div className="space-y-0.5">
+								<div className="flex items-center gap-1 font-medium text-slate-800">
+									<Bike className="w-3.5 h-3.5 text-slate-400" />
+									{item.vehicleDetails?.vehicleNumber ||
+										"No Plate"}
+									<span className="text-[10px] text-slate-400 uppercase">
+										{item.vehicleDetails?.vehicleType}
+									</span>
+								</div>
+								<div className="text-[11px] text-slate-400">
+									DL:{" "}
+									{item.vehicleDetails
+										?.drivingLicenseNumber || "N/A"}
+								</div>
+							</div>
+						) : item.role === Profile.Role.Admin ? (
+							<span className="text-slate-400 italic">
+								Full System Access
+							</span>
+						) : (
+							<span className="text-slate-400 italic">
+								Standard User
+							</span>
+						)}
+					</>
+				),
+				({ item }) => (
+					<>
+						{item.details.isBlocked ? (
+							<span className="inline-flex items-center gap-1 bg-rose-50 px-2.5 py-1 rounded-full ring-1 ring-rose-600/20 font-semibold text-rose-700 text-xs">
+								<ShieldAlert className="w-3.5 h-3.5" />
+								Blocked
+							</span>
+						) : (
+							<span className="inline-flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-full ring-1 ring-emerald-600/20 font-semibold text-emerald-700 text-xs">
+								Active
+							</span>
+						)}
+					</>
+				),
+				({ item }) => (
+					<div className="flex justify-end items-center gap-2">
+						<button
+							onClick={() => {
+								modal(
+									{
+										type: "modal",
+										name: "role-change-modal",
+									},
+									{
+										state: {
+											user: item,
+										},
+										async onConfirm(
+											payload: ChangeUserRolePayload,
+										) {
+											console.log(payload);
+											if (
+												payload.roleToSet ===
+													Profile.Role.DeliveryBoy &&
+												payload.vehicleDetails
+											) {
+												await changeUserRole({
+													targetUid:
+														payload.targetUid,
+													secret: payload.secret,
+													roleToSet:
+														Profile.Role
+															.DeliveryBoy,
+													vehicleDetails:
+														payload.vehicleDetails,
+												});
+											} else if (
+												payload.roleToSet ===
+													Profile.Role.Admin ||
+												payload.roleToSet ===
+													Profile.Role.User
+											) {
+												await changeUserRole({
+													targetUid:
+														payload.targetUid,
+													secret: payload.secret,
+													roleToSet:
+														payload.roleToSet,
+												});
 											}
-											title={
-												user.type === Profile.Type.Admin
-													? "Cannot block admin"
-													: isBlocked
-														? "Unblock User"
-														: "Block User"
-											}
-											className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all disabled:opacity-40 cursor-pointer ${
-												isBlocked
-													? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100/80 ring-1 ring-emerald-600/15"
-													: "bg-rose-50 text-rose-600 hover:bg-rose-100/80 ring-1 ring-rose-600/15"
-											}`}
-										>
-											{isBlocked ? "Unblock" : "Block"}
-										</button>
-									</td>
-								</tr>
-							);
-						})}
-					</tbody>
-				</table>
-			</div>
-		</div>
+										},
+									},
+								);
+							}}
+							className="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg font-medium text-slate-700 text-xs transition-colors"
+							title="Edit user role"
+						>
+							<UserCog className="w-3.5 h-3.5" />
+							Edit Role
+						</button>
+						<Button
+							onClick={() => {
+								const isBlocked = !!item.details.isBlocked;
+								modal(
+									{
+										type: "prompt",
+										title: isBlocked
+											? "Unblock Customer"
+											: "Block Customer",
+										description: isBlocked
+											? `Restore full account access for ${item.details.fullName || "this user"}? They will be able to place new orders.`
+											: `Are you sure you want to block ${item.details.fullName || "this user"}? They will be restricted from logging in and ordering.`,
+										icon: isBlocked
+											? "check-circle-2"
+											: "alert-octagon",
+										successButtonLabel: isBlocked
+											? "Unblock Account"
+											: "Block Account",
+										variant: isBlocked
+											? "success"
+											: "danger",
+									},
+									{
+										onConfirm() {
+											return toggleUserBlock(
+												item.uid,
+												!item.details?.isBlocked,
+											);
+										},
+									},
+								);
+							}}
+							className={`p-1.5 rounded-lg text-xs font-medium transition-colors ${
+								item.details.isBlocked
+									? "text-emerald-700 bg-emerald-50 hover:bg-emerald-100"
+									: "text-rose-700 bg-rose-50 hover:bg-rose-100"
+							}`}
+							title={
+								item.details.isBlocked
+									? "Unblock account"
+									: "Block account"
+							}
+						>
+							{item.details.isBlocked ? "Unblock" : "Block"}
+						</Button>
+					</div>
+				),
+			]}
+		/>
 	);
 }

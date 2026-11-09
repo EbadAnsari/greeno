@@ -71,7 +71,7 @@ export interface SelectProps
 
 export type InputComponentProps =
 	| InputProps
-	| PasswordInputProps
+	| Vomit<PasswordInputProps, "eyeToggle">
 	| TextAreaInputProps
 	| SelectProps;
 

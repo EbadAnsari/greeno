@@ -11,7 +11,7 @@ const ORDER_STATUSES = [
 ];
 
 export default function OrdersPage() {
-	const { orders, actionLoading, updateOrderStatus } = useAdminOrder();
+	const { orders } = useAdminOrder();
 
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState("");
@@ -33,12 +33,10 @@ export default function OrdersPage() {
 			const matchesSearch =
 				!search ||
 				o.oid?.toLowerCase().includes(search.toLowerCase()) ||
-				o.deliveryDetails?.address?.details?.fullName
+				o.delivery?.address?.details?.fullName
 					?.toLowerCase()
 					.includes(search.toLowerCase()) ||
-				o.deliveryDetails?.address?.details?.mobileNumber?.includes(
-					search,
-				);
+				o.delivery?.address?.details?.mobileNumber?.includes(search);
 
 			let matchesStatus = true;
 			if (status === "action_needed") {
@@ -56,7 +54,7 @@ export default function OrdersPage() {
 	return (
 		<>
 			{/* Quick Status Filter Tabs */}
-			<div className="flex items-center gap-2 pb-1 overflow-x-auto no-scrollbar">
+			<div className="flex items-center gap-2 py-1 overflow-x-auto no-scrollbar">
 				<button
 					onClick={() => setStatus("")}
 					className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${

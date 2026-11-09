@@ -27,16 +27,9 @@ export function OrderHistoryModal({
 		if (!isOpen || !orders || orders.length === 0) return;
 
 		const unsubscribes = orders.map((order) => {
-			console.log(
-				`📡 [Order Tracker Audit] Subscribing to real-time status updates for Order ID: (${order.oid})`,
-			);
-
 			return orderService.subscribeToOrderUpdates(
 				order.oid,
 				(updatedOrder) => {
-					console.log(
-						`🔔 [Order Tracker Audit] Live status update received for Order ${updatedOrder.oid}: Status = ${updatedOrder.status}`,
-					);
 					if (onOrderUpdate) {
 						onOrderUpdate(updatedOrder);
 					}
@@ -213,19 +206,15 @@ export function OrderHistoryModal({
 											Address:
 										</span>{" "}
 										{
-											ord.deliveryDetails.address.location
+											ord.delivery.address.location
 												.houseBuilding
 										}
 										,{" "}
 										{
-											ord.deliveryDetails.address.location
+											ord.delivery.address.location
 												.streetArea
 										}
-										,{" "}
-										{
-											ord.deliveryDetails.address.location
-												.city
-										}
+										, {ord.delivery.address.location.city}
 									</p>
 									<p>
 										<span className="font-bold text-gray-900">

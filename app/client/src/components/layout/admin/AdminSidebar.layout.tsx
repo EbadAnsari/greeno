@@ -41,6 +41,11 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 			icon: <Users className="w-5 h-5" />,
 		},
 		{
+			label: "Staff & Roles",
+			href: AppRoutes.admin.staff,
+			icon: <ShieldCheck className="w-5 h-5" />,
+		},
+		{
 			label: "Profile",
 			href: AppRoutes.admin.profile,
 			icon: <User className="w-5 h-5" />,

@@ -6,10 +6,7 @@ import { Link } from "react-router-dom";
 export function Overview() {
 	const { profile } = useClientProfile();
 	const { orders } = useOrder();
-
 	const { address } = useAddress();
-
-	console.log(address);
 
 	return (
 		<div className="space-y-6">
@@ -34,17 +31,23 @@ export function Overview() {
 			{/* Personal Profile Details Card */}
 			<div className="gap-4 grid grid-cols-1 sm:grid-cols-2">
 				{[
-					{ label: "Full Name", text: profile.fullName },
-					{ label: "Mobile Number", text: profile.mobileNumber },
-					{ label: "Email Address", text: profile.email },
+					{ label: "Full Name", text: profile.details.fullName },
+					{
+						label: "Mobile Number",
+						text: profile.details.mobileNumber,
+					},
+					{ label: "Email Address", text: profile.details.email },
 					{
 						label: "Primary Health Goal",
 						text:
 							profile.primaryHealthGoal ??
 							"General Family Nutrition",
 					},
-				].map(({ label, text }) => (
-					<div className="space-y-1 bg-gray-50/80 p-4 border border-gray-100 rounded-2xl">
+				].map(({ label, text }, index) => (
+					<div
+						key={index}
+						className="space-y-1 bg-gray-50/80 p-4 border border-gray-100 rounded-2xl"
+					>
 						<span className="font-bold text-[10px] text-gray-400 uppercase tracking-widest">
 							{label}
 						</span>

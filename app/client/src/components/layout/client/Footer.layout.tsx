@@ -4,7 +4,7 @@ import { AppRoutes } from "@routes";
 import { Link } from "react-router-dom";
 
 export function Footer() {
-	const { open } = useModal();
+	const { modal } = useModal();
 	const exploreProduce: { label: string; category: Category["category"] }[] =
 		[
 			{ label: "Shop Fresh Produce", category: "all" },
@@ -148,10 +148,14 @@ export function Footer() {
 							<li>
 								<button
 									onClick={() =>
-										open({
+										modal({
+											type: "alert",
 											title: "Delivery Information",
-											content:
+											description:
 												"Upgrade Mandi operates on a Next-Morning Harvest Delivery model in Nagpur.\n\nCutoff Time: 6:00 PM Daily\nDelivery Window: 9:00 AM – 12:00 PM Next Morning\nService Areas: Dharampeth, Gokulpeth, Khamla, Civil Lines, Ramdaspeth, and surrounding areas.",
+											icon: "a-arrow-down",
+											successButtonLabel: "Got It",
+											variant: "primary",
 										})
 									}
 									className="hover:text-[#2e7d32] text-left transition-colors"
@@ -174,10 +178,14 @@ export function Footer() {
 						<div className="flex items-center gap-3">
 							<button
 								onClick={() =>
-									open({
+									modal({
+										type: "alert",
 										title: "Scan QR Code",
-										content:
+										description:
 											"Scan this QR code with your mobile camera to instantly open Upgrade Mandi or share with family across Nagpur.",
+										icon: "a-arrow-down",
+										successButtonLabel: "Hiii",
+										variant: "primary",
 									})
 								}
 								className="flex justify-center items-center bg-gray-100 hover:bg-[#2e7d32] shadow-xs rounded-xl w-10 h-10 text-gray-700 hover:text-white transition-colors"
@@ -226,13 +234,17 @@ export function Footer() {
 						</p>
 						<div className="space-y-2">
 							<button
-								onClick={() => {
-									open({
+								onClick={() =>
+									modal({
+										type: "alert",
 										title: "Google Play Store",
-										content:
+										description:
 											"Upgrade Mandi Android App coming soon to Nagpur! Join our early access list for ₹200 off vouchers.",
-									});
-								}}
+										icon: "a-arrow-down",
+										successButtonLabel: "Hiii",
+										variant: "primary",
+									})
+								}
 								className="flex items-center gap-2.5 bg-gray-900 hover:bg-black px-3 py-2 rounded-xl w-full text-white text-left transition-colors"
 							>
 								<span className="text-emerald-400 text-xl material-symbols-outlined">
@@ -249,13 +261,17 @@ export function Footer() {
 							</button>
 
 							<button
-								onClick={() => {
-									open({
+								onClick={() =>
+									modal({
+										type: "alert",
 										title: "Apple App Store",
-										content:
+										description:
 											"Upgrade Mandi iOS App coming soon to Nagpur! Join our early access list for ₹200 off vouchers.",
-									});
-								}}
+										icon: "a-arrow-down",
+										successButtonLabel: "Hiii",
+										variant: "primary",
+									})
+								}
 								className="flex items-center gap-2.5 bg-gray-900 hover:bg-black px-3 py-2 rounded-xl w-full text-white text-left transition-colors"
 							>
 								<span className="text-amber-400 text-xl material-symbols-outlined">

@@ -12,7 +12,7 @@ export interface AdminOrderStoreState {
 	updateOrderStatus(oid: string, status: OrderType.Status): Promise<void>;
 	updateOrderDetails(
 		oid: string,
-		payload: Parameters<typeof AdminService.updateOrderDetails>[0],
+		payload: Parameters<typeof AdminService.Order.updateDetails>[0],
 	): Promise<void>;
 	getOrderByOid(oid: string): Order | undefined;
 }
@@ -30,7 +30,7 @@ export const useAdminOrder = create<AdminOrderStoreState>((set, get) => ({
 	async updateOrderStatus(oid, status) {
 		set({ actionLoading: true, error: null });
 		try {
-			await AdminService.updateOrderStatus({ oid, status });
+			await AdminService.Order.updateStatus({ oid, status });
 		} catch (err: any) {
 			const msg = err.message || "Failed to update order status";
 			set({ error: msg });
@@ -43,7 +43,7 @@ export const useAdminOrder = create<AdminOrderStoreState>((set, get) => ({
 	async updateOrderDetails(oid, payload) {
 		set({ actionLoading: true, error: null });
 		try {
-			await AdminService.updateOrderDetails({
+			await AdminService.Order.updateDetails({
 				...payload,
 				oid,
 			});

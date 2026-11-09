@@ -1,14 +1,14 @@
 import { Button } from "@components/ui/Button";
 import { Profile } from "@shared/types";
-import { useProfile } from "@stores/client";
+import { useProfile } from "@stores";
 import { serverTimestamp } from "firebase/firestore";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
 export function ProfileSetupPage() {
-	const { user, profile, createProfile } = useProfile<Profile.Client>();
+	const { user, profile, createProfile } = useProfile();
 
-	const [fullName, setFullName] = useState(profile?.fullName || "");
+	const [fullName, setFullName] = useState(profile?.details.fullName || "");
 	const [email, setEmail] = useState("");
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState("");
@@ -30,12 +30,14 @@ export function ProfileSetupPage() {
 
 			await createProfile({
 				uid: user.uid,
-				type: Profile.Type.Client,
-				fullName: fullName,
-				mobileNumber: user?.phoneNumber,
-				email,
+				role: Profile.Role.User,
+				details: {
+					fullName: fullName,
+					mobileNumber: user?.phoneNumber,
+					email,
+					emailVerified: false,
+				},
 				createdAt: serverTimestamp(),
-				emailVarified: false,
 			});
 		} catch (err: any) {
 			setError(

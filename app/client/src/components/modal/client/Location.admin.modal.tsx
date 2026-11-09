@@ -6,7 +6,7 @@ import { FormEvent, useState } from "react";
 export function LocationModal() {
 	const [requestPincode, setRequestPincode] = useState("");
 	const [requestMsg, setRequestMsg] = useState("");
-	const { close } = useModal();
+	const { event } = useModal();
 
 	const [currentArea, setCurrentArea] =
 		useState<(typeof NAGPUR_AREAS)[number]["name"]>();
@@ -41,9 +41,7 @@ export function LocationModal() {
 					</div>
 				</div>
 				<Button
-					onClick={() => {
-						close();
-					}}
+					onClick={event.onClose}
 					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-500 transition-colors"
 				>
 					<span className="text-[20px] material-symbols-outlined">
@@ -62,7 +60,7 @@ export function LocationModal() {
 							disabled={!area.isAvailable}
 							onClick={() => {
 								setCurrentArea(area.name);
-								// close();
+								// close("close");
 							}}
 							className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all ${
 								isSelected

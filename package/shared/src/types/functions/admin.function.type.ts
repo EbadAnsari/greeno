@@ -1,6 +1,11 @@
 import { DocID } from "@utils/firestore.utils";
 import { Vomit } from "../../utility";
-import { Order, Product, Profile } from "../collections/index.type";
+import {
+	DeliveryBoyType,
+	Order,
+	Product,
+	Profile,
+} from "../collections/index.type";
 import { Response } from "./client.function.type";
 
 export interface CreateProductPayload {
@@ -53,3 +58,30 @@ export interface UpdateOrderDetailsPayload {
 	deliveryBoyPhone?: string;
 }
 export type UpdateOrderDetailsResponse = Response<{ oid: DocID }>;
+
+export type ChangeUserRolePayload = {
+	targetUid: DocID;
+	secret: string;
+} & (
+	| {
+			roleToSet: Profile.Role.User | Profile.Role.Admin;
+	  }
+	| {
+			roleToSet: Profile.Role.DeliveryBoy;
+			vehicleDetails: DeliveryBoyType.VehicleDetails;
+	  }
+);
+export type ChangeUserRoleResponse = Response<{
+	targetUid: DocID;
+	role: Profile.Role;
+}>;
+
+export interface MakeDeliveryBoyPayload {
+	uid?: DocID;
+	vehicleDetails?: DeliveryBoyType.VehicleDetails;
+	assignedZone?: Profile.DeliveryBoy["assignedZone"];
+}
+export type MakeDeliveryBoyResponse = Response<{
+	uid: DocID;
+	type: Profile.Role.DeliveryBoy;
+}>;

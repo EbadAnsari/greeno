@@ -1,7 +1,12 @@
 import { DocID, FieldValue } from "@utils/firestore.utils";
 import { AdminProfile } from "./admin/AdminProfile.type";
 import { ClientProfile } from "./client/ClientProfile.type";
-import { DeliveryBoyProfile } from "./delivery/DeliveryBoyProfile.type";
+import {
+	DeliveryBoyProfile,
+	DeliveryBoyType,
+} from "./delivery/DeliveryBoyProfile.type";
+
+export { DeliveryBoyType };
 
 export * from "./admin/Product.type";
 
@@ -10,25 +15,28 @@ export * from "./client/Cart.type";
 export * from "./client/Order.type";
 export * from "./client/Wishlist.type";
 
-export * from "./delivery/DeliveryOrder.type";
+export * from "./delivery/DeliveryAssignment.type";
 
 export namespace Profile {
-	export enum Type {
+	export enum Role {
 		DeliveryBoy = "delivery-boy",
-		Client = "client",
+		User = "user",
 		Admin = "admin",
 	}
 
-	export interface BaseProfile {
-		uid: DocID; // delivery boy id (matches auth uid)
+	export interface ProfileDetails {
 		fullName: string;
 		mobileNumber: string;
-		email?: string;
 		photoURL?: string;
 		dateOfBirth?: string;
 
-		isBlocked?: boolean;
+		email?: string;
+		emailVerified: boolean;
 
+		isBlocked?: boolean;
+	}
+	export interface BaseProfile {
+		uid: DocID; // delivery boy id (matches auth uid)
 		createdAt?: FieldValue;
 	}
 

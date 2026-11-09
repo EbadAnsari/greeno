@@ -6,3 +6,7 @@ So i have to build application that manage:
 
 - delivery boys
 - delivery orders
+
+1-6 user
+me - 7 admin
+8 - 9 delivery

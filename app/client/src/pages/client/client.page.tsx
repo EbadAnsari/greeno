@@ -21,49 +21,49 @@ export namespace Client {
 	export const HomePage = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
-			path="Home.page.tsx"
+			path="Home.client.page.tsx"
 			fallback={<Skeleton.Client.Home />}
 		/>
 	);
 	export const ProductListingPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
-			path="ProductListing.page.tsx"
+			path="ProductListing.client.page.tsx"
 			fallback={<Skeleton.Client.ProductListing />}
 		/>
 	);
 	export const ProductDescriptionPageLayout = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
-			path="ProductDescriptionLayout.page.tsx"
+			path="ProductDescriptionLayout.client.page.tsx"
 			fallback={<Skeleton.Client.ProductDescriptionLayout />}
 		/>
 	);
 	export const ProductDescriptionPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
-			path="ProductDescription.page.tsx"
+			path="ProductDescription.client.page.tsx"
 			fallback={<Skeleton.Client.ProductDescription />}
 		/>
 	);
 	export const CartPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
-			path="Cart.page.tsx"
+			path="Cart.client.page.tsx"
 			fallback={<Skeleton.Client.Cart />}
 		/>
 	);
 	export const CheckoutPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
-			path="Checkout.page.tsx"
+			path="Checkout.client.page.tsx"
 			fallback={<Skeleton.Client.Checkout />}
 		/>
 	);
 	export const ProfilePage = (props: any) => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
-			path="Profile.client.page.tsx"
+			path="Profile.client.client.page.tsx"
 			fallback={<Skeleton.Client.Profile />}
 			{...props}
 		/>

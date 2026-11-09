@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 
 export function AddressesView() {
 	const { address } = useAddress();
-	const { open } = useModal();
+	const { modal } = useModal();
 
 	return (
 		<div className="space-y-5 animate-fade-in">
@@ -58,7 +58,15 @@ export function AddressesView() {
 							<div className="flex items-center gap-2">
 								<button
 									onClick={() => {
-										open("address", { aid: addr.aid });
+										modal(
+											{
+												type: "modal",
+												name: "address",
+											},
+											{
+												state: { aid: addr.aid },
+											},
+										);
 									}}
 									className="font-extrabold text-[#2e7d32] text-xs hover:underline"
 								>

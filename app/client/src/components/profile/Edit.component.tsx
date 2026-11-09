@@ -1,20 +1,22 @@
 import { Input } from "@components/ui/Input.ui";
 import { AppRoutes } from "@routes";
-import { useProfile } from "@stores/client";
+import { useClientProfile } from "@stores/client";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 export function Edit() {
 	const navigate = useNavigate();
-	const { profile, updateProfile: updateUserProfile } = useProfile();
-	const [fullName, setFullName] = useState(profile?.fullName || "");
+	const { profile, updateClientProfile } = useClientProfile();
+	const [fullName, setFullName] = useState(profile.details.fullName || "");
 	const [mobileNumber, setMobileNumber] = useState(
-		profile?.mobileNumber || "",
+		profile.details.mobileNumber || "",
 	);
-	const [email, setEmail] = useState(profile?.email || "");
-	const [dateOfBirth, setDateOfBirth] = useState(profile?.dateOfBirth || "");
+	const [email, setEmail] = useState(profile.details.email || "");
+	const [dateOfBirth, setDateOfBirth] = useState(
+		profile.details.dateOfBirth || "",
+	);
 	const [primaryHealthGoal, setPrimaryHealthGoal] = useState(
-		profile?.primaryHealthGoal || "",
+		profile.primaryHealthGoal || "",
 	);
 
 	const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -48,11 +50,11 @@ export function Edit() {
 
 		setIsSaving(true);
 		try {
-			await updateUserProfile({
-				fullName: fullName.trim() || undefined,
-				mobileNumber: mobileNumber.trim() || undefined,
-				email: email.trim() || undefined,
-				dateOfBirth: dateOfBirth.trim() || undefined,
+			await updateClientProfile({
+				"details.fullName": fullName.trim() || undefined,
+				"details.mobileNumber": mobileNumber.trim() || undefined,
+				"details.email": email.trim() || undefined,
+				"details.dateOfBirth": dateOfBirth.trim() || undefined,
 				primaryHealthGoal: primaryHealthGoal.trim() || undefined,
 			});
 			navigate(AppRoutes.app.profile.index);

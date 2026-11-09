@@ -7,7 +7,7 @@ import {
 import { serverConfig } from "@utils/config";
 import { ServerError } from "@utils/error/error.utils";
 import { orderCollection } from "@utils/firestore.utils";
-import { Sanitize } from "@utils/sanitize";
+import { Sanitize } from "@utils/sanitize/index.sanitize";
 import { verifyAdmin } from "@utils/verifyAdmin.utils";
 import { onCall } from "firebase-functions/https";
 

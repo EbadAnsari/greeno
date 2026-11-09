@@ -45,13 +45,11 @@ export function OrderTable({ orders }: OrderTableProps) {
 					<tbody className="divide-y divide-slate-100 text-sm">
 						{orders.map((order) => {
 							const customerName =
-								order.deliveryDetails?.address?.details
-									?.fullName || "Customer";
+								order.delivery?.address?.details?.fullName ||
+								"Customer";
 							const addressCity =
-								order.deliveryDetails?.address?.location
-									?.city ||
-								order.deliveryDetails?.address?.location
-									?.streetArea ||
+								order.delivery?.address?.location?.city ||
+								order.delivery?.address?.location?.streetArea ||
 								"";
 
 							return (
@@ -71,8 +69,8 @@ export function OrderTable({ orders }: OrderTableProps) {
 										</Link>
 										<div className="flex items-center gap-1 mt-0.5 text-slate-400 text-xs">
 											<Clock className="w-3 h-3" />
-											{order.deliveryDetails
-												?.deliverySlot || "Standard"}
+											{order.delivery?.deliverySlot ||
+												"Standard"}
 										</div>
 									</td>
 

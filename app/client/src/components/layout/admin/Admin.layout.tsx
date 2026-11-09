@@ -1,3 +1,4 @@
+import { UserRoleModal } from "@components/admin";
 import { ProductEntryFormModal, useModal } from "@modal";
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
@@ -15,6 +16,7 @@ export function AdminLayout({ title = "Overview" }: AdminLayoutProps) {
 	useEffect(() => {
 		initModal({
 			product: ProductEntryFormModal,
+			"role-change-modal": UserRoleModal,
 		});
 	}, []);
 

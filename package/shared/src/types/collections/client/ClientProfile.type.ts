@@ -1,9 +1,7 @@
 import { Profile } from "../index.type";
 
 export interface ClientProfile extends Profile.BaseProfile {
-	type: Profile.Type.Client;
+	details: Profile.ProfileDetails;
+	role: Profile.Role.User;
 	primaryHealthGoal?: string;
-
-	// TODO either delivery boy or admin
-	emailVarified: boolean;
 }

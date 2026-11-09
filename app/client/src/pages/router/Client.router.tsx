@@ -13,9 +13,9 @@ export default function ClientRouter() {
 	if (loading) return <GenericLoading />;
 	else if (!user) return <Navigate to={AppRoutes.auth.login} replace />;
 	else if (!profile) return <Navigate to={AppRoutes.auth.setup} replace />;
-	else if (profile.type === Profile.Type.Admin)
+	else if (profile.role === Profile.Role.Admin)
 		return <Navigate to={AppRoutes.admin.dashboard} replace />;
-	else if (profile.type === Profile.Type.DeliveryBoy)
+	else if (profile.role === Profile.Role.DeliveryBoy)
 		return <Navigate to={AppRoutes.delivery.index} replace />;
 
 	addressCollection.subID = [profile.uid];

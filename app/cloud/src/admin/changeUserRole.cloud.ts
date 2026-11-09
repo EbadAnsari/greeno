@@ -1,0 +1,97 @@
+import {
+	ChangeUserRolePayload,
+	ChangeUserRoleResponse,
+	DeliveryBoyType,
+	Profile,
+} from "@shared/types";
+import { auth, serverConfig } from "@utils/config";
+import { ServerError } from "@utils/error/error.utils";
+import { profileCollection } from "@utils/firestore.utils";
+import { Sanitize } from "@utils/sanitize/index.sanitize";
+import { verifyAdmin } from "@utils/verifyAdmin.utils";
+import { FieldValue } from "firebase-admin/firestore";
+import { onCall } from "firebase-functions/https";
+
+function createClientUser(profile: Profile.Profile): Profile.Client {
+	return {
+		uid: profile.uid,
+		role: Profile.Role.User,
+		details: profile.details,
+		createdAt: FieldValue.serverTimestamp(),
+	};
+}
+
+function createAdminUser(profile: Profile.Profile): Profile.Admin {
+	return {
+		uid: profile.uid,
+		role: Profile.Role.Admin,
+		details: profile.details,
+		createdAt: FieldValue.serverTimestamp(),
+	};
+}
+
+function createdeliveryBoyUser(
+	profile: Profile.Profile & {
+		vehicleDetails: DeliveryBoyType.VehicleDetails;
+	},
+): Profile.DeliveryBoy {
+	return {
+		uid: profile.uid,
+		role: Profile.Role.DeliveryBoy,
+		details: profile.details,
+		isActive: false,
+		metrics: {
+			completedToday: 0,
+			rating: 0,
+			totalDeliveries: 0,
+		},
+		status: DeliveryBoyType.Status.Offline,
+		vehicleDetails: profile.vehicleDetails,
+		createdAt: FieldValue.serverTimestamp(),
+	};
+}
+
+/**
+ * Cloud Function to change user role using a 16-character alphanumeric key.
+ */
+export const changeUserRole = onCall<
+	ChangeUserRolePayload,
+	ChangeUserRoleResponse
+>(serverConfig, async (request) => {
+	await verifyAdmin(request.auth);
+
+	const { targetUid, ...user } = await Sanitize.UserRole(request.data);
+
+	if (
+		request.auth?.uid === targetUid &&
+		user.roleToSet !== Profile.Role.Admin
+	)
+		throw ServerError.permissionDenied(
+			"You can't revoke admin to your self",
+		);
+
+	if (user.roleToSet === Profile.Role.User)
+		profileCollection.set(user.profile.uid, createClientUser(user.profile));
+	else if (user.roleToSet === Profile.Role.Admin)
+		profileCollection.set(user.profile.uid, createAdminUser(user.profile));
+	else if (user.roleToSet === Profile.Role.DeliveryBoy)
+		profileCollection.set(
+			user.profile.uid,
+			createdeliveryBoyUser({
+				...user.profile,
+				vehicleDetails: user.vehicleDetails,
+			}),
+		);
+
+	// Set custom Firebase auth claims for admin authorization
+	await auth.setCustomUserClaims(targetUid, {
+		admin: true,
+		role: user.roleToSet,
+	});
+
+	return {
+		success: true,
+		targetUid,
+		role: user.roleToSet,
+	};
+});

@@ -2,7 +2,7 @@ import { PlaceOrderPayload, PlaceOrderResponse } from "@shared/types";
 import { db, serverConfig } from "@utils/config";
 import { userAuthenticated } from "@utils/error/error.utils";
 import { cartCollection, orderCollection } from "@utils/firestore.utils";
-import { Sanitize } from "@utils/sanitize";
+import { Sanitize } from "@utils/sanitize/index.sanitize";
 import { onCall } from "firebase-functions/https";
 
 export const placeOrder = onCall<PlaceOrderPayload, PlaceOrderResponse>(

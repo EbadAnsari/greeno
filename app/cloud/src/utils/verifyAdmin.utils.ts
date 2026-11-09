@@ -1,3 +1,4 @@
+import { Profile } from "@shared/types";
 import {
 	documentFound,
 	ServerError,
@@ -15,7 +16,7 @@ export async function verifyAdmin(auth: AuthData | undefined): Promise<void> {
 	if (!user.customClaims?.admin) {
 		const adminProfile = (await profileCollection.get(auth.uid)).data();
 		documentFound(adminProfile, "User profile");
-		if (!adminProfile.admin)
+		if (adminProfile.role !== Profile.Role.Admin)
 			throw ServerError.permissionDenied("Admin only");
 	}
 }

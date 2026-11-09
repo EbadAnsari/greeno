@@ -93,8 +93,8 @@ export const useOrder = create<OrderStoreState>((set, get) => ({
 		if (!orders.length) return null;
 		return [...orders].sort(
 			(a, b) =>
-				new Date(timestampToDate(b.createdAt)).getTime() -
-				new Date(timestampToDate(a.createdAt)).getTime(),
+				(timestampToDate(b.createdAt)?.getTime() ?? 0) -
+				(timestampToDate(a.createdAt)?.getTime() ?? 0),
 		)[0];
 	},
 
