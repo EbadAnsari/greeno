@@ -31,6 +31,10 @@ jobs:
 
         - name: Install dependencies (root)
           run: npm i
+        
+        - name: List folders and files
+          working-directory: app/client/src/components/modal
+          run: ls
 
         # Frontend dependencies
         - name: Install frontend dependencies
