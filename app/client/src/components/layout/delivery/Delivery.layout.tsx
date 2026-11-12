@@ -1,6 +1,5 @@
 import { useLocationTracker } from "@/src/services/location-tracker.delivery";
-import { OTPModal } from "@components/modal/delivery/OTPModal.delivery.modal";
-import { useModal } from "@modal";
+import { OTPModal, useModal } from "@modal";
 import { deliveryAssignmentCollection, orderCollection } from "@services";
 import { useDeliveryAssignment, useDeliveryProfile } from "@stores";
 import { useEffect } from "react";
