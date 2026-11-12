@@ -1,7 +1,12 @@
 {
 	"firestore": {
-		"rules": "firestore.rules"
+		"rules": "./firebase/firestore.rules"
 	},
+
+	"storage": {
+		"rules": "./firebase/storage.rules"
+	},
+
 	"hosting": {
 		"public": "./app/client/dist",
 		"ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
@@ -11,5 +16,41 @@
 				"destination": "/index.html"
 			}
 		]
+	},
+
+	"functions": [
+		{
+			"source": "./app/cloud",
+			"codebase": "default",
+			"disallowLegacyRuntimeConfig": true,
+			"ignore": [
+				"node_modules",
+				".git",
+				"firebase-debug.log",
+				"firebase-debug.*.log",
+				"*.local"
+			],
+			"predeploy": ["npm run lint:cloud", "npm run build:cloud"],
+			"runtime": "nodejs24"
+		}
+	],
+
+	"emulators": {
+		"auth": {
+			"port": 9099
+		},
+		"functions": {
+			"port": 5001
+		},
+		"firestore": {
+			"port": 8080
+		},
+		"storage": {
+			"port": 9199
+		},
+		"ui": {
+			"enabled": true
+		},
+		"singleProjectMode": true
 	}
 }

@@ -7,11 +7,6 @@
 		"rootDir": "src",
 		"strict": true,
 		"skipLibCheck": true,
-		"paths": {
-			"@utils/*": [
-				"./src/utils/*"
-			],
-		}
 	},
 	"include": [
 		"src"

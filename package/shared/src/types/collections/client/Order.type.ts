@@ -1,5 +1,5 @@
-import { DocID, FieldValue } from "@utils/firestore.utils";
 import { Vomit } from "../../../utility";
+import { DocID, FieldValue } from "../../../utils/firestore.utils";
 import { Profile } from "../index.type";
 import { Address } from "./Address.type";
 import { Cart } from "./Cart.type";

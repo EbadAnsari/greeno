@@ -1,5 +1,6 @@
 import { Product } from "@shared/types";
 import { useCart } from "@stores/client";
+import { Eye, ShieldCheck, ShoppingCart } from "lucide-react";
 
 interface HealthBoxesProps {
 	boxes: Product[];
@@ -48,9 +49,7 @@ export function HealthBoxes({ boxes }: HealthBoxesProps) {
 								</div>
 
 								<div className="right-4 bottom-4 absolute flex items-center gap-1 px-3 py-1 rounded-full font-bold text-[12px] text-gray-800 glass">
-									<span className="text-[16px] text-green-600 material-symbols-outlined">
-										verified
-									</span>
+									<ShieldCheck className="w-4 h-4 text-green-600" />
 									<span>Score {box.freshness.score}/100</span>
 								</div>
 							</div>
@@ -98,9 +97,7 @@ export function HealthBoxes({ boxes }: HealthBoxesProps) {
 										onClick={() => addToCart(box)}
 										className="flex flex-1 justify-center items-center gap-2.5 bg-gray-100 hover:bg-gray-200 py-4 border border-gray-200/80 rounded-full font-bold text-gray-800 text-sm transition-colors card-interaction"
 									>
-										<span className="text-[#2e7d32] text-[20px] material-symbols-outlined">
-											add_shopping_cart
-										</span>
+										<ShoppingCart className="w-5 h-5 text-[#2e7d32]" />
 										<span>
 											{qty > 0
 												? `In Cart (${qty}) - Add More`
@@ -113,9 +110,7 @@ export function HealthBoxes({ boxes }: HealthBoxesProps) {
 										className="flex justify-center items-center bg-white hover:bg-gray-50 px-5 py-4 border border-gray-200 rounded-full font-bold text-gray-700 text-sm card-interaction"
 										title="View Box Details"
 									>
-										<span className="text-[20px] material-symbols-outlined">
-											visibility
-										</span>
+										<Eye className="w-5 h-5" />
 									</button>
 								</div>
 							</div>

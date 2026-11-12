@@ -34,7 +34,6 @@ export const AppRoutes = {
 			},
 		},
 		users: "/admin/users",
-		staff: "/admin/staff",
 		profile: "/admin/profile",
 	},
 

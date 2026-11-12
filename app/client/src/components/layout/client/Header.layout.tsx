@@ -1,11 +1,12 @@
 import { LOGO_URL } from "@/src/data/mockData";
 import { AppRoutes } from "@/src/pages/router/index.router";
 import { useCart, useProfile } from "@stores/client";
+import { ShoppingCart, User2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 export function Header() {
 	const navigate = useNavigate();
-	const { profile } = useProfile();
+	const { profile, logOut } = useProfile();
 	const cartQuantity = useCart((state) => state.getCartQuantity());
 
 	return (
@@ -55,15 +56,14 @@ export function Header() {
 
 				{/* Right: Cart & Account Controls */}
 				<div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+					{/* <Button prefix="log-out" onClick={logOut}></Button> */}
 					{/* Cart Button */}
 					<Link
 						to={AppRoutes.app.cart.index}
 						className="relative flex justify-center items-center bg-gray-50/90 hover:bg-[#2e7d32]/10 shadow-2xs border border-gray-200/60 hover:border-[#2e7d32]/30 rounded-full w-9 sm:w-10 h-9 sm:h-10 text-gray-700 hover:text-[#2e7d32] transition-all cursor-pointer card-interaction"
 						aria-label="Shopping Cart"
 					>
-						<span className="text-[19px] sm:text-[20px] material-symbols-outlined">
-							shopping_basket
-						</span>
+						<ShoppingCart size={18} />
 						{cartQuantity > 0 && (
 							<span className="-top-0.5 -right-0.5 absolute flex justify-center items-center bg-[#2e7d32] px-1 border-2 border-white rounded-full min-w-4.5 h-4.5 font-black text-[10px] text-white">
 								{cartQuantity}
@@ -80,9 +80,7 @@ export function Header() {
 						className="flex justify-center items-center bg-gray-50/90 hover:bg-[#2e7d32]/10 shadow-2xs border border-gray-200/60 hover:border-[#2e7d32]/30 rounded-full w-9 sm:w-10 h-9 sm:h-10 text-gray-700 hover:text-[#2e7d32] transition-all cursor-pointer card-interaction"
 						aria-label="User Profile"
 					>
-						<span className="text-[19px] sm:text-[20px] material-symbols-outlined">
-							person
-						</span>
+						<User2 size={18} />
 					</Link>
 				</div>
 			</div>

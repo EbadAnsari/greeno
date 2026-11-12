@@ -1,3 +1,4 @@
+import { Flame } from "lucide-react";
 import React from "react";
 
 interface OffersProps {
@@ -9,9 +10,7 @@ export const Offers: React.FC<OffersProps> = ({ onClaimOffer }) => {
     <section className="pb-12">
       <div className="px-6 mb-6 flex items-center gap-3">
         <span className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center">
-          <span className="material-symbols-outlined text-[#ff9800] text-base">
-            local_fire_department
-          </span>
+          <Flame className="w-4 h-4 text-[#ff9800]" />
         </span>
         <h2 className="text-2xl font-extrabold tracking-tight text-gray-900 font-heading">
           Today's Selection

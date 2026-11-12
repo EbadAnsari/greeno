@@ -1,3 +1,4 @@
+import { IconName } from "@components/icons/DynamicIcon";
 import { ProductsType } from "@shared/types";
 
 export interface HealthBox {
@@ -25,7 +26,7 @@ export interface Category {
 		| "bouquets"
 		| "immunity";
 	name: string;
-	icon: string;
+	icon: IconName;
 	colorClass?: string;
 }
 

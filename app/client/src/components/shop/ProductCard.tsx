@@ -1,6 +1,7 @@
 import { AppRoutes } from "@routes";
 import { Product } from "@shared/types";
 import { useCart, useWishlist } from "@stores/client";
+import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface ProductCardProps {
@@ -55,9 +56,7 @@ export function ProductCard({ product }: ProductCardProps) {
 							: "bg-white/80 text-gray-400 hover:text-rose-500 hover:bg-white"
 					}`}
 				>
-					<span className="text-[18px] material-symbols-outlined">
-						{isWishlisted ? "favorite" : "favorite"}
-					</span>
+					<Heart />
 				</button>
 
 				{/* Freshness Score Badge */}

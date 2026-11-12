@@ -1,4 +1,4 @@
-import { DocID, FieldValue } from "@utils/firestore.utils";
+import { DocID, FieldValue } from "../../../utils/firestore.utils";
 import { Product } from "../index.type";
 
 export interface Cart {

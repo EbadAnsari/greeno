@@ -1,8 +1,9 @@
 import { AdminFilterBar, ProductsAdminTable } from "@components/admin";
+import { useLayout } from "@components/layout/index.layout";
 import { useModal } from "@modal";
 import { useAdminProduct } from "@stores/admin";
 import { Plus } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const CATEGORIES = [
 	{ label: "Vegetables", value: "vegetable" },
@@ -27,6 +28,12 @@ export default function ProductsPage() {
 	const [status, setStatus] = useState("");
 
 	const { modal } = useModal();
+
+	const { setTitle } = useLayout();
+
+	useEffect(() => {
+		setTitle("Product List");
+	}, []);
 
 	// Filtered products list
 	const filteredProducts = useMemo(() => {

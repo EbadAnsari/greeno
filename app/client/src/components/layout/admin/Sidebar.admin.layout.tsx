@@ -10,14 +10,11 @@ import {
 	Users,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { useLayout } from "../index.layout";
 
-interface AdminSidebarProps {
-	isOpen: boolean;
-	onClose?: () => void;
-}
-
-export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
+export function AdminSidebar() {
 	const location = useLocation();
+	const { sideBar, toggleSideBar } = useLayout();
 
 	const navItems = [
 		{
@@ -36,14 +33,9 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 			icon: <ShoppingBag className="w-5 h-5" />,
 		},
 		{
-			label: "Customers",
+			label: "Users & Staff",
 			href: AppRoutes.admin.users,
 			icon: <Users className="w-5 h-5" />,
-		},
-		{
-			label: "Staff & Roles",
-			href: AppRoutes.admin.staff,
-			icon: <ShieldCheck className="w-5 h-5" />,
 		},
 		{
 			label: "Profile",
@@ -55,16 +47,16 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 	return (
 		<>
 			{/* Backdrop for mobile */}
-			{isOpen && (
+			{sideBar && (
 				<div
-					onClick={onClose}
+					onClick={() => toggleSideBar(false)}
 					className="lg:hidden z-40 fixed inset-0 bg-black/50 backdrop-blur-sm"
 				/>
 			)}
 
 			<aside
 				className={`fixed lg:sticky top-0 left-0 h-screen w-64 bg-white border-r border-slate-200/60 shadow-[1px_0_3px_0_rgba(0,0,0,0.01)] z-30 flex flex-col justify-between transition-transform duration-300 ${
-					isOpen
+					sideBar
 						? "translate-x-0"
 						: "-translate-x-full lg:translate-x-0"
 				}`}
@@ -97,7 +89,7 @@ export function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 								<Link
 									key={item.href}
 									to={item.href}
-									onClick={onClose}
+									onClick={() => toggleSideBar(false)}
 									className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 ${
 										isActive
 											? "bg-emerald-600 text-white shadow-sm shadow-emerald-600/20"

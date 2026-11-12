@@ -1,4 +1,5 @@
 import { AppRoutes } from "@routes";
+import { ArrowRight, ChevronDown, ChevronUp, Verified } from "lucide-react";
 import { MouseEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { RecommendationModal } from "./RecommendationModal";
@@ -99,7 +100,7 @@ export function Hero({}: HeroProps) {
 										<span className="text-2xl group-hover:scale-110 transition-transform">
 											{iconLabel}
 										</span>
-										<span className="text-gray-400 group-hover:text-[#2e7d32] text-lg transition-all group-hover:translate-x-1 material-symbols-outlined">
+										<span className="text-gray-400 group-hover:text-[#2e7d32] text-lg transition-all group-hover:translate-x-1">
 											<DynamicIcon name={icon} />
 										</span>
 									</div>
@@ -123,9 +124,7 @@ export function Hero({}: HeroProps) {
 							className="group flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256628] shadow-[#2e7d32]/25 shadow-lg px-8 py-3.5 rounded-full font-extrabold text-white text-sm sm:text-base tracking-wide cursor-pointer card-interaction"
 						>
 							<span>Start Shopping</span>
-							<span className="text-lg transition-transform group-hover:translate-x-1.5 material-symbols-outlined">
-								arrow_forward
-							</span>
+							<ArrowRight />
 						</Link>
 					</div>
 				</div>
@@ -213,11 +212,11 @@ export function Hero({}: HeroProps) {
 						>
 							<span className="bg-emerald-400 rounded-full w-2 h-2 animate-pulse" />
 							<span>FRESHNESS CHECK</span>
-							<span className="text-emerald-400 text-sm material-symbols-outlined">
-								{isFreshnessExpanded
-									? "expand_less"
-									: "expand_more"}
-							</span>
+							{isFreshnessExpanded ? (
+								<ChevronDown className="stroke-emerald-400" />
+							) : (
+								<ChevronUp className="stroke-emerald-400" />
+							)}
 						</button>
 
 						{isFreshnessExpanded && (
@@ -232,9 +231,7 @@ export function Hero({}: HeroProps) {
 							>
 								<div className="bg-white shadow-2xl mb-2 p-4 border border-gray-100 rounded-2xl w-64 text-left -translate-x-1/2 animate-fade-in">
 									<div className="flex items-center gap-1.5 mb-2 font-heading font-black text-[#2e7d32] text-xs">
-										<span className="text-base material-symbols-outlined">
-											verified
-										</span>
+										<Verified />
 										<span>Today's Freshness Promise</span>
 									</div>
 									<ul className="space-y-1.5 font-bold text-[11px] text-gray-700">

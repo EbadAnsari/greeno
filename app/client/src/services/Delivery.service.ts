@@ -1,3 +1,4 @@
+import { orderCollection } from "@services";
 import {
 	AssignmentType,
 	Collections,
@@ -15,7 +16,6 @@ import { FirestoreWrapper } from "./firebase/firestore.utils";
 export const deliveryAssignmentCollection = new FirestoreWrapper(
 	Collections.DeliveryAssignment,
 );
-export const orderWrapper = new FirestoreWrapper(Collections.Order);
 
 export namespace DeliveryService {
 	/**
@@ -85,7 +85,7 @@ export namespace DeliveryService {
 	 * Fetch Order by ID
 	 */
 	export async function getOrder(oid: string): Promise<Order | null> {
-		const snap = await orderWrapper.getDoc(oid as DocID);
+		const snap = await orderCollection.getDoc(oid as DocID);
 		return snap.exists() ? (snap.data() as Order) : null;
 	}
 
@@ -129,7 +129,7 @@ export namespace DeliveryService {
 		enteredOtp: string,
 		notes?: string,
 	): Promise<{ success: boolean; message?: string }> {
-		const orderSnap = await orderWrapper.getDoc(oid as DocID);
+		const orderSnap = await orderCollection.getDoc(oid as DocID);
 		if (!orderSnap.exists()) {
 			throw new Error("Order not found");
 		}
@@ -159,7 +159,7 @@ export namespace DeliveryService {
 			},
 		});
 
-		await orderWrapper.updateDoc(
+		await orderCollection.updateDoc(
 			oid as DocID,
 			{
 				status: OrderType.Status.DELIVERED,

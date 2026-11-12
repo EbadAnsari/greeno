@@ -1,5 +1,5 @@
-import { Collections, Order } from "@shared/types";
-import { FirestoreWrapper, UpdateData } from "./firebase/firestore.utils";
+import { Collections, Order, UpdateData } from "@shared/types";
+import { FirestoreWrapper } from "./firebase/firestore.utils";
 
 export const orderCollection = new FirestoreWrapper(Collections.Order);
 

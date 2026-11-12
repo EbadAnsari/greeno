@@ -39,15 +39,7 @@ export namespace Admin {
 	export const UsersPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
-			path="Customer.admin.page.tsx"
-			fallback={<Skeleton.Admin.Users />}
-		/>
-	);
-
-	export const StaffUsersPage = () => (
-		<LazyLoadingWrapper
-			callerUrl={adminCallerURL}
-			path="StaffUsers.admin.page.tsx"
+			path="Users.admin.page.tsx"
 			fallback={<Skeleton.Admin.Users />}
 		/>
 	);

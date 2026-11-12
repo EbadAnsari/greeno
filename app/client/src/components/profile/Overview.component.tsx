@@ -1,6 +1,7 @@
 import { AppRoutes } from "@routes";
 import { useAddress, useClientProfile, useOrder } from "@stores/client";
 import { timeAgo } from "@utils/time.utils";
+import { MapPinHouse, ReceiptIndianRupee } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export function Overview() {
@@ -74,9 +75,7 @@ export function Overview() {
 
 				{orders.length === 0 ? (
 					<div className="p-6 border border-gray-200 border-dashed rounded-2xl text-center">
-						<span className="text-gray-300 text-3xl material-symbols-outlined">
-							receipt_long
-						</span>
+						<ReceiptIndianRupee className="stroke-gray-300" />
 						<p className="mt-1 font-bold text-gray-800 text-xs">
 							No harvest orders placed yet
 						</p>
@@ -141,9 +140,7 @@ export function Overview() {
 				{address.length === 0 ? (
 					<div className="flex sm:flex-row flex-col justify-between sm:items-center gap-3 bg-amber-50/60 p-4 border border-amber-200/60 rounded-2xl text-xs">
 						<div className="flex items-center gap-2">
-							<span className="text-amber-600 text-lg material-symbols-outlined">
-								home_pin
-							</span>
+							<MapPinHouse className="stroke-amber-600" />
 							<span className="text-amber-900">
 								No delivery address saved yet. Add one for quick
 								checkout.

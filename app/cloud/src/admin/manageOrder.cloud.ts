@@ -45,6 +45,8 @@ export const updateOrderDetails = onCall<
 >(serverConfig, async (request) => {
 	await verifyAdmin(request.auth);
 
+	throw ServerError.internal("Fnction not imlemented");
+
 	const { oid, ...updateFields } = request.data || {};
 	if (!oid) throw ServerError.invalidArgument("Order ID (oid) is required.");
 
@@ -52,8 +54,8 @@ export const updateOrderDetails = onCall<
 	if (!existingDoc.exists)
 		throw ServerError.notFound(`Order with ID ${oid} does not exist.`);
 
-	const sanitized = Sanitize.OrderUpdate(updateFields);
-	await orderCollection.update(oid, sanitized);
+	// const sanitized = Sanitize.OrderUpdate(updateFields);
+	// await orderCollection.update(oid, sanitized);
 
 	return {
 		success: true,

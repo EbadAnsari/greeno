@@ -1,3 +1,6 @@
+import { Input } from "@components/ui/Input.ui";
+import { ArrowUpDown, Circle, CircleCheck, Sliders } from "lucide-react";
+
 export type SortOption =
 	| "recommended"
 	| "price-low"
@@ -48,11 +51,7 @@ export function ShopFilterBar({
 							: "bg-gray-100/80 text-gray-600 hover:bg-gray-200"
 					}`}
 				>
-					<span className="text-[16px] material-symbols-outlined">
-						{inStockOnly
-							? "check_circle"
-							: "radio_button_unchecked"}
-					</span>
+					{inStockOnly ? <CircleCheck /> : <Circle />}
 					<span>In Stock</span>
 				</button>
 
@@ -65,9 +64,7 @@ export function ShopFilterBar({
 							: "bg-gray-100/80 text-gray-600 hover:bg-gray-200"
 					}`}
 				>
-					<span className="text-[16px] material-symbols-outlined">
-						tune
-					</span>
+					<Sliders />
 					<span>Filter</span>
 					{activeFilterCount > 0 && (
 						<span className="flex justify-center items-center bg-white rounded-full w-4 h-4 font-black text-[#2e7d32] text-[10px]">
@@ -78,23 +75,26 @@ export function ShopFilterBar({
 
 				{/* Sort Select Dropdown */}
 				<div className="relative flex items-center bg-gray-100/80 px-3 py-1.5 rounded-full font-bold text-gray-700 text-xs">
-					<span className="mr-1 text-[16px] text-gray-500 material-symbols-outlined">
-						swap_vert
-					</span>
-					<select
+					<ArrowUpDown className="stroke-gray-500 mr-1" />
+					<Input
+						type="select"
 						value={sortBy}
 						onChange={(e) =>
 							onSortChange(e.target.value as SortOption)
 						}
 						className="bg-transparent pr-2 border-none outline-none font-bold text-gray-800 text-xs cursor-pointer"
 						aria-label="Sort produce list"
-					>
-						<option value="recommended">Recommended</option>
-						<option value="freshest">Freshest First</option>
-						<option value="price-low">Price: Low to High</option>
-						<option value="price-high">Price: High to Low</option>
-						<option value="popular">Bestsellers</option>
-					</select>
+						options={[
+							"Recommended",
+							"Freshest First",
+							"Price: Low to High",
+							"Price: High to Low",
+							"Bestsellers",
+						].map((item) => ({
+							label: item.toUpperCase(),
+							value: item.toUpperCase(),
+						}))}
+					/>
 				</div>
 			</div>
 		</div>

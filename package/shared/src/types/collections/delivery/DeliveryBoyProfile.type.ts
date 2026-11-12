@@ -1,4 +1,4 @@
-import { FieldValue } from "@utils/firestore.utils";
+import { FieldValue } from "../../../utils/firestore.utils";
 import { AddressType, Profile } from "../index.type";
 
 export namespace DeliveryBoyType {

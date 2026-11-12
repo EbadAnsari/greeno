@@ -1,6 +1,7 @@
 import { NAGPUR_AREAS } from "@/src/data/mockData";
 import { Button } from "@components/ui/Button";
 import { useModal } from "@modal";
+import { CircleCheckBig, MapPin, X } from "lucide-react";
 import { FormEvent, useState } from "react";
 
 export function LocationModal() {
@@ -27,9 +28,7 @@ export function LocationModal() {
 			<div className="flex justify-between items-center mb-6">
 				<div className="flex items-center gap-3">
 					<div className="flex justify-center items-center bg-green-100 rounded-full w-10 h-10 text-[#2e7d32]">
-						<span className="text-[20px] material-symbols-outlined">
-							location_on
-						</span>
+						<MapPin />
 					</div>
 					<div>
 						<h3 className="font-heading font-extrabold text-gray-900 text-xl">
@@ -44,9 +43,7 @@ export function LocationModal() {
 					onClick={event.onClose}
 					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-500 transition-colors"
 				>
-					<span className="text-[20px] material-symbols-outlined">
-						close
-					</span>
+					<X />
 				</Button>
 			</div>
 
@@ -91,9 +88,7 @@ export function LocationModal() {
 							</div>
 
 							{isSelected ? (
-								<span className="text-[#2e7d32] text-xl material-symbols-outlined">
-									check_circle
-								</span>
+								<CircleCheckBig />
 							) : !area.isAvailable ? (
 								<span className="bg-amber-100 px-2 py-0.5 rounded-full font-extrabold text-[10px] text-amber-800 uppercase">
 									Coming Soon

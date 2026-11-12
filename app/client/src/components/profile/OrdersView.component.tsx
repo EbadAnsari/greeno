@@ -20,9 +20,6 @@ export function OrdersView() {
 
 			{orders.length === 0 ? (
 				<div className="py-12 text-center">
-					<span className="text-gray-300 text-4xl material-symbols-outlined">
-						receipt_long
-					</span>
 					<p className="mt-2 font-bold text-gray-800 text-sm">
 						No orders placed yet
 					</p>

@@ -7,10 +7,12 @@ import {
 } from "@modal";
 import { addressCollection, cartCollection, orderCollection } from "@services";
 import {
+	productCollection,
 	useAddress,
 	useCart,
 	useClientProfile,
 	useOrder,
+	useProduct,
 	useWishlist,
 	wishlistCollection,
 } from "@stores/client";
@@ -37,6 +39,7 @@ export function ClientLayout() {
 	const { initializeCart } = useCart();
 	const { initializeOrder } = useOrder();
 	const { initializeWishlist } = useWishlist();
+	const { initializeProducts } = useProduct();
 
 	useEffect(() => {
 		if (profile) {
@@ -52,12 +55,16 @@ export function ClientLayout() {
 			const unSubWishlist = wishlistCollection.onSnapshot((snapshot) =>
 				initializeWishlist(snapshot.docs.map((doc) => doc.data())),
 			);
+			const unSubProducts = productCollection.onSnapshot((snapshot) =>
+				initializeProducts(snapshot.docs.map((doc) => doc.data())),
+			);
 
 			return () => {
 				unSubAddress();
 				unSubCart();
 				unSubOrder();
 				unSubWishlist();
+				unSubProducts();
 				orderCollection.constraint = undefined;
 			};
 		}

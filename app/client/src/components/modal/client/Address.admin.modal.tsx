@@ -11,6 +11,7 @@ import {
 	addressFormSchema,
 	checkIsAreaSupported,
 } from "@utils/address.utils";
+import { MapPin, Milestone, X } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -58,9 +59,7 @@ export function AddressModal() {
 			<div className="flex justify-between items-center pb-4 border-gray-100 border-b">
 				<div className="flex items-center gap-3">
 					<div className="flex justify-center items-center bg-emerald-50 rounded-full w-10 h-10 text-[#2e7d32]">
-						<span className="text-xl material-symbols-outlined">
-							location_on
-						</span>
+						<MapPin className="w-5 h-5" />
 					</div>
 					<div>
 						<h3 className="font-extrabold text-gray-900 text-lg">
@@ -77,9 +76,7 @@ export function AddressModal() {
 					onClick={() => event.onClose()}
 					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-8 h-8 text-gray-500 transition-colors"
 				>
-					<span className="text-lg material-symbols-outlined">
-						close
-					</span>
+					<X className="w-4 h-4" />
 				</Button>
 			</div>
 
@@ -206,9 +203,7 @@ export function AddressModal() {
 					{areaUnserviceable && (
 						<div className="space-y-2 bg-amber-50 p-3 border border-amber-200 rounded-2xl text-xs">
 							<div className="flex items-center gap-2 font-bold text-amber-800">
-								<span className="text-base material-symbols-outlined">
-									distance
-								</span>
+								<Milestone className="w-4 h-4 text-amber-800 shrink-0" />
 								<span>We're expanding to your area soon!</span>
 							</div>
 							<p className="text-[11px] text-gray-600">

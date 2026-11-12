@@ -1,9 +1,12 @@
+import { Clock, Package, ShieldCheck, ShoppingCart, Truck, Zap } from "lucide-react";
+import type { ElementType } from "react";
+
 interface JourneyStep {
 	time: string;
 	badge: string;
 	title: string;
 	description: string;
-	icon: string;
+	icon: ElementType;
 	accentColor: string;
 	badgeBg: string;
 }
@@ -13,7 +16,7 @@ export function JourneySection() {
 		{
 			time: "06:00 PM",
 			badge: "Cutoff & Lock-in",
-			icon: "shopping_cart",
+			icon: ShoppingCart,
 			title: "Daily Harvest Allocation",
 			description:
 				"Orders placed directly reserve crops freshly picked that afternoon from verified regional farms, locking in peak botanical freshness.",
@@ -23,7 +26,7 @@ export function JourneySection() {
 		{
 			time: "11:00 PM",
 			badge: "Central Hub",
-			icon: "inventory_2",
+			icon: Package,
 			title: "Hygienic Sorting & AI Checks",
 			description:
 				"Produce reaches our sanitized packing hub for overnight automated weight verification, gentle sanitization, and protective breathable boxing.",
@@ -33,7 +36,7 @@ export function JourneySection() {
 		{
 			time: "04:00 AM",
 			badge: "Quality Lab",
-			icon: "verified",
+			icon: ShieldCheck,
 			title: "Multi-Point Freshness Audit",
 			description:
 				"Every batch passes rigorous brix sweetness indexing, surface integrity scans, and pesticide-free purity verification before departure clearance.",
@@ -43,7 +46,7 @@ export function JourneySection() {
 		{
 			time: "09:00 AM – 12:00 PM",
 			badge: "Cold-Chain Dispatch",
-			icon: "local_shipping",
+			icon: Truck,
 			title: "Crisp Doorstep Delivery",
 			description:
 				"Dispatched in temperature-controlled transit to ensure crunch, flavor, and live nutrition stay intact straight to your home.",
@@ -81,47 +84,46 @@ export function JourneySection() {
 				<div className="top-6 left-5 sm:left-6 absolute bg-linear-to-b from-emerald-500 via-amber-500 to-emerald-600 shadow-[0_0_8px_rgba(46,125,50,0.4)] rounded-full w-0.75 h-full origin-top -translate-x-1/2 pointer-events-none" />
 
 				<div className="flex flex-col gap-8 sm:gap-10">
-					{list.map((step, index) => (
-						<div
-							key={step.title}
-							className="group relative flex items-start gap-4 sm:gap-6 pl-1"
-						>
-							{/* Node Icon Circle */}
-							<div className="z-10 relative flex justify-center items-center bg-white shadow-sm group-hover:shadow-md border border-gray-100 rounded-full w-10 sm:w-12 h-10 sm:h-12 group-hover:scale-105 transition-transform duration-300 shrink-0">
-								<span
-									className={`text-[20px] sm:text-[22px] material-symbols-outlined ${step.accentColor}`}
-								>
-									{step.icon}
-								</span>
-							</div>
-
-							{/* Step Content Card */}
-							<div className="flex-1 bg-white/90 hover:bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] backdrop-blur-sm p-4 sm:p-5 border border-gray-200/70 hover:border-emerald-200 rounded-2xl transition-all duration-300">
-								{/* Header Badges */}
-								<div className="flex flex-wrap justify-between items-center gap-2 mb-2">
-									<span
-										className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${step.badgeBg}`}
-									>
-										{step.badge}
-									</span>
-									<span className="flex items-center gap-1 font-mono font-medium text-gray-400 text-xs">
-										<span className="text-[14px] material-symbols-outlined">
-											schedule
-										</span>
-										{step.time}
-									</span>
+					{list.map((step) => {
+						const IconComponent = step.icon;
+						return (
+							<div
+								key={step.title}
+								className="group relative flex items-start gap-4 sm:gap-6 pl-1"
+							>
+								{/* Node Icon Circle */}
+								<div className="z-10 relative flex justify-center items-center bg-white shadow-sm group-hover:shadow-md border border-gray-100 rounded-full w-10 sm:w-12 h-10 sm:h-12 group-hover:scale-105 transition-transform duration-300 shrink-0">
+									<IconComponent
+										className={`w-5 h-5 sm:w-6 sm:h-6 ${step.accentColor}`}
+									/>
 								</div>
 
-								{/* Title & Description */}
-								<h3 className="mb-1.5 font-heading font-extrabold text-gray-900 text-base sm:text-lg">
-									{step.title}
-								</h3>
-								<p className="font-normal text-gray-600 text-xs sm:text-sm leading-relaxed">
-									{step.description}
-								</p>
+								{/* Step Content Card */}
+								<div className="flex-1 bg-white/90 hover:bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] backdrop-blur-sm p-4 sm:p-5 border border-gray-200/70 hover:border-emerald-200 rounded-2xl transition-all duration-300">
+									{/* Header Badges */}
+									<div className="flex flex-wrap justify-between items-center gap-2 mb-2">
+										<span
+											className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${step.badgeBg}`}
+										>
+											{step.badge}
+										</span>
+										<span className="flex items-center gap-1 font-mono font-medium text-gray-400 text-xs">
+											<Clock className="w-3.5 h-3.5" />
+											{step.time}
+										</span>
+									</div>
+
+									{/* Title & Description */}
+									<h3 className="mb-1.5 font-heading font-extrabold text-gray-900 text-base sm:text-lg">
+										{step.title}
+									</h3>
+									<p className="font-normal text-gray-600 text-xs sm:text-sm leading-relaxed">
+										{step.description}
+									</p>
+								</div>
 							</div>
-						</div>
-					))}
+						);
+					})}
 				</div>
 			</div>
 
@@ -129,9 +131,7 @@ export function JourneySection() {
 			<div className="flex sm:flex-row flex-col justify-between items-center gap-3 bg-white/80 backdrop-blur-md mx-auto mt-14 p-4 border border-emerald-100 rounded-2xl max-w-xl sm:text-left text-center">
 				<div className="flex items-center gap-3">
 					<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-[#2e7d32] shrink-0">
-						<span className="text-[20px] material-symbols-outlined">
-							bolt
-						</span>
+						<Zap className="w-5 h-5" />
 					</div>
 					<div>
 						<h4 className="font-bold text-gray-900 text-xs sm:text-sm">

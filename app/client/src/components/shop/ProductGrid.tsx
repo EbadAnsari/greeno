@@ -1,4 +1,5 @@
 import { Product } from "@shared/types";
+import { SearchX } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 
 interface ProductGridProps {
@@ -16,9 +17,7 @@ export function ProductGrid({
 		return (
 			<div className="bg-white shadow-sm my-6 p-8 border border-gray-100 rounded-3xl text-center">
 				<div className="flex justify-center items-center bg-emerald-50 mx-auto mb-4 rounded-full w-16 h-16 text-[#2e7d32]">
-					<span className="text-3xl material-symbols-outlined">
-						search_off
-					</span>
+					<SearchX />
 				</div>
 				<h4 className="mb-1 font-bold text-gray-900 text-base">
 					No produce matches your filters

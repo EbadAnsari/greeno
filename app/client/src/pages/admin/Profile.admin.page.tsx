@@ -1,6 +1,7 @@
+import { useLayout } from "@components/layout/index.layout";
 import { useAdminProfile } from "@stores/admin";
 import { Check, Shield } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 export function ProfilePage() {
 	const { profile, loading, updateAdminProfile } = useAdminProfile();
@@ -12,6 +13,12 @@ export function ProfilePage() {
 		profile?.details.mobileNumber || "",
 	);
 	const [photoURL, setPhotoURL] = useState(profile?.details.photoURL || "");
+
+	const { setTitle } = useLayout();
+
+	useEffect(() => {
+		setTitle("Edit Profile");
+	}, []);
 
 	async function handleSubmit(e: FormEvent) {
 		e.preventDefault();

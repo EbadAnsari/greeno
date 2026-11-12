@@ -1,14 +1,22 @@
 import { MetricCard, MetricCardProps, OrderTable } from "@components/admin";
+import { useLayout } from "@components/layout/index.layout";
 import { AppRoutes } from "@routes";
 import { OrderType } from "@shared/types";
 import { useAdminOrder, useAdminProduct, useAdminUser } from "@stores/admin";
 import { DollarSign, Package, ShoppingBag, Users } from "lucide-react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
 export default function DashboardPage() {
 	const { products } = useAdminProduct();
 	const { orders } = useAdminOrder();
 	const { profile } = useAdminUser();
+
+	const { setTitle } = useLayout();
+
+	useEffect(() => {
+		setTitle("Overview");
+	}, []);
 
 	// Analytics calculations
 	const totalRevenue = orders.reduce(

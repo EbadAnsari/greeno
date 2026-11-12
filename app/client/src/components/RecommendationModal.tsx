@@ -1,3 +1,4 @@
+import { Sparkles, X } from "lucide-react";
 import React from "react";
 
 interface GoalOption {

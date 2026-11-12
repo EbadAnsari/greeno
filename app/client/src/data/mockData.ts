@@ -11,37 +11,37 @@ export const CATEGORIES: Category[] = [
 	{
 		category: "fresh",
 		name: "Fresh",
-		icon: "eco",
+		icon: "leaf",
 		colorClass: "text-primary",
 	},
 	{
 		category: "ready",
 		name: "Ready",
-		icon: "restaurant",
+		icon: "utensils",
 		colorClass: "text-secondary",
 	},
 	{
 		category: "premium",
 		name: "Premium",
-		icon: "diamond",
+		icon: "gem",
 		colorClass: "text-primary",
 	},
 	{
 		category: "boxes",
 		name: "Boxes",
-		icon: "inventory_2",
+		icon: "package-2",
 		colorClass: "text-gray-500",
 	},
 	{
 		category: "bouquets",
 		name: "Bouquets",
-		icon: "redeem",
+		icon: "ticket-check",
 		colorClass: "text-gray-500",
 	},
 	{
 		category: "immunity",
 		name: "Immunity",
-		icon: "health_and_safety",
+		icon: "hand-heart",
 		colorClass: "text-primary",
 	},
 ] as const;

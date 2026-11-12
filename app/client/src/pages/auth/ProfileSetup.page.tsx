@@ -36,10 +36,12 @@ export function ProfileSetupPage() {
 					mobileNumber: user?.phoneNumber,
 					email,
 					emailVerified: false,
+					isBlocked: false,
 				},
 				createdAt: serverTimestamp(),
 			});
 		} catch (err: any) {
+			console.error(err);
 			setError(
 				err?.message || "Failed to save profile. Please try again.",
 			);

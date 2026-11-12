@@ -9,7 +9,7 @@ import {
 } from "./index.type";
 
 export enum SubCollections {
-	Cart = "profiles:carts",
+	Cart = "profiles:cart",
 	Address = "profiles:address",
 	Wishlist = "profiles:wishlist",
 }

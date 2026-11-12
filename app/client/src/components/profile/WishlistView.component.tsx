@@ -1,5 +1,6 @@
 import { AppRoutes } from "@routes";
 import { useCart, useWishlist } from "@stores/client";
+import { ArrowLeft, Heart, Leaf, ShoppingCart, Store } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export function WishlistView() {
@@ -18,9 +19,7 @@ export function WishlistView() {
 						to={AppRoutes.app.profile.index}
 						className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-600 transition-colors"
 					>
-						<span className="text-xl material-symbols-outlined">
-							arrow_back
-						</span>
+						<ArrowLeft />
 					</Link>
 					<div>
 						<h2 className="font-heading font-extrabold text-gray-900 text-base">
@@ -35,9 +34,7 @@ export function WishlistView() {
 				</div>
 
 				<span className="flex justify-center items-center bg-rose-50 rounded-full w-8 h-8 text-rose-500">
-					<span className="fill-1 text-lg material-symbols-outlined">
-						favorite
-					</span>
+					<Heart />
 				</span>
 			</div>
 
@@ -45,9 +42,7 @@ export function WishlistView() {
 				/* Empty Wishlist State */
 				<div className="space-y-4 bg-gray-50/50 p-6 py-12 border border-gray-200 border-dashed rounded-3xl text-center">
 					<div className="flex justify-center items-center bg-rose-50 shadow-xs mx-auto rounded-full w-16 h-16 text-rose-400">
-						<span className="text-3xl material-symbols-outlined">
-							favorite_border
-						</span>
+						<Heart />
 					</div>
 					<div>
 						<h3 className="font-extrabold text-gray-900 text-base">
@@ -62,9 +57,7 @@ export function WishlistView() {
 						to={AppRoutes.app.shop.index}
 						className="inline-flex items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-black text-white text-xs transition-colors"
 					>
-						<span className="text-base material-symbols-outlined">
-							storefront
-						</span>
+						<Store />
 						<span>EXPLORE SHOP</span>
 					</Link>
 				</div>
@@ -82,9 +75,7 @@ export function WishlistView() {
 								className="top-3 right-3 z-10 absolute flex justify-center items-center bg-rose-50 hover:bg-rose-100 shadow-xs rounded-full w-8 h-8 text-rose-500 transition-colors"
 								title="Remove from wishlist"
 							>
-								<span className="fill-1 text-lg material-symbols-outlined">
-									favorite
-								</span>
+								<Heart />
 							</button>
 
 							<div className="flex items-start gap-3">
@@ -120,9 +111,7 @@ export function WishlistView() {
 									onClick={() => addToCart(product, 1)}
 									className="flex flex-1 justify-center items-center gap-1.5 bg-[#2e7d32] hover:bg-[#256828] py-2 rounded-xl font-bold text-white text-xs transition-colors"
 								>
-									<span className="text-sm material-symbols-outlined">
-										shopping_basket
-									</span>
+									<ShoppingCart />
 									<span>Add to Basket</span>
 								</button>
 							</div>
@@ -140,9 +129,7 @@ export function WishlistView() {
 								className="top-3 right-3 z-10 absolute flex justify-center items-center bg-rose-50 hover:bg-rose-100 shadow-xs rounded-full w-8 h-8 text-rose-500 transition-colors"
 								title="Remove from wishlist"
 							>
-								<span className="fill-1 text-lg material-symbols-outlined">
-									favorite
-								</span>
+								<Heart />
 							</button>
 
 							<div className="flex items-start gap-3">
@@ -159,9 +146,7 @@ export function WishlistView() {
 										{product.name}
 									</h4>
 									<div className="flex items-center gap-1 mt-0.5">
-										<span className="text-[#2e7d32] text-xs material-symbols-outlined">
-											eco
-										</span>
+										<Leaf className="stroke-[#2e7d32]" />
 										<span className="font-extrabold text-[#2e7d32] text-[10px]">
 											{product.freshness.score}% Freshness
 										</span>
@@ -182,9 +167,7 @@ export function WishlistView() {
 									onClick={() => addToCart(product, 1)}
 									className="flex flex-1 justify-center items-center gap-1.5 bg-[#2e7d32] hover:bg-[#256828] py-2 rounded-xl font-bold text-white text-xs transition-colors"
 								>
-									<span className="text-sm material-symbols-outlined">
-										shopping_basket
-									</span>
+									<ShoppingCart />
 									<span>Add to Basket</span>
 								</button>
 							</div>

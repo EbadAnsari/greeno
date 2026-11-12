@@ -5,6 +5,7 @@ import {
 	Convertor,
 	DocID,
 	SubCollections,
+	UpdateData,
 } from "@shared/types";
 import {
 	addDoc,
@@ -34,45 +35,6 @@ import {
 	writeBatch,
 } from "firebase/firestore";
 import { firestore } from "./config";
-
-type Primitive =
-	| string
-	| number
-	| boolean
-	| bigint
-	| symbol
-	| null
-	| undefined
-	| Date;
-
-type DotNestedKeys<T> = {
-	[K in keyof T & string]: T[K] extends Primitive
-		? K
-		: T[K] extends readonly unknown[]
-			? K
-			: T[K] extends object
-				? K | `${K}.${DotNestedKeys<T[K]>}`
-				: K;
-}[keyof T & string];
-
-type DotNestedValue<
-	T,
-	K extends string,
-> = K extends `${infer Head}.${infer Tail}`
-	? Head extends keyof T
-		? DotNestedValue<NonNullable<T[Head]>, Tail>
-		: never
-	: K extends keyof T
-		? T[K]
-		: never;
-
-export type UpdateData<T> = {
-	[K in DotNestedKeys<T>]?: DotNestedValue<T, K>;
-};
-
-// export type UpdateData<T> = {
-// 	[K in DotNestedKeys<T>]?: unknown;
-// };
 
 type WhereValue<T, Op extends WhereFilterOp> = Op extends "in" | "not-in"
 	? T[]

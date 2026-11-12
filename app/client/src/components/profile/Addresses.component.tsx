@@ -2,7 +2,7 @@ import { Button } from "@components/ui/Button";
 import { useModal } from "@modal";
 import { AppRoutes } from "@routes";
 import { useAddress } from "@stores/client";
-import { Verified } from "lucide-react";
+import { ArrowLeft, Trash2, Verified } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export function AddressesView() {
@@ -18,9 +18,7 @@ export function AddressesView() {
 						to={AppRoutes.app.profile.index}
 						className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-600 transition-colors"
 					>
-						<span className="text-xl material-symbols-outlined">
-							arrow_back
-						</span>
+						<ArrowLeft className="w-5 h-5" />
 					</Link>
 					<div>
 						<h2 className="font-heading font-extrabold text-gray-900 text-base">
@@ -75,9 +73,7 @@ export function AddressesView() {
 
 								{address.length > 1 && (
 									<button className="flex items-center gap-0.5 ml-1 font-extrabold text-rose-500 text-xs hover:underline">
-										<span className="text-sm material-symbols-outlined">
-											delete
-										</span>
+										<Trash2 className="w-3.5 h-3.5" />
 									</button>
 								)}
 							</div>
@@ -109,9 +105,6 @@ export function AddressesView() {
 					prefix="map-pin-plus"
 					className="flex justify-center items-center gap-2 bg-emerald-50/40 hover:bg-emerald-50 py-3.5 border-2 border-emerald-600 border-dashed rounded-2xl w-full font-black text-[#2e7d32] text-xs transition-colors"
 				>
-					{/* <span className="text-base material-symbols-outlined">
-						add_location_alt
-					</span> */}
 					<span>ADD NEW DELIVERY ADDRESS</span>
 				</Button>
 			</div>

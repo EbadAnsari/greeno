@@ -5,6 +5,7 @@ import { Offers } from "@components/Offers";
 import { SearchBar } from "@components/SearchBar";
 import { Product } from "@shared/types";
 import { useCart, useProduct } from "@stores/client";
+import { ChevronRight, Plus } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 export function HomePage() {
@@ -47,9 +48,7 @@ export function HomePage() {
 						className="flex items-center gap-0.5 font-bold text-[#2e7d32] text-xs cursor-pointer"
 					>
 						<span className="hover:underline">See All</span>
-						<span className="text-sm material-symbols-outlined">
-							chevron_right
-						</span>
+						<ChevronRight className="w-4 h-4" />
 					</Link>
 				</div>
 

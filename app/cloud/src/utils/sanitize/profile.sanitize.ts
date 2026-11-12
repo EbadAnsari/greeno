@@ -1,32 +1,43 @@
-import { ClientProfile } from "@shared/types/src/types/collections/client/Profile.type";
+import { Profile, UpdateData } from "@shared/types";
 import { ServerError } from "@utils/error/error.utils";
 
-export function sanitizeProfile(payload: unknown): Partial<ClientProfile> {
+// TODO
+// see app/cloud/src/admin/updateAdminProfile.cloud.ts
+// Only for admin
+export function sanitizeProfile(
+	payload: UpdateData<Profile.Profile>,
+): Partial<Profile.Profile> {
 	if (!payload || typeof payload !== "object")
 		throw ServerError.invalidArgument("Profile payload must be an object.");
+	else if (payload.role !== Profile.Role.Admin)
+		throw ServerError.permissionDenied("Profile payload admin user.");
 
-	const data = payload as Record<string, any>;
-	const sanitized: Partial<ClientProfile> = {};
+	// const details: Partial<T["details"]> = { ...payload.details };
 
-	if (data.fullName !== undefined) {
-		if (typeof data.fullName !== "string" || !data.fullName.trim())
+	if (payload["details.fullName"] !== undefined) {
+		if (
+			typeof payload["details.fullName"] !== "string" ||
+			!payload["details.fullName"].trim()
+		)
 			throw ServerError.invalidArgument("Full name cannot be empty.");
-		sanitized.fullName = data.fullName.trim();
+		payload["details.fullName"] = payload["details.fullName"].trim();
 	}
 
-	if (data.email !== undefined) sanitized.email = String(data.email).trim();
+	if (payload["details.email"] !== undefined)
+		payload["details.email"] = String(payload["details.email"]).trim();
 
-	if (data.mobileNumber !== undefined)
-		sanitized.mobileNumber = String(data.mobileNumber).trim();
+	if (payload["details.mobileNumber"] !== undefined)
+		payload["details.mobileNumber"] = String(
+			payload["details.mobileNumber"],
+		).trim();
 
-	if (data.photoURL !== undefined)
-		sanitized.photoURL = String(data.photoURL).trim();
+	// if (details.primaryHealthGoal !== undefined)
+	// 	details.primaryHealthGoal = String(details.primaryHealthGoal).trim();
 
-	if (data.dateOfBirth !== undefined)
-		sanitized.dateOfBirth = String(data.dateOfBirth).trim();
-
-	if (data.primaryHealthGoal !== undefined)
-		sanitized.primaryHealthGoal = String(data.primaryHealthGoal).trim();
-
-	return sanitized;
+	return {
+		createdAt: payload.createdAt,
+		role: Profile.Role.Admin,
+		uid: payload.uid,
+		details: payload.details,
+	};
 }

@@ -1,5 +1,7 @@
 import { ProductGallery } from "@components/product/ProductGallery";
+import Accordion from "@components/ui/Accordion.ui";
 import { useCart, useProduct } from "@stores/client";
+import { Clock, Leaf, SearchX, ShoppingCart, Truck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -28,9 +30,7 @@ export function ProductDescriptionPage() {
 		return (
 			<div className="flex flex-col justify-center items-center p-6 min-h-[60vh] text-center">
 				<div className="flex justify-center items-center bg-emerald-50 mb-4 rounded-full w-16 h-16 text-emerald-700">
-					<span className="text-3xl material-symbols-outlined">
-						search_off
-					</span>
+					<SearchX />
 				</div>
 				<h2 className="mb-2 font-black text-gray-900 text-xl">
 					Product Unavailable
@@ -135,9 +135,7 @@ export function ProductDescriptionPage() {
 						{/* Shelf Life & Storage Preview Card */}
 						<div className="flex justify-between items-center bg-gray-50 mb-6 p-3 border border-gray-100 rounded-xl text-xs">
 							<div className="flex items-center gap-2">
-								<span className="text-emerald-600 text-lg material-symbols-outlined">
-									schedule
-								</span>
+								<Clock className="stroke-emerald-600" />
 								<div>
 									<div className="font-bold text-[10px] text-gray-400 uppercase">
 										Expected Shelf Life
@@ -198,9 +196,7 @@ export function ProductDescriptionPage() {
 										: "bg-gray-200 text-gray-400 cursor-not-allowed"
 								}`}
 							>
-								<span className="text-base material-symbols-outlined">
-									shopping_basket
-								</span>
+								<ShoppingCart />
 								<span>
 									{product.availability.inStock
 										? `ADD TO BASKET`
@@ -221,18 +217,14 @@ export function ProductDescriptionPage() {
 						{/* Delivery Promise */}
 						<div className="space-y-2 mb-8 pb-5 border-gray-100 border-b text-gray-600 text-xs">
 							<div className="flex items-center gap-2">
-								<span className="text-emerald-700 text-base material-symbols-outlined">
-									local_shipping
-								</span>
+								<Truck className="stroke-emerald-700" />
 								<span>
 									Harvested fresh • Delivered to your doorstep
 									in &lt;15 hrs.
 								</span>
 							</div>
 							<div className="flex items-center gap-2">
-								<span className="text-emerald-700 text-base material-symbols-outlined">
-									eco
-								</span>
+								<Leaf className="stroke-emerald-700" />
 								<span>
 									Zero chemical ripening • Quality inspected
 									produce.
@@ -243,24 +235,11 @@ export function ProductDescriptionPage() {
 						{/* Produce Accordions: Description, Storage & Shelf Life, Health & Nutrition */}
 						<div className="border-gray-100 border-t border-b divide-y divide-gray-100">
 							{/* Accordion 1: Description */}
-							<div className="py-3.5">
-								<button
-									type="button"
-									onClick={() =>
-										setOpenAccordion((prev) =>
-											prev === "desc" ? null : "desc",
-										)
-									}
-									className="flex justify-between items-center w-full font-bold text-gray-900 text-xs text-left uppercase tracking-wider"
-								>
-									<span>ABOUT THIS FRESH PRODUCE</span>
-									<span
-										className={`material-symbols-outlined text-base text-gray-500 transition-transform duration-200 ${openAccordion === "desc" ? "rotate-180" : ""}`}
-									>
-										expand_more
-									</span>
-								</button>
-								{openAccordion === "desc" && (
+							<Accordion variant="flat">
+								<Accordion.Title>
+									About This Fresh Produce
+								</Accordion.Title>
+								<Accordion.Content>
 									<div className="pt-3 pb-1 text-gray-600 text-xs leading-relaxed animate-fade-in">
 										<p>{product.description}</p>
 										{product.source?.farm && (
@@ -270,30 +249,13 @@ export function ProductDescriptionPage() {
 											</p>
 										)}
 									</div>
-								)}
-							</div>
-
-							{/* Accordion 2: Storage & Shelf Life */}
-							<div className="py-3.5">
-								<button
-									type="button"
-									onClick={() =>
-										setOpenAccordion((prev) =>
-											prev === "details"
-												? null
-												: "details",
-										)
-									}
-									className="flex justify-between items-center w-full font-bold text-gray-900 text-xs text-left uppercase tracking-wider"
-								>
-									<span>STORAGE & FRESHNESS CARE</span>
-									<span
-										className={`material-symbols-outlined text-base text-gray-500 transition-transform duration-200 ${openAccordion === "details" ? "rotate-180" : ""}`}
-									>
-										expand_more
-									</span>
-								</button>
-								{openAccordion === "details" && (
+								</Accordion.Content>
+							</Accordion>
+							<Accordion variant="flat">
+								<Accordion.Title>
+									Storage & Shelf Life
+								</Accordion.Title>
+								<Accordion.Content>
 									<div className="space-y-2 pt-3 pb-1 text-gray-600 text-xs leading-relaxed animate-fade-in">
 										<p>
 											<strong>
@@ -317,30 +279,14 @@ export function ProductDescriptionPage() {
 											</p>
 										)}
 									</div>
-								)}
-							</div>
+								</Accordion.Content>
+							</Accordion>
 
-							{/* Accordion 3: Nutrition & Health Highlights */}
-							<div className="py-3.5">
-								<button
-									type="button"
-									onClick={() =>
-										setOpenAccordion((prev) =>
-											prev === "commitment"
-												? null
-												: "commitment",
-										)
-									}
-									className="flex justify-between items-center w-full font-bold text-gray-900 text-xs text-left uppercase tracking-wider"
-								>
-									<span>NUTRITION & HEALTH HIGHLIGHTS</span>
-									<span
-										className={`material-symbols-outlined text-base text-gray-500 transition-transform duration-200 ${openAccordion === "commitment" ? "rotate-180" : ""}`}
-									>
-										expand_more
-									</span>
-								</button>
-								{openAccordion === "commitment" && (
+							<Accordion variant="flat">
+								<Accordion.Title>
+									Nutrition & Health Highlights
+								</Accordion.Title>
+								<Accordion.Content>
 									<div className="pt-3 pb-1 text-gray-600 text-xs leading-relaxed animate-fade-in">
 										{product.nutrition?.highlights &&
 										product.nutrition.highlights.length >
@@ -376,8 +322,8 @@ export function ProductDescriptionPage() {
 											</p>
 										)}
 									</div>
-								)}
-							</div>
+								</Accordion.Content>
+							</Accordion>
 						</div>
 					</div>
 				</div>

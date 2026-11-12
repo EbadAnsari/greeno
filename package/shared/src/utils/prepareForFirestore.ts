@@ -48,7 +48,7 @@ export const prepareForFirestore: {
 	products,
 	orders,
 	"profiles:address": address,
-	"profiles:carts": cart,
+	"profiles:cart": cart,
 	"profiles:wishlist": wishlist,
 	deliveryAssignments,
 };

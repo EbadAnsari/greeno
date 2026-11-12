@@ -3,6 +3,7 @@ import { orderService } from "@services";
 import { Order } from "@shared/types";
 import { useOrder } from "@stores/client";
 import { timeAgo } from "@utils/time.utils";
+import { ReceiptIndianRupee, Truck, X } from "lucide-react";
 import { useEffect } from "react";
 
 interface OrderHistoryModalProps {
@@ -55,9 +56,7 @@ export function OrderHistoryModal({
 				<div className="flex justify-between items-center pb-4 border-gray-100 border-b">
 					<div className="flex items-center gap-3">
 						<div className="flex justify-center items-center bg-emerald-50 rounded-full w-10 h-10 text-[#2e7d32]">
-							<span className="text-xl material-symbols-outlined">
-								local_shipping
-							</span>
+							<Truck />
 						</div>
 						<div>
 							<h3 className="font-extrabold text-gray-900 text-lg">
@@ -72,9 +71,7 @@ export function OrderHistoryModal({
 						onClick={onClose}
 						className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-8 h-8 text-gray-500 transition-colors"
 					>
-						<span className="text-lg material-symbols-outlined">
-							close
-						</span>
+						<X />
 					</button>
 				</div>
 
@@ -82,9 +79,7 @@ export function OrderHistoryModal({
 				<div className="flex-1 space-y-6 py-4 overflow-y-auto">
 					{displayOrders.length === 0 ? (
 						<div className="py-12 text-center">
-							<span className="mb-2 text-gray-300 text-4xl material-symbols-outlined">
-								receipt_long
-							</span>
+							<ReceiptIndianRupee className="stroke-gray-300 mb-2" />
 							<p className="font-bold text-gray-800 text-sm">
 								No orders placed yet
 							</p>
@@ -183,6 +178,7 @@ export function OrderHistoryModal({
 															: "text-gray-300"
 													}`}
 												>
+													{/* TODO */}
 													{s.icon}
 												</span>
 												<span

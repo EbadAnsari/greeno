@@ -101,7 +101,6 @@ export function Routing() {
 						element={<Admin.OrderDetailPage />}
 					/>
 					<Route path="users" element={<Admin.UsersPage />} />
-					<Route path="staff" element={<Admin.StaffUsersPage />} />
 					<Route path="profile" element={<Admin.ProfilePage />} />
 				</Route>
 

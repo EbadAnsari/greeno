@@ -1,4 +1,5 @@
 import { AppRoutes } from "@routes";
+import { UserCheck } from "lucide-react";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -88,9 +89,7 @@ export function TermsPrivacyPage() {
 			{/* Hero Banner */}
 			<div className="space-y-4 bg-linear-to-br from-[#123115] via-[#1c381e] to-[#254d28] shadow-xl p-8 sm:p-10 rounded-3xl text-white">
 				<div className="inline-flex items-center gap-2 bg-emerald-500/20 px-3.5 py-1 border border-emerald-500/30 rounded-full font-black text-emerald-300 text-xs uppercase tracking-wide">
-					<span className="text-sm material-symbols-outlined">
-						verified_user
-					</span>
+					<UserCheck />
 					<span>Legal, Compliance & User Trust</span>
 				</div>
 				<h1 className="font-heading font-black text-2xl sm:text-4xl tracking-tight">

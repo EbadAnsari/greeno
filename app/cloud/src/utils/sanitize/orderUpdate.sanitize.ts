@@ -2,56 +2,53 @@ import { Order, OrderType } from "@shared/types";
 import { ServerError } from "@utils/error/error.utils";
 
 export function sanitizeOrderUpdate(
-	payload: unknown,
-): Partial<Pick<Order, "status" | "deliveryDetails" | "price" | "items">> {
+	payload: Partial<Order>,
+): Partial<Pick<Order, "status" | "delivery" | "price" | "items">> {
 	if (!payload || typeof payload !== "object")
 		throw ServerError.invalidArgument(
 			"Order update payload must be an object.",
 		);
 
-	const data = payload as Record<string, any>;
 	const sanitized: Partial<
-		Pick<Order, "status" | "deliveryDetails" | "price" | "items">
+		Pick<Order, "status" | "delivery" | "price" | "items">
 	> = {};
 
-	if (data.status !== undefined) {
-		if (!Object.values(OrderType.Status).includes(data.status))
+	if (payload.status !== undefined) {
+		if (!Object.values(OrderType.Status).includes(payload.status))
 			throw ServerError.invalidArgument("Invalid order status.");
-		sanitized.status = data.status;
+		sanitized.status = payload.status;
 	}
 
-	if (data.deliveryDetails !== undefined) {
-		if (typeof data.deliveryDetails !== "object" || !data.deliveryDetails)
+	if (payload.delivery !== undefined) {
+		if (typeof payload.delivery !== "object" || !payload.delivery)
 			throw ServerError.invalidArgument("Invalid delivery details.");
 
-		sanitized.deliveryDetails = {
-			...data.deliveryDetails,
-			deliverySlot: String(
-				data.deliveryDetails.deliverySlot || "",
-			).trim(),
+		sanitized.delivery = {
+			...payload.delivery,
+			deliverySlot: String(payload.delivery.deliverySlot || "").trim(),
 			estimatedDelivery: String(
-				data.deliveryDetails.estimatedDelivery || "",
+				payload.delivery.estimatedDelivery || "",
 			).trim(),
 		};
 	}
 
-	if (data.price !== undefined) {
-		if (typeof data.price !== "object" || !data.price)
+	if (payload.price !== undefined) {
+		if (typeof payload.price !== "object" || !payload.price)
 			throw ServerError.invalidArgument("Invalid price details.");
 
 		sanitized.price = {
-			...data.price,
-			totalAmount: Number(data.price.totalAmount || 0),
-			discount: Number(data.price.discount || 0),
-			deliveryFee: Number(data.price.deliveryFee || 0),
+			...payload.price,
+			totalAmount: Number(payload.price.totalAmount || 0),
+			discount: Number(payload.price.discount || 0),
+			deliveryFee: Number(payload.price.deliveryFee || 0),
 		};
 	}
 
-	if (data.items !== undefined) {
-		if (!Array.isArray(data.items))
+	if (payload.items !== undefined) {
+		if (!Array.isArray(payload.items))
 			throw ServerError.invalidArgument("Items must be an array.");
 
-		sanitized.items = data.items.map((item: any) => ({
+		sanitized.items = payload.items.map((item: any) => ({
 			pid: String(item.pid),
 			product: item.product,
 			quantity: Number(item.quantity || 1),

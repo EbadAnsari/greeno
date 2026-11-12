@@ -4,14 +4,12 @@ import { ProductCard } from "./ProductCard";
 interface ProductSectionProps {
 	title: string;
 	subtitle?: string;
-	icon?: string;
 	products: Product[];
 }
 
 export function ProductSection({
 	title,
 	subtitle,
-	icon,
 	products,
 }: ProductSectionProps) {
 	if (products.length === 0) return null;
@@ -22,11 +20,11 @@ export function ProductSection({
 			<div className="flex justify-between items-center mb-3.5 px-1">
 				<div>
 					<div className="flex items-center gap-2">
-						{icon && (
+						{/* {icon && (
 							<span className="text-[#2e7d32] text-xl material-symbols-outlined">
 								{icon}
 							</span>
-						)}
+						)} */}
 						<h3 className="font-extrabold text-gray-900 text-base sm:text-lg tracking-tight">
 							{title}
 						</h3>

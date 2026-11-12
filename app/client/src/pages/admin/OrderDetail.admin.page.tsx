@@ -5,12 +5,19 @@ import {
 } from "@/src/components/admin";
 import { AppRoutes } from "@/src/pages/router/index.router";
 import { useAdminOrder } from "@/src/stores/admin/admin.store";
+import { useLayout } from "@components/layout/index.layout";
 import { ArrowLeft, Calendar, Clock, MapPin, Phone, User } from "lucide-react";
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 
 export default function OrderDetailPage() {
 	const { oid } = useParams<{ oid: string }>();
 	const { getOrderByOid, updateOrderStatus, actionLoading } = useAdminOrder();
+	const { setTitle } = useLayout();
+
+	useEffect(() => {
+		setTitle("Order Details");
+	}, []);
 
 	const order = oid ? getOrderByOid(oid) : undefined;
 

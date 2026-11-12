@@ -22,17 +22,13 @@ export async function sanitizeOrder(order: Order, uid: string): Promise<Order> {
 		);
 
 	// 4. Validate Delivery Details
-	const { deliveryDetails } = order;
-	if (
-		!deliveryDetails ||
-		!deliveryDetails.address ||
-		!deliveryDetails.deliverySlot
-	)
+	const { delivery } = order;
+	if (!delivery || !delivery.address || !delivery.deliverySlot)
 		throw ServerError.invalidArgument(
 			"Incomplete delivery details: address and delivery slot are required.",
 		);
 
-	const { address } = order.deliveryDetails;
+	const { address } = order.delivery;
 	if (
 		!address.aid ||
 		!address.details?.fullName ||
@@ -141,7 +137,7 @@ export async function sanitizeOrder(order: Order, uid: string): Promise<Order> {
 	return {
 		oid: "",
 
-		deliveryDetails,
+		delivery,
 		items: sanitizedItems,
 
 		price,

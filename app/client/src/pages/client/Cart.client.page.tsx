@@ -2,6 +2,19 @@ import { AppRoutes } from "@routes";
 import { Cart } from "@shared/types";
 import { useCart, useWishlist } from "@stores/client";
 import { getDeliverySlotInfo } from "@utils/delivery.utils";
+import {
+	ArrowLeft,
+	ArrowRight,
+	Heart,
+	Package,
+	ShieldCheck,
+	ShoppingBasket,
+	Store,
+	Sun,
+	Trash2,
+	Truck,
+	Zap,
+} from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 interface CartItemProps {
@@ -42,9 +55,7 @@ function CartItem({ item }: CartItemProps) {
 						</span>
 						{product.freshness.score && (
 							<span className="flex items-center gap-0.5 font-bold text-[10px] text-gray-500">
-								<span className="text-[13px] text-amber-500 material-symbols-outlined">
-									bolt
-								</span>
+								<Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
 								{product.freshness.score}% Fresh
 							</span>
 						)}
@@ -117,9 +128,9 @@ function CartItem({ item }: CartItemProps) {
 								: "text-gray-400 hover:text-rose-500 hover:bg-gray-100"
 						}`}
 					>
-						<span className="text-[18px] material-symbols-outlined">
-							favorite
-						</span>
+						<Heart
+							className={`w-4 h-4 ${isFav ? "fill-current" : ""}`}
+						/>
 					</button>
 
 					<button
@@ -127,9 +138,7 @@ function CartItem({ item }: CartItemProps) {
 						title="Remove item"
 						className="flex justify-center items-center hover:bg-gray-100 rounded-full w-9 h-9 text-gray-400 hover:text-rose-600 transition-colors"
 					>
-						<span className="text-[18px] material-symbols-outlined">
-							delete
-						</span>
+						<Trash2 className="w-4 h-4" />
 					</button>
 				</div>
 			</div>
@@ -174,9 +183,7 @@ export default function CartPage() {
 		return (
 			<div className="flex flex-col justify-center items-center mx-auto px-4 py-12 max-w-5xl text-center">
 				<div className="flex justify-center items-center bg-emerald-50 shadow-inner mb-6 border border-emerald-100 rounded-full w-24 sm:w-28 h-24 sm:h-28 text-[#2e7d32]">
-					<span className="text-5xl sm:text-6xl material-symbols-outlined">
-						shopping_basket
-					</span>
+					<ShoppingBasket className="w-12 sm:w-14 h-12 sm:h-14" />
 				</div>
 				<h1 className="font-heading font-black text-gray-900 text-2xl sm:text-3xl tracking-tight">
 					Your Basket is Empty
@@ -191,18 +198,14 @@ export default function CartPage() {
 						to={AppRoutes.app.shop.index}
 						className="inline-flex items-center gap-2 bg-[#2e7d32] hover:bg-[#256628] shadow-[#2e7d32]/25 shadow-lg px-6 py-3.5 rounded-full font-bold text-white text-sm hover:scale-[1.02] active:scale-95 transition-all"
 					>
-						<span className="text-[20px] material-symbols-outlined">
-							storefront
-						</span>
+						<Store className="w-5 h-5" />
 						<span>Browse Fresh Shop</span>
 					</Link>
 					<Link
 						to="/app/boxes"
 						className="inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 px-6 py-3.5 border border-emerald-200 rounded-full font-bold text-[#2e7d32] text-sm transition-all"
 					>
-						<span className="text-[20px] material-symbols-outlined">
-							inventory_2
-						</span>
+						<Package className="w-5 h-5" />
 						<span>Health Boxes</span>
 					</Link>
 				</div>
@@ -220,9 +223,7 @@ export default function CartPage() {
 						className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-700 transition-colors"
 						aria-label="Go back"
 					>
-						<span className="text-[20px] material-symbols-outlined">
-							arrow_back
-						</span>
+						<ArrowLeft className="w-5 h-5" />
 					</button>
 					<div>
 						<h1 className="flex items-center gap-2 font-heading font-black text-gray-900 text-xl sm:text-2xl tracking-tight">
@@ -251,9 +252,7 @@ export default function CartPage() {
 					}}
 					className="flex items-center gap-1 hover:bg-rose-50 px-3 py-1.5 rounded-lg font-bold text-rose-600 hover:text-rose-700 text-xs transition-colors"
 				>
-					<span className="text-[16px] material-symbols-outlined">
-						delete_sweep
-					</span>
+					<Trash2 className="w-4 h-4" />
 					<span>Clear All</span>
 				</button>
 			</div>
@@ -262,9 +261,7 @@ export default function CartPage() {
 			<div className="bg-linear-to-r from-emerald-50 to-teal-50 shadow-xs mb-6 p-4 border border-emerald-100/80 rounded-2xl">
 				<div className="flex justify-between items-center mb-2 font-bold text-gray-800 text-xs">
 					<span className="flex items-center gap-1.5 text-[#2e7d32]">
-						<span className="text-sm material-symbols-outlined">
-							local_shipping
-						</span>
+						<Truck className="w-4 h-4" />
 						{subtotal >= freeDeliveryThreshold
 							? "🎉 You've unlocked FREE Delivery!"
 							: `Add ₹${freeDeliveryThreshold - subtotal} more for FREE Delivery`}
@@ -302,9 +299,7 @@ export default function CartPage() {
 							</span>
 						</div>
 						<div className="flex items-start gap-3 bg-emerald-50/50 p-4 border border-emerald-100 rounded-xl">
-							<span className="mt-0.5 text-[#2e7d32] text-2xl material-symbols-outlined">
-								wb_sunny
-							</span>
+							<Sun className="mt-0.5 w-6 h-6 text-[#2e7d32] shrink-0" />
 							<div>
 								<p className="font-extrabold text-gray-900 text-sm">
 									MORNING HARVEST (9:00 AM – 12:00 PM)
@@ -382,15 +377,11 @@ export default function CartPage() {
 							className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256628] shadow-[#2e7d32]/25 shadow-lg mt-4 py-4 rounded-xl w-full font-bold text-white text-base active:scale-[0.98] transition-all cursor-pointer"
 						>
 							<span>Proceed to Checkout</span>
-							<span className="text-[20px] material-symbols-outlined">
-								arrow_forward
-							</span>
+							<ArrowRight className="w-5 h-5" />
 						</button>
 
 						<div className="flex justify-center items-center gap-2 pt-2 font-medium text-[11px] text-gray-500">
-							<span className="text-emerald-600 text-sm material-symbols-outlined">
-								verified_user
-							</span>
+							<ShieldCheck className="w-4 h-4 text-emerald-600" />
 							<span>Safe & Secure UPI / Card / COD Checkout</span>
 						</div>
 					</div>

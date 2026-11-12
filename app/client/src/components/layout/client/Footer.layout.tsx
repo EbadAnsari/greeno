@@ -1,6 +1,15 @@
 import { Category } from "@/src/types";
 import { useModal } from "@modal";
 import { AppRoutes } from "@routes";
+import {
+	Apple,
+	CheckCircle,
+	Play,
+	QrCode,
+	Share2,
+	Sprout,
+	Verified,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 
 export function Footer() {
@@ -24,10 +33,8 @@ export function Footer() {
 					{/* Brand Info */}
 					<div className="space-y-3 md:col-span-6">
 						<div className="flex items-center gap-2.5">
-							<div className="flex justify-center items-center bg-[#2e7d32] shadow-sm rounded-full w-9 h-9 font-black text-white text-lg">
-								<span className="text-xl material-symbols-outlined">
-									spa
-								</span>
+							<div className="flex justify-center items-center bg-[#2e7d32] shadow-sm rounded-full w-9 h-9 font-black text-white">
+								<Sprout className="w-5 h-5" />
 							</div>
 							<div>
 								<h3 className="font-heading font-black text-gray-900 text-xl tracking-tight">
@@ -49,9 +56,7 @@ export function Footer() {
 					<div className="space-y-3 md:col-span-6 bg-emerald-50/80 p-4 border border-emerald-100/80 rounded-2xl">
 						<div className="flex justify-between items-center">
 							<h4 className="flex items-center gap-1.5 font-extrabold text-gray-900 text-xs uppercase tracking-wider">
-								<span className="text-[#2e7d32] text-base material-symbols-outlined">
-									verified
-								</span>
+								<Verified className="text-[#2e7d32] w-4 h-4" />
 								THE UPGRADE STANDARD
 							</h4>
 							<span className="bg-[#2e7d32] px-2 py-0.5 rounded-full font-black text-[10px] text-white">
@@ -70,9 +75,7 @@ export function Footer() {
 									key={index}
 									className="flex items-center gap-1.5"
 								>
-									<span className="text-[#2e7d32] text-sm material-symbols-outlined">
-										check_circle
-									</span>
+									<CheckCircle className="text-[#2e7d32] w-3.5 h-3.5" />
 									<span>{label}</span>
 								</div>
 							))}
@@ -192,9 +195,7 @@ export function Footer() {
 								title="Scan QR Code"
 								aria-label="Scan QR Code"
 							>
-								<span className="text-lg material-symbols-outlined">
-									qr_code_2
-								</span>
+								<QrCode className="w-5 h-5" />
 							</button>
 
 							<button
@@ -216,9 +217,7 @@ export function Footer() {
 								title="Share Upgrade Mandi App"
 								aria-label="Share Upgrade Mandi App"
 							>
-								<span className="text-lg material-symbols-outlined">
-									share
-								</span>
+								<Share2 className="w-5 h-5" />
 							</button>
 						</div>
 					</div>
@@ -247,9 +246,7 @@ export function Footer() {
 								}
 								className="flex items-center gap-2.5 bg-gray-900 hover:bg-black px-3 py-2 rounded-xl w-full text-white text-left transition-colors"
 							>
-								<span className="text-emerald-400 text-xl material-symbols-outlined">
-									android
-								</span>
+								<Play className="text-emerald-400 w-5 h-5 fill-emerald-400" />
 								<div>
 									<div className="font-medium text-[9px] text-gray-400 uppercase leading-none">
 										Get it on
@@ -274,9 +271,7 @@ export function Footer() {
 								}
 								className="flex items-center gap-2.5 bg-gray-900 hover:bg-black px-3 py-2 rounded-xl w-full text-white text-left transition-colors"
 							>
-								<span className="text-amber-400 text-xl material-symbols-outlined">
-									apple
-								</span>
+								<Apple className="text-amber-400 w-5 h-5" />
 								<div>
 									<div className="font-medium text-[9px] text-gray-400 uppercase leading-none">
 										Download on the

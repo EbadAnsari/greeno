@@ -1,6 +1,7 @@
 import { Input } from "@components/ui/Input.ui";
 import { AppRoutes } from "@routes";
 import { useClientProfile } from "@stores/client";
+import { ArrowLeft } from "lucide-react";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -78,9 +79,7 @@ export function Edit() {
 					to={AppRoutes.app.profile.index}
 					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-600 transition-colors"
 				>
-					<span className="text-xl material-symbols-outlined">
-						arrow_back
-					</span>
+					<ArrowLeft />
 				</Link>
 				<div>
 					<h2 className="font-heading font-extrabold text-gray-900 text-base">

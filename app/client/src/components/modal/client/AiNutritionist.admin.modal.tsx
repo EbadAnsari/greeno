@@ -2,6 +2,7 @@ import { askAiNutritionist } from "@/src/services/aiService";
 import { AiNutritionistResponse } from "@/src/types";
 import { Button } from "@components/ui/Button";
 import { useCart, useProduct, useProfile } from "@stores/client";
+import { Bot, Send, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 interface ChatMessage {
@@ -85,9 +86,7 @@ export function AiNutritionistModal() {
 			<div className="flex justify-between items-center bg-white/5 p-5 sm:p-6 border-white/10 border-b">
 				<div className="flex items-center gap-3">
 					<div className="flex justify-center items-center bg-[#ff9800] shadow-md rounded-full w-12 h-12 shrink-0">
-						<span className="text-white text-2xl material-symbols-outlined">
-							smart_toy
-						</span>
+						<Bot className="w-6 h-6 text-white" />
 					</div>
 					<div>
 						<h3 className="font-heading font-extrabold text-white text-lg">
@@ -104,9 +103,7 @@ export function AiNutritionistModal() {
 					}}
 					className="flex justify-center items-center bg-white/10 hover:bg-white/20 rounded-full w-9 h-9 text-gray-300 transition-colors"
 				>
-					<span className="text-[20px] material-symbols-outlined">
-						close
-					</span>
+					<X className="w-5 h-5" />
 				</Button>
 			</div>
 

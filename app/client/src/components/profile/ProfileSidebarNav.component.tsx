@@ -1,6 +1,6 @@
 import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
 import { AppRoutes, ProfileTabs } from "@routes";
-import { BellDot, ChevronRight } from "lucide-react";
+import { BellDot, ChevronRight, Verified } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
 interface TabProps {
@@ -75,9 +75,7 @@ export function ProfileSidebarNav() {
 			{/* Mandi Fresh Guarantee Card */}
 			<div className="space-y-2 bg-linear-to-br from-emerald-50 to-green-50/40 p-4 border border-emerald-100 rounded-2xl">
 				<div className="flex items-center gap-2 font-bold text-[#2e7d32] text-xs">
-					<span className="text-base material-symbols-outlined">
-						verified
-					</span>
+					<Verified />
 					<span>15-Hour Harvest Promise</span>
 				</div>
 				<p className="font-medium text-[11px] text-gray-600 leading-relaxed">

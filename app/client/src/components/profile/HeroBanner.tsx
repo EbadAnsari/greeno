@@ -6,6 +6,7 @@ import {
 	useOrder,
 	useWishlist,
 } from "@stores/client";
+import { Edit, Mail, MapPin, Phone, Verified } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface HeroCardsProps {
@@ -91,30 +92,23 @@ export function HeroBanner() {
 								{profile.details.fullName || "Valued Customer"}
 							</h1>
 							<span className="inline-flex items-center gap-1 bg-amber-400/20 px-2.5 py-0.5 border border-amber-300/30 rounded-full font-bold text-[10px] text-amber-200 uppercase tracking-wider">
-								<span className="text-xs material-symbols-outlined">
-									verified
-								</span>
+								<Verified />
 								Mandi Member
 							</span>
 						</div>
 
 						<div className="flex sm:flex-row flex-col sm:items-center gap-1.5 sm:gap-4 text-emerald-100/90 text-xs">
 							<span className="flex items-center gap-1">
-								<span className="text-sm material-symbols-outlined">
-									call
-								</span>
+								<Phone />
+
 								{profile.details.mobileNumber}
 							</span>
 							<span className="flex items-center gap-1">
-								<span className="text-sm material-symbols-outlined">
-									mail
-								</span>
+								<Mail />
 								{profile.details.email}
 							</span>
 							<span className="flex items-center gap-1">
-								<span className="text-sm material-symbols-outlined">
-									location_on
-								</span>
+								<MapPin />
 								Nagpur, MH
 							</span>
 						</div>
@@ -126,19 +120,15 @@ export function HeroBanner() {
 						to={AppRoutes.app.profile.tab("edit")}
 						className="inline-flex justify-center items-center gap-1.5 bg-white hover:bg-emerald-50 shadow-md px-4 py-2.5 rounded-xl font-bold text-[#2e7d32] text-xs transition-colors cursor-pointer"
 					>
-						<span className="text-base material-symbols-outlined">
-							edit
-						</span>
+						<Edit />
 						<span>Edit Profile</span>
 					</Link>
 					<Button
 						onClick={handleLogOut}
+						prefix="log-out"
 						className="inline-flex justify-center items-center gap-1.5 bg-red-500 hover:bg-red-600 px-4 py-2.5 rounded-xl font-bold text-white text-xs transition-colors cursor-pointer"
 					>
-						<span className="text-base material-symbols-outlined">
-							logout
-						</span>
-						<span>Log Out</span>
+						Log Out
 					</Button>
 				</div>
 			</div>

@@ -8,24 +8,23 @@ export interface ProductStoreState {
 	loading: boolean;
 	products: Product[];
 	productMap: Map<string, Product>;
+
+	initializeProducts(products: Product[]): void;
 	getProductById(pid: Product["pid"]): Product | null;
 }
 
-export const useProduct = create<ProductStoreState>((set, get) => {
-	productCollection.onSnapshot((snapshot) => {
-		const productArray = snapshot.docs.map((doc) => doc.data());
+export const useProduct = create<ProductStoreState>((set, get) => ({
+	loading: true,
+	products: [],
+	productMap: new Map(),
+
+	initializeProducts(products) {
 		set({
-			products: productArray,
-			productMap: new Map(productArray.map((doc) => [doc.pid, doc])),
+			products: products,
+			productMap: new Map(products.map((doc) => [doc.pid, doc])),
 			loading: false,
 		});
-	});
+	},
 
-	return {
-		loading: true,
-		products: [],
-		productMap: new Map(),
-
-		getProductById: (pid) => get().productMap.get(pid) ?? null,
-	};
-});
+	getProductById: (pid) => get().productMap.get(pid) ?? null,
+}));

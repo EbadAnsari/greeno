@@ -1,10 +1,5 @@
-import {
-	Authentication,
-	FirestoreWrapper,
-	PhoneNumber,
-	UpdateData,
-} from "@services";
-import { Collections, Profile } from "@shared/types";
+import { Authentication, FirestoreWrapper, PhoneNumber } from "@services";
+import { Collections, Profile, UpdateData } from "@shared/types";
 import { UserCredential, type User as FirebaseUser } from "firebase/auth";
 import { create } from "zustand";
 
@@ -70,7 +65,7 @@ const profile = create<ProfileStoreState<Profile.Profile>>((set, get) => {
 		},
 
 		async setUser(user) {
-			let profile: ProfileStoreState<Profile.Profile>["profile"] = null;
+			let profile: Profile.Profile | null = null;
 			if (user) {
 				try {
 					profile =

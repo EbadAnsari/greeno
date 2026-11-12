@@ -1,3 +1,5 @@
+import { Category } from "@/src/types";
+import { DynamicIcon } from "@components/icons/DynamicIcon";
 import { CATEGORIES } from "../../data/mockData";
 
 interface CategoryScrollerProps {
@@ -9,11 +11,11 @@ export function CategoryScroller({
 	selectedCategory,
 	onSelectCategory,
 }: CategoryScrollerProps) {
-	const categoriesList = [
+	const categoriesList: Category[] = [
 		{
 			category: "all",
 			name: "All Produce",
-			icon: "grid_view",
+			icon: "layout-grid",
 			colorClass: "text-[#2e7d32]",
 		},
 		...CATEGORIES,
@@ -49,13 +51,13 @@ export function CategoryScroller({
 							}`}
 						>
 							<span
-								className={`material-symbols-outlined text-[18px] ${
+								className={`text-[18px] ${
 									isSelected
-										? "text-white"
-										: cat.colorClass || "text-gray-500"
+										? "stroke-white"
+										: cat.colorClass || "stroke-gray-500"
 								}`}
 							>
-								{cat.icon}
+								<DynamicIcon name={cat.icon} />
 							</span>
 							<span>{cat.name}</span>
 						</button>

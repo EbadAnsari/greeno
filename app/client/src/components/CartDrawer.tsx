@@ -1,5 +1,6 @@
 import { useCart } from "@stores/client";
 import { getDeliverySlotInfo } from "@utils/delivery.utils";
+import { ArrowRight, CheckCircle2, Clock, ShoppingBasket, X } from "lucide-react";
 import { FormEvent, useState } from "react";
 
 interface CartDrawerProps {
@@ -80,9 +81,7 @@ export function CartDrawer({
 				<div className="flex justify-between items-center bg-gray-50/50 p-6 border-gray-100 border-b">
 					<div className="flex items-center gap-3">
 						<div className="flex justify-center items-center bg-[#2e7d32]/10 rounded-full w-10 h-10 text-[#2e7d32]">
-							<span className="text-[20px] material-symbols-outlined">
-								shopping_basket
-							</span>
+							<ShoppingBasket className="w-5 h-5" />
 						</div>
 						<div>
 							<h3 className="flex items-center gap-2 font-heading font-extrabold text-gray-900 text-xl">
@@ -108,9 +107,7 @@ export function CartDrawer({
 						onClick={onClose}
 						className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-500 transition-colors"
 					>
-						<span className="text-[20px] material-symbols-outlined">
-							close
-						</span>
+						<X className="w-5 h-5" />
 					</button>
 				</div>
 
@@ -119,9 +116,7 @@ export function CartDrawer({
 					{cartItems.length === 0 ? (
 						<div className="flex flex-col justify-center items-center py-16 text-center">
 							<div className="flex justify-center items-center bg-emerald-50 mb-4 rounded-full w-20 h-20 text-emerald-600">
-								<span className="text-4xl material-symbols-outlined">
-									shopping_basket
-								</span>
+								<ShoppingBasket className="w-10 h-10" />
 							</div>
 							<h4 className="mb-1 font-black text-gray-900 text-lg">
 								Your basket is empty
@@ -236,15 +231,11 @@ export function CartDrawer({
 													harvest
 												</p>
 											</div>
-											<span className="text-[#2e7d32] text-lg material-symbols-outlined">
-												radio_button_checked
-											</span>
+											<CheckCircle2 className="w-5 h-5 text-[#2e7d32]" />
 										</div>
 
 										<p className="flex items-center gap-1.5 bg-gray-50 p-2.5 border border-gray-100 rounded-xl font-medium text-[11px] text-gray-500">
-											<span className="text-emerald-700 text-sm material-symbols-outlined">
-												schedule
-											</span>
+											<Clock className="w-3.5 h-3.5 text-emerald-700" />
 											<span>
 												{deliveryInfo.cutoffNotice}
 											</span>
@@ -367,9 +358,7 @@ export function CartDrawer({
 							) : (
 								<>
 									<span>Proceed to Pay ₹{total}</span>
-									<span className="text-[20px] material-symbols-outlined">
-										arrow_forward
-									</span>
+									<ArrowRight className="w-5 h-5" />
 								</>
 							)}
 						</button>

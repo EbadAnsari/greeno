@@ -1,4 +1,5 @@
 import { AppRoutes } from "@routes";
+import { ArrowLeft, Check, Clock, Copy } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -69,9 +70,7 @@ export function CouponsView() {
 					to={AppRoutes.app.profile.index}
 					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-600 transition-colors"
 				>
-					<span className="text-xl material-symbols-outlined">
-						arrow_back
-					</span>
+					<ArrowLeft className="w-5 h-5" />
 				</Link>
 				<div>
 					<h2 className="font-heading font-extrabold text-gray-900 text-base">
@@ -114,9 +113,7 @@ export function CouponsView() {
 							</p>
 
 							<p className="flex items-center gap-1 pt-0.5 font-semibold text-[10px] text-gray-400">
-								<span className="text-xs material-symbols-outlined">
-									schedule
-								</span>
+								<Clock className="w-3 h-3" />
 								<span>{offer.expiry}</span>
 							</p>
 						</div>
@@ -131,11 +128,11 @@ export function CouponsView() {
 								onClick={() => handleCopyCode(offer.code)}
 								className="flex items-center gap-1.5 bg-[#2e7d32] hover:bg-[#256828] shadow-xs px-4 py-2 rounded-xl font-bold text-white text-xs transition-all"
 							>
-								<span className="text-sm material-symbols-outlined">
-									{copiedCode === offer.code
-										? "check"
-										: "content_copy"}
-								</span>
+								{copiedCode === offer.code ? (
+									<Check className="w-3.5 h-3.5" />
+								) : (
+									<Copy className="w-3.5 h-3.5" />
+								)}
 								<span>
 									{copiedCode === offer.code
 										? "Copied!"

@@ -1,22 +1,24 @@
+import { DynamicIcon, IconName } from "./icons/DynamicIcon";
+
 export function UpgradeStandard() {
-	const list = [
+	const list: { icon: IconName; title: string; description: string }[] = [
 		{
-			icon: "speed",
+			icon: "gauge",
 			title: "Freshness Meter",
 			description: "Live quality score for every single batch.",
 		},
 		{
-			icon: "update",
+			icon: "clock",
 			title: "Expected Life",
 			description: "We tell you exactly how long it stays fresh.",
 		},
 		{
-			icon: "local_shipping",
+			icon: "truck",
 			title: "Morning Rush",
 			description: "Order by 6 PM, delivery by 9 AM.",
 		},
 		{
-			icon: "package_2",
+			icon: "package",
 			title: "Premium Box",
 			description: "Eco-friendly, reusable luxury packaging.",
 		},
@@ -35,11 +37,11 @@ export function UpgradeStandard() {
 						className="flex flex-col gap-3 bg-white hover:bg-emerald-50/20 premium-shadow hover:shadow-lg p-6 sm:p-8 border border-gray-100 hover:border-emerald-200/80 rounded-4xl transition-colors duration-200 cursor-default"
 					>
 						<span
-							className={`inline-block font-light text-4xl material-symbols-outlined origin-center ${
+							className={`inline-block font-light text-4xl origin-center ${
 								index % 2 ? "text-[#2e7d32]" : "text-[#ff9800]"
 							}`}
 						>
-							{icon}
+							<DynamicIcon name={icon} />
 						</span>
 						<h4 className="font-heading font-extrabold text-gray-900 text-base sm:text-lg">
 							{title}

@@ -1,6 +1,20 @@
 import { AppRoutes } from "@routes";
 import { useAddress, useCart } from "@stores/client";
 import { getDeliverySlotInfo } from "@utils/delivery.utils";
+import {
+	AlertTriangle,
+	ArrowRight,
+	CheckCircle2,
+	Clock,
+	CreditCard,
+	Info,
+	MapPin,
+	Plus,
+	Receipt,
+	ShoppingCart,
+	Truck,
+	X,
+} from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -71,9 +85,7 @@ export function CheckoutPage() {
 		return (
 			<div className="flex flex-col justify-center items-center mx-auto p-6 max-w-5xl text-center">
 				<div className="flex justify-center items-center bg-emerald-50 mb-4 rounded-full w-16 h-16 text-emerald-700">
-					<span className="text-3xl material-symbols-outlined">
-						remove_shopping_cart
-					</span>
+					<ShoppingCart className="w-8 h-8" />
 				</div>
 				<h2 className="mb-2 font-black text-gray-900 text-xl">
 					Your Basket is Empty
@@ -99,18 +111,14 @@ export function CheckoutPage() {
 				<div className="mx-auto mb-4 px-4 animate-fade-in">
 					<div className="flex justify-between items-center bg-rose-50 shadow-xs px-4 py-3 border border-rose-200 rounded-2xl font-extrabold text-rose-800 text-xs">
 						<span className="flex items-center gap-2">
-							<span className="text-lg material-symbols-outlined">
-								warning
-							</span>
+							<AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
 							<span>{validationError}</span>
 						</span>
 						<button
 							onClick={() => setValidationError(null)}
 							className="text-rose-500 hover:text-rose-800"
 						>
-							<span className="text-base material-symbols-outlined">
-								close
-							</span>
+							<X className="w-4 h-4" />
 						</button>
 					</div>
 				</div>
@@ -124,9 +132,7 @@ export function CheckoutPage() {
 					<div className="bg-white shadow-sm p-4 sm:p-5 border border-gray-100 rounded-2xl">
 						<div className="flex justify-between items-center mb-3 pb-2 border-gray-100 border-b">
 							<div className="flex items-center gap-2">
-								<span className="text-[#2e7d32] text-xl material-symbols-outlined">
-									shopping_bag
-								</span>
+								<ShoppingCart className="w-5 h-5 text-[#2e7d32]" />
 								<h2 className="font-black text-gray-900 text-xs uppercase tracking-wider">
 									YOUR ORDER ({cartItems.length} ITEMS)
 								</h2>
@@ -176,9 +182,7 @@ export function CheckoutPage() {
 					<div className="bg-white shadow-sm p-4 sm:p-5 border border-gray-100 rounded-2xl">
 						<div className="flex justify-between items-center mb-3 pb-2 border-gray-100 border-b">
 							<div className="flex items-center gap-2">
-								<span className="text-[#2e7d32] text-xl material-symbols-outlined">
-									location_on
-								</span>
+								<MapPin className="w-5 h-5 text-[#2e7d32]" />
 								<h2 className="font-black text-gray-900 text-xs uppercase tracking-wider">
 									DELIVER TO
 								</h2>
@@ -219,9 +223,7 @@ export function CheckoutPage() {
 							</div>
 						) : (
 							<button className="flex justify-center items-center gap-2 hover:bg-emerald-50/50 py-4 border-2 border-emerald-600 border-dashed rounded-xl w-full font-black text-[#2e7d32] text-xs transition-colors">
-								<span className="text-base material-symbols-outlined">
-									add_location
-								</span>
+								<Plus className="w-4 h-4" />
 								<span>SELECT DELIVERY ADDRESS FOR NAGPUR</span>
 							</button>
 						)}
@@ -231,9 +233,7 @@ export function CheckoutPage() {
 					<div className="space-y-3 bg-white shadow-sm p-4 sm:p-5 border border-gray-100 rounded-2xl">
 						<div className="flex justify-between items-center pb-2 border-gray-100 border-b">
 							<div className="flex items-center gap-2">
-								<span className="text-[#2e7d32] text-xl material-symbols-outlined">
-									schedule
-								</span>
+								<Clock className="w-5 h-5 text-[#2e7d32]" />
 								<div>
 									<h2 className="font-black text-gray-900 text-xs uppercase tracking-wider">
 										{deliverySlotInfo.isBeforeCutoff
@@ -261,11 +261,11 @@ export function CheckoutPage() {
 									: "bg-amber-50/80 border-amber-200 text-amber-900"
 							}`}
 						>
-							<span className="text-lg shrink-0 material-symbols-outlined">
-								{deliverySlotInfo.isBeforeCutoff
-									? "verified"
-									: "info"}
-							</span>
+							{deliverySlotInfo.isBeforeCutoff ? (
+								<CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-700" />
+							) : (
+								<Info className="w-5 h-5 shrink-0 text-amber-700" />
+							)}
 							<div>
 								<span className="block font-extrabold">
 									{deliverySlotInfo.isBeforeCutoff
@@ -288,9 +288,9 @@ export function CheckoutPage() {
 							className="flex justify-between items-center bg-emerald-50/60 shadow-xs p-3.5 border border-[#2e7d32] rounded-2xl cursor-pointer"
 						>
 							<div className="flex items-center gap-3">
-								<span className="text-[#2e7d32] text-xl material-symbols-outlined">
-									radio_button_checked
-								</span>
+								<div className="flex justify-center items-center border-2 border-[#2e7d32] rounded-full w-5 h-5">
+									<div className="bg-[#2e7d32] rounded-full w-2.5 h-2.5" />
+								</div>
 
 								<div>
 									<div className="flex items-center gap-2">
@@ -316,9 +316,7 @@ export function CheckoutPage() {
 					{/* Section 3: PAYMENT METHOD */}
 					<div className="bg-white shadow-sm p-4 sm:p-5 border border-gray-100 rounded-2xl">
 						<div className="flex items-center gap-2 mb-3 pb-2 border-gray-100 border-b">
-							<span className="text-[#2e7d32] text-xl material-symbols-outlined">
-								payments
-							</span>
+							<CreditCard className="w-5 h-5 text-[#2e7d32]" />
 							<h2 className="font-black text-gray-900 text-xs uppercase tracking-wider">
 								PAYMENT METHOD
 							</h2>
@@ -336,17 +334,17 @@ export function CheckoutPage() {
 							>
 								<div className="flex justify-between items-center mb-2">
 									<div className="flex items-center gap-2.5">
-										<span
-											className={`material-symbols-outlined text-xl ${
+										<div
+											className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
 												paymentMethod === "UPI"
-													? "text-[#2e7d32]"
-													: "text-gray-300"
+													? "border-[#2e7d32]"
+													: "border-gray-300"
 											}`}
 										>
-											{paymentMethod === "UPI"
-												? "radio_button_checked"
-												: "radio_button_unchecked"}
-										</span>
+											{paymentMethod === "UPI" && (
+												<div className="bg-[#2e7d32] rounded-full w-2.5 h-2.5" />
+											)}
+										</div>
 										<div>
 											<span className="block font-extrabold text-gray-900 text-xs">
 												UPI Instant Payment
@@ -399,17 +397,17 @@ export function CheckoutPage() {
 								}`}
 							>
 								<div className="flex items-center gap-2.5">
-									<span
-										className={`material-symbols-outlined text-xl ${
+									<div
+										className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
 											paymentMethod === "Card"
-												? "text-[#2e7d32]"
-												: "text-gray-300"
+												? "border-[#2e7d32]"
+												: "border-gray-300"
 										}`}
 									>
-										{paymentMethod === "Card"
-											? "radio_button_checked"
-											: "radio_button_unchecked"}
-									</span>
+										{paymentMethod === "Card" && (
+											<div className="bg-[#2e7d32] rounded-full w-2.5 h-2.5" />
+										)}
+									</div>
 									<div>
 										<span className="block font-extrabold text-gray-900 text-xs">
 											Credit / Debit Card
@@ -419,9 +417,7 @@ export function CheckoutPage() {
 										</span>
 									</div>
 								</div>
-								<span className="text-gray-400 material-symbols-outlined">
-									credit_card
-								</span>
+								<CreditCard className="w-5 h-5 text-gray-400" />
 							</div>
 
 							{/* COD Option */}
@@ -434,17 +430,17 @@ export function CheckoutPage() {
 								}`}
 							>
 								<div className="flex items-center gap-2.5">
-									<span
-										className={`material-symbols-outlined text-xl ${
+									<div
+										className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
 											paymentMethod === "COD"
-												? "text-[#2e7d32]"
-												: "text-gray-300"
+												? "border-[#2e7d32]"
+												: "border-gray-300"
 										}`}
 									>
-										{paymentMethod === "COD"
-											? "radio_button_checked"
-											: "radio_button_unchecked"}
-									</span>
+										{paymentMethod === "COD" && (
+											<div className="bg-[#2e7d32] rounded-full w-2.5 h-2.5" />
+										)}
+									</div>
 									<div>
 										<span className="block font-extrabold text-gray-900 text-xs">
 											Cash on Delivery (COD)
@@ -454,9 +450,7 @@ export function CheckoutPage() {
 										</span>
 									</div>
 								</div>
-								<span className="text-gray-400 material-symbols-outlined">
-									local_atm
-								</span>
+								<Receipt className="w-5 h-5 text-gray-400" />
 							</div>
 						</div>
 					</div>
@@ -464,9 +458,7 @@ export function CheckoutPage() {
 					{/* Bill Details Summary */}
 					<div className="space-y-3 bg-white shadow-sm p-4 sm:p-5 border border-gray-100 rounded-2xl">
 						<h3 className="flex items-center gap-2 pb-2 border-gray-100 border-b font-black text-gray-900 text-xs uppercase tracking-wider">
-							<span className="text-[#2e7d32] text-lg material-symbols-outlined">
-								receipt
-							</span>
+							<Receipt className="w-4 h-4 text-[#2e7d32]" />
 							BILL SUMMARY
 						</h3>
 
@@ -504,9 +496,7 @@ export function CheckoutPage() {
 
 							<div className="flex justify-between items-center bg-emerald-50/50 p-2 pt-1.5 border-gray-100 border-t rounded-lg font-semibold text-[11px] text-emerald-800">
 								<span className="flex items-center gap-1">
-									<span className="text-xs material-symbols-outlined">
-										local_shipping
-									</span>
+									<Truck className="w-3.5 h-3.5" />
 									Delivery:
 								</span>
 								<span className="font-extrabold">
@@ -535,7 +525,7 @@ export function CheckoutPage() {
 					<button
 						onClick={handlePlaceOrder}
 						disabled={isPlacingOrder}
-						className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] shadow-[#2e7d32]/25 shadow-lg px-6 py-4 rounded-2xl w-full font-black text-white text-base active:scale-[0.98] transition-all"
+						className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] shadow-[#2e7d32]/25 shadow-lg px-6 py-4 rounded-2xl w-full font-black text-white text-base active:scale-[0.98] transition-all cursor-pointer"
 					>
 						{isPlacingOrder ? (
 							<>
@@ -545,9 +535,7 @@ export function CheckoutPage() {
 						) : (
 							<>
 								<span>PLACE ORDER — ₹{grandTotal}</span>
-								<span className="text-xl material-symbols-outlined">
-									arrow_forward
-								</span>
+								<ArrowRight className="w-5 h-5" />
 							</>
 						)}
 					</button>

@@ -1,3 +1,4 @@
+import { Megaphone } from "lucide-react";
 import type { FC } from "react";
 
 interface AppCTAProps {
@@ -145,9 +146,7 @@ export const AppCTA: FC<AppCTAProps> = () => {
 				{/* Footer Banner Mention */}
 				<div className="z-10 relative flex flex-wrap justify-between items-center gap-3 mt-6 pt-5 border-white/10 border-t text-emerald-200/70 text-xs">
 					<div className="flex items-center gap-2">
-						<span className="text-[16px] text-amber-400 material-symbols-outlined">
-							campaign
-						</span>
+						<Megaphone className="w-4 h-4 text-amber-400" />
 						<span>
 							Tag{" "}
 							<strong className="text-white">

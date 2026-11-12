@@ -1,5 +1,6 @@
 import { DynamicIcon } from "@components/icons/DynamicIcon";
 import { useModal } from "@modal";
+import { X } from "lucide-react";
 import { Button, VariantColors } from "../ui/Button";
 
 export function AlertModal() {
@@ -28,9 +29,7 @@ export function AlertModal() {
 					onClick={event.onClose}
 					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-500 transition-colors shrink-0"
 				>
-					<span className="text-[20px] material-symbols-outlined">
-						close
-					</span>
+					<X className="w-5 h-5" />
 				</button>
 			</div>
 

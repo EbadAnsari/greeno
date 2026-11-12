@@ -1,3 +1,6 @@
+import Accordion from "@components/ui/Accordion.ui";
+import { Input } from "@components/ui/Input.ui";
+import { Mail, MapPin, Phone, SearchX } from "lucide-react";
 import { useState } from "react";
 
 interface FAQItem {
@@ -124,18 +127,18 @@ export function HelpFaqPage() {
 	});
 
 	return (
-		<div className="space-y-10 py-4 animate-fade-in max-w-5xl mx-auto">
+		<div className="space-y-10 mx-auto py-4 max-w-5xl animate-fade-in">
 			{/* Hero Header & Search */}
-			<div className="bg-linear-to-br from-[#123115] via-[#1c381e] to-[#254d28] rounded-3xl p-8 sm:p-12 text-white shadow-xl space-y-6 text-center">
-				<div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3.5 py-1 rounded-full text-xs font-black tracking-wide uppercase">
+			<div className="space-y-6 bg-linear-to-br from-[#123115] via-[#1c381e] to-[#254d28] shadow-xl p-8 sm:p-12 rounded-3xl text-white text-center">
+				<div className="inline-flex items-center gap-2 bg-emerald-500/20 px-3.5 py-1 border border-emerald-500/30 rounded-full font-black text-emerald-300 text-xs uppercase tracking-wide">
 					<span>💡</span>
 					<span>Knowledge Base & Support</span>
 				</div>
-				<div className="space-y-2 max-w-2xl mx-auto">
-					<h1 className="text-3xl sm:text-4xl font-black font-heading tracking-tight">
+				<div className="space-y-2 mx-auto max-w-2xl">
+					<h1 className="font-heading font-black text-3xl sm:text-4xl tracking-tight">
 						How can we help you today?
 					</h1>
-					<p className="text-xs sm:text-sm text-emerald-100/90 font-medium">
+					<p className="font-medium text-emerald-100/90 text-xs sm:text-sm">
 						Find fast answers to questions regarding our 6:00 PM
 						cutoff, morning deliveries in Nagpur, produce quality
 						guarantees, and order support.
@@ -143,21 +146,19 @@ export function HelpFaqPage() {
 				</div>
 
 				{/* Search Input */}
-				<div className="max-w-xl mx-auto relative">
-					<span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl">
-						search
-					</span>
-					<input
+				<div className="relative mx-auto max-w-xl">
+					<Input
 						type="text"
+						prefix="search"
 						value={searchQuery}
 						onChange={(e) => setSearchQuery(e.target.value)}
 						placeholder="Search answers (e.g. cutoff, refund, Nagpur areas, payment)..."
-						className="w-full bg-white text-gray-900 pl-12 pr-4 py-3.5 rounded-2xl text-xs sm:text-sm font-medium shadow-md focus:outline-hidden focus:ring-2 focus:ring-emerald-400 placeholder:text-gray-400"
+						className="text-black"
 					/>
 					{searchQuery && (
 						<button
 							onClick={() => setSearchQuery("")}
-							className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-bold"
+							className="top-1/2 right-4 absolute font-bold text-gray-400 hover:text-gray-600 text-xs -translate-y-1/2"
 						>
 							Clear
 						</button>
@@ -166,7 +167,7 @@ export function HelpFaqPage() {
 			</div>
 
 			{/* Category Filter Pills */}
-			<div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+			<div className="flex gap-2 pb-2 overflow-x-auto scrollbar-none">
 				{categories.map((cat) => (
 					<button
 						key={cat}
@@ -185,14 +186,12 @@ export function HelpFaqPage() {
 			{/* FAQ Accordion List */}
 			<div className="space-y-3">
 				{filteredFaqs.length === 0 ? (
-					<div className="bg-white rounded-2xl p-10 text-center border border-gray-200 space-y-3">
-						<span className="material-symbols-outlined text-4xl text-gray-300">
-							search_off
-						</span>
+					<div className="space-y-3 bg-white p-10 border border-gray-200 rounded-2xl text-center">
+						<SearchX className="stroke-gray-300" />
 						<h3 className="font-bold text-gray-900 text-sm">
 							No matching questions found
 						</h3>
-						<p className="text-xs text-gray-500 max-w-sm mx-auto">
+						<p className="mx-auto max-w-sm text-gray-500 text-xs">
 							Try adjusting your keywords or reach out directly to
 							our Nagpur support desk below.
 						</p>
@@ -201,7 +200,7 @@ export function HelpFaqPage() {
 								setSearchQuery("");
 								setActiveCategory("All");
 							}}
-							className="text-xs font-bold text-[#2e7d32] hover:underline"
+							className="font-bold text-[#2e7d32] text-xs hover:underline"
 						>
 							Reset filters
 						</button>
@@ -210,69 +209,43 @@ export function HelpFaqPage() {
 					filteredFaqs.map((faq) => {
 						const isOpen = expandedId === faq.id;
 						return (
-							<div
-								key={faq.id}
-								className={`bg-white rounded-2xl border transition-all shadow-xs ${
-									isOpen
-										? "border-emerald-300 ring-1 ring-emerald-200/50"
-										: "border-gray-200/80 hover:border-gray-300"
-								}`}
-							>
-								<button
-									onClick={() =>
-										setExpandedId(isOpen ? null : faq.id)
-									}
-									className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-extrabold text-xs sm:text-sm text-gray-900 cursor-pointer"
-								>
-									<span className="flex items-center gap-2.5">
-										<span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 shrink-0">
+							<Accordion variant="bordered" size="lg">
+								<Accordion.Title>
+									<span className="flex items-center gap-2.5 font-extrabold">
+										<span className="bg-emerald-50 px-2 py-0.5 border border-emerald-100 rounded-md font-black text-[10px] text-emerald-800 uppercase tracking-wider shrink-0">
 											{faq.category}
 										</span>
 										<span>{faq.question}</span>
 									</span>
-									<span
-										className={`material-symbols-outlined text-xl text-gray-400 transition-transform duration-200 shrink-0 ${
-											isOpen
-												? "rotate-180 text-[#2e7d32]"
-												: ""
-										}`}
-									>
-										expand_more
-									</span>
-								</button>
-
-								{isOpen && (
-									<div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-gray-600 font-medium leading-relaxed border-t border-gray-100 bg-emerald-50/20 rounded-b-2xl">
-										{faq.answer}
-									</div>
-								)}
-							</div>
+								</Accordion.Title>
+								<Accordion.Content>
+									{faq.answer}
+								</Accordion.Content>
+							</Accordion>
 						);
 					})
 				)}
 			</div>
 
 			{/* Contact & Support Grid */}
-			<div className="bg-white rounded-3xl p-6 sm:p-8 border border-emerald-200 shadow-sm space-y-6">
+			<div className="space-y-6 bg-white shadow-sm p-6 sm:p-8 border border-emerald-200 rounded-3xl">
 				<div className="space-y-1">
-					<span className="text-xs font-black uppercase tracking-wider text-[#2e7d32]">
+					<span className="font-black text-[#2e7d32] text-xs uppercase tracking-wider">
 						Customer Happiness Team
 					</span>
-					<h3 className="text-xl font-black font-heading text-gray-900">
+					<h3 className="font-heading font-black text-gray-900 text-xl">
 						Still have questions? We're right here in Nagpur.
 					</h3>
-					<p className="text-xs text-gray-500 font-medium">
+					<p className="font-medium text-gray-500 text-xs">
 						Our support desk is open every day from 7:00 AM to 9:00
 						PM IST.
 					</p>
 				</div>
 
-				<div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-					<div className="bg-gray-50 border border-gray-100 rounded-2xl p-4 space-y-2">
-						<div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#2e7d32] flex items-center justify-center">
-							<span className="material-symbols-outlined text-lg">
-								mail
-							</span>
+				<div className="gap-4 grid grid-cols-1 sm:grid-cols-3 text-xs">
+					<div className="space-y-2 bg-gray-50 p-4 border border-gray-100 rounded-2xl">
+						<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-[#2e7d32]">
+							<Mail />
 						</div>
 						<div className="font-extrabold text-gray-900">
 							Email Support
@@ -282,17 +255,15 @@ export function HelpFaqPage() {
 						</div>
 						<a
 							href="mailto:support@upgrademandi.com"
-							className="font-bold text-[#2e7d32] hover:underline block pt-1"
+							className="block pt-1 font-bold text-[#2e7d32] hover:underline"
 						>
 							support@upgrademandi.com
 						</a>
 					</div>
 
-					<div className="bg-gray-50 border border-gray-100 rounded-2xl p-4 space-y-2">
-						<div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#2e7d32] flex items-center justify-center">
-							<span className="material-symbols-outlined text-lg">
-								call
-							</span>
+					<div className="space-y-2 bg-gray-50 p-4 border border-gray-100 rounded-2xl">
+						<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-[#2e7d32]">
+							<Phone />
 						</div>
 						<div className="font-extrabold text-gray-900">
 							Phone Helpline
@@ -302,17 +273,15 @@ export function HelpFaqPage() {
 						</div>
 						<a
 							href="tel:+917122345678"
-							className="font-bold text-[#2e7d32] hover:underline block pt-1"
+							className="block pt-1 font-bold text-[#2e7d32] hover:underline"
 						>
 							+91 712 234 5678
 						</a>
 					</div>
 
-					<div className="bg-gray-50 border border-gray-100 rounded-2xl p-4 space-y-2">
-						<div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#2e7d32] flex items-center justify-center">
-							<span className="material-symbols-outlined text-lg">
-								location_on
-							</span>
+					<div className="space-y-2 bg-gray-50 p-4 border border-gray-100 rounded-2xl">
+						<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-[#2e7d32]">
+							<MapPin />
 						</div>
 						<div className="font-extrabold text-gray-900">
 							Central Hub
@@ -320,7 +289,7 @@ export function HelpFaqPage() {
 						<div className="text-[11px] text-gray-500">
 							Sorting & Dispatch Center
 						</div>
-						<div className="font-bold text-gray-800 text-[11px] pt-1">
+						<div className="pt-1 font-bold text-[11px] text-gray-800">
 							Dharampeth Central, Nagpur 440010
 						</div>
 					</div>

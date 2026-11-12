@@ -1,4 +1,5 @@
 import { Order } from "@shared/types";
+import { CircleCheckBig, Truck } from "lucide-react";
 import { InvoiceButton } from "./InvoiceButton";
 
 interface OrderConfirmationPageProps {
@@ -17,9 +18,7 @@ export function OrderConfirmationPage({
 				<div className="relative mx-auto mb-6 w-20 h-20">
 					<div className="absolute inset-0 bg-emerald-100 opacity-40 rounded-full animate-ping" />
 					<div className="relative flex justify-center items-center bg-[#2e7d32] shadow-[#2e7d32]/30 shadow-lg rounded-full w-20 h-20 text-white">
-						<span className="text-4xl material-symbols-outlined">
-							task_alt
-						</span>
+						<CircleCheckBig />
 					</div>
 				</div>
 
@@ -131,9 +130,7 @@ export function OrderConfirmationPage({
 				{/* Primary Actions */}
 				<div className="space-y-3">
 					<button className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] shadow-[#2e7d32]/20 shadow-md py-3.5 rounded-2xl w-full font-black text-white text-sm active:scale-[0.98] transition-all">
-						<span className="text-lg material-symbols-outlined">
-							local_shipping
-						</span>
+						<Truck />
 						<span>TRACK ORDER</span>
 					</button>
 

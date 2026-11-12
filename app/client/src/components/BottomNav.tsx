@@ -1,4 +1,5 @@
 import { useCart } from "@stores/client";
+import { Bot, Home, Package, ShoppingBasket, User } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 interface BottomNavProps {
@@ -33,9 +34,7 @@ export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
 					}`}
 					aria-label="Home"
 				>
-					<span className="text-[22px] material-symbols-outlined">
-						home
-					</span>
+					<Home className="w-5.5 h-5.5" />
 				</button>
 
 				{/* Shop / Basket */}
@@ -51,9 +50,7 @@ export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
 					}`}
 					aria-label="Shopping Basket"
 				>
-					<span className="text-[22px] material-symbols-outlined">
-						shopping_basket
-					</span>
+					<ShoppingBasket className="w-5.5 h-5.5" />
 					{totalCartQuantity > 0 && !isShop && (
 						<span className="top-2 right-2 absolute flex justify-center items-center bg-[#2e7d32] rounded-full w-4 h-4 font-bold text-[10px] text-white">
 							{totalCartQuantity}
@@ -74,9 +71,7 @@ export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
 					}`}
 					aria-label="Health Boxes"
 				>
-					<span className="text-[22px] material-symbols-outlined">
-						package_2
-					</span>
+					<Package className="w-5.5 h-5.5" />
 				</button>
 
 				{/* AI Expert */}
@@ -89,9 +84,7 @@ export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
 					className="flex justify-center items-center hover:opacity-80 rounded-full w-13 h-13 text-[#ff9800] active:scale-95 transition-all card-interaction"
 					aria-label="AI Nutritionist Expert"
 				>
-					<span className="text-[22px] material-symbols-outlined">
-						smart_toy
-					</span>
+					<Bot className="w-5.5 h-5.5" />
 				</button>
 
 				{/* Profile */}
@@ -104,9 +97,7 @@ export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
 					className="flex justify-center items-center rounded-full w-13 h-13 text-gray-400 hover:text-gray-600 active:scale-95 transition-all card-interaction"
 					aria-label="User Profile"
 				>
-					<span className="text-[22px] material-symbols-outlined">
-						person
-					</span>
+					<User className="w-5.5 h-5.5" />
 				</button>
 			</div>
 		</nav>

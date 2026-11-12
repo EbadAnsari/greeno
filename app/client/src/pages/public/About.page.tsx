@@ -1,4 +1,6 @@
+import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
 import { AppRoutes } from "@routes";
+import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export function AboutPage() {
@@ -42,9 +44,7 @@ export function AboutPage() {
 							className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 shadow-md px-6 py-3 rounded-full font-black text-[#0c220e] text-xs uppercase tracking-wider active:scale-95 transition-all"
 						>
 							<span>Explore Fresh Produce</span>
-							<span className="text-base material-symbols-outlined">
-								arrow_forward
-							</span>
+							<ArrowRight />
 						</Link>
 						<Link
 							to={AppRoutes.help}
@@ -70,40 +70,45 @@ export function AboutPage() {
 
 			{/* Core Numbers / Impact */}
 			<div className="gap-4 grid grid-cols-2 md:grid-cols-4">
-				{[
-					{
-						label: "Partner Farms",
-						value: "85+",
-						icon: "agriculture",
-						desc: "Across Nagpur district",
-					},
-					{
-						label: "Pesticide Tested",
-						value: "100%",
-						icon: "sanitizer",
-						desc: "Batch test certified",
-					},
-					{
-						label: "Transit Time",
-						value: "<15 Hrs",
-						icon: "speed",
-						desc: "Harvest to kitchen",
-					},
-					{
-						label: "Nagpur Families",
-						value: "12,000+",
-						icon: "favorite",
-						desc: "Daily morning deliveries",
-					},
-				].map((stat, i) => (
+				{(
+					[
+						{
+							label: "Partner Farms",
+							value: "85+",
+							icon: "tractor",
+							desc: "Across Nagpur district",
+						},
+						{
+							label: "Pesticide Tested",
+							value: "100%",
+							icon: "bug-off",
+							desc: "Batch test certified",
+						},
+						{
+							label: "Transit Time",
+							value: "<15 Hrs",
+							icon: "gauge",
+							desc: "Harvest to kitchen",
+						},
+						{
+							label: "Nagpur Families",
+							value: "12,000+",
+							icon: "heart",
+							desc: "Daily morning deliveries",
+						},
+					] as {
+						label: string;
+						value: string;
+						icon: IconName;
+						desc: string;
+					}[]
+				).map((stat, i) => (
 					<div
 						key={i}
 						className="space-y-2 bg-white shadow-xs p-5 border border-gray-100 hover:border-emerald-200 rounded-2xl transition-colors"
 					>
 						<div className="flex justify-center items-center bg-emerald-50 rounded-xl w-10 h-10 text-[#2e7d32]">
-							<span className="text-2xl material-symbols-outlined">
-								{stat.icon}
-							</span>
+							<DynamicIcon name={stat.icon} />
 						</div>
 						<div className="font-heading font-black text-gray-900 text-2xl sm:text-3xl">
 							{stat.value}
@@ -122,9 +127,7 @@ export function AboutPage() {
 			<div className="space-y-6 bg-white shadow-xs p-6 sm:p-8 border border-gray-200/80 rounded-3xl">
 				<div className="space-y-1">
 					<div className="inline-flex items-center gap-1.5 font-black text-[#2e7d32] text-xs uppercase tracking-wider">
-						<span className="text-base material-symbols-outlined">
-							schedule
-						</span>
+						<Clock size={16} />
 						<span>Hyper-Fresh Logistical Standard</span>
 					</div>
 					<h2 className="font-heading font-black text-gray-900 text-2xl">
@@ -200,36 +203,36 @@ export function AboutPage() {
 				</div>
 
 				<div className="gap-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-					{[
-						{
-							icon: "sanitizer",
-							title: "Zero Toxic Pesticides",
-							desc: "Every crop batch is lab-screened for residue limits to ensure pure, chemical-safe produce for your kids and family.",
-						},
-						{
-							icon: "balance",
-							title: "Fair Farmer Pay",
-							desc: "By cutting out 3 middlemen tiers, our farmers receive 35% higher real earnings directly into their bank accounts.",
-						},
-						{
-							icon: "eco",
-							title: "Plastic-Minimized Packing",
-							desc: "Delivered in reusable jute or biodegradable ventilated cartons that keep greens crisp without landfill pollution.",
-						},
-						{
-							icon: "verified",
-							title: "100% Freshness Guarantee",
-							desc: "If any tomato, leaf, or apple doesn't meet your standard, request a refund or free replacement with 1 tap.",
-						},
-					].map((g, idx) => (
+					{(
+						[
+							{
+								icon: "bug-off",
+								title: "Zero Toxic Pesticides",
+								desc: "Every crop batch is lab-screened for residue limits to ensure pure, chemical-safe produce for your kids and family.",
+							},
+							{
+								icon: "scale",
+								title: "Fair Farmer Pay",
+								desc: "By cutting out 3 middlemen tiers, our farmers receive 35% higher real earnings directly into their bank accounts.",
+							},
+							{
+								icon: "leaf",
+								title: "Plastic-Minimized Packing",
+								desc: "Delivered in reusable jute or biodegradable ventilated cartons that keep greens crisp without landfill pollution.",
+							},
+							{
+								icon: "verified",
+								title: "100% Freshness Guarantee",
+								desc: "If any tomato, leaf, or apple doesn't meet your standard, request a refund or free replacement with 1 tap.",
+							},
+						] as { icon: IconName; title: string; desc: string }[]
+					).map((g, idx) => (
 						<div
 							key={idx}
 							className="space-y-2.5 bg-white shadow-xs hover:shadow-md p-5 border border-emerald-100 rounded-2xl transition-shadow"
 						>
 							<div className="flex justify-center items-center bg-emerald-50 rounded-xl w-10 h-10 text-[#2e7d32]">
-								<span className="text-xl material-symbols-outlined">
-									{g.icon}
-								</span>
+								<DynamicIcon name={g.icon} />
 							</div>
 							<h3 className="font-extrabold text-gray-900 text-sm">
 								{g.title}
@@ -246,9 +249,7 @@ export function AboutPage() {
 			<div className="flex md:flex-row flex-col justify-between items-center gap-6 bg-linear-to-r from-emerald-50 to-green-50/70 p-6 sm:p-8 border border-emerald-100 rounded-3xl">
 				<div className="space-y-2 md:text-left text-center">
 					<div className="inline-flex items-center gap-1.5 font-bold text-emerald-800 text-xs">
-						<span className="text-sm material-symbols-outlined">
-							location_on
-						</span>
+						<MapPin />
 						<span>Centrally Located in Dharampeth, Nagpur</span>
 					</div>
 					<h3 className="font-heading font-black text-gray-900 text-xl">

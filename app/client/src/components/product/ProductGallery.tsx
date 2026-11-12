@@ -1,4 +1,5 @@
 import { Product } from "@shared/types";
+import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { useState } from "react";
 
 interface ProductGalleryProps {
@@ -58,9 +59,7 @@ export function ProductGallery({
 						aria-label="Previous image"
 						className="top-1/2 left-3 absolute flex justify-center items-center bg-white/90 hover:bg-white opacity-90 shadow-md rounded-full w-8 h-8 text-gray-700 hover:scale-105 active:scale-95 transition-all -translate-y-1/2"
 					>
-						<span className="text-base material-symbols-outlined">
-							chevron_left
-						</span>
+						<ChevronLeft />
 					</button>
 				)}
 
@@ -74,9 +73,7 @@ export function ProductGallery({
 						aria-label="Next image"
 						className="top-1/2 right-3 absolute flex justify-center items-center bg-white/90 hover:bg-white opacity-90 shadow-md rounded-full w-8 h-8 text-gray-700 hover:scale-105 active:scale-95 transition-all -translate-y-1/2"
 					>
-						<span className="text-base material-symbols-outlined">
-							chevron_right
-						</span>
+						<ChevronRight />
 					</button>
 				)}
 
@@ -97,9 +94,7 @@ export function ProductGallery({
 								: "bg-white/90 text-gray-500 hover:text-rose-500 hover:bg-white"
 						}`}
 					>
-						<span className="text-lg material-symbols-outlined">
-							{isWishlisted ? "favorite" : "favorite"}
-						</span>
+						<Heart />
 					</button>
 				</div>
 

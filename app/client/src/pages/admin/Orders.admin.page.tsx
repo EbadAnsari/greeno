@@ -1,7 +1,8 @@
 import { AdminFilterBar, OrderTable } from "@/src/components/admin";
 import { useAdminOrder } from "@/src/stores/admin/admin.store";
+import { useLayout } from "@components/layout/index.layout";
 import { OrderType } from "@shared/types";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const ORDER_STATUSES = [
 	{ label: "Placed", value: OrderType.Status.PLACED },
@@ -15,6 +16,12 @@ export default function OrdersPage() {
 
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState("");
+
+	const { setTitle } = useLayout();
+
+	useEffect(() => {
+		setTitle("Order Details");
+	}, []);
 
 	const pendingCount = orders.filter(
 		(o) =>

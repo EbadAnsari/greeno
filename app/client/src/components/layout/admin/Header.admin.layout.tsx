@@ -3,20 +3,17 @@ import { AppRoutes } from "@routes";
 import { useAdminProfile } from "@stores/admin";
 import { Menu } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useLayout } from "../index.layout";
 
-interface AdminHeaderProps {
-	title: string;
-	onToggleSidebar: () => void;
-}
-
-export function AdminHeader({ title, onToggleSidebar }: AdminHeaderProps) {
+export function AdminHeader() {
 	const { profile, logOut } = useAdminProfile();
+	const { title, toggleSideBar } = useLayout();
 
 	return (
 		<header className="top-0 z-30 sticky flex justify-between items-center bg-white/80 shadow-[0_1px_2px_0_rgba(0,0,0,0.02)] backdrop-blur-md px-4 sm:px-6 border-slate-200/60 border-b h-16 transition-colors">
 			<div className="flex items-center gap-3">
 				<button
-					onClick={onToggleSidebar}
+					onClick={() => toggleSideBar()}
 					className="lg:hidden hover:bg-slate-100 -ml-2 p-2 rounded-xl text-slate-500 hover:text-slate-900 transition-all"
 					aria-label="Toggle Sidebar"
 				>

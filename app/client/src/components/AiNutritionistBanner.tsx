@@ -1,3 +1,5 @@
+import { ArrowRight, Sparkles } from "lucide-react";
+
 interface AiNutritionistBannerProps {
 	onOpenModalWithPrompt: (promptText: string) => void;
 }
@@ -68,9 +70,7 @@ export function AiNutritionistBanner({
 							className="group flex justify-between items-center gap-4 bg-white/4 hover:bg-white/8 shadow-lg p-4 sm:p-5 border border-white/10 hover:border-emerald-500/40 rounded-2xl text-left transition-all duration-200 cursor-pointer"
 						>
 							<div className="flex items-center gap-3.5 pl-1 min-w-0">
-								<span className="text-emerald-400 text-2xl material-symbols-outlined shrink-0">
-									auto_awesome
-								</span>
+								<Sparkles className="stroke-emerald-400" />
 								<span className="font-medium text-gray-300 group-hover:text-white text-sm sm:text-base truncate">
 									"What produce helps with energy & glowing
 									skin?"
@@ -79,9 +79,7 @@ export function AiNutritionistBanner({
 
 							<button className="flex items-center gap-1.5 bg-emerald-600 group-hover:bg-emerald-500 px-4 py-2 rounded-xl font-semibold text-white text-xs sm:text-sm transition-colors shrink-0">
 								<span>Ask AI</span>
-								<span className="text-base material-symbols-outlined">
-									arrow_forward
-								</span>
+								<ArrowRight />
 							</button>
 						</div>
 					</div>

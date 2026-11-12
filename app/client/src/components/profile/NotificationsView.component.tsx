@@ -1,5 +1,6 @@
 import { CustomerNotification } from "@/src/types";
 import { AppRoutes } from "@routes";
+import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -68,9 +69,7 @@ export function NotificationsView() {
 						to={AppRoutes.app.profile.index}
 						className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-600 transition-colors"
 					>
-						<span className="text-xl material-symbols-outlined">
-							arrow_back
-						</span>
+						<ArrowLeft />
 					</Link>
 					<div>
 						<h2 className="font-heading font-extrabold text-gray-900 text-base">
