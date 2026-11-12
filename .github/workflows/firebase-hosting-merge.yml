@@ -33,7 +33,7 @@ jobs:
           run: npm i
         
         - name: List folders and files
-          working-directory: app/client/src/components/modal
+          working-directory: app/client/src/components/modal/delivery
           run: ls
 
         # Frontend dependencies
