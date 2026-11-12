@@ -1,1 +1,1 @@
-export * from "./OTPModal.delivery.modal";
+export * from "./OTPModal.delivery.modal.tsx";
