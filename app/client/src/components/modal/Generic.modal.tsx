@@ -1,4 +1,5 @@
-import { AlertModal, useModal } from "@modal";
+import { useModal } from "@modal";
+import { AlertModal } from "./Alert.modal";
 import PromptModal from "./Prompt.modal";
 
 export default function GenericModal() {
