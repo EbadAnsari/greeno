@@ -40,6 +40,6 @@ jobs:
         - uses: FirebaseExtended/action-hosting-deploy@v0
           with:
             repoToken: ${{ secrets.GITHUB_TOKEN }}
-            firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UPGRADE_MANDI_7A2D2 }}
+            firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GREENO_538B5 }}
             channelId: live
-            projectId: upgrade-mandi-7a2d2
+            projectId: greeno-538b5

@@ -10,6 +10,8 @@ import { Navigate } from "react-router-dom";
 export default function ClientRouter() {
 	const { user, profile, loading } = useProfile();
 
+	console.log(profile);
+
 	if (loading) return <GenericLoading />;
 	else if (!user) return <Navigate to={AppRoutes.auth.login} replace />;
 	else if (!profile) return <Navigate to={AppRoutes.auth.setup} replace />;

@@ -1,6 +1,6 @@
 {
-  "name": "Upgrade Mandi",
-  "description": "Healthy Shopping Starts Here - AI-curated fresh groceries, health boxes, and AI Nutritionist assistant delivered to your doorstep.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+	"name": "Greeno",
+	"description": "Healthy Shopping Starts Here - AI-curated fresh groceries, health boxes, and AI Nutritionist assistant delivered to your doorstep.",
+	"requestFramePermissions": [],
+	"majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

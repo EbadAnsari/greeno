@@ -1,9 +1,9 @@
 Clear-Host
 
-Clear-Content -Path "./app/client/src/.env"
+Clear-Content -Path "./app/client/.env"
 
 
-$repo = "EbadAnsari/ecomerce-online-delivery"
+$repo = "EbadAnsari/greeno"
 $config = Get-Content ".\firebase-credential.json" -Raw | ConvertFrom-Json
 
 $config.PSObject.Properties | ForEach-Object {
@@ -11,11 +11,7 @@ $config.PSObject.Properties | ForEach-Object {
 	$value = [string]$_.Value
 	
 	gh secret set $name --repo $repo --body $value
-	Add-Content -Path "./app/client/src/.env" -Value $name + "=" + $value
+	Add-Content -Path "./app/client/.env" -Value "$name=$value"
 
 	Write-Host "Uploaded secret: $name"
 }
-
-git add .;
-git commit -m "Host";
-git push origin master;
