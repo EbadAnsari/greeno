@@ -14,23 +14,32 @@ export default function ProductListingPage() {
 		popularProduce,
 		freshVegetables,
 		freshFruits,
+
 		searchQuery,
 		setSearchQuery,
+
 		selectedCategory,
 		handleCategoryChange,
+
 		sortBy,
 		setSortBy,
+
 		inStockOnly,
 		setInStockOnly,
+
 		activeFilterCount,
 		isFilterModalOpen,
 		setIsFilterModalOpen,
+
 		priceRange,
 		setPriceRange,
+
 		minFreshness,
 		setMinFreshness,
+
 		selectedHealthGoal,
 		setSelectedHealthGoal,
+
 		handleResetFilters,
 		isDefaultView,
 		isBoxView,
@@ -48,57 +57,52 @@ export default function ProductListingPage() {
 			/>
 
 			{/* Main Content Area */}
-			<div className="px-4 sm:px-6">
-				{/* Filter Bar (Sort + Filter Modal Trigger) */}
-				{!isBoxView && (
-					<ShopFilterBar
-						totalResults={filteredProducts.length}
-						sortBy={sortBy}
-						onSortChange={setSortBy}
-						inStockOnly={inStockOnly}
-						onToggleInStockOnly={() =>
-							setInStockOnly((prev) => !prev)
-						}
-						activeFilterCount={activeFilterCount}
-						onOpenFilterModal={() => setIsFilterModalOpen(true)}
+			{/* Filter Bar (Sort + Filter Modal Trigger) */}
+			{!isBoxView && (
+				<ShopFilterBar
+					totalResults={filteredProducts.length}
+					sortBy={sortBy}
+					onSortChange={setSortBy}
+					inStockOnly={inStockOnly}
+					activeFilterCount={activeFilterCount}
+					onOpenFilterModal={() => setIsFilterModalOpen(true)}
+				/>
+			)}
+
+			{/* Dynamic Display */}
+			{isBoxView ? (
+				<div className="py-2">
+					<HealthBoxes boxes={products} />
+				</div>
+			) : isDefaultView ? (
+				<div className="space-y-12">
+					{/* Section 1: Popular Choices */}
+					<ProductSection
+						title="🔥 Popular & Recommended"
+						subtitle="Daily staples loved by Nagpur families"
+						products={popularProduce}
 					/>
-				)}
 
-				{/* Dynamic Display */}
-				{isBoxView ? (
-					<div className="py-2">
-						<HealthBoxes boxes={products} />
-					</div>
-				) : isDefaultView ? (
-					<div className="space-y-8">
-						{/* Section 1: Popular Choices */}
-						<ProductSection
-							title="🔥 Popular & Recommended"
-							subtitle="Daily staples loved by Nagpur families"
-							products={popularProduce}
-						/>
-
-						{/* Section 2: Fresh Farm Vegetables */}
-						<ProductSection
-							title="🥬 Fresh Farm Vegetables"
-							subtitle="Harvested overnight from local farms"
-							products={freshVegetables}
-						/>
-
-						{/* Section 3: Seasonal & Fresh Fruits */}
-						<ProductSection
-							title="🍎 Seasonal & Fresh Fruits"
-							subtitle="Naturally ripened, sweet & nutrient-dense"
-							products={freshFruits}
-						/>
-					</div>
-				) : (
-					<ProductGrid
-						products={filteredProducts}
-						onResetFilters={handleResetFilters}
+					{/* Section 2: Fresh Farm Vegetables */}
+					<ProductSection
+						title="🥬 Fresh Farm Vegetables"
+						subtitle="Harvested overnight from local farms"
+						products={freshVegetables}
 					/>
-				)}
-			</div>
+
+					{/* Section 3: Seasonal & Fresh Fruits */}
+					<ProductSection
+						title="🍎 Seasonal & Fresh Fruits"
+						subtitle="Naturally ripened, sweet & nutrient-dense"
+						products={freshFruits}
+					/>
+				</div>
+			) : (
+				<ProductGrid
+					products={filteredProducts}
+					onResetFilters={handleResetFilters}
+				/>
+			)}
 
 			{/* Filter Modal */}
 			<ShopFilterModal

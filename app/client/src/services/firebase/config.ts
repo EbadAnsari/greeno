@@ -1,5 +1,10 @@
 import { initializeApp } from "firebase/app";
-import { connectAuthEmulator, getAuth } from "firebase/auth";
+import {
+	browserLocalPersistence,
+	connectAuthEmulator,
+	getAuth,
+	initializeAuth,
+} from "firebase/auth";
 import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 import { connectFunctionsEmulator, getFunctions } from "firebase/functions";
 import { connectStorageEmulator, getStorage } from "firebase/storage";
@@ -31,16 +36,28 @@ export function isFirebaseConfigured(): boolean {
 	);
 }
 
-// Initialize Firebase App gracefully single instance
-export const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const firestore = getFirestore(app);
-export const storage = getStorage(app);
-export const functions = getFunctions(app, "asia-south1");
+function initializeFirebase() {
+	const production = import.meta.env.PROD;
+	const app = initializeApp(firebaseConfig);
 
-if (import.meta.env.DEV) {
-	connectAuthEmulator(auth, "http://127.0.0.1:9099");
-	connectFunctionsEmulator(functions, "127.0.0.1", 5001);
-	connectFirestoreEmulator(firestore, "127.0.0.1", 8080);
-	connectStorageEmulator(storage, "127.0.0.1", 9199);
+	const auth = production
+		? getAuth(app)
+		: initializeAuth(app, {
+				persistence: browserLocalPersistence,
+			});
+	const firestore = getFirestore(app);
+	const storage = getStorage(app);
+	const functions = getFunctions(app, "asia-south1");
+
+	if (import.meta.env.DEV) {
+		connectAuthEmulator(auth, "http://127.0.0.1:9099");
+		connectFunctionsEmulator(functions, "127.0.0.1", 5001);
+		connectFirestoreEmulator(firestore, "127.0.0.1", 8080);
+		connectStorageEmulator(storage, "127.0.0.1", 9199);
+		console.log("Firebase emulator connected.");
+	}
+
+	return { auth, firestore, storage, functions };
 }
+
+export const { auth, firestore, functions, storage } = initializeFirebase();

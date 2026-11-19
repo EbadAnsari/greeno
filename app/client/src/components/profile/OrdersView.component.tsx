@@ -1,69 +1,122 @@
-import { AppRoutes } from "@routes";
+import { OrderType } from "@shared/types";
 import { useOrder } from "@stores/client";
-import { timeAgo } from "@utils/time.utils";
-import { Link } from "react-router-dom";
+import { Search } from "lucide-react";
+import { useMemo, useState } from "react";
+import { OrderCard } from "./ui/order-details";
+
+type FilterTab = "ALL" | "ACTIVE" | "DELIVERED" | "CANCELLED";
 
 export function OrdersView() {
 	const { orders } = useOrder();
-	return (
-		<div className="space-y-4">
-			<div className="flex justify-between items-center pb-3 border-gray-100 border-b">
-				<div>
-					<h2 className="font-heading font-black text-gray-900 text-base">
-						My Harvest Orders
-					</h2>
-					<p className="font-medium text-gray-500 text-xs">
-						Track live deliveries and view receipts
-					</p>
-				</div>
-			</div>
 
-			{orders.length === 0 ? (
-				<div className="py-12 text-center">
-					<p className="mt-2 font-bold text-gray-800 text-sm">
-						No orders placed yet
-					</p>
-					<p className="mx-auto mt-1 mb-4 max-w-xs text-gray-500 text-xs">
-						When you order farm-fresh produce, tracking and invoice
-						details appear here.
-					</p>
-					<Link
-						to={AppRoutes.app.shop.index}
-						className="inline-block bg-[#2e7d32] px-5 py-2.5 rounded-full font-bold text-white text-xs"
-					>
-						Start Shopping
-					</Link>
-				</div>
-			) : (
-				<div className="space-y-3">
-					{orders.map((ord) => (
-						<div
-							key={ord.oid}
-							className="space-y-3 bg-gray-50/70 p-4 border border-gray-100 rounded-2xl"
-						>
-							<div className="flex justify-between items-center">
-								<div>
-									<span className="font-mono font-bold text-gray-900 text-sm">
-										{ord.oid}
-									</span>
-									<span className="block text-[11px] text-gray-400">
-										Placed on {timeAgo(ord.createdAt)}
-									</span>
-								</div>
-								<span className="bg-emerald-100 px-3 py-1 rounded-full font-black text-[11px] text-emerald-900 uppercase">
-									{ord.status}
-								</span>
-							</div>
-							<div className="flex justify-between items-center pt-2 border-gray-200/60 border-t text-xs">
-								<span className="text-gray-600">
-									{ord.items.length} Produce item(s) • ₹
-									{ord.price.totalAmount}
-								</span>
-							</div>
-						</div>
-					))}
+	const [filterTab, setFilterTab] = useState<FilterTab>("ALL");
+	const [searchQuery, setSearchQuery] = useState("");
+
+	function resetFilter() {
+		setFilterTab("ALL");
+		setSearchQuery("");
+	}
+
+	// Filter and search orders
+	const filteredOrders = useMemo(() => {
+		return orders.filter((ord) => {
+			// 1. Status Filter
+			if (filterTab === "ACTIVE") {
+				const activeStatuses: OrderType.Status[] = [
+					OrderType.Status.Placed,
+					OrderType.Status.Preparing,
+					OrderType.Status.Shipped,
+					OrderType.Status.OutForDelivery,
+				];
+				if (!activeStatuses.includes(ord.status)) return false;
+			} else if (filterTab === "DELIVERED") {
+				if (ord.status !== OrderType.Status.Delivered) return false;
+			} else if (filterTab === "CANCELLED") {
+				if (ord.status !== OrderType.Status.Cancelled) return false;
+			}
+
+			// 2. Search Query
+			if (searchQuery.trim()) {
+				const q = searchQuery.toLowerCase().trim();
+				const matchesOid = ord.oid?.toLowerCase().includes(q);
+				const matchesSlot = ord.delivery?.deliverySlot
+					?.toLowerCase()
+					.includes(q);
+				const matchesCity = ord.delivery?.address?.location?.city
+					?.toLowerCase()
+					.includes(q);
+				const matchesProduct = ord.items.some(
+					(i) =>
+						i.product?.name?.toLowerCase().includes(q) ||
+						i.product?.tag?.toLowerCase().includes(q),
+				);
+
+				if (
+					!matchesOid &&
+					!matchesSlot &&
+					!matchesCity &&
+					!matchesProduct
+				) {
+					return false;
+				}
+			}
+
+			return true;
+		});
+	}, [orders, filterTab, searchQuery]);
+
+	return (
+		<div className="space-y-6 animate-fade-in">
+			{/* Filter Tabs & Search Bar */}
+			{orders.length > 0 && (
+				<div className="flex sm:flex-row flex-col sm:justify-between sm:items-center gap-3">
+					{/* Status Filters */}
+					<div className="flex items-center gap-1.5 bg-gray-100/80 p-1 rounded-2xl overflow-x-auto scrollbar-none">
+						{(
+							[
+								{ key: "ALL", label: "All Orders" },
+								{ key: "ACTIVE", label: "In Progress" },
+								{ key: "DELIVERED", label: "Delivered" },
+								{ key: "CANCELLED", label: "Cancelled" },
+							] as const
+						).map(({ key, label }) => {
+							const isActive = filterTab === key;
+							return (
+								<button
+									key={key}
+									type="button"
+									onClick={() => setFilterTab(key)}
+									className={`px-3.5 py-1.5 rounded-xl font-bold text-xs whitespace-nowrap transition-all cursor-pointer ${
+										isActive
+											? "bg-white text-gray-900 shadow-xs"
+											: "text-gray-600 hover:text-gray-900"
+									}`}
+								>
+									{label}
+								</button>
+							);
+						})}
+					</div>
+
+					{/* Search */}
+					<div className="relative w-full sm:w-64">
+						<Search className="top-1/2 left-3 absolute w-4 h-4 text-gray-400 -translate-y-1/2 pointer-events-none" />
+						<input
+							type="text"
+							value={searchQuery}
+							onChange={(e) => setSearchQuery(e.target.value)}
+							placeholder="Search by ID, produce..."
+							className="bg-gray-50 focus:bg-white py-2 pr-3 pl-9 border border-gray-200 focus:border-emerald-500 rounded-xl focus:outline-none w-full font-medium text-gray-900 text-xs transition-colors"
+						/>
+					</div>
 				</div>
 			)}
+
+			{/* Orders Content */}
+			<OrderCard
+				filteredOrders={filteredOrders}
+				resetFilter={resetFilter}
+			/>
 		</div>
 	);
 }

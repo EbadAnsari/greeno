@@ -111,7 +111,7 @@ export namespace DeliveryService {
 		});
 
 		await updateDoc(orderRef, {
-			status: OrderType.Status.OUT_FOR_DELIVERY,
+			status: OrderType.Status.OutForDelivery,
 		});
 
 		await updateDoc(boyRef, {
@@ -135,7 +135,7 @@ export namespace DeliveryService {
 		}
 
 		const orderData = orderSnap.data() as Order;
-		const expectedOtp = orderData.delivery.boy.otp;
+		const expectedOtp = orderData.delivery.boy?.otp;
 
 		if (expectedOtp && expectedOtp.trim() !== enteredOtp.trim()) {
 			return {
@@ -162,7 +162,7 @@ export namespace DeliveryService {
 		await orderCollection.updateDoc(
 			oid as DocID,
 			{
-				status: OrderType.Status.DELIVERED,
+				status: OrderType.Status.Delivered,
 			} as any,
 		);
 

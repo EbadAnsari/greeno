@@ -84,7 +84,7 @@ export const toggleProductStatus = onCall<
 
 	const existingData = existingDoc.data();
 	const availability = {
-		...(existingData?.availability || { inStock: true }),
+		...existingData?.availability,
 	};
 
 	if (typeof inStock === "boolean") {

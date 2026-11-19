@@ -1,4 +1,5 @@
-import { Address, AddressType } from "@shared/types";
+import { Address, CreateAddress } from "@shared/types";
+import { z } from "zod";
 
 export const SUPPORTED_NAGPUR_AREAS = [
 	"Main City",
@@ -15,8 +16,7 @@ export const SUPPORTED_NAGPUR_AREAS = [
 	"Laxmi Nagar",
 ];
 
-export const INITIAL_ADDRESS_FORM: Address = {
-	aid: "",
+export const INITIAL_ADDRESS_FORM: CreateAddress = {
 	details: { fullName: "", mobileNumber: "", type: "Home", isDefault: false },
 	location: {
 		houseBuilding: "",
@@ -30,8 +30,6 @@ export const INITIAL_ADDRESS_FORM: Address = {
 		lng: 0,
 	},
 };
-
-import { z } from "zod";
 
 export const addressFormSchema = z.object({
 	details: z.object({
@@ -66,14 +64,12 @@ export const addressFormSchema = z.object({
 	}),
 });
 
-export type AddressFormData = z.infer<typeof addressFormSchema>;
-
 export type AddressFormErrors = {
 	details?: Partial<Record<keyof Address["details"], string>>;
 	location?: Partial<Record<keyof Address["location"], string>>;
 };
 
-export function validateAddressForm(formData: Address): AddressFormErrors {
+function validateAddressForm(formData: Address): AddressFormErrors {
 	const result = addressFormSchema.safeParse(formData);
 	if (result.success) {
 		return {};
@@ -94,22 +90,6 @@ export function validateAddressForm(formData: Address): AddressFormErrors {
 	}
 
 	return errors;
-}
-
-export function checkIsAreaSupported(location: AddressType.Location): boolean {
-	return (
-		location.city.toLowerCase().includes("nagpur") &&
-		SUPPORTED_NAGPUR_AREAS.some(
-			(area) =>
-				location.streetArea
-					.toLowerCase()
-					.includes(area.toLowerCase()) ||
-				location.landmark
-					?.toLowerCase()
-					?.includes(area.toLowerCase()) ||
-				area.toLowerCase().includes(location.streetArea.toLowerCase()),
-		)
-	);
 }
 
 export const createAddressFromForm = (formData: Address): Address => ({

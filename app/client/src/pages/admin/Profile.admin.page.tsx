@@ -1,4 +1,4 @@
-import { useLayout } from "@components/layout/index.layout";
+import { usePage } from "@stores";
 import { useAdminProfile } from "@stores/admin";
 import { Check, Shield } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
@@ -12,9 +12,9 @@ export function ProfilePage() {
 	const [mobileNumber, setMobileNumber] = useState(
 		profile?.details.mobileNumber || "",
 	);
-	const [photoURL, setPhotoURL] = useState(profile?.details.photoURL || "");
+	// const [photoURL, setPhotoURL] = useState(profile?.details.photoURL || "");
 
-	const { setTitle } = useLayout();
+	const { setTitle } = usePage();
 
 	useEffect(() => {
 		setTitle("Edit Profile");
@@ -27,7 +27,6 @@ export function ProfilePage() {
 				"details.fullName": fullName,
 				"details.email": email,
 				"details.mobileNumber": mobileNumber,
-				"details.photoURL": photoURL,
 			});
 			setMessage("Profile updated successfully!");
 			setTimeout(() => setMessage(null), 3500);
@@ -46,17 +45,9 @@ export function ProfilePage() {
 			)}
 			<div className="bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.03),0_1px_2px_-1px_rgba(0,0,0,0.02)] p-6 rounded-2xl ring-1 ring-slate-100 max-w-2xl">
 				<div className="flex items-center gap-4 pb-6 border-slate-100 border-b">
-					{photoURL ? (
-						<img
-							src={photoURL}
-							alt={fullName}
-							className="shadow-xs rounded-2xl ring-1 ring-slate-200/60 w-16 h-16 object-cover"
-						/>
-					) : (
-						<div className="flex justify-center items-center bg-emerald-50 rounded-2xl ring-1 ring-emerald-600/15 w-16 h-16 font-bold text-emerald-700 text-xl">
-							{fullName[0].toUpperCase()}
-						</div>
-					)}
+					<div className="flex justify-center items-center bg-emerald-50 rounded-2xl ring-1 ring-emerald-600/15 w-16 h-16 font-bold text-emerald-700 text-xl">
+						{fullName[0].toUpperCase()}
+					</div>
 					<div>
 						<h3 className="font-bold text-slate-900 text-lg">
 							{fullName || "Admin ClientProfile"}
@@ -105,19 +96,6 @@ export function ProfilePage() {
 							type="email"
 							value={email}
 							onChange={(e) => setEmail(e.target.value)}
-							className="bg-slate-50/70 hover:bg-slate-50 focus:bg-white px-3.5 py-2 rounded-xl outline-none ring-1 ring-slate-200/60 focus:ring-2 focus:ring-emerald-500/20 w-full text-slate-800 placeholder:text-slate-400 text-sm transition-all"
-						/>
-					</div>
-
-					<div className="space-y-1.5">
-						<label className="font-semibold text-slate-600 text-xs">
-							Avatar Image URL
-						</label>
-						<input
-							type="url"
-							value={photoURL}
-							onChange={(e) => setPhotoURL(e.target.value)}
-							placeholder="https://..."
 							className="bg-slate-50/70 hover:bg-slate-50 focus:bg-white px-3.5 py-2 rounded-xl outline-none ring-1 ring-slate-200/60 focus:ring-2 focus:ring-emerald-500/20 w-full text-slate-800 placeholder:text-slate-400 text-sm transition-all"
 						/>
 					</div>

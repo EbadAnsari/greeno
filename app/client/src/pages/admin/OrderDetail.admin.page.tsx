@@ -5,7 +5,7 @@ import {
 } from "@/src/components/admin";
 import { AppRoutes } from "@/src/pages/router/index.router";
 import { useAdminOrder } from "@/src/stores/admin/admin.store";
-import { useLayout } from "@components/layout/index.layout";
+import { usePage } from "@stores";
 import { ArrowLeft, Calendar, Clock, MapPin, Phone, User } from "lucide-react";
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -13,7 +13,7 @@ import { Link, useParams } from "react-router-dom";
 export default function OrderDetailPage() {
 	const { oid } = useParams<{ oid: string }>();
 	const { getOrderByOid, updateOrderStatus, actionLoading } = useAdminOrder();
-	const { setTitle } = useLayout();
+	const { setTitle } = usePage();
 
 	useEffect(() => {
 		setTitle("Order Details");
@@ -149,7 +149,12 @@ export default function OrderDetailPage() {
 
 				{/* Right Column: Pricing & Timeline Summary */}
 				<div className="space-y-6">
-					{order.price && <OrderPricingSummary price={order.price} />}
+					{order.price && (
+						<OrderPricingSummary
+							price={order.price}
+							paymentDetails={order.paymentDetails}
+						/>
+					)}
 
 					<div className="space-y-2 bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.03),0_1px_2px_-1px_rgba(0,0,0,0.02)] p-5 rounded-2xl ring-1 ring-slate-100">
 						<h4 className="font-semibold text-slate-500 text-xs uppercase tracking-wider">

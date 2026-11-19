@@ -1,5 +1,4 @@
-import { UpdateData } from "@services";
-import { Profile } from "@shared/types";
+import { Profile, UpdateData } from "@shared/types";
 import { useProfile } from "../Profile.store";
 
 export function useClientProfile() {

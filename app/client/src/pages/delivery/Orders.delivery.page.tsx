@@ -1,4 +1,4 @@
-import { useModal } from "@modal";
+import { ModalType, OTPModal, useModal } from "@modal";
 import { DeliveryService } from "@services";
 import { AssignmentType, Order } from "@shared/types";
 import { useDeliveryAssignment, useDeliveryProfile } from "@stores/delivery";
@@ -20,7 +20,7 @@ export default function OrdersPage() {
 	useEffect(() => {
 		if (selectedForOtp)
 			modal(
-				{ type: "modal", name: "otp" },
+				{ type: ModalType.Modal, name: <OTPModal /> },
 				{
 					state: { aid: selectedForOtp.aid, oid: selectedForOtp.oid },
 					onClose: () => {
@@ -148,7 +148,7 @@ export default function OrdersPage() {
 											<span className="font-bold text-slate-800">
 												₹{order.price?.totalAmount || 0}{" "}
 												(
-												{order.price?.paymentMethod ||
+												{order.paymentDetails.method ||
 													"COD"}
 												)
 											</span>

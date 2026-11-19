@@ -1,10 +1,10 @@
 import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
 import { AppRoutes, ProfileTabs } from "@routes";
 import { BellDot, ChevronRight, Verified } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 
-interface TabProps {
-	tab: ProfileTabs | "root";
+export interface TabProps {
+	tab: ProfileTabs;
 	title: string;
 	icon: IconName;
 	activeTab?: boolean | undefined;
@@ -14,11 +14,7 @@ interface TabProps {
 function Tab({ tab, activeTab, title, badge, icon }: TabProps) {
 	return (
 		<Link
-			to={
-				tab === "root"
-					? AppRoutes.app.profile.index
-					: AppRoutes.app.profile.tab(tab)
-			}
+			to={AppRoutes.app.profile.tab(tab)}
 			className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-bold text-xs transition-all text-left cursor-pointer ${
 				activeTab
 					? "bg-emerald-50 text-[#2e7d32] shadow-2xs"
@@ -38,22 +34,12 @@ function Tab({ tab, activeTab, title, badge, icon }: TabProps) {
 	);
 }
 
-export function ProfileSidebarNav() {
-	const { pathname } = useLocation();
-	const activeTab =
-		pathname.startsWith(AppRoutes.app.profile.index) &&
-		(pathname.split("/")[3] as ProfileTabs);
+interface ProfileSidebarNavProps {
+	tabs: Pick<TabProps, "badge" | "icon" | "tab" | "title">[];
+	activeTab: false | ProfileTabs;
+}
 
-	const tabs: TabProps[] = [
-		{ tab: "root", title: "Overview", icon: "layout-dashboard" },
-		{ tab: "edit", title: "Personal Info", icon: "user-round-pen" },
-		{ tab: "orders", title: "My Orders", icon: "package" },
-		{ tab: "address", title: "Address", icon: "map-pin" },
-		{ tab: "wishlist", title: "Wishlist", icon: "heart" },
-		{ tab: "offer", title: "Offers & Voucher", icon: "ticket-percent" },
-		{ tab: "notifications", title: "Notifications", icon: "bell" },
-	];
-
+export function ProfileSidebarNav({ tabs, activeTab }: ProfileSidebarNavProps) {
 	return (
 		<aside className="space-y-3 md:col-span-4 lg:col-span-3">
 			<div className="bg-white shadow-xs p-3 border border-gray-100 rounded-2xl">

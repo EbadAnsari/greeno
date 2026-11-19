@@ -9,6 +9,7 @@ import {
 	tabComponentPathMap,
 } from "@pages";
 import { AppRoutes, Router } from "@routes";
+import { Skeleton } from "@skeleton";
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { RoutedOrderConfirmationPage } from "../RoutedOrderConfirmationPage";
 
@@ -65,7 +66,7 @@ export function Routing() {
 							index
 							element={
 								<Navigate
-									to={AppRoutes.app.profile.tab("overview")}
+									to={AppRoutes.app.profile.tab("edit")}
 									replace
 								/>
 							}
@@ -78,6 +79,7 @@ export function Routing() {
 									<LazyLoadingWrapper
 										{...{ path }}
 										callerUrl={callerURL}
+										fallback={<Skeleton.Client.Profile />}
 									/>
 								}
 							/>

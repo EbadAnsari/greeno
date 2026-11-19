@@ -1,10 +1,4 @@
-import {
-	AddressModal,
-	AiNutritionistModal,
-	LocationModal,
-	OrderHistoryModal,
-	useModal,
-} from "@modal";
+import { wishlistCollection } from "@/src/services/Wishlist.service";
 import { addressCollection, cartCollection, orderCollection } from "@services";
 import {
 	productCollection,
@@ -14,7 +8,6 @@ import {
 	useOrder,
 	useProduct,
 	useWishlist,
-	wishlistCollection,
 } from "@stores/client";
 import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
@@ -22,17 +15,6 @@ import { Footer } from "./Footer.layout";
 import { Header } from "./Header.layout";
 
 export function ClientLayout() {
-	const { initModal } = useModal();
-
-	useEffect(() => {
-		initModal({
-			address: AddressModal,
-			location: LocationModal,
-			"order-history": OrderHistoryModal,
-			"ai-nutritionist": AiNutritionistModal,
-		});
-	}, []);
-
 	const { profile } = useClientProfile();
 
 	const { initializeAddress } = useAddress();
@@ -43,17 +25,33 @@ export function ClientLayout() {
 
 	useEffect(() => {
 		if (profile) {
-			const unSubAddress = addressCollection.onSnapshot((snapshot) =>
-				initializeAddress(snapshot.docs.map((doc) => doc.data())),
+			const unSubAddress = addressCollection.onSnapshot(
+				(snapshot) =>
+					initializeAddress(snapshot.docs.map((doc) => doc.data())),
+				addressCollection.query(
+					addressCollection.orderBy("details.isDefault", "desc"),
+				),
 			);
-			const unSubCart = cartCollection.onSnapshot((snapshot) =>
-				initializeCart(snapshot.docs.map((doc) => doc.data())),
+			const unSubCart = cartCollection.onSnapshot(
+				(snapshot) =>
+					initializeCart(snapshot.docs.map((doc) => doc.data())),
+				cartCollection.query(
+					cartCollection.orderBy("createdAt", "desc"),
+				),
 			);
-			const unSubOrder = orderCollection.onSnapshot((snapshot) =>
-				initializeOrder(snapshot.docs.map((doc) => doc.data())),
+			const unSubOrder = orderCollection.onSnapshot(
+				(snapshot) =>
+					initializeOrder(snapshot.docs.map((doc) => doc.data())),
+				orderCollection.query(
+					orderCollection.orderBy("createdAt", "desc"),
+				),
 			);
-			const unSubWishlist = wishlistCollection.onSnapshot((snapshot) =>
-				initializeWishlist(snapshot.docs.map((doc) => doc.data())),
+			const unSubWishlist = wishlistCollection.onSnapshot(
+				(snapshot) =>
+					initializeWishlist(snapshot.docs.map((doc) => doc.data())),
+				wishlistCollection.query(
+					wishlistCollection.orderBy("createdAt", "desc"),
+				),
 			);
 			const unSubProducts = productCollection.onSnapshot((snapshot) =>
 				initializeProducts(snapshot.docs.map((doc) => doc.data())),
@@ -65,7 +63,7 @@ export function ClientLayout() {
 				unSubOrder();
 				unSubWishlist();
 				unSubProducts();
-				orderCollection.constraint = undefined;
+				orderCollection.constraint = null;
 			};
 		}
 	}, [profile]);

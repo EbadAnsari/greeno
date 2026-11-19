@@ -2,11 +2,14 @@ import { Button } from "@components/ui/Button";
 import { Input } from "@components/ui/Input.ui";
 import { useModal } from "@modal";
 import { ChangeUserRolePayload, DeliveryBoyType, Profile } from "@shared/types";
+import { useAdminUser } from "@stores/admin";
 import { Shield, Truck, User, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export function UserRoleModal() {
-	const { event, loading } = useModal();
+	const { event } = useModal();
+
+	const { loading, changeUserRole } = useAdminUser();
 
 	const user = event.state?.user as Profile.Profile | undefined;
 
@@ -47,6 +50,24 @@ export function UserRoleModal() {
 			}
 		}
 	}, [user]);
+
+	const handleRoleChange = async () => {
+		const payload = {
+			secret: secret.trim(),
+			targetUid: user.uid,
+			roleToSet: selectedRole,
+		} as ChangeUserRolePayload;
+
+		if (payload.roleToSet === Profile.Role.DeliveryBoy) {
+			payload.vehicleDetails = {
+				vehicleType,
+				vehicleNumber: vehicleNumber.trim().toUpperCase(),
+				drivingLicenseNumber: drivingLicenseNumber.trim().toUpperCase(),
+			};
+		}
+		await changeUserRole(payload);
+		event.onClose();
+	};
 
 	return (
 		<div className="relative bg-white shadow-2xl p-6 rounded-2xl ring-1 ring-slate-100 w-full max-w-lg overflow-hidden">
@@ -213,26 +234,7 @@ export function UserRoleModal() {
 					<Button
 						variant="primary"
 						loading={loading}
-						onClick={() => {
-							event.onConfirm?.({
-								targetUid: user.uid,
-								secret: secret.trim(),
-								roleToSet: selectedRole,
-								vehicleDetails:
-									selectedRole === Profile.Role.DeliveryBoy
-										? {
-												vehicleType,
-												vehicleNumber: vehicleNumber
-													.trim()
-													.toUpperCase(),
-												drivingLicenseNumber:
-													drivingLicenseNumber
-														.trim()
-														.toUpperCase(),
-											}
-										: undefined,
-							} as ChangeUserRolePayload);
-						}}
+						onClick={handleRoleChange}
 						className="bg-slate-900 hover:bg-slate-800 disabled:opacity-50 px-4 py-2 rounded-lg font-medium text-white text-xs transition-colors"
 					>
 						Save Role Change

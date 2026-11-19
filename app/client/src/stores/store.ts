@@ -1,2 +1,2 @@
+export * from "./Page.store";
 export * from "./Profile.store";
-export * from "./delivery/index.delivery";

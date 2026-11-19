@@ -26,9 +26,6 @@ export function sanitizeOrderUpdate(
 		sanitized.delivery = {
 			...payload.delivery,
 			deliverySlot: String(payload.delivery.deliverySlot || "").trim(),
-			estimatedDelivery: String(
-				payload.delivery.estimatedDelivery || "",
-			).trim(),
 		};
 	}
 
@@ -39,8 +36,6 @@ export function sanitizeOrderUpdate(
 		sanitized.price = {
 			...payload.price,
 			totalAmount: Number(payload.price.totalAmount || 0),
-			discount: Number(payload.price.discount || 0),
-			deliveryFee: Number(payload.price.deliveryFee || 0),
 		};
 	}
 

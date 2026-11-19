@@ -1,26 +1,27 @@
 import { OrderType } from "@shared/types";
-import { CreditCard, DollarSign, Percent, Truck } from "lucide-react";
-import React from "react";
+import { Percent, Truck } from "lucide-react";
 
 interface OrderPricingSummaryProps {
 	price: OrderType.Pricing;
+	paymentDetails: OrderType.PaymentDetails;
 }
 
-export const OrderPricingSummary: React.FC<OrderPricingSummaryProps> = ({
+export function OrderPricingSummary({
 	price,
-}) => {
-	const discountAmount = price.subTotal * (price.discount / 100);
+	paymentDetails,
+}: OrderPricingSummaryProps) {
+	const discountAmount = price.subTotal;
 
 	return (
-		<div className="bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.03),0_1px_2px_-1px_rgba(0,0,0,0.02)] ring-1 ring-slate-100 rounded-2xl p-5 sm:p-6 space-y-4">
-			<h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 flex items-center justify-between">
+		<div className="space-y-4 bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.03),0_1px_2px_-1px_rgba(0,0,0,0.02)] p-5 sm:p-6 rounded-2xl ring-1 ring-slate-100">
+			<h4 className="flex justify-between items-center font-semibold text-slate-500 text-xs uppercase tracking-wider">
 				<span>Pricing Breakdown</span>
-				<span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
-					{price.paymentMethod}
+				<span className="bg-slate-100 px-2.5 py-0.5 rounded-full font-semibold text-slate-700 text-xs">
+					{paymentDetails.method}
 				</span>
 			</h4>
 
-			<div className="space-y-2.5 text-sm pt-2 border-t border-slate-100">
+			<div className="space-y-2.5 pt-2 border-slate-100 border-t text-sm">
 				<div className="flex justify-between text-slate-500">
 					<span>Subtotal</span>
 					<span className="font-semibold text-slate-900">
@@ -28,12 +29,13 @@ export const OrderPricingSummary: React.FC<OrderPricingSummaryProps> = ({
 					</span>
 				</div>
 
-				{price.discount > 0 && (
-					<div className="flex justify-between text-emerald-600 font-medium">
+				{price.discount && price.discount > 0 && (
+					<div className="flex justify-between font-medium text-emerald-600">
 						<span className="flex items-center gap-1">
 							<Percent className="w-3.5 h-3.5" />
 							Discount ({price.discount}%)
-							{price.couponCode && ` - [${price.couponCode}]`}
+							{paymentDetails.couponCode &&
+								` - [${paymentDetails.couponCode}]`}
 						</span>
 						<span>-₹{discountAmount.toFixed(2)}</span>
 					</div>
@@ -44,11 +46,13 @@ export const OrderPricingSummary: React.FC<OrderPricingSummaryProps> = ({
 						<Truck className="w-3.5 h-3.5" /> Delivery Fee
 					</span>
 					<span className="font-semibold text-slate-900">
-						{price.deliveryFee === 0 ? "FREE" : `₹${price.deliveryFee}`}
+						{price.deliveryFee === 0
+							? "FREE"
+							: `₹${price.deliveryFee}`}
 					</span>
 				</div>
 
-				<div className="flex justify-between items-center text-base font-extrabold text-slate-900 pt-3 border-t border-slate-100">
+				<div className="flex justify-between items-center pt-3 border-slate-100 border-t font-extrabold text-slate-900 text-base">
 					<span>Total Amount</span>
 					<span className="text-emerald-600 text-lg">
 						₹{price.totalAmount.toFixed(2)}
@@ -57,4 +61,4 @@ export const OrderPricingSummary: React.FC<OrderPricingSummaryProps> = ({
 			</div>
 		</div>
 	);
-};
+}

@@ -221,10 +221,13 @@ export function sanitizeProduct(
 				.map((tag: string) => tag.trim());
 		}
 
+		// TODO
 		sanitized.category = {
-			name: payload.category.name.trim(),
-			...(payload.category.type ? { type: payload.category.type } : {}),
-			...(healthTags ? { healthTags } : {}),
+			name: payload.category.name,
+			type: payload.category.type,
+			healthTags: payload.category.healthTags,
+			// ...(payload.category.type ? { type: payload.category.type } : {}),
+			// ...(healthTags ? { healthTags } : {}),
 		};
 	}
 
@@ -317,8 +320,10 @@ export function sanitizeProduct(
 			farm = payload.source.farm.trim();
 		}
 
+		// TODO
 		sanitized.source = {
-			...(farm ? { farm } : {}),
+			farm: payload.source.farm,
+			// ...(farm ? { farm } : {}),
 		};
 	}
 

@@ -18,6 +18,37 @@ export const AppRoutes = {
 	terms: "/terms",
 	privacy: "/privacy",
 
+	app: {
+		home: "/app/home",
+		shop: {
+			index: "/app/shop",
+			category(category: Category["category"]) {
+				return `${this.index}?category=${category}`;
+			},
+			search(query: string) {
+				return `${this.index}?search=${query}`;
+			},
+		},
+		product: {
+			index: "/app/product",
+			pdp(pid: string) {
+				return `${this.index}/${pid}`;
+			},
+		},
+		cart: {
+			index: "/app/cart",
+		},
+		profile: {
+			index: "/app/profile",
+			tab(tab: ProfileTabs) {
+				return `${this.index}/${tab}`;
+			},
+		},
+		checkout: {
+			index: "/app/checkout",
+		},
+	},
+
 	auth: {
 		login: "/auth/login",
 		otp: "/auth/otp",
@@ -45,32 +76,4 @@ export const AppRoutes = {
 	},
 
 	blocked: "/blocked",
-
-	app: {
-		home: "/app/home",
-		shop: {
-			index: "/app/shop",
-			category(category: Category["category"]) {
-				return `${this.index}?category=${category}`;
-			},
-			search(query: string) {
-				return `${this.index}?search=${query}`;
-			},
-		},
-		product: {
-			index: "/app/product",
-			pdp(pid: string) {
-				return `${this.index}/${pid}`;
-			},
-		},
-		cart: {
-			index: "/app/cart",
-		},
-		profile: {
-			index: "/app/profile",
-			tab(tab: ProfileTabs) {
-				return `${this.index}/${tab}`;
-			},
-		},
-	},
 };

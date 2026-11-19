@@ -5,10 +5,9 @@ import { Skeleton } from "@skeleton";
 export const callerURL = import.meta.url;
 
 export const tabComponentPathMap: [ProfileTabs, string][] = [
-	["overview", "./../../components/profile/Overview.component.tsx"],
 	["edit", "./../../components/profile/Edit.component.tsx"],
 	["orders", "./../../components/profile/OrdersView.component.tsx"],
-	["address", "./../../components/profile/Addresses.component.tsx"],
+	["address", "./../../components/profile/AddressesView.component.tsx"],
 	["wishlist", "./../../components/profile/WishlistView.component.tsx"],
 	["offer", "./../../components/profile/CouponsView.component.tsx"],
 	[
@@ -63,7 +62,7 @@ export namespace Client {
 	export const ProfilePage = (props: any) => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
-			path="Profile.client.client.page.tsx"
+			path="Profile.client.page.tsx"
 			fallback={<Skeleton.Client.Profile />}
 			{...props}
 		/>

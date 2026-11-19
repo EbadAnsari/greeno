@@ -1,11 +1,11 @@
 import { DynamicIcon } from "@components/icons/DynamicIcon";
-import { useModal } from "@modal";
+import { ModalType, useModal } from "@modal";
 import { X } from "lucide-react";
 import { Button, VariantColors } from "../ui/Button";
 
 export function AlertModal() {
 	const { event, config } = useModal();
-	if (config.type !== "alert") return null;
+	if (config.type !== ModalType.Alert) return null;
 	const { title, variant, description, icon, successButtonLabel } = config;
 
 	return (

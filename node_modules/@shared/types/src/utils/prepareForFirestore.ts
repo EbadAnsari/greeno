@@ -20,8 +20,7 @@ function products(product: Product): Product {
 }
 
 function cart(cart: Cart): Cart {
-	const { product, ...restCartItem } = cart;
-	return restCartItem as Cart;
+	return cart;
 }
 
 function address(address: Address): Address {
@@ -29,8 +28,7 @@ function address(address: Address): Address {
 }
 
 function wishlist(wishlist: Wishlist): Wishlist {
-	const { product, ...restWishlistItem } = wishlist;
-	return restWishlistItem as Wishlist;
+	return wishlist;
 }
 
 function deliveryAssignments(

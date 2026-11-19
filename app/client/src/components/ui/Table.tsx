@@ -1,4 +1,4 @@
-import { ComponentType } from "react";
+import { ComponentType, memo } from "react";
 
 interface TableProps<T> {
 	heading: string[];
@@ -6,11 +6,7 @@ interface TableProps<T> {
 	rowStructure: ComponentType<{ item: T }>[];
 }
 
-export default function Table<T>({
-	heading,
-	items,
-	rowStructure,
-}: TableProps<T>) {
+function TableCompoent<T>({ heading, items, rowStructure }: TableProps<T>) {
 	return (
 		<div className="bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.03),0_1px_2px_-1px_rgba(0,0,0,0.02)] rounded-2xl ring-1 ring-slate-100 overflow-hidden">
 			<div className="overflow-x-auto">
@@ -43,3 +39,5 @@ export default function Table<T>({
 		</div>
 	);
 }
+
+export const Table = memo(TableCompoent) as typeof TableCompoent;

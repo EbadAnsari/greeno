@@ -33,10 +33,9 @@ export function lazyLoading(
 		(key) => new URL(key, window.location.origin).pathname === resolvedPath,
 	);
 
-	if (!modulePath)
-		throw new Error(
-			`Module not found: ${resolvedPath}, Available paths: ${Object.keys(modules).join(", ")}`,
-		);
+	const moduleNotFoundString = `Module not found: ${resolvedPath}\nAvailable paths: ${Object.keys(modules).join(", ")}`;
+
+	if (!modulePath) throw new Error(moduleNotFoundString);
 
 	const cached = cache.get(modulePath);
 
@@ -59,8 +58,10 @@ export function lazyLoading(
 
 			if (componentName) return { default: mod[componentName] };
 
+			console.error(moduleNotFoundString);
 			return { default: onError };
-		} catch {
+		} catch (e: any) {
+			console.error(e);
 			return { default: onError };
 		}
 	});

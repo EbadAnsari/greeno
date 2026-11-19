@@ -1,6 +1,6 @@
 import { Button } from "@components/ui/Button";
-import Table from "@components/ui/Table";
-import { useModal } from "@modal";
+import { Table } from "@components/ui/Table";
+import { ModalType, useModal } from "@modal";
 import { ChangeUserRolePayload, Profile } from "@shared/types";
 import { useAdminUser } from "@stores/admin";
 import {
@@ -13,8 +13,7 @@ import {
 	User,
 	UserCog,
 } from "lucide-react";
-
-// 1337
+import { UserRoleModal } from "./UserRoleModal";
 
 interface UserTableProps {
 	filteredUsers: Profile.Profile[];
@@ -24,6 +23,30 @@ export function UserTable({ filteredUsers }: UserTableProps) {
 	const { changeUserRole, toggleUserBlock } = useAdminUser();
 
 	const { modal } = useModal();
+
+	async function onConfirm(payload: ChangeUserRolePayload) {
+		console.log(payload);
+		if (
+			payload.roleToSet === Profile.Role.DeliveryBoy &&
+			payload.vehicleDetails
+		) {
+			await changeUserRole({
+				targetUid: payload.targetUid,
+				secret: payload.secret,
+				roleToSet: Profile.Role.DeliveryBoy,
+				vehicleDetails: payload.vehicleDetails,
+			});
+		} else if (
+			payload.roleToSet === Profile.Role.Admin ||
+			payload.roleToSet === Profile.Role.User
+		) {
+			await changeUserRole({
+				targetUid: payload.targetUid,
+				secret: payload.secret,
+				roleToSet: payload.roleToSet,
+			});
+		}
+	}
 
 	if (filteredUsers.length === 0)
 		return (
@@ -52,19 +75,11 @@ export function UserTable({ filteredUsers }: UserTableProps) {
 			rowStructure={[
 				({ item }) => (
 					<div className="flex items-center gap-3">
-						{item.details?.photoURL ? (
-							<img
-								src={item.details.photoURL}
-								alt={item.details.fullName}
-								className="rounded-full ring-1 ring-slate-200/60 w-10 h-10 object-cover"
-							/>
-						) : (
-							<div className="flex justify-center items-center bg-slate-100 rounded-full ring-1 ring-slate-200 w-10 h-10 font-bold text-slate-700 text-sm">
-								{item.details?.fullName
-									? item.details.fullName[0].toUpperCase()
-									: "U"}
-							</div>
-						)}
+						<div className="flex justify-center items-center bg-slate-100 rounded-full ring-1 ring-slate-200 w-10 h-10 font-bold text-slate-700 text-sm">
+							{item.details?.fullName
+								? item.details.fullName[0].toUpperCase()
+								: "U"}
+						</div>
 						<div>
 							<div className="flex items-center gap-1.5 font-bold text-slate-900">
 								{item.details?.fullName || "Unnamed User"}
@@ -91,28 +106,27 @@ export function UserTable({ filteredUsers }: UserTableProps) {
 						)}
 					</>
 				),
-				({ item }) => (
-					<>
-						{item.role === Profile.Role.Admin && (
+				({ item }) =>
+					({
+						[Profile.Role.Admin]: (
 							<span className="inline-flex items-center gap-1 bg-purple-50 px-2.5 py-1 rounded-full ring-1 ring-purple-600/20 font-semibold text-purple-700 text-xs">
 								<ShieldCheck className="w-3.5 h-3.5" />
 								Admin
 							</span>
-						)}
-						{item.role === Profile.Role.DeliveryBoy && (
+						),
+						[Profile.Role.DeliveryBoy]: (
 							<span className="inline-flex items-center gap-1 bg-blue-50 px-2.5 py-1 rounded-full ring-1 ring-blue-600/20 font-semibold text-blue-700 text-xs">
 								<Truck className="w-3.5 h-3.5" />
 								Delivery Boy
 							</span>
-						)}
-						{item.role === Profile.Role.User && (
+						),
+						[Profile.Role.User]: (
 							<span className="inline-flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-full ring-1 ring-emerald-600/20 font-semibold text-emerald-700 text-xs">
 								<User className="w-3.5 h-3.5" />
 								Customer
 							</span>
-						)}
-					</>
-				),
+						),
+					})[item.role],
 				({ item }) => (
 					<>
 						{item.role === Profile.Role.DeliveryBoy ? (
@@ -162,47 +176,14 @@ export function UserTable({ filteredUsers }: UserTableProps) {
 							onClick={() => {
 								modal(
 									{
-										type: "modal",
-										name: "role-change-modal",
+										type: ModalType.Modal,
+										name: <UserRoleModal />,
 									},
 									{
 										state: {
 											user: item,
 										},
-										async onConfirm(
-											payload: ChangeUserRolePayload,
-										) {
-											console.log(payload);
-											if (
-												payload.roleToSet ===
-													Profile.Role.DeliveryBoy &&
-												payload.vehicleDetails
-											) {
-												await changeUserRole({
-													targetUid:
-														payload.targetUid,
-													secret: payload.secret,
-													roleToSet:
-														Profile.Role
-															.DeliveryBoy,
-													vehicleDetails:
-														payload.vehicleDetails,
-												});
-											} else if (
-												payload.roleToSet ===
-													Profile.Role.Admin ||
-												payload.roleToSet ===
-													Profile.Role.User
-											) {
-												await changeUserRole({
-													targetUid:
-														payload.targetUid,
-													secret: payload.secret,
-													roleToSet:
-														payload.roleToSet,
-												});
-											}
-										},
+										onConfirm,
 									},
 								);
 							}}
@@ -217,7 +198,7 @@ export function UserTable({ filteredUsers }: UserTableProps) {
 								const isBlocked = !!item.details.isBlocked;
 								modal(
 									{
-										type: "prompt",
+										type: ModalType.Prompt,
 										title: isBlocked
 											? "Unblock Customer"
 											: "Block Customer",

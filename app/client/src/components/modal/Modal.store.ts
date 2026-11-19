@@ -1,10 +1,17 @@
 import { Variant } from "@components/ui/Button";
 import { IconName } from "lucide-react/dynamic";
-import { ComponentType } from "react";
+import { ReactNode } from "react";
 import { create } from "zustand";
 
+export enum ModalType {
+	Alert = "alert",
+	Prompt = "prompt",
+	Modal = "modal",
+	None = "none",
+}
+
 interface AlertModalConfig {
-	type: "alert";
+	type: ModalType.Alert;
 	title: string;
 	description: string;
 	icon: IconName;
@@ -16,7 +23,7 @@ interface AlertModalConfig {
 }
 
 interface PromptModalConfig {
-	type: "prompt";
+	type: ModalType.Prompt;
 	title: string;
 	description: string;
 	icon: IconName;
@@ -30,8 +37,8 @@ interface PromptModalConfig {
 export type GenericModalConfig = AlertModalConfig | PromptModalConfig;
 
 interface ModalConfig {
-	type: "modal";
-	name: string;
+	type: ModalType.Modal;
+	name: ReactNode;
 }
 
 interface ModalEvent {
@@ -41,7 +48,6 @@ interface ModalEvent {
 }
 
 interface ModalStoreState {
-	map: Map<string, ComponentType<any>>;
 	loading: boolean;
 
 	event: ModalEvent;
@@ -49,9 +55,11 @@ interface ModalStoreState {
 		| AlertModalConfig
 		| PromptModalConfig
 		| ModalConfig
-		| { type: "none" };
+		| { type: ModalType.None };
 
-	initModal<T extends string>(modals: Record<T, ComponentType<any>>): void;
+	setState(state: Record<string, any>): void;
+	removeState(key: string): void;
+
 	modal(
 		config: AlertModalConfig | PromptModalConfig | ModalConfig,
 		event?: Partial<ModalEvent>,
@@ -65,7 +73,7 @@ export const useModal = create<ModalStoreState>((set, get) => {
 	function afterClose() {
 		set({
 			config: {
-				type: "none",
+				type: ModalType.None,
 			},
 			event: { onClose: () => {}, onConfirm: () => {}, state: {} },
 			loading: false,
@@ -75,15 +83,22 @@ export const useModal = create<ModalStoreState>((set, get) => {
 		map: new Map(),
 		state: {},
 		config: {
-			type: "none",
+			type: ModalType.None,
 		},
 		event: { onClose: () => {}, onConfirm: () => {}, state: {} },
 		loading: false,
 
-		initModal(modals) {
-			set({
-				map: new Map(Object.entries(modals)),
-			});
+		setState(state) {
+			const event = get().event;
+			const eventState = { ...get().event.state, ...state };
+			set({ event: { ...event, state: eventState } });
+		},
+
+		removeState(key) {
+			const event = get().event;
+			const state = get().event.state;
+			delete state[key];
+			set({ event: { ...event, state } });
 		},
 
 		modal(config, event) {

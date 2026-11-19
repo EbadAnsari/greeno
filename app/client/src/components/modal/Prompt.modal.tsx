@@ -1,10 +1,10 @@
 import { DynamicIcon } from "@components/icons/DynamicIcon";
 import { Button, VariantTokens } from "@components/ui/Button";
-import { useModal } from "@modal";
+import { ModalType, useModal } from "@modal";
 
 export default function PromptModal() {
-	const { event, config } = useModal();
-	if (config.type !== "prompt") return null;
+	const { event, config, loading } = useModal();
+	if (config.type !== ModalType.Prompt) return null;
 	const { title, description, icon, variant, successButtonLabel } = config;
 
 	return (
@@ -36,6 +36,7 @@ export default function PromptModal() {
 				<Button
 					variant={variant}
 					onClick={event.onConfirm}
+					loading={loading}
 					// className={`px-4 py-2 rounded-xl text-sm font-semibold text-white shadow-sm hover:shadow flex items-center gap-2 transition-all disabled:opacity-50 ${
 					// 	isCurrentlyBlocked
 					// 		? "bg-emerald-600 hover:bg-emerald-700"

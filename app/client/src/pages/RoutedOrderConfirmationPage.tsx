@@ -36,7 +36,6 @@ export function RoutedOrderConfirmationPage() {
 			order={order}
 			onContinueShopping={() => {
 				navigate("/shop");
-				window.scrollTo({ top: 0, behavior: "smooth" });
 			}}
 		/>
 	);

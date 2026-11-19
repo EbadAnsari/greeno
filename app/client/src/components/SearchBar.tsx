@@ -5,15 +5,16 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "./ui/Button";
 
 export function SearchBar() {
-	const [query, setQuery] = useState("sdfgds");
+	const [query, setQuery] = useState("");
 	const navigate = useNavigate();
 
 	function handleKeyDown(e: KeyboardEvent) {
-		e.preventDefault();
-		if (e.key === "Enter" && query.trim())
+		if (e.key === "Enter" && query.trim()) {
+			e.preventDefault();
 			navigate(
 				AppRoutes.app.shop.search(encodeURIComponent(query.trim())),
 			);
+		}
 	}
 
 	return (
@@ -25,7 +26,7 @@ export function SearchBar() {
 						type="text"
 						value={query}
 						onChange={(e) => setQuery(e.target.value)}
-						// onKeyDown={handleKeyDown}
+						onKeyDown={handleKeyDown}
 						placeholder="Find fresh produce or health goals..."
 						className="bg-transparent border-none outline-none w-full font-medium text-gray-800 placeholder:text-gray-400 text-sm sm:text-base"
 					/>

@@ -1,6 +1,6 @@
 import { AdminFilterBar, ProductsAdminTable } from "@components/admin";
-import { useLayout } from "@components/layout/index.layout";
-import { useModal } from "@modal";
+import { ModalType, ProductEntryFormModal, useModal } from "@modal";
+import { usePage } from "@stores";
 import { useAdminProduct } from "@stores/admin";
 import { Plus } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -29,7 +29,7 @@ export default function ProductsPage() {
 
 	const { modal } = useModal();
 
-	const { setTitle } = useLayout();
+	const { setTitle } = usePage();
 
 	useEffect(() => {
 		setTitle("Product List");
@@ -80,7 +80,10 @@ export default function ProductsPage() {
 					<button
 						onClick={() =>
 							modal(
-								{ type: "modal", name: "product" },
+								{
+									type: ModalType.Modal,
+									name: <ProductEntryFormModal />,
+								},
 								{ state: { product: null } },
 							)
 						}

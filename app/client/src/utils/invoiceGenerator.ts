@@ -263,10 +263,10 @@ export const generateInvoicePDF = (
 	doc.setTextColor(75, 85, 99);
 	doc.text("Coupon Applied:", summaryBoxX + 4, sy);
 	doc.setFont("helvetica", "bold");
-	if (order.price.couponCode && order.price.discount > 0) {
+	if (order.paymentDetails.couponCode && (order.price.discount ?? 1) > 0) {
 		doc.setTextColor(46, 125, 50);
 		doc.text(
-			`${order.price.couponCode} (-INR ${order.price.discount})`,
+			`${order.paymentDetails.couponCode} (-INR ${order.price.discount})`,
 			summaryBoxX + summaryBoxWidth - 4,
 			sy,
 			{ align: "right" },
@@ -308,9 +308,14 @@ export const generateInvoicePDF = (
 	doc.text("Payment Mode:", summaryBoxX + 4, sy);
 	doc.setFont("helvetica", "bold");
 	doc.setTextColor(31, 41, 55);
-	doc.text(order.price.paymentMethod, summaryBoxX + summaryBoxWidth - 4, sy, {
-		align: "right",
-	});
+	doc.text(
+		order.paymentDetails.method,
+		summaryBoxX + summaryBoxWidth - 4,
+		sy,
+		{
+			align: "right",
+		},
+	);
 
 	// Divider
 	sy += 4;

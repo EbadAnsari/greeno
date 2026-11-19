@@ -1,16 +1,14 @@
+import { wishlistCollection } from "@/src/services/Wishlist.service";
 import { Layout } from "@components/layout/index.layout";
 import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
 import { addressCollection, cartCollection, orderCollection } from "@services";
 import { Profile } from "@shared/types";
 import { useProfile } from "@stores";
-import { wishlistCollection } from "@stores/client";
 import { Navigate } from "react-router-dom";
 
 export default function ClientRouter() {
 	const { user, profile, loading } = useProfile();
-
-	console.log(profile);
 
 	if (loading) return <GenericLoading />;
 	else if (!user) return <Navigate to={AppRoutes.auth.login} replace />;

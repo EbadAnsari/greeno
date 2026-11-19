@@ -1,13 +1,13 @@
-import { FirestoreWrapper } from "@services";
-import { Product, SubCollections, Wishlist } from "@shared/types";
-import { useProduct } from "@stores/client";
+import {
+	wishlistCollection,
+	WishlistService,
+} from "@/src/services/Wishlist.service";
+import { Product, Wishlist } from "@shared/types";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
 
-export const wishlistCollection = new FirestoreWrapper(SubCollections.Wishlist);
-
 interface WishlistStoreState {
-	wishlist: Map<string, Wishlist>;
+	wishlist: Wishlist[];
 
 	toggleWishItem(product: Wishlist["product"]): Promise<void>;
 
@@ -15,7 +15,7 @@ interface WishlistStoreState {
 
 	clearWishlist(): Promise<void>;
 
-	isInWishlist(pid: string): boolean;
+	isInWishlist(pid: Wishlist["pid"]): boolean;
 	getWishlistCount(): number;
 	getProductByID(pid: string): Wishlist | null;
 }
@@ -28,42 +28,41 @@ export const useWishlist = create<WishlistStoreState>((set, get) => {
 	});
 
 	return {
-		wishlist: new Map(),
+		wishlist: [],
 		uid: null,
 
 		initializeWishlist(wishlist) {
-			const { productMap } = useProduct.getState();
-			if (productMap.size)
-				set({
-					wishlist: new Map(
-						wishlist.map((wishItem) => [wishItem.pid, wishItem]),
-					),
-				});
+			set({
+				wishlist,
+			});
 		},
 
 		async toggleWishItem(product) {
 			const { wishlist } = get();
 
-			if (wishlist.get(product.pid)) {
-				const wishItem = createWishItem(product);
-				await wishlistCollection.setDoc(product.pid, wishItem);
-				wishlist.set(wishItem.pid, wishItem);
-			} else {
-				await wishlistCollection.deleteDoc(product.pid);
-				wishlist.delete(product.pid);
-			}
+			const updatedWishList = wishlist.filter(
+				({ pid }) => product.pid !== pid,
+			);
 
-			set({ wishlist: { ...wishlist } });
+			if (updatedWishList.length !== wishlist.length) {
+				set({ wishlist: updatedWishList });
+				await WishlistService.remove(product.pid);
+			} else {
+				const wishItem = createWishItem(product);
+				updatedWishList.unshift(wishItem);
+				await WishlistService.add(product.pid, wishItem);
+			}
+			set({ wishlist: updatedWishList });
 		},
 
 		async clearWishlist() {
 			const { wishlist } = get();
+			set({ wishlist: [] });
 			await wishlistCollection.deleteDocs(Object.keys(wishlist));
-			set({ wishlist: new Map() });
 		},
 
 		isInWishlist(pid) {
-			return Boolean(get().wishlist.get(pid));
+			return Boolean(get().wishlist.find((item) => item.pid === pid));
 		},
 
 		getWishlistCount() {
@@ -71,7 +70,7 @@ export const useWishlist = create<WishlistStoreState>((set, get) => {
 		},
 
 		getProductByID(pid) {
-			return get().wishlist.get(pid) ?? null;
+			return get().wishlist.find((item) => item.pid === pid) ?? null;
 		},
 	};
 });

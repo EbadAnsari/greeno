@@ -157,7 +157,7 @@ export default function Toast() {
 					<div
 						key={toast.id}
 						role="alert"
-						className={`pointer-events-auto flex items-center justify-between gap-3 w-full sm:w-auto min-w-[280px] max-w-full px-4 py-3 rounded-2xl shadow-xl backdrop-blur-md text-sm font-medium transition-all duration-200 animate-in fade-in slide-in-from-top-3 ${style.container}`}
+						className={`pointer-events-auto flex items-center justify-between gap-3 w-full sm:w-auto min-w-70 max-w-full px-4 py-3 rounded-2xl shadow-xl backdrop-blur-md text-sm font-medium transition-all duration-200 animate-in fade-in slide-in-from-top-3 ${style.container}`}
 					>
 						<div className="flex items-center gap-2.5 min-w-0">
 							<IconComponent

@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { GenericLoading } from "./GenericLoading.component";
-import { lazyLoading } from "./lazyLoading.util";
+import { lazyLoading } from "./lazyLoading.utils";
 
 interface LazyLoadingWrapperProps {
 	callerUrl: string;

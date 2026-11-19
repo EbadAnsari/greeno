@@ -30,7 +30,7 @@ interface ProfileStoreState<T extends Profile.Profile> {
 const profile = create<ProfileStoreState<Profile.Profile>>((set, get) => {
 	// Initialize captcha if DOM is ready
 	if (typeof window !== "undefined") {
-		// TODO initialize captcha should be in the AuthRouteWrapper
+		// FIXME initialize captcha should be in the AuthRouteWrapper
 		// setTimeout(() => {
 		// 	userAuth.initializeCaptcha("recaptcha-container");
 		// }, 0);

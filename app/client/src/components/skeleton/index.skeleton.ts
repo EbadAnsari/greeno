@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { AdminDashboardSkeleton } from "./admin/Dashboard.skeleton";
 import { AdminOrderDetailSkeleton } from "./admin/OrderDetail.skeleton";
 import { AdminOrdersSkeleton } from "./admin/Orders.skeleton";
@@ -12,13 +13,20 @@ import { ProductDescriptionLayoutSkeleton } from "./client/ProductDescriptionLay
 import { ProductListingSkeleton } from "./client/ProductListing.skeleton";
 import { ProfileSkeleton } from "./client/Profile.skeleton";
 
+export function scrollToTop() {
+	useEffect(() => {
+		window.scrollTo({ top: 0 });
+	}, []);
+}
+
 export namespace Skeleton {
 	export namespace Client {
 		export const Home = HomeSkeleton;
 		export const Profile = ProfileSkeleton;
 		export const ProductListing = ProductListingSkeleton;
 		export const ProductDescription = ProductDescriptionSkeleton;
-		export const ProductDescriptionLayout = ProductDescriptionLayoutSkeleton;
+		export const ProductDescriptionLayout =
+			ProductDescriptionLayoutSkeleton;
 		export const Cart = CartSkeleton;
 		export const Checkout = CheckoutSkeleton;
 	}

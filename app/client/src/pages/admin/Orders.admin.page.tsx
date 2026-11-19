@@ -1,14 +1,14 @@
 import { AdminFilterBar, OrderTable } from "@/src/components/admin";
 import { useAdminOrder } from "@/src/stores/admin/admin.store";
-import { useLayout } from "@components/layout/index.layout";
 import { OrderType } from "@shared/types";
+import { usePage } from "@stores";
 import { useEffect, useMemo, useState } from "react";
 
 const ORDER_STATUSES = [
-	{ label: "Placed", value: OrderType.Status.PLACED },
-	{ label: "Preparing", value: OrderType.Status.PREPARING },
-	{ label: "Out for Delivery", value: OrderType.Status.OUT_FOR_DELIVERY },
-	{ label: "Delivered", value: OrderType.Status.DELIVERED },
+	{ label: "Placed", value: OrderType.Status.Placed },
+	{ label: "Preparing", value: OrderType.Status.Preparing },
+	{ label: "Out for Delivery", value: OrderType.Status.OutForDelivery },
+	{ label: "Delivered", value: OrderType.Status.Delivered },
 ];
 
 export default function OrdersPage() {
@@ -17,7 +17,7 @@ export default function OrdersPage() {
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState("");
 
-	const { setTitle } = useLayout();
+	const { setTitle } = usePage();
 
 	useEffect(() => {
 		setTitle("Order Details");
@@ -25,14 +25,14 @@ export default function OrdersPage() {
 
 	const pendingCount = orders.filter(
 		(o) =>
-			o.status === OrderType.Status.PLACED ||
-			o.status === OrderType.Status.PREPARING,
+			o.status === OrderType.Status.Placed ||
+			o.status === OrderType.Status.Preparing,
 	).length;
 	const deliveringCount = orders.filter(
-		(o) => o.status === OrderType.Status.OUT_FOR_DELIVERY,
+		(o) => o.status === OrderType.Status.OutForDelivery,
 	).length;
 	const deliveredCount = orders.filter(
-		(o) => o.status === OrderType.Status.DELIVERED,
+		(o) => o.status === OrderType.Status.Delivered,
 	).length;
 
 	const filteredOrders = useMemo(() => {
@@ -48,8 +48,8 @@ export default function OrdersPage() {
 			let matchesStatus = true;
 			if (status === "action_needed") {
 				matchesStatus =
-					o.status === OrderType.Status.PLACED ||
-					o.status === OrderType.Status.PREPARING;
+					o.status === OrderType.Status.Placed ||
+					o.status === OrderType.Status.Preparing;
 			} else if (status) {
 				matchesStatus = o.status === status;
 			}
@@ -83,9 +83,9 @@ export default function OrdersPage() {
 					Needs Action ({pendingCount})
 				</button>
 				<button
-					onClick={() => setStatus(OrderType.Status.OUT_FOR_DELIVERY)}
+					onClick={() => setStatus(OrderType.Status.OutForDelivery)}
 					className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
-						status === OrderType.Status.OUT_FOR_DELIVERY
+						status === OrderType.Status.OutForDelivery
 							? "bg-purple-600 text-white shadow-xs"
 							: "bg-purple-50 text-purple-700 hover:bg-purple-100/80 ring-1 ring-purple-600/15"
 					}`}
@@ -93,9 +93,9 @@ export default function OrdersPage() {
 					Out for Delivery ({deliveringCount})
 				</button>
 				<button
-					onClick={() => setStatus(OrderType.Status.DELIVERED)}
+					onClick={() => setStatus(OrderType.Status.Delivered)}
 					className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
-						status === OrderType.Status.DELIVERED
+						status === OrderType.Status.Delivered
 							? "bg-emerald-600 text-white shadow-xs"
 							: "bg-emerald-50 text-emerald-700 hover:bg-emerald-100/80 ring-1 ring-emerald-600/15"
 					}`}

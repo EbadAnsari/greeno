@@ -6,7 +6,7 @@ import {
 	Product,
 	Profile,
 } from "../collections/index.type";
-import { Response } from "./client.function.type";
+import { Response } from "./index.function.type";
 
 export interface CreateProductPayload {
 	product: Vomit<Product, "pid">;
@@ -52,7 +52,7 @@ export interface UpdateOrderDetailsPayload {
 	oid: DocID;
 	deliverySlot?: string;
 	estimatedDelivery?: string;
-	paymentMethod?: Order["price"]["paymentMethod"];
+	paymentMethod?: Order["paymentDetails"]["method"];
 	deliveryBoyId?: string;
 	deliveryBoyName?: string;
 	deliveryBoyPhone?: string;

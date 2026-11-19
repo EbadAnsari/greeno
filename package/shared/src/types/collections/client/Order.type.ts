@@ -1,69 +1,115 @@
-import { Vomit } from "../../../utility";
+import { z } from "zod";
 import { DocID, FieldValue } from "../../../utils/firestore.utils";
-import { Profile } from "../index.type";
-import { Address } from "./Address.type";
-import { Cart } from "./Cart.type";
+import { AddressSchema } from "./Address.type";
+import { CartSchema } from "./Cart.type";
 
 export namespace OrderType {
 	export enum Status {
-		PLACED = "PLACED",
-		PREPARING = "PREPARING",
-		SHIPPED = "SHIPPED",
-		OUT_FOR_DELIVERY = "OUT_FOR_DELIVERY",
-		DELIVERED = "DELIVERED",
-		CANCELLED = "CANCELLED",
+		Placed = "placed",
+		Preparing = "preparing",
+		Shipped = "shipped",
+		OutForDelivery = "out-for-delivery",
+		Delivered = "delivered",
+		Cancelled = "cancelled",
 	}
 
 	export enum PaymentMethod {
-		UPI = "UPI",
-		Card = "Card",
-		COD = "COD",
+		UPI = "upi",
+		COD = "cod",
 	}
+}
 
-	export interface Pricing {
-		// including discount
-		totalAmount: number;
+export namespace OrderSchema {
+	export const Item = CartSchema.CartToOrder;
 
-		// excluding dicsount
-		subTotal: number;
+	export const PaymentDetails = z
+		.object({
+			method: z.enum(OrderType.PaymentMethod),
+			couponCode: z.string().optional(),
+		})
+		.strict();
 
-		// discount should be percentage on totalAmount
-		discount: number;
+	export const Pricing = z
+		.object({
+			totalAmount: z.number(),
+			subTotal: z.number(),
+			discount: z.number().optional(),
+			deliveryFee: z.number().optional(),
+		})
+		.strict();
 
-		// delivery fee should be amount
-		deliveryFee: number;
+	export const DeliveryBoyDetails = z
+		.object({
+			uid: z.string(),
+			fullName: z.string(),
+			mobileNumber: z.string(),
+			notes: z.string().optional(),
+			otp: z.string().optional(),
+		})
+		.strict();
 
-		couponCode?: string;
-		paymentMethod: OrderType.PaymentMethod;
-	}
+	export const DeliveryDetails = z
+		.object({
+			address: AddressSchema.Address,
+			deliverySlot: z.string(),
+			boy: DeliveryBoyDetails.nullable(),
+			estimatedDelivery: z.string().optional(),
+		})
+		.strict();
 
-	export interface DeliveryBoyDetails
-		extends
-			Pick<Profile.Profile["details"], "fullName" | "mobileNumber">,
-			Pick<Profile.Profile, "uid"> {
-		notes?: string;
-		otp?: string;
-	}
+	export const Order = z
+		.object({
+			oid: z.string().min(1),
+			uid: z.string().min(1),
+			items: CartSchema.CartToOrder,
 
-	export interface DeliveryDetails {
-		address: Address;
-		deliverySlot: string;
-		estimatedDelivery: string;
+			status: z.enum(OrderType.Status),
+			paymentDetails: PaymentDetails,
+			price: Pricing,
+			delivery: DeliveryDetails,
 
-		// TODO create delivery boy type
-		boy: DeliveryBoyDetails;
-	}
+			createdAt: z.any(),
+		})
+		.strict();
+
+	export const PlaceOrder = Order.pick({
+		items: true,
+		delivery: true,
+		paymentDetails: true,
+	})
+		.extend({
+			delivery: DeliveryDetails.omit({
+				boy: true,
+				estimatedDelivery: true,
+			}),
+		})
+		.strict();
+}
+
+export type PlaceOrder = z.infer<typeof OrderSchema.PlaceOrder>;
+
+export namespace OrderType {
+	export type Item = z.infer<typeof OrderSchema.Item>;
+	export type PaymentDetails = z.infer<typeof OrderSchema.PaymentDetails>;
+	export type Pricing = z.infer<typeof OrderSchema.Pricing>;
+	export type DeliveryBoyDetails = z.infer<
+		typeof OrderSchema.DeliveryBoyDetails
+	>;
+	export type DeliveryDetails = z.infer<typeof OrderSchema.DeliveryDetails>;
 }
 
 export interface Order {
 	oid: DocID;
 	uid: DocID;
-	items: Vomit<Cart, "createdAt">[];
-
-	status: OrderType.Status;
-	price: OrderType.Pricing;
-
+	createdAt: FieldValue;
+	items: OrderType.Item;
 	delivery: OrderType.DeliveryDetails;
 
-	createdAt: FieldValue;
+	status: OrderType.Status;
+
+	paymentDetails: OrderType.PaymentDetails;
+
+	price: OrderType.Pricing;
+
+	deliveryBoyDetails?: OrderType.DeliveryBoyDetails;
 }

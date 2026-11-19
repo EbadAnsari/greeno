@@ -1,4 +1,5 @@
-import { AppRoutes } from "@/src/pages/router/index.router";
+import { AppRoutes } from "@routes";
+import { usePage } from "@stores";
 import {
 	BarChart3,
 	Box,
@@ -10,11 +11,10 @@ import {
 	Users,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { useLayout } from "../index.layout";
 
 export function AdminSidebar() {
 	const location = useLocation();
-	const { sideBar, toggleSideBar } = useLayout();
+	const { sideBar, toggleSideBar } = usePage();
 
 	const navItems = [
 		{

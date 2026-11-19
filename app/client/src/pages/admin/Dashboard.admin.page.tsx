@@ -1,7 +1,7 @@
 import { MetricCard, MetricCardProps, OrderTable } from "@components/admin";
-import { useLayout } from "@components/layout/index.layout";
 import { AppRoutes } from "@routes";
 import { OrderType } from "@shared/types";
+import { usePage } from "@stores";
 import { useAdminOrder, useAdminProduct, useAdminUser } from "@stores/admin";
 import { DollarSign, Package, ShoppingBag, Users } from "lucide-react";
 import { useEffect } from "react";
@@ -12,7 +12,7 @@ export default function DashboardPage() {
 	const { orders } = useAdminOrder();
 	const { profile } = useAdminUser();
 
-	const { setTitle } = useLayout();
+	const { setTitle } = usePage();
 
 	useEffect(() => {
 		setTitle("Overview");
@@ -25,8 +25,8 @@ export default function DashboardPage() {
 	);
 	const pendingOrders = orders.filter(
 		(o) =>
-			o.status === OrderType.Status.PLACED ||
-			o.status === OrderType.Status.PREPARING,
+			o.status === OrderType.Status.Placed ||
+			o.status === OrderType.Status.Preparing,
 	).length;
 	const outOfStockCount = products.filter(
 		(p) => !p.availability?.inStock || p.availability?.isDeactivated,

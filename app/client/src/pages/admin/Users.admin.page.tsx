@@ -1,6 +1,6 @@
 import { AdminFilterBar, UserTable } from "@/src/components/admin";
-import { useLayout } from "@components/layout/index.layout";
 import { Profile } from "@shared/types";
+import { usePage } from "@stores";
 import { useAdminUser } from "@stores/admin";
 import { useEffect, useMemo, useState } from "react";
 
@@ -11,7 +11,7 @@ export default function UsersAdminPage() {
 	const [roleFilter, setRoleFilter] = useState<string>("");
 	const [statusFilter, setStatusFilter] = useState<string>("");
 
-	const { setTitle } = useLayout();
+	const { setTitle } = usePage();
 
 	useEffect(() => {
 		setTitle("User & Staff");

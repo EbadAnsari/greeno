@@ -1,8 +1,9 @@
+import { Button } from "@components/ui/Button";
 import { Input } from "@components/ui/Input.ui";
 import { AppRoutes } from "@routes";
+import { usePage } from "@stores";
 import { useClientProfile } from "@stores/client";
-import { ArrowLeft } from "lucide-react";
-import React, { useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 export function Edit() {
@@ -13,17 +14,15 @@ export function Edit() {
 		profile.details.mobileNumber || "",
 	);
 	const [email, setEmail] = useState(profile.details.email || "");
-	const [dateOfBirth, setDateOfBirth] = useState(
-		profile.details.dateOfBirth || "",
-	);
 	const [primaryHealthGoal, setPrimaryHealthGoal] = useState(
 		profile.primaryHealthGoal || "",
 	);
 
 	const [errors, setErrors] = useState<{ [key: string]: string }>({});
 	const [isSaving, setIsSaving] = useState(false);
+	const { setTitle } = usePage();
 
-	const validate = () => {
+	function validate() {
 		const errs: { [key: string]: string } = {};
 
 		if (!fullName.trim() && !email.trim()) {
@@ -43,19 +42,18 @@ export function Edit() {
 
 		setErrors(errs);
 		return Object.keys(errs).length === 0;
-	};
+	}
 
-	const handleSubmit = async (e: React.FormEvent) => {
+	async function handleSubmit(e: FormEvent) {
 		e.preventDefault();
 		if (!validate()) return;
 
 		setIsSaving(true);
 		try {
-			await updateClientProfile({
+			updateClientProfile({
 				"details.fullName": fullName.trim() || undefined,
 				"details.mobileNumber": mobileNumber.trim() || undefined,
 				"details.email": email.trim() || undefined,
-				"details.dateOfBirth": dateOfBirth.trim() || undefined,
 				primaryHealthGoal: primaryHealthGoal.trim() || undefined,
 			});
 			navigate(AppRoutes.app.profile.index);
@@ -69,29 +67,15 @@ export function Edit() {
 		} finally {
 			setIsSaving(false);
 		}
-	};
+	}
+
+	useEffect(() => {
+		setTitle("Edit Personal Profile");
+	}, []);
 
 	return (
 		<div className="space-y-5 animate-fade-in">
-			{/* Top Bar */}
-			<div className="flex items-center gap-3 pb-3 border-gray-100 border-b">
-				<Link
-					to={AppRoutes.app.profile.index}
-					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-600 transition-colors"
-				>
-					<ArrowLeft />
-				</Link>
-				<div>
-					<h2 className="font-heading font-extrabold text-gray-900 text-base">
-						Edit Personal Profile
-					</h2>
-					<p className="font-medium text-gray-500 text-xs">
-						Manage your details and health goals
-					</p>
-				</div>
-			</div>
-
-			<form onSubmit={handleSubmit} className="space-y-4">
+			<div className="space-y-4">
 				{/* Full Name */}
 				<div>
 					<Input
@@ -129,18 +113,6 @@ export function Edit() {
 						onChange={(e) => setEmail(e.target.value)}
 						placeholder="name@example.com"
 						error={errors.email}
-						// className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
-					/>
-				</div>
-
-				{/* Date of Birth */}
-				<div>
-					<Input
-						type="date"
-						label="date of Birth (Optional)"
-						prefix="calendar-heart"
-						value={dateOfBirth}
-						onChange={(e) => setDateOfBirth(e.target.value)}
 						// className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
 					/>
 				</div>
@@ -188,15 +160,15 @@ export function Edit() {
 					>
 						Cancel
 					</Link>
-					<button
-						type="submit"
-						disabled={isSaving}
+					<Button
+						onClick={handleSubmit}
+						loading={isSaving}
 						className="flex-1 bg-[#2e7d32] hover:bg-[#256828] shadow-md py-3.5 rounded-2xl w-1/2 font-extrabold text-white text-xs transition-colors"
 					>
-						{isSaving ? "Saving Changes..." : "Save Profile"}
-					</button>
+						Save Profile
+					</Button>
 				</div>
-			</form>
+			</div>
 		</div>
 	);
 }

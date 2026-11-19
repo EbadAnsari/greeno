@@ -29,28 +29,32 @@ export class Authentication {
 		if (this.captcha) {
 			return;
 		}
-		this.captcha = new RecaptchaVerifier(auth, containerOrId, {
-			size: "invisible",
+		this.captcha = new RecaptchaVerifier(
+			containerOrId,
+			{
+				size: "invisible",
 
-			callback() {
-				// Called when reCAPTCHA is successfully solved
-				console.log("reCAPTCHA solved");
-			},
+				callback() {
+					// Called when reCAPTCHA is successfully solved
+					console.log("reCAPTCHA solved");
+				},
 
-			"expired-callback"() {
-				// 2. Properly clear and nullify the reference when it expires
-				if (this.captcha) {
-					this.captcha.clear();
-					this.captcha = null;
-				}
-				console.log("reCAPTCHA expired. Resetting...");
-			},
+				"expired-callback"() {
+					// 2. Properly clear and nullify the reference when it expires
+					if (this.captcha) {
+						this.captcha.clear();
+						this.captcha = null;
+					}
+					console.log("reCAPTCHA expired. Resetting...");
+				},
 
-			"error-callback"() {
-				// 3. Recommended: Handle network or initialization errors
-				console.error("reCAPTCHA error");
+				"error-callback"() {
+					// 3. Recommended: Handle network or initialization errors
+					console.error("reCAPTCHA error");
+				},
 			},
-		});
+			auth,
+		);
 
 		return () => {
 			this.captcha?.clear();

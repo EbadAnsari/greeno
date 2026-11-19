@@ -4,8 +4,9 @@ import {
 	CollectionType,
 	SubCollections,
 } from "./types/collections/collection.utils";
-import { DocID, removeUndefined } from "./utils/firestore.utils";
+import { DocID } from "./utils/firestore.utils";
 import { prepareForFirestore } from "./utils/prepareForFirestore";
+import { removeUndefined } from "./utils/removeUndefined";
 
 export namespace Convertor {
 	interface DocumentData {
@@ -38,7 +39,6 @@ export namespace Convertor {
 	): DocumentData {
 		const { [CollectionIDs[collection]]: _, ...data } =
 			prepareForFirestore[collection](schema);
-
 		return removeUndefined(data) as DocumentData;
 	}
 

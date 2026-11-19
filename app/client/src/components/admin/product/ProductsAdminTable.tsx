@@ -1,8 +1,8 @@
 import { Button } from "@components/ui/Button";
 import Pill from "@components/ui/Pill.ui";
-import Table from "@components/ui/Table";
+import { Table } from "@components/ui/Table";
 import Thumbnail from "@components/ui/Thumbnail.ui";
-import { useModal } from "@modal";
+import { ModalType, ProductEntryFormModal, useModal } from "@modal";
 import { Product } from "@shared/types";
 import { useAdminProduct } from "@stores/admin";
 import { Edit2, Eye, EyeOff, Package, Trash2 } from "lucide-react";
@@ -145,7 +145,10 @@ export function ProductsAdminTable({
 						<Button
 							onClick={() =>
 								modal(
-									{ type: "modal", name: "product" },
+									{
+										type: ModalType.Modal,
+										name: <ProductEntryFormModal />,
+									},
 									{
 										state: { product: item },
 									},
@@ -162,7 +165,7 @@ export function ProductsAdminTable({
 							onClick={() => {
 								modal(
 									{
-										type: "prompt",
+										type: ModalType.Prompt,
 										title: "Delete Product",
 										description: `Are you sure you want to permanently delete '${item.name}'? This action cannot be undone.`,
 										icon: "alert-circle",

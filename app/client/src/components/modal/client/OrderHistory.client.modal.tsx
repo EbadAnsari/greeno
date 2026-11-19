@@ -135,12 +135,12 @@ export function OrderHistoryModal({
 												Order["status"],
 												number
 											> = {
-												PLACED: 1,
-												PREPARING: 2,
-												SHIPPED: 3,
-												OUT_FOR_DELIVERY: 4,
-												DELIVERED: 5,
-												CANCELLED: 0,
+												placed: 1,
+												preparing: 2,
+												shipped: 3,
+												"out-for-delivery": 4,
+												delivered: 5,
+												cancelled: 0,
 											};
 											const rank =
 												statusRankMap[ord.status] || 1;
@@ -216,7 +216,7 @@ export function OrderHistoryModal({
 										<span className="font-bold text-gray-900">
 											Payment:
 										</span>{" "}
-										{ord.price.paymentMethod} •{" "}
+										{ord.paymentDetails.method} •{" "}
 										<span className="font-extrabold text-[#2e7d32]">
 											Total ₹{ord.price.totalAmount}
 										</span>

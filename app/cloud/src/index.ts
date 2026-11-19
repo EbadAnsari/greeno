@@ -1,2 +1,2 @@
 export * from "./admin";
-export * from "./client/placeOrder.cloud";
+export * from "./client";

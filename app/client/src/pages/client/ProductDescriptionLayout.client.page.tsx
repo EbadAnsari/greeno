@@ -7,11 +7,13 @@ import { Outlet, useParams } from "react-router-dom";
 export function ProductDescriptionPageLayout() {
 	const { pid } = useParams<{ pid: string }>();
 
-	const { products } = useProduct();
-	const product =
-		products.find((p) => p.pid === pid || p.pid === pid) || null;
+	const { products, getProductById } = useProduct();
 
-	if (!product) return "Not Found";
+	if (!pid) return "404";
+
+	// FIXME the issue 404 page when you hit not found page in the application
+	const product = getProductById(pid);
+	if (!product) return "Product Not found.";
 
 	const related = products
 		.filter(
@@ -65,22 +67,27 @@ export function ProductDescriptionPageLayout() {
 
 					{/* Clean 4-card grid for quality assurance */}
 					<div className="gap-3 grid grid-cols-2 sm:grid-cols-4 mb-6 text-xs">
-						{freshnessStandards.map(({ caption, icon, title }) => (
-							<div className="flex items-center gap-2.5 bg-white shadow-xs p-3.5 border border-gray-100 rounded-2xl">
-								<DynamicIcon
-									name={icon}
-									className="stroke-emerald-600"
-								/>
-								<div>
-									<div className="font-bold text-gray-900">
-										{title}
-									</div>
-									<div className="text-[10px] text-gray-400">
-										{caption}
+						{freshnessStandards.map(
+							({ caption, icon, title }, index) => (
+								<div
+									key={index}
+									className="flex items-center gap-2.5 bg-white shadow-xs p-3.5 border border-gray-100 rounded-2xl"
+								>
+									<DynamicIcon
+										name={icon}
+										className="stroke-emerald-600"
+									/>
+									<div>
+										<div className="font-bold text-gray-900">
+											{title}
+										</div>
+										<div className="text-[10px] text-gray-400">
+											{caption}
+										</div>
 									</div>
 								</div>
-							</div>
-						))}
+							),
+						)}
 					</div>
 				</div>
 			</div>

@@ -1,252 +1,161 @@
+import { useToast } from "@components/toast/Toast.toast";
 import { Button } from "@components/ui/Button";
-import { Input } from "@components/ui/Input.ui";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useModal } from "@modal";
-import { DocID } from "@shared/types";
+import { Address } from "@shared/types";
 import { useAddress } from "@stores/client";
-import {
-	AddressFormData,
-	INITIAL_ADDRESS_FORM,
-	SUPPORTED_NAGPUR_AREAS,
-	addressFormSchema,
-	checkIsAreaSupported,
-} from "@utils/address.utils";
-import { MapPin, Milestone, X } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { AddressForm } from "./address-modal/AddressForm.component";
+import { AddressModalHeader } from "./address-modal/AddressModalHeader.component";
+import { AddressSelect } from "./address-modal/AddressSelect.component";
 
-export function AddressModal() {
-	const { address, getAddressById, addAddress } = useAddress();
-	const { event } = useModal();
+type AddressModalTab = "select" | "form";
 
-	const [areaUnserviceable, setAreaUnserviceable] = useState(false);
+interface AddressModalProps {
+	onSelectAddress?: (address: Address) => void;
+}
 
-	const aid: DocID | undefined = event.state.aid;
+export function AddressModal({ onSelectAddress }: AddressModalProps) {
+	const { address, defaultAddress } = useAddress();
+	const { event, setState, removeState } = useModal();
+	const { error } = useToast();
 
-	if (!aid) return null;
+	const initialMode: AddressModalTab =
+		event.state.aid || address.length === 0 || event.state?.mode === "add"
+			? "form"
+			: "select";
+	const [activeTab, setActiveTab] = useState<AddressModalTab>(initialMode);
 
-	const initialAddress = getAddressById(aid) ?? INITIAL_ADDRESS_FORM;
-	const editingAddressId = aid;
+	const [selectedAddress, setSelectedAddress] = useState<Address | null>(
+		defaultAddress,
+	);
 
-	const {
-		register,
-		handleSubmit,
-		setValue,
-		watch,
-		formState: { errors },
-	} = useForm<AddressFormData>({
-		resolver: zodResolver(addressFormSchema),
-		defaultValues: initialAddress,
-	});
+	// Switch to edit mode for a specific address
+	function handleEditAddress(addr: Address) {
+		setState({ aid: addr.aid });
+		setActiveTab("form");
+	}
 
-	const addressType = watch("details.type");
-	const streetArea = watch("location.streetArea");
+	// Switch to add mode with blank form
+	function handleAddAddress() {
+		removeState("aid");
+		setActiveTab("form");
+	}
 
-	function onSubmit(data: AddressFormData) {
-		// Check if area is supported in Nagpur
-		if (!checkIsAreaSupported(data.location as any)) {
-			setAreaUnserviceable(true);
-			return;
+	// Delete address handler
+	async function handleDeleteAddress(address: Address) {
+		// e.stopPropagation();
+		try {
+			// FIXME
+			// await AddressService.remove(address.aid);
+			// success("Address removed successfully.");
+			if (selectedAddress?.aid === address.aid) {
+				// FIXME
+				// const remaining = address.filter((a) => a.aid !== address.aid);
+				// setSelectedAddress(remaining[0] ?? null);
+			}
+		} catch (err: any) {
+			error(err?.message || "Failed to delete address.");
 		}
-
-		addAddress({ ...data, aid: editingAddressId || "" } as any);
-		event.onClose();
 	}
 
 	return (
 		<div className="relative flex flex-col bg-white shadow-2xl p-5 sm:p-7 border border-gray-100 rounded-4xl w-full max-w-lg max-h-[90vh] animate-scale-up">
-			{/* Header */}
-			<div className="flex justify-between items-center pb-4 border-gray-100 border-b">
-				<div className="flex items-center gap-3">
-					<div className="flex justify-center items-center bg-emerald-50 rounded-full w-10 h-10 text-[#2e7d32]">
-						<MapPin className="w-5 h-5" />
-					</div>
-					<div>
-						<h3 className="font-extrabold text-gray-900 text-lg">
-							{editingAddressId
-								? "Edit Delivery Address"
-								: "Add Delivery Address"}
-						</h3>
-						<p className="font-medium text-gray-500 text-xs">
-							Nagpur Fresh Delivery Network
-						</p>
-					</div>
-				</div>
-				<Button
-					onClick={() => event.onClose()}
-					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-8 h-8 text-gray-500 transition-colors"
-				>
-					<X className="w-4 h-4" />
-				</Button>
-			</div>
+			{/* Modal Header */}
+			<AddressModalHeader />
 
-			{/* Content Body */}
-			<div className="flex-1 space-y-4 py-4 overflow-y-auto">
-				<form onSubmit={handleSubmit(onSubmit)} className="space-y-3.5">
-					{/* Type Pills */}
-					<div>
-						<label className="block mb-1 font-extrabold text-[11px] text-gray-400 uppercase tracking-widest">
-							Address Type
-						</label>
-						<div className="flex gap-2">
-							{(["Home", "Work", "Other"] as const).map(
-								(type) => (
-									<button
-										type="button"
-										key={type}
-										onClick={() =>
-											setValue("details.type", type, {
-												shouldValidate: true,
-											})
-										}
-										className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-											addressType === type
-												? "bg-[#2e7d32] text-white shadow-xs"
-												: "bg-gray-100 text-gray-600 hover:bg-gray-200"
-										}`}
-									>
-										{type}
-									</button>
-								),
-							)}
-						</div>
-					</div>
-
-					{/* Full Name & Mobile */}
-					<div className="gap-3 grid grid-cols-1 sm:grid-cols-2">
-						<div>
-							<Input
-								type="text"
-								{...register("details.fullName")}
-								label="Full Name *"
-								placeholder="e.g. Priya Sharma"
-								error={errors.details?.fullName?.message}
-							/>
-						</div>
-
-						<div>
-							<Input
-								type="tel"
-								maxLength={10}
-								{...register("details.mobileNumber")}
-								placeholder="10-digit mobile"
-								label="Mobile Number *"
-								error={errors.details?.mobileNumber?.message}
-							/>
-						</div>
-					</div>
-
-					{/* House / Building */}
-					<div>
-						<Input
-							type="text"
-							{...register("location.houseBuilding")}
-							label="House / Flat / Building *"
-							placeholder="e.g. Flat 302, Royal Residency"
-							error={errors.location?.houseBuilding?.message}
-						/>
-					</div>
-
-					{/* Street / Area & Landmark */}
-					<div className="gap-3 grid grid-cols-1 sm:grid-cols-2">
-						<div>
-							<Input
-								options={SUPPORTED_NAGPUR_AREAS.map(
-									(location) => ({
-										label: location,
-										value: location,
-									}),
-								)}
-								type="select"
-								{...register("location.streetArea")}
-								label="Street / Area *"
-								error={errors.location?.streetArea?.message}
-							/>
-						</div>
-
-						<div>
-							<Input
-								type="text"
-								{...register("location.landmark")}
-								label="Landmark (Optional)"
-								placeholder="e.g. Near Shankar Nagar Square"
-								error={errors.location?.landmark?.message}
-							/>
-						</div>
-					</div>
-
-					{/* City & Pincode */}
-					<div className="gap-3 grid grid-cols-2">
-						<div>
-							<Input
-								type="text"
-								{...register("location.city")}
-								label="City"
-								placeholder="Nagpur"
-								error={errors.location?.city?.message}
-							/>
-						</div>
-
-						<div>
-							<Input
-								type="text"
-								maxLength={6}
-								{...register("location.pincode")}
-								label="Pincode *"
-								placeholder="440010"
-								error={errors.location?.pincode?.message}
-							/>
-						</div>
-					</div>
-
-					{/* Area Unserviceable Alert */}
-					{areaUnserviceable && (
-						<div className="space-y-2 bg-amber-50 p-3 border border-amber-200 rounded-2xl text-xs">
-							<div className="flex items-center gap-2 font-bold text-amber-800">
-								<Milestone className="w-4 h-4 text-amber-800 shrink-0" />
-								<span>We're expanding to your area soon!</span>
-							</div>
-							<p className="text-[11px] text-gray-600">
-								Upgrade Mandi currently delivers to Dharampeth,
-								Khamla, Civil Lines, Gokulpeth, Ramdas Peth,
-								Sadar, Wardha Road, and Mihan in Nagpur.
-							</p>
-							<button
-								type="button"
-								onClick={() => {
-									// TODO
-									// showToast(
-									// 	`Request noted for ${streetArea}! Expanding soon.`,
-									// );
-									setAreaUnserviceable(false);
-								}}
-								className="bg-[#ff9800] shadow-xs px-3 py-1.5 rounded-xl font-extrabold text-[11px] text-white"
-							>
-								Request Delivery in {streetArea || "this Area"}
-							</button>
-						</div>
-					)}
-
-					{/* Action Buttons */}
-					<div className="flex items-center gap-2 pt-2">
+			{/* Clean Segmented Tab Navigation */}
+			<div className="pt-3">
+				<div className="grid grid-cols-2 bg-gray-100/80 p-1 rounded-2xl">
+					<button
+						type="button"
+						onClick={() => setActiveTab("select")}
+						className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-extrabold text-xs transition-all cursor-pointer ${
+							activeTab === "select"
+								? "bg-white text-gray-900 shadow-xs"
+								: "text-gray-500 hover:text-gray-800"
+						}`}
+					>
+						<span>Select Address</span>
 						{address.length > 0 && (
-							<Button
-								type="button"
-								onClick={() => event.onClose()}
-								className="bg-gray-100 py-2.5 rounded-xl w-1/3 font-extrabold text-gray-700 text-xs"
+							<span
+								className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+									activeTab === "select"
+										? "bg-emerald-100 text-[#2e7d32]"
+										: "bg-gray-200 text-gray-600"
+								}`}
 							>
-								Cancel
-							</Button>
+								{address.length}
+							</span>
 						)}
-						<button
-							type="submit"
-							className="flex-1 bg-[#2e7d32] hover:bg-[#256828] shadow-md py-2.5 rounded-xl font-extrabold text-white text-xs transition-colors"
-						>
-							Save Address & Deliver Here
-						</button>
-					</div>
-				</form>
+					</button>
+
+					<button
+						type="button"
+						onClick={() => {
+							setActiveTab("form");
+						}}
+						className={`flex items-center justify-center gap-1 py-2 px-3 rounded-xl font-extrabold text-xs transition-all cursor-pointer ${
+							activeTab === "form"
+								? "bg-white text-gray-900 shadow-xs"
+								: "text-gray-500 hover:text-gray-800"
+						}`}
+					>
+						<Plus className="w-3.5 h-3.5" />
+						<span>
+							{event.state?.aid ? "Edit Address" : "Add Address"}
+						</span>
+					</button>
+				</div>
 			</div>
+
+			{/* Modal Body with Scrollable Area */}
+			<div className="flex-1 py-3 overflow-y-auto">
+				{/* TAB 1: SELECT EXISTING ADDRESS */}
+				{activeTab === "select" && (
+					<AddressSelect
+						address={address}
+						selectedAddress={selectedAddress}
+						onAddAddress={handleAddAddress}
+						onEditAddress={handleEditAddress}
+						onDeleteAddress={handleDeleteAddress}
+						onSelectAddress={setSelectedAddress}
+					/>
+				)}
+
+				{/* TAB 2: ADD OR EDIT ADDRESS FORM */}
+				{activeTab === "form" && (
+					<AddressForm
+						onCancel={() => setActiveTab("select")}
+						onSubmit={() => setActiveTab("select")}
+					/>
+				)}
+			</div>
+
+			{/* Modal Footer for Select Tab */}
+			{activeTab === "select" && address.length > 0 && (
+				<div className="flex justify-between items-center gap-3 pt-3 border-gray-100 border-t">
+					<Button
+						variant="secondary"
+						onClick={() => event.onClose()}
+						className="w-full"
+					>
+						Cancel
+					</Button>
+					<Button
+						variant="primary"
+						onClick={() => {
+							if (selectedAddress)
+								onSelectAddress?.(selectedAddress);
+						}}
+						disabled={!selectedAddress}
+						className="w-full"
+						prefix="check-circle-2"
+					>
+						Selected
+					</Button>
+				</div>
+			)}
 		</div>
 	);
 }

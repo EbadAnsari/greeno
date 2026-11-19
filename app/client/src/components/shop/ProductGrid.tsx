@@ -1,5 +1,6 @@
 import { Product } from "@shared/types";
 import { SearchX } from "lucide-react";
+import { memo } from "react";
 import { ProductCard } from "./ProductCard";
 
 interface ProductGridProps {
@@ -8,41 +9,45 @@ interface ProductGridProps {
 	onResetFilters?: () => void;
 }
 
-export function ProductGrid({
-	products,
+export const ProductGrid = memo(
+	({
+		products,
 
-	onResetFilters,
-}: ProductGridProps) {
-	if (products.length === 0) {
-		return (
-			<div className="bg-white shadow-sm my-6 p-8 border border-gray-100 rounded-3xl text-center">
-				<div className="flex justify-center items-center bg-emerald-50 mx-auto mb-4 rounded-full w-16 h-16 text-[#2e7d32]">
-					<SearchX />
+		onResetFilters,
+	}: ProductGridProps) => {
+		if (products.length === 0) {
+			return (
+				<div className="bg-white shadow-sm my-6 p-8 border border-gray-100 rounded-3xl text-center">
+					<div className="flex justify-center items-center bg-emerald-50 mx-auto mb-4 rounded-full w-16 h-16 text-[#2e7d32]">
+						<SearchX />
+					</div>
+					<h4 className="mb-1 font-bold text-gray-900 text-base">
+						No produce matches your filters
+					</h4>
+					<p className="mx-auto mb-5 max-w-xs text-gray-500 text-xs leading-relaxed">
+						Try clearing search filters or adjusting price and
+						freshness parameters.
+					</p>
+					{onResetFilters && (
+						<button
+							onClick={onResetFilters}
+							className="bg-[#2e7d32] hover:bg-[#256828] shadow-[#2e7d32]/20 shadow-md px-5 py-2.5 rounded-full font-bold text-white text-xs transition-all card-interaction"
+						>
+							Reset All Filters
+						</button>
+					)}
 				</div>
-				<h4 className="mb-1 font-bold text-gray-900 text-base">
-					No produce matches your filters
-				</h4>
-				<p className="mx-auto mb-5 max-w-xs text-gray-500 text-xs leading-relaxed">
-					Try clearing search filters or adjusting price and freshness
-					parameters.
-				</p>
-				{onResetFilters && (
-					<button
-						onClick={onResetFilters}
-						className="bg-[#2e7d32] hover:bg-[#256828] shadow-[#2e7d32]/20 shadow-md px-5 py-2.5 rounded-full font-bold text-white text-xs transition-all card-interaction"
-					>
-						Reset All Filters
-					</button>
-				)}
+			);
+		}
+
+		return (
+			<div className="gap-3 sm:gap-4 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+				{products.map((p) => (
+					<ProductCard key={p.pid} product={p} />
+				))}
 			</div>
 		);
-	}
+	},
+);
 
-	return (
-		<div className="gap-3 sm:gap-4 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-			{products.map((p) => (
-				<ProductCard key={p.pid} product={p} />
-			))}
-		</div>
-	);
-}
+export default ProductGrid;

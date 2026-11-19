@@ -1,6 +1,5 @@
 import { CartService } from "@services";
 import { Cart, Product } from "@shared/types";
-import { useProduct } from "@stores/client";
 import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
 
@@ -58,15 +57,9 @@ export const useCart = create<CartStoreState>((set, get) => {
 		cartItems: [],
 
 		initializeCart(cartItems) {
-			const { productMap } = useProduct.getState();
-			if (productMap.size)
-				set({
-					cartItems: cartItems.map((cartItem) => {
-						const product = productMap.get(cartItem.pid);
-						if (!product) throw new Error("Product not found");
-						return { ...cartItem, product: { ...product } };
-					}),
-				});
+			set({
+				cartItems,
+			});
 		},
 
 		async addToCart(product, quantity = 1) {

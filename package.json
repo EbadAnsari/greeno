@@ -5,9 +5,11 @@
 	"main": "index.ts",
 	"scripts": {
 		"dev": "npm run dev --prefix app/client",
-		"build": "npm run build --prefix app/client",
+		"dev:clean": "npm run dev:clean --prefix app/client",
+		"build:client": "npm run build --prefix app/client",
 		"lint": "npm --prefix app/client run lint",
 		"build:cloud": "npm run build --prefix app/cloud",
+		"build:cloud:watch": "npm run build:watch --prefix app/cloud",
 		"lint:cloud": "npm run lint --prefix app/cloud",
 		"emulator": "npm run lint:cloud && npm run build:cloud && firebase emulators:start --import=./firebase-backup --export-on-exit=./firebase-backup"
 	},

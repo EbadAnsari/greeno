@@ -1,3 +1,5 @@
+import z from "zod";
+
 export interface FieldValue {
 	isEqual(other: FieldValue): boolean;
 }
@@ -23,60 +25,77 @@ export declare class Timestamp {
 	static fromJSON(json: object): Timestamp;
 	valueOf(): string;
 }
-export type DocID = string;
+
+export const DocIDSchema = z.string().min(1);
+export type DocID = z.infer<typeof DocIDSchema>;
 
 export type Date = FieldValue | Timestamp;
 
-export function removeUndefined(data: any): any {
-	if (data === null || typeof data !== "object" || Array.isArray(data)) {
-		return data;
-	}
+type Primitive = string | number | boolean | undefined | null;
 
-	return Object.fromEntries(
-		Object.entries(data)
-			.filter(([, value]) => value !== undefined)
-			.map(([key, value]) => [
-				key,
-				value !== null &&
-				typeof value === "object" &&
-				value.constructor === Object
-					? removeUndefined(value)
-					: value,
-			]),
-	);
-}
+type AddPrefixToKeys<
+	Prefix extends string,
+	T extends Record<string, unknown>,
+> = {
+	[K in keyof T & string as `${Prefix}.${K}`]+?: T[K];
+};
 
-type Primitive =
-	| string
-	| number
-	| boolean
-	| bigint
-	| symbol
-	| null
-	| undefined
-	| Date;
-
-type DotNestedKeys<T> = {
-	[K in keyof T & string]: T[K] extends Primitive
-		? K
-		: T[K] extends readonly unknown[]
-			? K
-			: T[K] extends object
-				? K | `${K}.${DotNestedKeys<T[K]>}`
-				: K;
-}[keyof T & string];
-
-type DotNestedValue<
-	T,
-	K extends string,
-> = K extends `${infer Head}.${infer Tail}`
-	? Head extends keyof T
-		? DotNestedValue<NonNullable<T[Head]>, Tail>
-		: never
-	: K extends keyof T
-		? T[K]
+export type ChildUpdateFields<K extends string, V> =
+	V extends Record<string, unknown>
+		? AddPrefixToKeys<K, UpdateData<V>>
 		: never;
 
-export type UpdateData<T> = {
-	[K in DotNestedKeys<T>]?: DotNestedValue<T, K>;
-};
+export type UnionToIntersection<U> = (
+	U extends unknown ? (k: U) => void : never
+) extends (k: infer I) => void
+	? I
+	: never;
+
+export type NestedUpdateFields<T extends Record<string, unknown>> =
+	UnionToIntersection<
+		{
+			[K in keyof T & string]: ChildUpdateFields<K, T[K]>;
+		}[keyof T & string]
+	>;
+
+// export type UpdateData<T> = T extends Primitive
+// 	? T
+// 	: T extends {}
+// 		? {
+// 				[K in keyof T]?: UpdateData<T[K]> | FieldValue;
+// 			} & NestedUpdateFields<T>
+// 		: Partial<T>;
+
+export type UpdateData<T> = Partial<{
+	[K in FieldPath<T>]: FieldPathType<T, K>;
+}>;
+
+type NonArrayFilterOp = "<" | "<=" | "==" | "!=" | ">=" | ">" | "in" | "not-in";
+
+type ArrayFilterOp = "array-contains" | "array-contains-any";
+
+export type FieldPath<T> = {
+	[K in keyof T & string]-?: NonNullable<T[K]> extends readonly (infer U)[]
+		? K | `${K}.${number}` | `${K}.${number}.${FieldPath<U>}`
+		: NonNullable<T[K]> extends object
+			? K | `${K}.${FieldPath<NonNullable<T[K]>>}`
+			: K;
+}[keyof T & string];
+
+export type FieldPathType<
+	T,
+	P extends string,
+> = P extends `${infer K}.${infer Rest}`
+	? K extends keyof T
+		?
+				| FieldPathType<NonNullable<T[K]>, Rest>
+				| (undefined extends T[K] ? undefined : never)
+		: never
+	: P extends keyof T
+		? T[P]
+		: never;
+
+export type Operator<T, Key extends FieldPath<T>> =
+	FieldPathType<T, Key> extends Array<any> ? ArrayFilterOp : NonArrayFilterOp;
+
+export type WhereValue<T, Key extends FieldPath<T>> = FieldPathType<T, Key>;

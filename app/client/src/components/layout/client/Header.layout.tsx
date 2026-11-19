@@ -1,16 +1,17 @@
 import { LOGO_URL } from "@/src/data/mockData";
 import { AppRoutes } from "@/src/pages/router/index.router";
-import { useCart, useProfile } from "@stores/client";
+import { useProfile } from "@stores";
+import { useCart } from "@stores/client";
 import { ShoppingCart, User2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 export function Header() {
 	const navigate = useNavigate();
-	const { profile, logOut } = useProfile();
+	const { profile } = useProfile();
 	const cartQuantity = useCart((state) => state.getCartQuantity());
 
 	return (
-		<header className="top-0 z-40 fixed inset-x-0 bg-white/95 shadow-xs backdrop-blur-xl border-gray-100 border-b transition-all">
+		<header className="top-0 z-30 fixed inset-x-0 bg-white/95 shadow-xs backdrop-blur-xl border-gray-100 border-b transition-all">
 			{/* Signature Detail: Subtle Emerald Accent Line */}
 			<div className="bottom-0 absolute inset-x-0 bg-linear-to-r from-transparent via-[#2e7d32]/50 to-transparent h-0.5 pointer-events-none" />
 
@@ -25,7 +26,6 @@ export function Header() {
 							className="w-auto h-8 sm:h-9 object-contain hover:scale-[1.02] active:scale-95 transition-transform cursor-pointer"
 							onClick={() => {
 								navigate("/");
-								window.scrollTo({ top: 0, behavior: "smooth" });
 							}}
 						/>
 						{/* Subtle Brand Micro-Tag */}

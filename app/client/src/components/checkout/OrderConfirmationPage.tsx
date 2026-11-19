@@ -1,4 +1,4 @@
-import { Order } from "@shared/types";
+import { Order, OrderType } from "@shared/types";
 import { CircleCheckBig, Truck } from "lucide-react";
 import { InvoiceButton } from "./InvoiceButton";
 
@@ -80,9 +80,11 @@ export function OrderConfirmationPage({
 							Payment Method
 						</span>
 						<span className="font-bold text-gray-800">
-							{order.price.paymentMethod === "COD"
+							{order.paymentDetails.method ===
+							OrderType.PaymentMethod.COD
 								? "Cash on Delivery"
-								: order.price.paymentMethod === "UPI"
+								: order.paymentDetails.method ===
+									  OrderType.PaymentMethod.UPI
 									? "UPI Paid"
 									: "Card / Net Banking"}
 						</span>

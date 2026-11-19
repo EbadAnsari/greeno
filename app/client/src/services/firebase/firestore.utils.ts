@@ -1,18 +1,21 @@
 import {
-	ArrayElement,
 	Collections,
 	CollectionType,
 	Convertor,
+	DeepPartial,
 	DocID,
+	FieldPath,
+	objectToDottedKeys,
+	Operator,
 	SubCollections,
 	UpdateData,
+	WhereValue,
 } from "@shared/types";
 import {
 	addDoc,
 	CollectionReference,
 	deleteDoc,
 	doc,
-	DocumentData,
 	DocumentReference,
 	DocumentSnapshot,
 	FieldValue,
@@ -20,6 +23,8 @@ import {
 	onSnapshot as firestoreOnSnapshot,
 	orderBy as firestoreOrderBy,
 	query as firestoreQuery,
+	UpdateData as FirestoreUpdateData,
+	updateDoc as firestoreUpdateDoc,
 	where as firestoreWhere,
 	getDoc,
 	getDocs,
@@ -29,34 +34,24 @@ import {
 	QuerySnapshot,
 	setDoc,
 	Unsubscribe,
-	updateDoc,
-	WhereFilterOp,
 	WithFieldValue,
 	writeBatch,
 } from "firebase/firestore";
 import { firestore } from "./config";
 
-type WhereValue<T, Op extends WhereFilterOp> = Op extends "in" | "not-in"
-	? T[]
-	: Op extends "array-contains"
-		? ArrayElement<T>
-		: Op extends "array-contains-any"
-			? ArrayElement<T>[]
-			: T;
-
 export class FirestoreWrapper<
 	Type extends Collections | SubCollections,
-	Key extends keyof CollectionType[Type],
+	Key extends FieldPath<CollectionType[Type]>,
 > {
 	private readonly collectionName: Collections | SubCollections;
 	private collectionPath: string | undefined;
-	private _constraint: QueryConstraint | undefined;
+	private _constraint: QueryConstraint | null = null;
 
-	get constraint(): QueryConstraint | undefined {
+	get constraint(): QueryConstraint | null {
 		return this._constraint;
 	}
 
-	set constraint(constraint: QueryConstraint | undefined) {
+	set constraint(constraint: QueryConstraint | null) {
 		this._constraint = constraint;
 	}
 
@@ -118,7 +113,7 @@ export class FirestoreWrapper<
 		return getDoc(this.ref(id));
 	}
 
-	getDocs(query: Query<CollectionType[Type], DocumentData> = this.query()) {
+	getDocs(query: Query<CollectionType[Type]> = this.query()) {
 		return getDocs(query);
 	}
 
@@ -126,8 +121,19 @@ export class FirestoreWrapper<
 		return setDoc(this.ref(id), { ...data });
 	}
 
-	updateDoc(id: DocID, data: UpdateData<CollectionType[Type]>) {
-		return updateDoc(this.ref(id), { ...data });
+	updateDoc(
+		id: DocID,
+		data:
+			| Partial<CollectionType[Type]>
+			| DeepPartial<CollectionType[Type]>
+			| UpdateData<CollectionType[Type]>,
+	) {
+		return firestoreUpdateDoc(
+			this.ref(id),
+			objectToDottedKeys(data) as FirestoreUpdateData<
+				CollectionType[Type]
+			>,
+		);
 	}
 
 	deleteDoc(id: DocID) {
@@ -153,10 +159,10 @@ export class FirestoreWrapper<
 		return firestoreQuery(this.collection(), ...constraints);
 	}
 
-	where<Op extends WhereFilterOp>(
+	where(
 		fieldPath: Key | FieldValue,
-		opStr: Op,
-		value: WhereValue<CollectionType[Type][Key], Op>,
+		opStr: Operator<CollectionType[Type], Key>,
+		value: WhereValue<CollectionType[Type], Key>,
 	) {
 		return firestoreWhere(fieldPath as string, opStr, value);
 	}
@@ -167,32 +173,27 @@ export class FirestoreWrapper<
 
 	onSnapshot<
 		Ref extends
-			| Query<CollectionType[Type], DocumentData>
-			| DocumentReference<CollectionType[Type], DocumentData> = Query<
-			CollectionType[Type],
-			DocumentData
+			| Query<CollectionType[Type]>
+			| DocumentReference<CollectionType[Type]> = Query<
+			CollectionType[Type]
 		>,
 	>(
 		cb: (
-			snapshot: Ref extends Query<CollectionType[Type], DocumentData>
-				? QuerySnapshot<CollectionType[Type], DocumentData>
-				: DocumentSnapshot<CollectionType[Type], DocumentData>,
+			snapshot: Ref extends Query<CollectionType[Type]>
+				? QuerySnapshot<CollectionType[Type]>
+				: DocumentSnapshot<CollectionType[Type]>,
 		) => void,
 		ref?: Ref,
 	): Unsubscribe {
 		if (!ref || ref.type === "query")
 			return firestoreOnSnapshot(
-				this.query(),
-				cb as (
-					snapshot: QuerySnapshot<CollectionType[Type], DocumentData>,
-				) => void,
+				ref ?? this.query(),
+				cb as (snapshot: QuerySnapshot<CollectionType[Type]>) => void,
 			);
 
 		return firestoreOnSnapshot(
-			ref as DocumentReference<CollectionType[Type], DocumentData>,
-			cb as (
-				snapshot: DocumentSnapshot<CollectionType[Type], DocumentData>,
-			) => void,
+			ref as DocumentReference<CollectionType[Type]>,
+			cb as (snapshot: DocumentSnapshot<CollectionType[Type]>) => void,
 		);
 	}
 }

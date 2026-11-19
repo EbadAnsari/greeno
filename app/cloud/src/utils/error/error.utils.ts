@@ -2,31 +2,31 @@ import { CollectionType, Profile } from "@shared/types";
 import { HttpsError } from "firebase-functions/https";
 import { AuthData } from "firebase-functions/tasks";
 
-export class ServerError {
-	static notFound(msg: string) {
+export namespace ServerError {
+	export function notFound(msg: string) {
 		return new HttpsError("not-found", msg);
 	}
 
-	static alreadyExists(msg: string) {
+	export function alreadyExists(msg: string) {
 		return new HttpsError("already-exists", msg);
 	}
 
-	static internal(msg: string) {
+	export function internal(msg: string) {
 		return new HttpsError("internal", msg);
 	}
 
-	static invalidArgument(msg: string) {
+	export function invalidArgument(msg: string) {
 		return new HttpsError("invalid-argument", msg);
 	}
 
-	static failedPrecondition(msg: string) {
+	export function failedPrecondition(msg: string) {
 		return new HttpsError("failed-precondition", msg);
 	}
 
-	static failedAuthentication(msg: string) {
+	export function failedAuthentication(msg: string) {
 		return new HttpsError("unauthenticated", msg);
 	}
-	static permissionDenied(msg: string) {
+	export function permissionDenied(msg: string) {
 		return new HttpsError("permission-denied", msg);
 	}
 }

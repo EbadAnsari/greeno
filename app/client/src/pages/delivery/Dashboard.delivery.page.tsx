@@ -1,4 +1,4 @@
-import { useModal } from "@modal";
+import { ModalType, OTPModal, useModal } from "@modal";
 import { AppRoutes } from "@routes";
 import { DeliveryService } from "@services";
 import { AssignmentType, DeliveryBoyType, Order } from "@shared/types";
@@ -142,7 +142,8 @@ export default function DashboardPage() {
 								</span>
 								<span className="font-bold text-slate-800">
 									₹{activeOrder?.price?.totalAmount || 0} (
-									{activeOrder?.price?.paymentMethod || "COD"}
+									{activeOrder?.paymentDetails.method ||
+										"COD"}
 									)
 								</span>
 							</div>
@@ -191,7 +192,10 @@ export default function DashboardPage() {
 								<button
 									onClick={() =>
 										modal(
-											{ type: "modal", name: "otp" },
+											{
+												type: ModalType.Modal,
+												name: <OTPModal />,
+											},
 											{
 												state: {
 													aid: activeAssignment.aid,

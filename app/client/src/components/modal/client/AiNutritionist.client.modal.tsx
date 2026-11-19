@@ -1,8 +1,9 @@
 import { askAiNutritionist } from "@/src/services/aiService";
 import { AiNutritionistResponse } from "@/src/types";
 import { Button } from "@components/ui/Button";
-import { useCart, useProduct, useProfile } from "@stores/client";
-import { Bot, Send, Sparkles, X } from "lucide-react";
+import { useProfile } from "@stores";
+import { useCart, useProduct } from "@stores/client";
+import { Bot, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 interface ChatMessage {
@@ -32,7 +33,6 @@ export function AiNutritionistModal() {
 		if (chatContainerRef.current) {
 			chatContainerRef.current.scrollTo({
 				top: chatContainerRef.current.scrollHeight,
-				behavior: "smooth",
 			});
 		}
 	}, [messages, isLoading]);

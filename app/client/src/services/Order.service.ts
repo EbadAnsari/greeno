@@ -1,4 +1,14 @@
-import { Collections, Order, UpdateData } from "@shared/types";
+import { functions } from "@services";
+import {
+	CancelOrderPayload,
+	CancelOrderResponse,
+	Collections,
+	Order,
+	PlaceOrderPayload,
+	PlaceOrderResponse,
+	UpdateData,
+} from "@shared/types";
+import { httpsCallable } from "firebase/functions";
 import { FirestoreWrapper } from "./firebase/firestore.utils";
 
 export const orderCollection = new FirestoreWrapper(Collections.Order);
@@ -11,6 +21,18 @@ export namespace OrderService {
 	export async function update(oid: Order["oid"], order: UpdateData<Order>) {
 		return orderCollection.updateDoc(oid, order);
 	}
+
+	export const cancel = (orderCancelPayload: CancelOrderPayload) =>
+		httpsCallable<CancelOrderPayload, CancelOrderResponse>(
+			functions,
+			"cancelOrder",
+		)(orderCancelPayload).then((res) => res.data);
+
+	export const place = (orderPayload: PlaceOrderPayload) =>
+		httpsCallable<PlaceOrderPayload, Awaited<PlaceOrderResponse>>(
+			functions,
+			"placeOrder",
+		)(orderPayload).then((res) => res.data);
 }
 
 /**

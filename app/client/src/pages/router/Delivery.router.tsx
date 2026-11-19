@@ -1,7 +1,7 @@
 import { Layout } from "@components/layout/index.layout";
 import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
-import { deliveryAssignmentCollection } from "@services";
+import { deliveryAssignmentCollection, orderCollection } from "@services";
 import { Profile } from "@shared/types";
 import { profileCollection, useProfile } from "@stores";
 import { Navigate } from "react-router-dom";
@@ -27,6 +27,8 @@ export default function DeliveryRouter() {
 
 	deliveryAssignmentCollection.constraint =
 		deliveryAssignmentCollection.where("uid", "==", profile.uid);
+
+	orderCollection.constraint = null;
 
 	return <Layout.Delivery />;
 }

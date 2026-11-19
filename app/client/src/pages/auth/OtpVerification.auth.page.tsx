@@ -1,7 +1,7 @@
 import { Button } from "@components/ui/Button";
 import { AppRoutes } from "@routes";
 import { PhoneNumber } from "@services";
-import { useProfile } from "@stores/client";
+import { useProfile } from "@stores";
 import { KeyboardEvent, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 

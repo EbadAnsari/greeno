@@ -22,7 +22,7 @@ export function CategoryScroller({
 	];
 
 	return (
-		<div className="mb-6 overflow-hidden">
+		<div className="mb-6">
 			<div className="flex justify-between items-center mb-3">
 				<h3 className="font-bold text-gray-400 text-xs uppercase tracking-wider">
 					Categories
@@ -37,7 +37,7 @@ export function CategoryScroller({
 				)}
 			</div>
 
-			<div className="flex items-center gap-2.5 -mx-4 sm:mx-0 px-4 sm:px-0 pt-1 pb-2 overflow-x-auto scroll-smooth no-scrollbar">
+			<div className="flex items-center gap-2.5 -mx-4 sm:mx-0 px-4 sm:px-0 pt-1 pb-2 scroll-smooth no-scrollbar">
 				{categoriesList.map((cat) => {
 					const isSelected = selectedCategory === cat.category;
 					return (

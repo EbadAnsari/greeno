@@ -1,7 +1,5 @@
-import { AppRoutes } from "@routes";
-import { ArrowLeft, Check, Clock, Copy } from "lucide-react";
+import { Check, Clock, Copy } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
 
 interface CouponOffer {
 	code: string;
@@ -63,86 +61,65 @@ export function CouponsView() {
 	}
 
 	return (
-		<div className="space-y-5 animate-fade-in">
-			{/* Top Bar */}
-			<div className="flex items-center gap-3 pb-3 border-gray-100 border-b">
-				<Link
-					to={AppRoutes.app.profile.index}
-					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-600 transition-colors"
+		<div className="space-y-3">
+			{COUPON_LIST.map((offer) => (
+				<div
+					key={offer.code}
+					className="group relative flex sm:flex-row flex-col justify-between sm:items-center gap-3 bg-white shadow-xs p-4 border border-gray-200 hover:border-emerald-200 rounded-2xl overflow-hidden transition-all"
 				>
-					<ArrowLeft className="w-5 h-5" />
-				</Link>
-				<div>
-					<h2 className="font-heading font-extrabold text-gray-900 text-base">
-						Coupons & Offers
-					</h2>
-					<p className="font-medium text-gray-500 text-xs">
-						Available discounts for your next harvest order
-					</p>
-				</div>
-			</div>
+					{/* Left Accent Bar */}
+					<div className="top-0 bottom-0 left-0 absolute bg-[#2e7d32] w-1.5" />
 
-			{/* Coupons Grid */}
-			<div className="space-y-3">
-				{COUPON_LIST.map((offer) => (
-					<div
-						key={offer.code}
-						className="group relative flex sm:flex-row flex-col justify-between sm:items-center gap-3 bg-white shadow-xs p-4 border border-gray-200 hover:border-emerald-200 rounded-2xl overflow-hidden transition-all"
-					>
-						{/* Left Accent Bar */}
-						<div className="top-0 bottom-0 left-0 absolute bg-[#2e7d32] w-1.5" />
-
-						<div className="space-y-1 pl-2">
-							<div className="flex items-center gap-2">
-								<span
-									className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase tracking-wider ${offer.tagColor}`}
-								>
-									{offer.badge}
-								</span>
-								<span className="font-semibold text-[10px] text-gray-400">
-									{offer.minOrder}
-								</span>
-							</div>
-
-							<h3 className="font-extrabold text-gray-900 text-xs sm:text-sm">
-								{offer.discountTitle}
-							</h3>
-
-							<p className="font-medium text-gray-500 text-xs leading-relaxed">
-								{offer.description}
-							</p>
-
-							<p className="flex items-center gap-1 pt-0.5 font-semibold text-[10px] text-gray-400">
-								<Clock className="w-3 h-3" />
-								<span>{offer.expiry}</span>
-							</p>
-						</div>
-
-						{/* Copy Code Box */}
-						<div className="flex sm:flex-col justify-between sm:justify-center items-center gap-2 pt-2 sm:pt-0 sm:pl-4 border-gray-200 border-t sm:border-t-0 sm:border-l border-dashed">
-							<div className="bg-emerald-50 px-3 py-1.5 border border-emerald-200/80 rounded-xl font-mono font-black text-[#2e7d32] text-xs tracking-wider">
-								{offer.code}
-							</div>
-
-							<button
-								onClick={() => handleCopyCode(offer.code)}
-								className="flex items-center gap-1.5 bg-[#2e7d32] hover:bg-[#256828] shadow-xs px-4 py-2 rounded-xl font-bold text-white text-xs transition-all"
+					<div className="space-y-1 pl-2">
+						<div className="flex items-center gap-2">
+							<span
+								className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase tracking-wider ${offer.tagColor}`}
 							>
-								{copiedCode === offer.code ? (
-									<Check className="w-3.5 h-3.5" />
-								) : (
-									<Copy className="w-3.5 h-3.5" />
-								)}
-								<span>
-									{copiedCode === offer.code
-										? "Copied!"
-										: "COPY CODE"}
-								</span>
-							</button>
+								{offer.badge}
+							</span>
+							<span className="font-semibold text-[10px] text-gray-400">
+								{offer.minOrder}
+							</span>
 						</div>
+
+						<h3 className="font-extrabold text-gray-900 text-xs sm:text-sm">
+							{offer.discountTitle}
+						</h3>
+
+						<p className="font-medium text-gray-500 text-xs leading-relaxed">
+							{offer.description}
+						</p>
+
+						<p className="flex items-center gap-1 pt-0.5 font-semibold text-[10px] text-gray-400">
+							<Clock className="w-3 h-3" />
+							<span>{offer.expiry}</span>
+						</p>
 					</div>
-				))}
-			</div>
+
+					{/* Copy Code Box */}
+					<div className="flex sm:flex-col justify-between sm:justify-center items-center gap-2 pt-2 sm:pt-0 sm:pl-4 border-gray-200 border-t sm:border-t-0 sm:border-l border-dashed">
+						<div className="bg-emerald-50 px-3 py-1.5 border border-emerald-200/80 rounded-xl font-mono font-black text-[#2e7d32] text-xs tracking-wider">
+							{offer.code}
+						</div>
+
+						<button
+							onClick={() => handleCopyCode(offer.code)}
+							className="flex items-center gap-1.5 bg-[#2e7d32] hover:bg-[#256828] shadow-xs px-4 py-2 rounded-xl font-bold text-white text-xs transition-all"
+						>
+							{copiedCode === offer.code ? (
+								<Check className="w-3.5 h-3.5" />
+							) : (
+								<Copy className="w-3.5 h-3.5" />
+							)}
+							<span>
+								{copiedCode === offer.code
+									? "Copied!"
+									: "COPY CODE"}
+							</span>
+						</button>
+					</div>
+				</div>
+			))}
 		</div>
 	);
 }

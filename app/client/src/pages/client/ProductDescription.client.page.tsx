@@ -1,31 +1,24 @@
 import { ProductGallery } from "@components/product/ProductGallery";
 import Accordion from "@components/ui/Accordion.ui";
+import { AppRoutes } from "@routes";
+import { Skeleton } from "@skeleton";
 import { useCart, useProduct } from "@stores/client";
 import { Clock, Leaf, SearchX, ShoppingCart, Truck } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
 export function ProductDescriptionPage() {
 	const { pid } = useParams<{ pid: string }>();
 	const { loading, getProductById } = useProduct();
-
-	if (!pid) return "404";
-	const product = getProductById(pid);
-
 	const { addToCart, getCartQuantity } = useCart();
 	const navigate = useNavigate();
+	const [selectedQty, setSelectedQty] = useState<number>(1);
 
+	if (!pid) return "Not Found";
+	const product = getProductById(pid);
 	const cartCount = getCartQuantity();
 
-	const [selectedQty, setSelectedQty] = useState<number>(1);
-	const [openAccordion, setOpenAccordion] = useState<string | null>("desc");
-
-	// Scroll to top when opening product detail
-	useEffect(() => {
-		window.scrollTo({ top: 0, behavior: "smooth" });
-	}, [product?.pid]);
-
-	if (loading && !product) return "Not Found";
+	if (loading) return <Skeleton.Client.ProductDescription />;
 	else if (!product) {
 		return (
 			<div className="flex flex-col justify-center items-center p-6 min-h-[60vh] text-center">
@@ -53,13 +46,14 @@ export function ProductDescriptionPage() {
 
 	async function handleAddAction() {
 		if (!product) return;
-		await addToCart(product, selectedQty);
-		setSelectedQty(1);
-	}
 
-	async function handleBuyNowAction() {
-		if (!product) return;
-		await addToCart(product, selectedQty);
+		try {
+			await addToCart(product, selectedQty);
+		} catch (e: any) {
+			console.log(e.msg);
+		}
+
+		setSelectedQty(1);
 	}
 
 	return (
@@ -205,13 +199,12 @@ export function ProductDescriptionPage() {
 							</button>
 
 							{/* Buy Now Button */}
-							<button
-								onClick={handleBuyNowAction}
-								disabled={!product.availability.inStock}
-								className="hover:bg-gray-50 px-5 border border-gray-300 hover:border-gray-900 rounded-lg min-w-full h-12 font-bold text-gray-900 text-xs uppercase tracking-wider transition-all"
+							<Link
+								to={AppRoutes.app.checkout.index}
+								className="flex justify-center items-center hover:bg-gray-50 px-5 border border-gray-300 hover:border-gray-900 rounded-lg min-w-full h-12 font-bold text-gray-900 text-xs uppercase tracking-wider transition-all"
 							>
 								{`BUY NOW ₹${product.pricing.price * (cartCount || 1)}`}
-							</button>
+							</Link>
 						</div>
 
 						{/* Delivery Promise */}

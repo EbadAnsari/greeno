@@ -1,10 +1,10 @@
-import { DocID } from "../../utils/firestore.utils";
-import { AssignmentType } from "../collections/delivery/DeliveryAssignment.type";
+import { DocID } from "../../../utils/firestore.utils";
+import { AssignmentType } from "../../collections/delivery/DeliveryAssignment.type";
 import {
 	DeliveryBoyProfile,
 	DeliveryBoyType,
-} from "../collections/delivery/DeliveryBoyProfile.type";
-import { Response } from "./client.function.type";
+} from "../../collections/delivery/DeliveryBoyProfile.type";
+import { Response } from "../index.function.type";
 
 export interface RegisterDeliveryBoyPayload {
 	deliveryBoy: Omit<DeliveryBoyProfile, "did" | "createdAt" | "updatedAt">;

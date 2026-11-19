@@ -1,10 +1,13 @@
-import { CartService, OrderService } from "@services";
-import { Order, OrderType } from "@shared/types";
+import { OrderService } from "@services";
+import {
+	CancelOrderPayload,
+	CancelOrderResponse,
+	Order,
+	PlaceOrderPayload,
+	PlaceOrderResponse,
+} from "@shared/types";
 import { timestampToDate } from "@utils/time.utils";
-import { serverTimestamp } from "firebase/firestore";
 import { create } from "zustand";
-import { useCart } from "./Cart.client.store";
-import { useProduct } from "./Product.client.store";
 
 export interface OrderStoreState {
 	orders: Order[];
@@ -13,8 +16,12 @@ export interface OrderStoreState {
 
 	initializeOrder(orders: Order[]): void;
 
-	placeOrder(payload: Order): Promise<Order>;
-	cancelOrder(oid: Order["oid"]): Promise<void>;
+	placeOrder(
+		placeOrderPayload: PlaceOrderPayload,
+	): Promise<Awaited<PlaceOrderResponse>["order"]>;
+	cancelOrder(
+		cancelOrderPayload: CancelOrderPayload,
+	): Promise<Awaited<CancelOrderResponse>["isOrderCancelled"]>;
 
 	getOrderByID(oid: string): Order | null;
 	getRecentOrder(): Order | null;
@@ -29,35 +36,16 @@ export const useOrder = create<OrderStoreState>((set, get) => ({
 	uid: null,
 
 	initializeOrder(orders) {
-		const { productMap } = useProduct.getState();
-		if (productMap.size)
-			set({
-				orders: orders.map((order) => {
-					const cartItems = order.items.map((cartItem) => {
-						const product = productMap.get(cartItem.pid);
-						if (!product) throw new Error("Product not found");
-						return { ...cartItem, product: { ...product } };
-					});
-
-					return { ...order, items: { ...cartItems } };
-				}),
-			});
+		set({
+			orders,
+		});
 	},
 
-	async placeOrder(order) {
+	async placeOrder(placeOrderPayload) {
 		set({ loading: true, error: null });
 
-		const orderData: Order = {
-			...order,
-			status: OrderType.Status.PLACED,
-			createdAt: serverTimestamp(),
-		};
-
 		try {
-			await OrderService.set(orderData);
-			await CartService.clear(useCart.getState().cartItems);
-
-			return orderData;
+			return (await OrderService.place(placeOrderPayload)).order;
 		} catch (err: any) {
 			console.error("❌ [useOrder] Error placing order:", err);
 			set({
@@ -68,12 +56,11 @@ export const useOrder = create<OrderStoreState>((set, get) => ({
 		}
 	},
 
-	async cancelOrder(oid) {
+	async cancelOrder(cancelOrderPayload) {
 		set({ loading: true, error: null });
 		try {
-			await OrderService.update(oid, {
-				status: OrderType.Status.PLACED,
-			});
+			return (await OrderService.cancel(cancelOrderPayload))
+				.isOrderCancelled;
 		} catch (err: any) {
 			console.error("❌ [useOrder] Error cancelling order:", err);
 			set({

@@ -1,7 +1,6 @@
 import { useLocationTracker } from "@/src/services/location-tracker.delivery";
-import { OTPModal, useModal } from "@modal";
-import { deliveryAssignmentCollection, orderCollection } from "@services";
-import { useDeliveryAssignment, useDeliveryProfile } from "@stores";
+import { deliveryAssignmentCollection } from "@services";
+import { useDeliveryAssignment, useDeliveryProfile } from "@stores/delivery";
 import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import { Footer } from "./Footer.layout";
@@ -11,17 +10,11 @@ export function DeliveryLayout() {
 	// Activate live GPS background tracking
 	useLocationTracker();
 
-	orderCollection.constraint = undefined;
-
 	const { loading } = useDeliveryProfile();
-
-	const { initModal } = useModal();
 
 	const { setAssignments } = useDeliveryAssignment();
 
 	useEffect(() => {
-		initModal({ otp: OTPModal });
-
 		return deliveryAssignmentCollection.onSnapshot((snapsnot) => {
 			setAssignments(snapsnot.docs.map((doc) => doc.data()));
 		});

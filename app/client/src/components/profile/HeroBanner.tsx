@@ -6,7 +6,7 @@ import {
 	useOrder,
 	useWishlist,
 } from "@stores/client";
-import { Edit, Mail, MapPin, Phone, Verified } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface HeroCardsProps {
@@ -62,7 +62,7 @@ export function HeroBanner() {
 		},
 		{
 			title: "Wishlist Items",
-			description: wishlist.size.toString(),
+			description: wishlist.length.toString(),
 			tab: "wishlist",
 		},
 		{
@@ -91,24 +91,20 @@ export function HeroBanner() {
 							<h1 className="font-heading font-extrabold text-white text-xl sm:text-2xl tracking-tight">
 								{profile.details.fullName || "Valued Customer"}
 							</h1>
-							<span className="inline-flex items-center gap-1 bg-amber-400/20 px-2.5 py-0.5 border border-amber-300/30 rounded-full font-bold text-[10px] text-amber-200 uppercase tracking-wider">
-								<Verified />
-								Mandi Member
-							</span>
 						</div>
 
 						<div className="flex sm:flex-row flex-col sm:items-center gap-1.5 sm:gap-4 text-emerald-100/90 text-xs">
 							<span className="flex items-center gap-1">
-								<Phone />
+								<Phone size={14} />
 
 								{profile.details.mobileNumber}
 							</span>
 							<span className="flex items-center gap-1">
-								<Mail />
+								<Mail size={14} />
 								{profile.details.email}
 							</span>
 							<span className="flex items-center gap-1">
-								<MapPin />
+								<MapPin size={14} />
 								Nagpur, MH
 							</span>
 						</div>
@@ -116,13 +112,13 @@ export function HeroBanner() {
 				</div>
 
 				<div className="flex flex-row sm:flex-col gap-2 shrink-0">
-					<Link
+					<Button
 						to={AppRoutes.app.profile.tab("edit")}
+						prefix="edit"
 						className="inline-flex justify-center items-center gap-1.5 bg-white hover:bg-emerald-50 shadow-md px-4 py-2.5 rounded-xl font-bold text-[#2e7d32] text-xs transition-colors cursor-pointer"
 					>
-						<Edit />
-						<span>Edit Profile</span>
-					</Link>
+						Edit Profile
+					</Button>
 					<Button
 						onClick={handleLogOut}
 						prefix="log-out"

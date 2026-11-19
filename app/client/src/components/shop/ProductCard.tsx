@@ -1,14 +1,16 @@
+import { Button } from "@components/ui/Button";
 import { AppRoutes } from "@routes";
 import { Product } from "@shared/types";
 import { useCart, useWishlist } from "@stores/client";
-import { Heart } from "lucide-react";
+import { lifeToString } from "@utils/convertor.utils";
+import { memo } from "react";
 import { Link } from "react-router-dom";
 
 interface ProductCardProps {
 	product: Product;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export const ProductCard = memo(({ product }: ProductCardProps) => {
 	const discountPercent =
 		product.pricing.originalPrice &&
 		product.pricing.originalPrice > product.pricing.price
@@ -40,9 +42,10 @@ export function ProductCard({ product }: ProductCardProps) {
 				/>
 
 				{/* Wishlist Button */}
-				<button
+				<Button
+					variant="secondary"
 					onClick={(e) => {
-						e.stopPropagation();
+						e.preventDefault();
 						toggleWishlist(product);
 					}}
 					aria-label={
@@ -50,14 +53,14 @@ export function ProductCard({ product }: ProductCardProps) {
 							? `Remove ${product.name} from wishlist`
 							: `Add ${product.name} to wishlist`
 					}
-					className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center transition-all backdrop-blur-md shadow-sm ${
+					prefix="heart"
+					prefixClassName={
 						isWishlisted
-							? "bg-rose-500 text-white scale-110"
-							: "bg-white/80 text-gray-400 hover:text-rose-500 hover:bg-white"
-					}`}
-				>
-					<Heart />
-				</button>
+							? "fill-red-500 stroke-red-500"
+							: "text-gray-400"
+					}
+					className="top-2.5 right-2.5 absolute p-0 rounded-full size-8"
+				></Button>
 
 				{/* Freshness Score Badge */}
 				{product.freshness.score > 0 && (
@@ -91,8 +94,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
 					{/* Shelf life hint */}
 					<div className="bg-emerald-50 mb-2 px-1.5 py-0.5 rounded w-max font-semibold text-[10px] text-emerald-700">
-						Shelf Life: {product.freshness.shelfLife.unit}
-						{/* TODO shelf life range or fixed value */}
+						Shelf Life: {lifeToString(product.freshness.shelfLife)}
 					</div>
 				</div>
 
@@ -154,4 +156,4 @@ export function ProductCard({ product }: ProductCardProps) {
 			</div>
 		</div>
 	);
-}
+});

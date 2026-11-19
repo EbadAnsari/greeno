@@ -1,5 +1,8 @@
+import { Button } from "@components/ui/Button";
+import { AddressModal, ModalType, useModal } from "@modal";
 import { AppRoutes } from "@routes";
-import { useAddress, useCart } from "@stores/client";
+import { OrderType } from "@shared/types";
+import { useAddress, useCart, useOrder } from "@stores/client";
 import { getDeliverySlotInfo } from "@utils/delivery.utils";
 import {
 	AlertTriangle,
@@ -21,9 +24,11 @@ import { Link } from "react-router-dom";
 export function CheckoutPage() {
 	// Address Modal state
 	const { cartItems } = useCart();
-	const { address } = useAddress();
+	const { address, defaultAddress: activeAddress } = useAddress();
+	const { placeOrder } = useOrder();
 
-	const selectedAddress = address[0];
+	const selectedAddress =
+		activeAddress || address.find((a) => a.details.isDefault) || address[0];
 
 	// Delivery Slot info calculation
 	const deliverySlotInfo = getDeliverySlotInfo();
@@ -34,13 +39,13 @@ export function CheckoutPage() {
 	);
 
 	// Coupon state
-	const [] = useState<string>("");
+	const { modal } = useModal();
 
 	const discountPercent = 0;
 
 	// Payment Method state
-	const [paymentMethod, setPaymentMethod] = useState<"UPI" | "Card" | "COD">(
-		"UPI",
+	const [paymentMethod, setPaymentMethod] = useState<OrderType.PaymentMethod>(
+		OrderType.PaymentMethod.UPI,
 	);
 	const [upiOption, setUpiOption] = useState<string>("GPay");
 
@@ -58,7 +63,7 @@ export function CheckoutPage() {
 	const grandTotal = Math.max(0, subtotal - discountAmount + deliveryFee);
 
 	// Place Order handler
-	const handlePlaceOrder = () => {
+	async function handlePlaceOrder() {
 		setValidationError(null);
 
 		if (cartItems.length === 0) {
@@ -73,12 +78,32 @@ export function CheckoutPage() {
 			return;
 		}
 
-		setIsPlacingOrder(true);
-
-		setTimeout(() => {
+		try {
+			setIsPlacingOrder(true);
+			await placeOrder({
+				orderPayload: {
+					delivery: {
+						address: selectedAddress,
+						deliverySlot: "09:00 - 12:00",
+					},
+					items: cartItems,
+					paymentDetails: {
+						method: paymentMethod,
+					},
+				},
+			});
 			setIsPlacingOrder(false);
-		}, 1500);
-	};
+		} catch (e: any) {
+			console.log(e.msg);
+		}
+	}
+
+	function handleAddAddress() {
+		modal({
+			type: ModalType.Modal,
+			name: <AddressModal />,
+		});
+	}
 
 	// Guard for empty cart
 	if (cartItems.length === 0)
@@ -188,9 +213,13 @@ export function CheckoutPage() {
 								</h2>
 							</div>
 
-							<button className="font-extrabold text-[#2e7d32] text-xs hover:underline">
+							<Button
+								onClick={handleAddAddress}
+								variant="ghost"
+								className="w-max font-extrabold text-[#2e7d32] text-xs hover:underline"
+							>
 								{selectedAddress ? "Change" : "+ Add Address"}
-							</button>
+							</Button>
 						</div>
 
 						{selectedAddress ? (
@@ -222,10 +251,14 @@ export function CheckoutPage() {
 								</p>
 							</div>
 						) : (
-							<button className="flex justify-center items-center gap-2 hover:bg-emerald-50/50 py-4 border-2 border-emerald-600 border-dashed rounded-xl w-full font-black text-[#2e7d32] text-xs transition-colors">
+							<Button
+								onClick={handleAddAddress}
+								variant="ghost"
+								className="flex justify-center items-center gap-2 hover:bg-emerald-50/50 py-4 border-2 border-emerald-600 border-dashed rounded-xl w-full font-black text-[#2e7d32] text-xs transition-colors"
+							>
 								<Plus className="w-4 h-4" />
 								<span>SELECT DELIVERY ADDRESS FOR NAGPUR</span>
-							</button>
+							</Button>
 						)}
 					</div>
 
@@ -262,9 +295,9 @@ export function CheckoutPage() {
 							}`}
 						>
 							{deliverySlotInfo.isBeforeCutoff ? (
-								<CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-700" />
+								<CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
 							) : (
-								<Info className="w-5 h-5 shrink-0 text-amber-700" />
+								<Info className="w-5 h-5 text-amber-700 shrink-0" />
 							)}
 							<div>
 								<span className="block font-extrabold">
@@ -288,7 +321,7 @@ export function CheckoutPage() {
 							className="flex justify-between items-center bg-emerald-50/60 shadow-xs p-3.5 border border-[#2e7d32] rounded-2xl cursor-pointer"
 						>
 							<div className="flex items-center gap-3">
-								<div className="flex justify-center items-center border-2 border-[#2e7d32] rounded-full w-5 h-5">
+								<div className="flex justify-center items-center border-[#2e7d32] border-2 rounded-full w-5 h-5">
 									<div className="bg-[#2e7d32] rounded-full w-2.5 h-2.5" />
 								</div>
 
@@ -325,9 +358,14 @@ export function CheckoutPage() {
 						<div className="space-y-2.5">
 							{/* UPI Option */}
 							<div
-								onClick={() => setPaymentMethod("UPI")}
+								onClick={() =>
+									setPaymentMethod(
+										OrderType.PaymentMethod.UPI,
+									)
+								}
 								className={`p-3.5 rounded-2xl border transition-all cursor-pointer ${
-									paymentMethod === "UPI"
+									paymentMethod ===
+									OrderType.PaymentMethod.UPI
 										? "border-[#2e7d32] bg-emerald-50/60 shadow-xs"
 										: "border-gray-200 bg-white"
 								}`}
@@ -336,12 +374,14 @@ export function CheckoutPage() {
 									<div className="flex items-center gap-2.5">
 										<div
 											className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-												paymentMethod === "UPI"
+												paymentMethod ===
+												OrderType.PaymentMethod.UPI
 													? "border-[#2e7d32]"
 													: "border-gray-300"
 											}`}
 										>
-											{paymentMethod === "UPI" && (
+											{paymentMethod ===
+												OrderType.PaymentMethod.UPI && (
 												<div className="bg-[#2e7d32] rounded-full w-2.5 h-2.5" />
 											)}
 										</div>
@@ -359,7 +399,8 @@ export function CheckoutPage() {
 									</span>
 								</div>
 
-								{paymentMethod === "UPI" && (
+								{paymentMethod ===
+									OrderType.PaymentMethod.UPI && (
 									<div className="flex gap-2 pt-2 border-emerald-100/80 border-t">
 										{[
 											"GPay",
@@ -387,44 +428,16 @@ export function CheckoutPage() {
 								)}
 							</div>
 
-							{/* Card Option */}
-							<div
-								onClick={() => setPaymentMethod("Card")}
-								className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
-									paymentMethod === "Card"
-										? "border-[#2e7d32] bg-emerald-50/60 shadow-xs"
-										: "border-gray-200 bg-white"
-								}`}
-							>
-								<div className="flex items-center gap-2.5">
-									<div
-										className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-											paymentMethod === "Card"
-												? "border-[#2e7d32]"
-												: "border-gray-300"
-										}`}
-									>
-										{paymentMethod === "Card" && (
-											<div className="bg-[#2e7d32] rounded-full w-2.5 h-2.5" />
-										)}
-									</div>
-									<div>
-										<span className="block font-extrabold text-gray-900 text-xs">
-											Credit / Debit Card
-										</span>
-										<span className="block font-medium text-[11px] text-gray-500">
-											Visa, Mastercard, RuPay
-										</span>
-									</div>
-								</div>
-								<CreditCard className="w-5 h-5 text-gray-400" />
-							</div>
-
 							{/* COD Option */}
 							<div
-								onClick={() => setPaymentMethod("COD")}
+								onClick={() =>
+									setPaymentMethod(
+										OrderType.PaymentMethod.UPI,
+									)
+								}
 								className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
-									paymentMethod === "COD"
+									paymentMethod ===
+									OrderType.PaymentMethod.COD
 										? "border-[#2e7d32] bg-emerald-50/60 shadow-xs"
 										: "border-gray-200 bg-white"
 								}`}
@@ -432,12 +445,14 @@ export function CheckoutPage() {
 								<div className="flex items-center gap-2.5">
 									<div
 										className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-											paymentMethod === "COD"
+											paymentMethod ===
+											OrderType.PaymentMethod.COD
 												? "border-[#2e7d32]"
 												: "border-gray-300"
 										}`}
 									>
-										{paymentMethod === "COD" && (
+										{paymentMethod ===
+											OrderType.PaymentMethod.COD && (
 											<div className="bg-[#2e7d32] rounded-full w-2.5 h-2.5" />
 										)}
 									</div>

@@ -25,7 +25,6 @@ export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
 				<button
 					onClick={() => {
 						navigate("/");
-						window.scrollTo({ top: 0, behavior: "smooth" });
 					}}
 					className={`flex items-center justify-center w-13 h-13 rounded-full transition-all card-interaction ${
 						isHome
@@ -41,7 +40,6 @@ export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
 				<button
 					onClick={() => {
 						navigate("/shop");
-						window.scrollTo({ top: 0, behavior: "smooth" });
 					}}
 					className={`relative flex items-center justify-center w-13 h-13 rounded-full transition-all card-interaction ${
 						isShop
@@ -62,7 +60,6 @@ export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
 				<button
 					onClick={() => {
 						navigate("/boxes");
-						window.scrollTo({ top: 0, behavior: "smooth" });
 					}}
 					className={`flex items-center justify-center w-13 h-13 rounded-full transition-all card-interaction ${
 						isBoxes

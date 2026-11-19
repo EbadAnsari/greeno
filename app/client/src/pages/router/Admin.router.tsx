@@ -3,12 +3,9 @@ import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
 import { orderCollection } from "@services";
 import { Profile } from "@shared/types";
+import { profileCollection, useProfile } from "@stores";
 import { useAdminOrder, useAdminProduct, useAdminUser } from "@stores/admin";
-import {
-	productCollection,
-	profileCollection,
-	useProfile,
-} from "@stores/client";
+import { productCollection } from "@stores/client";
 import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
 
@@ -48,6 +45,8 @@ export default function AdminRouter() {
 		return <Navigate to={AppRoutes.app.home} replace />;
 	else if (profile.role === Profile.Role.DeliveryBoy)
 		return <Navigate to={AppRoutes.delivery.dashboard} replace />;
+
+	orderCollection.constraint = null;
 
 	return <Layout.Admin />;
 }

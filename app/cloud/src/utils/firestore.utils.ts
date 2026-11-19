@@ -1,13 +1,14 @@
 import {
-	ArrayElement,
 	CollectionIDs,
 	Collections,
 	CollectionType,
 	Convertor,
 	DocID,
-	Product,
+	FieldPath,
+	Operator,
 	SubCollections,
 	UpdateData,
+	WhereValue,
 } from "@shared/types";
 import {
 	CollectionReference,
@@ -15,39 +16,46 @@ import {
 	DocumentReference,
 	DocumentSnapshot,
 	FieldValue,
-	WhereFilterOp,
+	OrderByDirection,
+	Query,
+	QuerySnapshot,
 } from "firebase-admin/firestore";
 import { db } from "./config";
 
-type WhereValue<Type, Operator extends WhereFilterOp> = Operator extends
-	| "in"
-	| "not-in"
-	? Type[]
-	: Operator extends "array-contains"
-		? ArrayElement<Type>
-		: Operator extends "array-contains-any"
-			? ArrayElement<Type>[]
-			: Type;
-
-class CollectionFactory<
-	Type extends Collections | SubCollections,
-	Key extends keyof CollectionType[Type],
-> {
+export class CollectionFactory<Type extends Collections | SubCollections> {
 	private readonly collectionName: Type;
-	private readonly collectionRef: CollectionReference<
+	private collectionRef: CollectionReference<
 		CollectionType[Type],
 		DocumentData
 	>;
+	private _query:
+		| CollectionReference<CollectionType[Type]>
+		| Query<CollectionType[Type]>;
+
+	get query() {
+		const query = this._query;
+		this._query = this.collectionRef;
+		return query;
+	}
+
+	private set query(
+		query:
+			| CollectionReference<CollectionType[Type]>
+			| Query<CollectionType[Type]>,
+	) {
+		this._query = query;
+	}
 
 	constructor(collection: Type) {
 		this.collectionName = collection;
 		this.collectionRef = db
 			.collection(collection)
 			.withConverter(Convertor.serverConverter(collection));
+		this._query = this.collectionRef;
 	}
 
 	subCollection(...ids: Array<DocID>) {
-		return db
+		this._query = this.collectionRef = db
 			.collection(
 				ids.reduce(
 					(prev, curr) => prev.replace(":", "/" + curr + "/"),
@@ -55,13 +63,12 @@ class CollectionFactory<
 				),
 			)
 			.withConverter(Convertor.serverConverter(this.collectionName));
+
+		return this;
 	}
 
-	async deleteCollection(
-		collectionRef: CollectionReference<CollectionType[Type], DocumentData>,
-		batchSize: number = 10,
-	) {
-		const snapshot = await collectionRef.limit(batchSize).get();
+	async deleteCollection(batchSize: number = 10) {
+		const snapshot = await this.collectionRef.limit(batchSize).get();
 		if (snapshot.size === 0) return;
 
 		const batch = db.batch();
@@ -71,17 +78,21 @@ class CollectionFactory<
 		await batch.commit();
 
 		process.nextTick(() => {
-			this.deleteCollection(collectionRef, batchSize);
+			this.deleteCollection(batchSize);
 		});
 	}
 
 	doc(id?: DocID) {
-		if (id) return this.collectionRef.doc(id);
-		return this.collectionRef.doc();
+		return id ? this.collectionRef.doc(id) : this.collectionRef.doc();
 	}
 
-	get(id: DocID) {
-		return this.doc(id).get();
+	get<ID extends DocID>(
+		id: ID,
+	): Promise<DocumentSnapshot<CollectionType[Type]>>;
+	get(): Promise<QuerySnapshot<CollectionType[Type]>>;
+
+	get(id?: DocID) {
+		return id ? this.doc(id).get() : this.query.get();
 	}
 
 	async add(data: Omit<CollectionType[Type], (typeof CollectionIDs)[Type]>) {
@@ -98,14 +109,6 @@ class CollectionFactory<
 		return this.doc(id).update({ ...data });
 	}
 
-	where<Op extends WhereFilterOp>(
-		fieldPath: Key | FieldValue,
-		opStr: Op,
-		value: WhereValue<CollectionType[Type], Op>,
-	) {
-		return this.collectionRef.where(fieldPath as string, opStr, value);
-	}
-
 	getAll<CType extends CollectionType[Type]>(
 		...ref: DocumentReference<CType, DocumentData>[]
 	) {
@@ -113,12 +116,39 @@ class CollectionFactory<
 			DocumentSnapshot<CType, DocumentData>[]
 		>;
 	}
+
+	where<Key extends FieldPath<CollectionType[Type]>>(
+		fieldPath: Key | FieldValue,
+		opStr: Operator<CollectionType[Type], Key>,
+		value: WhereValue<CollectionType[Type], Key>,
+	) {
+		this.query = this.collectionRef.where(
+			fieldPath as string,
+			opStr,
+			value,
+		);
+		return this;
+	}
+
+	orderBy<Key extends FieldPath<CollectionType[Type]>>(
+		fieldPath: Key,
+		directionStr?: OrderByDirection,
+	) {
+		this.query = this.query.orderBy(fieldPath as string, directionStr);
+		return this;
+	}
+
+	limit(limit: number) {
+		this.query = this.query.limit(limit);
+		return this;
+	}
 }
 
-export const productCollection = new CollectionFactory<
+export const productCollection = new CollectionFactory<Collections.Product>(
 	Collections.Product,
-	keyof Product
->(Collections.Product);
+);
 export const orderCollection = new CollectionFactory(Collections.Order);
-export const cartCollection = new CollectionFactory(SubCollections.Cart);
 export const profileCollection = new CollectionFactory(Collections.Profile);
+
+export const cartCollection = new CollectionFactory(SubCollections.Cart);
+export const addressCollection = new CollectionFactory(SubCollections.Address);

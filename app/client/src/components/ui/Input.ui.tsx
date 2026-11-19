@@ -138,7 +138,7 @@ export const Input = forwardRef<
 		const [eyeToggle, setEyeToggle] = useState(false);
 
 		const inputClassName = twMerge(
-			"flex-1 bg-transparent py-3 outline-none w-full min-w-0 font-display text-text1 placeholder:text-text3 text-sm [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none resize-none [appearance:textfield]",
+			"flex-1 bg-transparent py-3 outline-none w-full min-w-max font-display text-text1 placeholder:text-text3 text-sm [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none resize-none [appearance:textfield]",
 		);
 
 		function handleKeyDown(

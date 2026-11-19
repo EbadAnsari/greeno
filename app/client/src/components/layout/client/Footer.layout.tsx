@@ -1,5 +1,5 @@
 import { Category } from "@/src/types";
-import { useModal } from "@modal";
+import { ModalType, useModal } from "@modal";
 import { AppRoutes } from "@routes";
 import {
 	Apple,
@@ -56,7 +56,7 @@ export function Footer() {
 					<div className="space-y-3 md:col-span-6 bg-emerald-50/80 p-4 border border-emerald-100/80 rounded-2xl">
 						<div className="flex justify-between items-center">
 							<h4 className="flex items-center gap-1.5 font-extrabold text-gray-900 text-xs uppercase tracking-wider">
-								<Verified className="text-[#2e7d32] w-4 h-4" />
+								<Verified className="w-4 h-4 text-[#2e7d32]" />
 								THE UPGRADE STANDARD
 							</h4>
 							<span className="bg-[#2e7d32] px-2 py-0.5 rounded-full font-black text-[10px] text-white">
@@ -75,7 +75,7 @@ export function Footer() {
 									key={index}
 									className="flex items-center gap-1.5"
 								>
-									<CheckCircle className="text-[#2e7d32] w-3.5 h-3.5" />
+									<CheckCircle className="w-3.5 h-3.5 text-[#2e7d32]" />
 									<span>{label}</span>
 								</div>
 							))}
@@ -152,7 +152,7 @@ export function Footer() {
 								<button
 									onClick={() =>
 										modal({
-											type: "alert",
+											type: ModalType.Alert,
 											title: "Delivery Information",
 											description:
 												"Upgrade Mandi operates on a Next-Morning Harvest Delivery model in Nagpur.\n\nCutoff Time: 6:00 PM Daily\nDelivery Window: 9:00 AM – 12:00 PM Next Morning\nService Areas: Dharampeth, Gokulpeth, Khamla, Civil Lines, Ramdaspeth, and surrounding areas.",
@@ -182,7 +182,7 @@ export function Footer() {
 							<button
 								onClick={() =>
 									modal({
-										type: "alert",
+										type: ModalType.Alert,
 										title: "Scan QR Code",
 										description:
 											"Scan this QR code with your mobile camera to instantly open Upgrade Mandi or share with family across Nagpur.",
@@ -235,7 +235,7 @@ export function Footer() {
 							<button
 								onClick={() =>
 									modal({
-										type: "alert",
+										type: ModalType.Alert,
 										title: "Google Play Store",
 										description:
 											"Upgrade Mandi Android App coming soon to Nagpur! Join our early access list for ₹200 off vouchers.",
@@ -246,7 +246,7 @@ export function Footer() {
 								}
 								className="flex items-center gap-2.5 bg-gray-900 hover:bg-black px-3 py-2 rounded-xl w-full text-white text-left transition-colors"
 							>
-								<Play className="text-emerald-400 w-5 h-5 fill-emerald-400" />
+								<Play className="fill-emerald-400 w-5 h-5 text-emerald-400" />
 								<div>
 									<div className="font-medium text-[9px] text-gray-400 uppercase leading-none">
 										Get it on
@@ -260,7 +260,7 @@ export function Footer() {
 							<button
 								onClick={() =>
 									modal({
-										type: "alert",
+										type: ModalType.Alert,
 										title: "Apple App Store",
 										description:
 											"Upgrade Mandi iOS App coming soon to Nagpur! Join our early access list for ₹200 off vouchers.",
@@ -271,7 +271,7 @@ export function Footer() {
 								}
 								className="flex items-center gap-2.5 bg-gray-900 hover:bg-black px-3 py-2 rounded-xl w-full text-white text-left transition-colors"
 							>
-								<Apple className="text-amber-400 w-5 h-5" />
+								<Apple className="w-5 h-5 text-amber-400" />
 								<div>
 									<div className="font-medium text-[9px] text-gray-400 uppercase leading-none">
 										Download on the
