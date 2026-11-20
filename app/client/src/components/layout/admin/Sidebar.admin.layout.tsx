@@ -50,7 +50,7 @@ export function AdminSidebar() {
 			{sideBar && (
 				<div
 					onClick={() => toggleSideBar(false)}
-					className="lg:hidden z-40 fixed inset-0 bg-black/50 backdrop-blur-sm"
+					className="lg:hidden z-30 fixed inset-0 bg-black/50 backdrop-blur-sm"
 				/>
 			)}
 
@@ -69,7 +69,7 @@ export function AdminSidebar() {
 						</div>
 						<div>
 							<h1 className="font-bold text-slate-900 text-base tracking-tight">
-								Upgrade Mandi
+								Greeno
 							</h1>
 							<p className="font-semibold text-[10px] text-emerald-600 uppercase tracking-wider">
 								Control Center

@@ -1,7 +1,17 @@
 import { AdminFilterBar, ProductsAdminTable } from "@components/admin";
 import { ModalType, ProductEntryFormModal, useModal } from "@modal";
+import { Product } from "@shared/types";
 import { usePage } from "@stores";
 import { useAdminProduct } from "@stores/admin";
+import {
+	ColumnDef,
+	ColumnFiltersState,
+	getCoreRowModel,
+	getFilteredRowModel,
+	getPaginationRowModel,
+	PaginationState,
+	useReactTable,
+} from "@tanstack/react-table";
 import { Plus } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
@@ -20,6 +30,52 @@ const STATUSES = [
 	{ label: "Deactivated", value: "deactivated" },
 ];
 
+const columns: ColumnDef<Product>[] = [
+	{
+		id: "name",
+		accessorKey: "name",
+	},
+	{
+		id: "category",
+		accessorFn: (row) => row.category?.type || row.category?.name || "",
+		filterFn: (row, columnId, filterValue) => {
+			if (!filterValue) return true;
+			const p = row.original;
+			return (
+				p.category?.type === filterValue ||
+				p.category?.name?.toLowerCase() ===
+					String(filterValue).toLowerCase()
+			);
+		},
+	},
+	{
+		id: "status",
+		accessorFn: (row) => {
+			if (row.availability?.isDeactivated) return "deactivated";
+			if (row.availability?.inStock) return "in_stock";
+			return "out_of_stock";
+		},
+		filterFn: (row, columnId, filterValue) => {
+			if (!filterValue) return true;
+			const p = row.original;
+			if (filterValue === "in_stock") {
+				return (
+					!!p.availability?.inStock && !p.availability?.isDeactivated
+				);
+			}
+			if (filterValue === "out_of_stock") {
+				return (
+					!p.availability?.inStock && !p.availability?.isDeactivated
+				);
+			}
+			if (filterValue === "deactivated") {
+				return !!p.availability?.isDeactivated;
+			}
+			return true;
+		},
+	},
+];
+
 export default function ProductsPage() {
 	const { products } = useAdminProduct();
 
@@ -27,42 +83,64 @@ export default function ProductsPage() {
 	const [category, setCategory] = useState("");
 	const [status, setStatus] = useState("");
 
-	const { modal } = useModal();
+	const [pagination, setPagination] = useState<PaginationState>({
+		pageIndex: 0,
+		pageSize: 10,
+	});
 
+	const { modal } = useModal();
 	const { setTitle } = usePage();
 
 	useEffect(() => {
 		setTitle("Product List");
 	}, []);
 
-	// Filtered products list
-	const filteredProducts = useMemo(() => {
-		return products.filter((p) => {
-			const matchesSearch =
-				!search ||
-				p.name?.toLowerCase().includes(search.toLowerCase()) ||
-				p.pid?.toLowerCase().includes(search.toLowerCase()) ||
-				p.tag?.toLowerCase().includes(search.toLowerCase());
+	// TanStack column filters state mapped from controls
+	const columnFilters = useMemo<ColumnFiltersState>(() => {
+		const filters: ColumnFiltersState = [];
+		if (category) {
+			filters.push({ id: "category", value: category });
+		}
+		if (status) {
+			filters.push({ id: "status", value: status });
+		}
+		return filters;
+	}, [category, status]);
 
-			const matchesCategory =
-				!category ||
-				p.category?.type === category ||
-				p.category?.name?.toLowerCase() === category.toLowerCase();
+	// TanStack Table Instance
+	const table = useReactTable({
+		data: products,
+		columns,
+		state: {
+			globalFilter: search,
+			columnFilters,
+			pagination,
+		},
+		onPaginationChange: setPagination,
+		globalFilterFn: (row, columnId, filterValue) => {
+			if (!filterValue) return true;
+			const query = String(filterValue).toLowerCase();
+			const p = row.original;
+			return (
+				p.name?.toLowerCase().includes(query) ||
+				p.pid?.toLowerCase().includes(query) ||
+				p.tag?.toLowerCase().includes(query)
+			);
+		},
+		getCoreRowModel: getCoreRowModel(),
+		getFilteredRowModel: getFilteredRowModel(),
+		getPaginationRowModel: getPaginationRowModel(),
+		autoResetPageIndex: true,
+	});
 
-			let matchesStatus = true;
-			if (status === "in_stock") {
-				matchesStatus =
-					!!p.availability?.inStock && !p.availability?.isDeactivated;
-			} else if (status === "out_of_stock") {
-				matchesStatus =
-					!p.availability?.inStock && !p.availability?.isDeactivated;
-			} else if (status === "deactivated") {
-				matchesStatus = !!p.availability?.isDeactivated;
-			}
+	// Get current page's products and total filtered items from TanStack Table
+	const currentPageProducts = useMemo(
+		() => table.getRowModel().rows.map((row) => row.original),
+		[table.getRowModel().rows],
+	);
 
-			return matchesSearch && matchesCategory && matchesStatus;
-		});
-	}, [products, search, category, status]);
+	const totalFilteredItems = table.getPaginationRowModel().rows.length;
+	const pageCount = table.getPageCount();
 
 	return (
 		<>
@@ -95,7 +173,25 @@ export default function ProductsPage() {
 				}
 			/>
 
-			<ProductsAdminTable filteredProducts={filteredProducts} />
+			<ProductsAdminTable
+				filteredProducts={currentPageProducts}
+				pagination={{
+					currentPage: table.getState().pagination.pageIndex + 1,
+					totalPages: table.getPageCount(),
+					pageSize: table.getState().pagination.pageSize,
+					pageSizeOptions: [10, 25, 50],
+					totalItems: table.getPrePaginationRowModel().rows.length,
+
+					canPreviousPage: table.getCanPreviousPage(),
+					canNextPage: table.getCanNextPage(),
+
+					onPreviousPage: table.previousPage,
+					onNextPage: table.nextPage,
+					onPageChange: (newPage) => table.setPageIndex(newPage - 1),
+
+					onPageSizeChange: (newSize) => table.setPageSize(newSize),
+				}}
+			/>
 		</>
 	);
 }

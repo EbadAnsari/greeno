@@ -78,27 +78,25 @@ export type InputComponentProps =
 const SelectValue = forwardRef<
 	HTMLSelectElement,
 	Vomit<RemoveBaseProps<SelectProps>, "type">
->(({ options, className, ...selectProps }, ref) => {
-	return (
-		<select
-			id={selectProps.name}
-			className={twMerge(className)}
-			{...selectProps}
-			ref={ref}
-		>
-			{options.map(({ value, label, ...optionProps }, index) => (
-				<option
-					key={index}
-					value={value}
-					className="bg-white py-1 text-gray-800"
-					{...optionProps}
-				>
-					{label}
-				</option>
-			))}
-		</select>
-	);
-});
+>(({ options, className, ...selectProps }, ref) => (
+	<select
+		id={selectProps.name}
+		className={twMerge(className)}
+		{...selectProps}
+		ref={ref}
+	>
+		{options.map(({ value, label, ...optionProps }, index) => (
+			<option
+				key={index}
+				value={value}
+				className="bg-white py-1 text-gray-800"
+				{...optionProps}
+			>
+				{label}
+			</option>
+		))}
+	</select>
+));
 
 const InputValue = forwardRef<
 	HTMLInputElement,
@@ -137,8 +135,11 @@ export const Input = forwardRef<
 	) => {
 		const [eyeToggle, setEyeToggle] = useState(false);
 
+		const disabledClassName = props.disabled ? "cursor-not-allowed" : "";
+
 		const inputClassName = twMerge(
-			"flex-1 bg-transparent py-3 outline-none w-full min-w-max font-display text-text1 placeholder:text-text3 text-sm [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none resize-none [appearance:textfield]",
+			"flex-1 bg-transparent outline-none w-full min-w-max font-display text-text1 placeholder:text-text3 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none resize-none [appearance:textfield]",
+			disabledClassName,
 		);
 
 		function handleKeyDown(
@@ -151,11 +152,12 @@ export const Input = forwardRef<
 		return (
 			<div
 				className={twMerge(
-					"flex gap-1.5",
+					"flex gap-1.5 p-3",
 					props.type !== "checkbox"
 						? "w-full flex-col"
 						: "flex-row-reverse",
 					className,
+					disabledClassName,
 				)}
 			>
 				{label && (
@@ -176,7 +178,7 @@ export const Input = forwardRef<
 						"flex items-center bg-surface focus-within:border-green rounded-xl transition-colors",
 						error ? "border-red" : "border-border",
 						props.type !== "checkbox"
-							? "bg-gray-50 border border-gray-200 px-3"
+							? "bg-gray-50 border border-gray-200"
 							: "",
 					)}
 				>

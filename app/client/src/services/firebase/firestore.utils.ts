@@ -1,4 +1,5 @@
 import {
+	CollectionIDs,
 	Collections,
 	CollectionType,
 	Convertor,
@@ -41,7 +42,10 @@ import { firestore } from "./config";
 
 export class FirestoreWrapper<
 	Type extends Collections | SubCollections,
-	Key extends FieldPath<CollectionType[Type]>,
+	Key extends Exclude<
+		FieldPath<CollectionType[Type]>,
+		(typeof CollectionIDs)[Type]
+	>,
 > {
 	private readonly collectionName: Collections | SubCollections;
 	private collectionPath: string | undefined;

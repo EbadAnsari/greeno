@@ -1,17 +1,18 @@
 import { AppRoutes } from "@/src/pages/router/index.router";
 import { useAdminOrder } from "@/src/stores/admin/admin.store";
-import { Table } from "@components/ui/Table";
+import { PaginationConfig, Table } from "@components/ui/Table";
 import { Order } from "@shared/types";
 import { ChevronRight, Clock, MapPin, ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
-import { OrderStatusSelect } from "./OrderStatusSelect";
+import { OrderStatusSelect } from "./OrderStatusSelect.ui";
 
 interface OrderTableProps {
 	orders: Order[];
+	pagination?: PaginationConfig;
 }
 
-export function OrderTable({ orders }: OrderTableProps) {
-	const { updateOrderStatus, actionLoading } = useAdminOrder();
+export function OrderTable({ orders, pagination }: OrderTableProps) {
+	const { updateOrderStatus } = useAdminOrder();
 
 	return orders.length === 0 ? (
 		<div className="bg-white shadow-xs p-12 rounded-2xl ring-1 ring-slate-100 text-center">
@@ -76,17 +77,16 @@ export function OrderTable({ orders }: OrderTableProps) {
 
 				({ item: order }) => (
 					<span className="bg-slate-100 px-2.5 py-0.5 rounded-full font-semibold text-slate-600 text-xs tracking-wide">
-						{order.paymentDetails.method || "COD"}
+						{order.paymentDetails.method.toUpperCase() ?? "COD"}
 					</span>
 				),
 
 				({ item: order }) => (
 					<OrderStatusSelect
 						value={order.status}
-						onChange={(newStatus) =>
-							updateOrderStatus(order.oid, newStatus)
+						onChange={(status) =>
+							updateOrderStatus(order.oid, status)
 						}
-						disabled={actionLoading}
 					/>
 				),
 
@@ -100,6 +100,7 @@ export function OrderTable({ orders }: OrderTableProps) {
 					</Link>
 				),
 			]}
+			pagination={pagination}
 		/>
 	);
 }

@@ -1,10 +1,7 @@
-import {
-	OrderItemsEditor,
-	OrderPricingSummary,
-	OrderStatusSelect,
-} from "@/src/components/admin";
+import { OrderItemsEditor, OrderPricingSummary } from "@/src/components/admin";
 import { AppRoutes } from "@/src/pages/router/index.router";
 import { useAdminOrder } from "@/src/stores/admin/admin.store";
+import { OrderStatusSelect } from "@components/admin/order/OrderStatusSelect.ui";
 import { usePage } from "@stores";
 import { ArrowLeft, Calendar, Clock, MapPin, Phone, User } from "lucide-react";
 import { useEffect } from "react";
@@ -12,7 +9,11 @@ import { Link, useParams } from "react-router-dom";
 
 export default function OrderDetailPage() {
 	const { oid } = useParams<{ oid: string }>();
-	const { getOrderByOid, updateOrderStatus, actionLoading } = useAdminOrder();
+	const {
+		getOrderByOid,
+		updateOrderStatus,
+		loading: actionLoading,
+	} = useAdminOrder();
 	const { setTitle } = usePage();
 
 	useEffect(() => {

@@ -2,7 +2,53 @@ import { AdminFilterBar, UserTable } from "@/src/components/admin";
 import { Profile } from "@shared/types";
 import { usePage } from "@stores";
 import { useAdminUser } from "@stores/admin";
+import {
+	ColumnDef,
+	ColumnFiltersState,
+	getCoreRowModel,
+	getFilteredRowModel,
+	getPaginationRowModel,
+	PaginationState,
+	useReactTable,
+} from "@tanstack/react-table";
 import { useEffect, useMemo, useState } from "react";
+
+const columns: ColumnDef<Profile.Profile>[] = [
+	{
+		id: "uid",
+		accessorKey: "uid",
+	},
+	{
+		id: "role",
+		accessorKey: "role",
+		filterFn: (row, columnId, filterValue) => {
+			if (!filterValue) return true;
+			const role = row.original.role;
+			if (filterValue === "all-staff") {
+				return (
+					role === Profile.Role.Admin ||
+					role === Profile.Role.DeliveryBoy
+				);
+			}
+			return role === filterValue;
+		},
+	},
+	{
+		id: "status",
+		accessorFn: (row) =>
+			row.details?.isBlocked ? "blocked" : "active",
+		filterFn: (row, columnId, filterValue) => {
+			if (!filterValue) return true;
+			if (filterValue === "blocked") {
+				return !!row.original.details?.isBlocked;
+			}
+			if (filterValue === "active") {
+				return !row.original.details?.isBlocked;
+			}
+			return true;
+		},
+	},
+];
 
 export default function UsersAdminPage() {
 	const { profile: users } = useAdminUser();
@@ -11,6 +57,11 @@ export default function UsersAdminPage() {
 	const [roleFilter, setRoleFilter] = useState<string>("");
 	const [statusFilter, setStatusFilter] = useState<string>("");
 
+	const [pagination, setPagination] = useState<PaginationState>({
+		pageIndex: 0,
+		pageSize: 10,
+	});
+
 	const { setTitle } = usePage();
 
 	useEffect(() => {
@@ -18,56 +69,69 @@ export default function UsersAdminPage() {
 	}, []);
 
 	const totalCount = users.length;
-	const staffCount = users.filter(
-		(u) =>
-			u.role === Profile.Role.Admin ||
-			u.role === Profile.Role.DeliveryBoy,
-	).length;
-	const adminCount = users.filter(
-		(u) => u.role === Profile.Role.Admin,
-	).length;
-	const deliveryCount = users.filter(
-		(u) => u.role === Profile.Role.DeliveryBoy,
-	).length;
-	const clientCount = users.filter(
-		(u) => u.role === Profile.Role.User,
-	).length;
+	const staffCount = useMemo(
+		() =>
+			users.filter(
+				(u) =>
+					u.role === Profile.Role.Admin ||
+					u.role === Profile.Role.DeliveryBoy,
+			).length,
+		[users],
+	);
+	const adminCount = useMemo(
+		() => users.filter((u) => u.role === Profile.Role.Admin).length,
+		[users],
+	);
+	const deliveryCount = useMemo(
+		() => users.filter((u) => u.role === Profile.Role.DeliveryBoy).length,
+		[users],
+	);
+	const clientCount = useMemo(
+		() => users.filter((u) => u.role === Profile.Role.User).length,
+		[users],
+	);
 
-	const filteredUsers = useMemo(() => {
-		return users.filter((u) => {
-			// Tab filtering
-			if (roleFilter === "all-staff") {
-				if (
-					u.role !== Profile.Role.Admin &&
-					u.role !== Profile.Role.DeliveryBoy
-				) {
-					return false;
-				}
-			} else if (roleFilter && u.role !== roleFilter) {
-				return false;
-			}
+	const columnFilters = useMemo<ColumnFiltersState>(() => {
+		const filters: ColumnFiltersState = [];
+		if (roleFilter) {
+			filters.push({ id: "role", value: roleFilter });
+		}
+		if (statusFilter) {
+			filters.push({ id: "status", value: statusFilter });
+		}
+		return filters;
+	}, [roleFilter, statusFilter]);
 
-			// Status filtering
-			if (statusFilter === "blocked" && !u.details?.isBlocked)
-				return false;
-			if (statusFilter === "active" && !!u.details?.isBlocked)
-				return false;
+	// TanStack Table Instance
+	const table = useReactTable({
+		data: users,
+		columns,
+		state: {
+			globalFilter: search,
+			columnFilters,
+			pagination,
+		},
+		onPaginationChange: setPagination,
+		globalFilterFn: (row, _, filterValue) => {
+			if (!filterValue) return true;
+			const q = String(filterValue).toLowerCase();
+			const u = row.original;
+			const matchName = u.details?.fullName?.toLowerCase().includes(q);
+			const matchEmail = u.details?.email?.toLowerCase().includes(q);
+			const matchPhone = u.details?.mobileNumber?.includes(q);
+			const matchUid = u.uid?.toLowerCase().includes(q);
+			return !!(matchName || matchEmail || matchPhone || matchUid);
+		},
+		getCoreRowModel: getCoreRowModel(),
+		getFilteredRowModel: getFilteredRowModel(),
+		getPaginationRowModel: getPaginationRowModel(),
+		autoResetPageIndex: true,
+	});
 
-			// Search filtering
-			if (search) {
-				const q = search.toLowerCase();
-				const matchName = u.details?.fullName
-					?.toLowerCase()
-					.includes(q);
-				const matchEmail = u.details?.email?.toLowerCase().includes(q);
-				const matchPhone = u.details?.mobileNumber?.includes(q);
-				const matchUid = u.uid?.toLowerCase().includes(q);
-				return matchName || matchEmail || matchPhone || matchUid;
-			}
-
-			return true;
-		});
-	}, [users, roleFilter, statusFilter, search]);
+	const currentPageUsers = useMemo(
+		() => table.getRowModel().rows.map((row) => row.original),
+		[table.getRowModel().rows],
+	);
 
 	return (
 		<div className="space-y-6">
@@ -152,7 +216,22 @@ export default function UsersAdminPage() {
 			/>
 
 			{/* Fused User Table */}
-			<UserTable filteredUsers={filteredUsers} />
+			<UserTable
+				filteredUsers={currentPageUsers}
+				pagination={{
+					currentPage: table.getState().pagination.pageIndex + 1,
+					totalPages: table.getPageCount(),
+					canPreviousPage: table.getCanPreviousPage(),
+					canNextPage: table.getCanNextPage(),
+					onPreviousPage: () => table.previousPage(),
+					onNextPage: () => table.nextPage(),
+					onPageChange: (newPage) => table.setPageIndex(newPage - 1),
+					pageSize: table.getState().pagination.pageSize,
+					pageSizeOptions: [10, 25, 50],
+					onPageSizeChange: (newSize) => table.setPageSize(newSize),
+					totalItems: table.getPrePaginationRowModel().rows.length,
+				}}
+			/>
 		</div>
 	);
 }

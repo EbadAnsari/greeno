@@ -31,11 +31,19 @@ export namespace AdminService {
 				functions,
 				"createProduct",
 			)(data).then((res) => res.data);
+
 		export const update = (data: UpdateProductPayload) =>
 			httpsCallable<UpdateProductPayload, Awaited<UpdateProductResponse>>(
 				functions,
 				"updateProduct",
 			)(data).then((res) => res.data);
+
+		export const remove = (data: DeleteProductPayload) =>
+			httpsCallable<DeleteProductPayload, Awaited<DeleteProductResponse>>(
+				functions,
+				"deleteProduct",
+			)(data).then((res) => res.data);
+
 		export const toggleStatus = (data: ToggleProductStatusPayload) =>
 			httpsCallable<
 				ToggleProductStatusPayload,
@@ -43,11 +51,6 @@ export namespace AdminService {
 			>(
 				functions,
 				"toggleProductStatus",
-			)(data).then((res) => res.data);
-		export const remove = (data: DeleteProductPayload) =>
-			httpsCallable<DeleteProductPayload, Awaited<DeleteProductResponse>>(
-				functions,
-				"deleteProduct",
 			)(data).then((res) => res.data);
 	}
 
@@ -60,6 +63,7 @@ export namespace AdminService {
 				functions,
 				"updateOrderStatus",
 			)(data).then((res) => res.data);
+
 		export const updateDetails = (data: UpdateOrderDetailsPayload) =>
 			httpsCallable<
 				UpdateOrderDetailsPayload,

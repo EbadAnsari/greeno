@@ -1,6 +1,6 @@
 import { Button } from "@components/ui/Button";
 import Pill from "@components/ui/Pill.ui";
-import { Table } from "@components/ui/Table";
+import { PaginationConfig, Table } from "@components/ui/Table";
 import Thumbnail from "@components/ui/Thumbnail.ui";
 import { ModalType, ProductEntryFormModal, useModal } from "@modal";
 import { Product } from "@shared/types";
@@ -9,10 +9,12 @@ import { Edit2, Eye, EyeOff, Package, Trash2 } from "lucide-react";
 
 export interface ProductsAdminTableProps {
 	filteredProducts: Product[];
+	pagination?: PaginationConfig;
 }
 
 export function ProductsAdminTable({
 	filteredProducts,
+	pagination,
 }: ProductsAdminTableProps) {
 	const { loading, toggleStock, toggleDeactivated, deleteProduct } =
 		useAdminProduct();
@@ -187,6 +189,7 @@ export function ProductsAdminTable({
 					</div>
 				),
 			]}
+			pagination={pagination}
 		/>
 	);
 }

@@ -10,7 +10,7 @@ export function AdminHeader() {
 	const { title, toggleSideBar } = usePage();
 
 	return (
-		<header className="top-0 z-30 sticky flex justify-between items-center bg-white/80 shadow-[0_1px_2px_0_rgba(0,0,0,0.02)] backdrop-blur-md px-4 sm:px-6 border-slate-200/60 border-b h-16 transition-colors">
+		<header className="top-0 z-20 sticky flex justify-between items-center bg-white/80 shadow-[0_1px_2px_0_rgba(0,0,0,0.02)] backdrop-blur-md px-4 sm:px-6 border-slate-200/60 border-b h-16 transition-colors">
 			<div className="flex items-center gap-3">
 				<button
 					onClick={() => toggleSideBar()}

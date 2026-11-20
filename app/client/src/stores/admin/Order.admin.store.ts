@@ -4,9 +4,8 @@ import { create } from "zustand";
 
 export interface AdminOrderStoreState {
 	orders: Order[];
-	loading: boolean;
 	error: string | null;
-	actionLoading: boolean;
+	loading: boolean;
 
 	initOrder(orders: Order[]): void;
 	updateOrderStatus(oid: string, status: OrderType.Status): Promise<void>;
@@ -21,14 +20,13 @@ export const useAdminOrder = create<AdminOrderStoreState>((set, get) => ({
 	orders: [],
 	loading: true,
 	error: null,
-	actionLoading: false,
 
 	initOrder(orders) {
-		set({ loading: true, orders, error: null });
+		set({ loading: false, orders, error: null });
 	},
 
 	async updateOrderStatus(oid, status) {
-		set({ actionLoading: true, error: null });
+		set({ loading: true, error: null });
 		try {
 			await AdminService.Order.updateStatus({ oid, status });
 		} catch (err: any) {
@@ -36,12 +34,12 @@ export const useAdminOrder = create<AdminOrderStoreState>((set, get) => ({
 			set({ error: msg });
 			throw err;
 		} finally {
-			set({ actionLoading: false });
+			set({ loading: false });
 		}
 	},
 
 	async updateOrderDetails(oid, payload) {
-		set({ actionLoading: true, error: null });
+		set({ loading: true, error: null });
 		try {
 			await AdminService.Order.updateDetails({
 				...payload,
@@ -52,7 +50,7 @@ export const useAdminOrder = create<AdminOrderStoreState>((set, get) => ({
 			set({ error: msg });
 			throw err;
 		} finally {
-			set({ actionLoading: false });
+			set({ loading: false });
 		}
 	},
 

@@ -1,5 +1,5 @@
 import { Button } from "@components/ui/Button";
-import { Table } from "@components/ui/Table";
+import { PaginationConfig, Table } from "@components/ui/Table";
 import { ModalType, useModal } from "@modal";
 import { ChangeUserRolePayload, Profile } from "@shared/types";
 import { useAdminUser } from "@stores/admin";
@@ -17,9 +17,10 @@ import { UserRoleModal } from "./UserRoleModal";
 
 interface UserTableProps {
 	filteredUsers: Profile.Profile[];
+	pagination?: PaginationConfig;
 }
 
-export function UserTable({ filteredUsers }: UserTableProps) {
+export function UserTable({ filteredUsers, pagination }: UserTableProps) {
 	const { changeUserRole, toggleUserBlock } = useAdminUser();
 
 	const { modal } = useModal();
@@ -241,6 +242,7 @@ export function UserTable({ filteredUsers }: UserTableProps) {
 					</div>
 				),
 			]}
+			pagination={pagination}
 		/>
 	);
 }

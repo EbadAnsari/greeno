@@ -1,7 +1,16 @@
 import { AdminFilterBar, OrderTable } from "@/src/components/admin";
 import { useAdminOrder } from "@/src/stores/admin/admin.store";
-import { OrderType } from "@shared/types";
+import { Order, OrderType } from "@shared/types";
 import { usePage } from "@stores";
+import {
+	ColumnDef,
+	ColumnFiltersState,
+	getCoreRowModel,
+	getFilteredRowModel,
+	getPaginationRowModel,
+	PaginationState,
+	useReactTable,
+} from "@tanstack/react-table";
 import { useEffect, useMemo, useState } from "react";
 
 const ORDER_STATUSES = [
@@ -11,11 +20,38 @@ const ORDER_STATUSES = [
 	{ label: "Delivered", value: OrderType.Status.Delivered },
 ];
 
+const columns: ColumnDef<Order>[] = [
+	{
+		id: "oid",
+		accessorKey: "oid",
+	},
+	{
+		id: "status",
+		accessorKey: "status",
+		filterFn: (row, columnId, filterValue) => {
+			if (!filterValue) return true;
+			const orderStatus = row.original.status;
+			if (filterValue === "action_needed") {
+				return (
+					orderStatus === OrderType.Status.Placed ||
+					orderStatus === OrderType.Status.Preparing
+				);
+			}
+			return orderStatus === filterValue;
+		},
+	},
+];
+
 export default function OrdersPage() {
 	const { orders } = useAdminOrder();
 
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState("");
+
+	const [pagination, setPagination] = useState<PaginationState>({
+		pageIndex: 0,
+		pageSize: 10,
+	});
 
 	const { setTitle } = usePage();
 
@@ -23,40 +59,70 @@ export default function OrdersPage() {
 		setTitle("Order Details");
 	}, []);
 
-	const pendingCount = orders.filter(
-		(o) =>
-			o.status === OrderType.Status.Placed ||
-			o.status === OrderType.Status.Preparing,
-	).length;
-	const deliveringCount = orders.filter(
-		(o) => o.status === OrderType.Status.OutForDelivery,
-	).length;
-	const deliveredCount = orders.filter(
-		(o) => o.status === OrderType.Status.Delivered,
-	).length;
+	const pendingCount = useMemo(
+		() =>
+			orders.filter(
+				(o) =>
+					o.status === OrderType.Status.Placed ||
+					o.status === OrderType.Status.Preparing,
+			).length,
+		[orders],
+	);
 
-	const filteredOrders = useMemo(() => {
-		return orders.filter((o) => {
-			const matchesSearch =
-				!search ||
-				o.oid?.toLowerCase().includes(search.toLowerCase()) ||
+	const deliveringCount = useMemo(
+		() =>
+			orders.filter((o) => o.status === OrderType.Status.OutForDelivery)
+				.length,
+		[orders],
+	);
+
+	const deliveredCount = useMemo(
+		() =>
+			orders.filter((o) => o.status === OrderType.Status.Delivered)
+				.length,
+		[orders],
+	);
+
+	const columnFilters = useMemo<ColumnFiltersState>(() => {
+		const filters: ColumnFiltersState = [];
+		if (status) {
+			filters.push({ id: "status", value: status });
+		}
+		return filters;
+	}, [status]);
+
+	// TanStack Table Instance
+	const table = useReactTable({
+		data: orders,
+		columns,
+		state: {
+			globalFilter: search,
+			columnFilters,
+			pagination,
+		},
+		onPaginationChange: setPagination,
+		globalFilterFn: (row, _, filterValue) => {
+			if (!filterValue) return true;
+			const query = String(filterValue).toLowerCase();
+			const o = row.original;
+			return (
+				o.oid?.toLowerCase().includes(query) ||
 				o.delivery?.address?.details?.fullName
 					?.toLowerCase()
-					.includes(search.toLowerCase()) ||
-				o.delivery?.address?.details?.mobileNumber?.includes(search);
+					.includes(query) ||
+				o.delivery?.address?.details?.mobileNumber?.includes(query)
+			);
+		},
+		getCoreRowModel: getCoreRowModel(),
+		getFilteredRowModel: getFilteredRowModel(),
+		getPaginationRowModel: getPaginationRowModel(),
+		autoResetPageIndex: true,
+	});
 
-			let matchesStatus = true;
-			if (status === "action_needed") {
-				matchesStatus =
-					o.status === OrderType.Status.Placed ||
-					o.status === OrderType.Status.Preparing;
-			} else if (status) {
-				matchesStatus = o.status === status;
-			}
-
-			return matchesSearch && matchesStatus;
-		});
-	}, [orders, search, status]);
+	const currentPageOrders = useMemo(
+		() => table.getRowModel().rows.map((row) => row.original),
+		[table.getRowModel().rows],
+	);
 
 	return (
 		<>
@@ -113,7 +179,22 @@ export default function OrdersPage() {
 				statuses={ORDER_STATUSES}
 			/>
 
-			<OrderTable orders={filteredOrders} />
+			<OrderTable
+				orders={currentPageOrders}
+				pagination={{
+					currentPage: table.getState().pagination.pageIndex + 1,
+					totalPages: table.getPageCount(),
+					canPreviousPage: table.getCanPreviousPage(),
+					canNextPage: table.getCanNextPage(),
+					onPreviousPage: () => table.previousPage(),
+					onNextPage: () => table.nextPage(),
+					onPageChange: (newPage) => table.setPageIndex(newPage - 1),
+					pageSize: table.getState().pagination.pageSize,
+					pageSizeOptions: [10, 25, 50],
+					onPageSizeChange: (newSize) => table.setPageSize(newSize),
+					totalItems: table.getPrePaginationRowModel().rows.length,
+				}}
+			/>
 		</>
 	);
 }
