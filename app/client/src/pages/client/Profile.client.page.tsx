@@ -1,5 +1,9 @@
 import { DynamicIcon } from "@components/icons/DynamicIcon";
-import { HeroBanner, ProfileSidebarNav, TabProps } from "@components/profile";
+import {
+	ProfileHeroBanner,
+	ProfileSidebarNav,
+	TabProps,
+} from "@components/profile";
 import { ProfileTabs } from "@routes";
 import { Outlet, useLocation } from "react-router-dom";
 
@@ -21,7 +25,7 @@ export function ProfileLayout() {
 
 	return (
 		<div className="space-y-6 mx-auto">
-			<HeroBanner />
+			<ProfileHeroBanner />
 
 			<div className="gap-6 grid grid-cols-1 md:grid-cols-12">
 				<ProfileSidebarNav tabs={tabs} activeTab={activeTab} />

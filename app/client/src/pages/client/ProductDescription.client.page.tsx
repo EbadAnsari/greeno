@@ -1,4 +1,4 @@
-import { ProductGallery } from "@components/product/ProductGallery";
+import { ProductGallery } from "@components/shop/ProductGallery";
 import Accordion from "@components/ui/Accordion.ui";
 import { AppRoutes } from "@routes";
 import { Skeleton } from "@skeleton";
