@@ -6,7 +6,6 @@ import {
 	ColumnDef,
 	ColumnFiltersState,
 	getCoreRowModel,
-	getFilteredRowModel,
 	getPaginationRowModel,
 	PaginationState,
 	useReactTable,
@@ -35,8 +34,7 @@ const columns: ColumnDef<Profile.Profile>[] = [
 	},
 	{
 		id: "status",
-		accessorFn: (row) =>
-			row.details?.isBlocked ? "blocked" : "active",
+		accessorFn: (row) => (row.details?.isBlocked ? "blocked" : "active"),
 		filterFn: (row, columnId, filterValue) => {
 			if (!filterValue) return true;
 			if (filterValue === "blocked") {
@@ -51,9 +49,9 @@ const columns: ColumnDef<Profile.Profile>[] = [
 ];
 
 export default function UsersAdminPage() {
-	const { profile: users } = useAdminUser();
+	const { users, searchQuery, setSearchQuery } = useAdminUser();
 
-	const [search, setSearch] = useState("");
+	// const [search, setSearch] = useState("");
 	const [roleFilter, setRoleFilter] = useState<string>("");
 	const [statusFilter, setStatusFilter] = useState<string>("");
 
@@ -107,23 +105,22 @@ export default function UsersAdminPage() {
 		data: users,
 		columns,
 		state: {
-			globalFilter: search,
+			// globalFilter: search,
 			columnFilters,
 			pagination,
 		},
 		onPaginationChange: setPagination,
-		globalFilterFn: (row, _, filterValue) => {
-			if (!filterValue) return true;
-			const q = String(filterValue).toLowerCase();
-			const u = row.original;
-			const matchName = u.details?.fullName?.toLowerCase().includes(q);
-			const matchEmail = u.details?.email?.toLowerCase().includes(q);
-			const matchPhone = u.details?.mobileNumber?.includes(q);
-			const matchUid = u.uid?.toLowerCase().includes(q);
-			return !!(matchName || matchEmail || matchPhone || matchUid);
-		},
+		// globalFilterFn: (row, _, filterValue) => {
+		// 	if (!filterValue) return true;
+		// 	const q = String(filterValue).toLowerCase();
+		// 	const u = row.original;
+		// 	const matchName = u.details?.fullName?.toLowerCase().includes(q);
+		// 	const matchEmail = u.details?.email?.toLowerCase().includes(q);
+		// 	const matchPhone = u.details?.mobileNumber?.includes(q);
+		// 	const matchUid = u.uid?.toLowerCase().includes(q);
+		// 	return !!(matchName || matchEmail || matchPhone || matchUid);
+		// },
 		getCoreRowModel: getCoreRowModel(),
-		getFilteredRowModel: getFilteredRowModel(),
 		getPaginationRowModel: getPaginationRowModel(),
 		autoResetPageIndex: true,
 	});
@@ -205,8 +202,8 @@ export default function UsersAdminPage() {
 			{/* Filter & Search Bar */}
 			<AdminFilterBar
 				searchPlaceholder="Search users by name, phone, email, or UID..."
-				searchValue={search}
-				onSearchChange={setSearch}
+				searchValue={searchQuery}
+				onSearchChange={setSearchQuery}
 				statusFilter={statusFilter}
 				onStatusChange={setStatusFilter}
 				statuses={[

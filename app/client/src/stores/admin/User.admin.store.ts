@@ -1,13 +1,19 @@
 import { AdminService } from "@services";
-import { Profile } from "@shared/types";
+import { FieldPath, Profile } from "@shared/types";
+import { profileCollection } from "@stores";
+import { debounce } from "@utils/debounce.utils";
+import { Unsubscribe } from "firebase/firestore";
 import { create } from "zustand";
 
 export interface AdminUserStoreState {
-	profile: Profile.Profile[];
+	users: Profile.Profile[];
 	error: string | null;
 	loading: boolean;
 
-	initProfile(profile: Profile.Profile[]): void;
+	searchQuery: string | null;
+	setSearchQuery(searchQuery: string | null): void;
+
+	initProfile(searchQuery: string | null): Unsubscribe;
 	toggleUserBlock(uid: string, isBlocked: boolean): Promise<void>;
 	changeUserRole(
 		payload: Parameters<typeof AdminService.Profile.chanegUserRole>[0],
@@ -15,48 +21,114 @@ export interface AdminUserStoreState {
 	getUserByUid(uid: string): Profile.Profile | undefined;
 }
 
-export const useAdminUser = create<AdminUserStoreState>((set, get) => ({
-	profile: [],
-	loading: true,
-	error: null,
+export const useAdminUser = create<AdminUserStoreState>((set, get) => {
+	function getProfileQuery(
+		limit: number,
+		search?: string | null,
+		field?: Exclude<FieldPath<Profile.Profile>, "uid">,
+	) {
+		if (search && field)
+			return profileCollection.query(
+				profileCollection.orderBy(field),
+				profileCollection.startAt(search),
+				profileCollection.endAt(search + "\uf8ff"),
+				profileCollection.limit(limit),
+			);
 
-	initProfile(profile) {
-		set({ loading: true, profile, error: null });
-	},
+		return profileCollection.query(
+			profileCollection.orderBy("createdAt", "desc"),
+			profileCollection.limit(limit),
+		);
+	}
 
-	async changeUserRole(payload) {
-		set({ loading: true, error: null });
-		try {
-			await AdminService.Profile.chanegUserRole(payload);
-		} catch (err: any) {
-			const msg = err.message || "Failed to update user role";
-			set({ error: msg });
-			throw err;
-		} finally {
-			set({ loading: false });
-		}
-	},
+	const subscribe = debounce(async (search: string | null, limit: number) => {
+		set({ loading: true });
+		const srch = search?.trim();
 
-	async toggleUserBlock(uid: string, isBlocked: boolean) {
-		set({ loading: true, error: null });
-		try {
-			await AdminService.User.toggleBlock({ uid, isBlocked });
-			// Optimistically or reactively update local user state if needed
-			set((state) => ({
-				profile: state.profile.map((u) =>
-					u.uid === uid ? { ...u, isBlocked } : u,
+		if (!srch)
+			return profileCollection.onSnapshot((snapshot) => {
+				set({
+					users: snapshot.docs.map((doc) => doc.data()),
+					loading: false,
+					error: null,
+				});
+			}, getProfileQuery(limit));
+
+		const snapshots = await Promise.all(
+			(
+				["details.fullName", "details.mobileNumber"] as Exclude<
+					FieldPath<Profile.Profile>,
+					"uid"
+				>[]
+			).map((field) =>
+				profileCollection.getDocs(getProfileQuery(limit, srch, field)),
+			),
+		);
+		const result = snapshots.reduce(
+			(prev, curr) => [
+				...prev,
+				...curr.docs.map(
+					(doc) => [doc.id, doc.data()] as [string, Profile.Profile],
 				),
-			}));
-		} catch (err: any) {
-			const msg = err.message || "Failed to toggle user block status";
-			set({ error: msg });
-			throw err;
-		} finally {
-			set({ loading: false });
-		}
-	},
+			],
+			[] as [string, Profile.Profile][],
+		);
 
-	getUserByUid(uid: string) {
-		return get().profile.find((u) => u.uid === uid);
-	},
-}));
+		set({
+			users: [...new Map(result).values()],
+			loading: false,
+			error: null,
+		});
+	}, 500);
+
+	return {
+		users: [],
+		loading: true,
+		error: null,
+
+		searchQuery: null,
+		setSearchQuery(searchQuery) {
+			set({ searchQuery });
+		},
+
+		initProfile(searchQuery) {
+			return subscribe(searchQuery, 30);
+		},
+
+		async changeUserRole(payload) {
+			set({ loading: true, error: null });
+			try {
+				await AdminService.Profile.chanegUserRole(payload);
+			} catch (err: any) {
+				const msg = err.message || "Failed to update user role";
+				set({ error: msg });
+				throw err;
+			} finally {
+				set({ loading: false });
+			}
+		},
+
+		async toggleUserBlock(uid: string, isBlocked: boolean) {
+			set({ loading: true, error: null });
+			try {
+				await AdminService.User.toggleBlock({ uid, isBlocked });
+				// Optimistically or reactively update local user state if needed
+				set((state) => ({
+					users: state.users.map((u) =>
+						u.uid === uid ? { ...u, isBlocked } : u,
+					),
+				}));
+			} catch (err: any) {
+				const msg = err.message || "Failed to toggle user block status";
+				set({ error: msg });
+				throw err;
+			} finally {
+				set({ loading: false });
+			}
+		},
+
+		getUserByUid(uid: string) {
+			return get().users.find((u) => u.uid === uid);
+		},
+	};
+});

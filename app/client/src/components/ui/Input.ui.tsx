@@ -81,7 +81,7 @@ const SelectValue = forwardRef<
 >(({ options, className, ...selectProps }, ref) => (
 	<select
 		id={selectProps.name}
-		className={twMerge(className)}
+		className={twMerge(className, "text-[length:inherit]")}
 		{...selectProps}
 		ref={ref}
 	>
@@ -101,11 +101,12 @@ const SelectValue = forwardRef<
 const InputValue = forwardRef<
 	HTMLInputElement,
 	RemoveBaseProps<InputProps | PasswordInputProps>
->(({ type, eyeToggle, ...inputProps }, ref) => (
+>(({ type, eyeToggle, className, ...inputProps }, ref) => (
 	<input
 		ref={ref}
 		type={type === "password" && eyeToggle ? "text" : type}
 		id={inputProps.name}
+		className={twMerge(className)}
 		{...inputProps}
 	/>
 ));
@@ -138,7 +139,7 @@ export const Input = forwardRef<
 		const disabledClassName = props.disabled ? "cursor-not-allowed" : "";
 
 		const inputClassName = twMerge(
-			"flex-1 bg-transparent outline-none w-full min-w-max font-display text-text1 placeholder:text-text3 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none resize-none [appearance:textfield]",
+			"flex-1 bg-transparent py-3 outline-none w-full min-w-max font-display text-[length:inherit] text-text1 placeholder:text-text3 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none resize-none [appearance:textfield]",
 			disabledClassName,
 		);
 
@@ -152,7 +153,7 @@ export const Input = forwardRef<
 		return (
 			<div
 				className={twMerge(
-					"flex gap-1.5 p-3",
+					"flex gap-1.5 text-sm",
 					props.type !== "checkbox"
 						? "w-full flex-col"
 						: "flex-row-reverse",
@@ -175,7 +176,7 @@ export const Input = forwardRef<
 				)}
 				<div
 					className={twMerge(
-						"flex items-center bg-surface focus-within:border-green rounded-xl transition-colors",
+						"flex items-center bg-surface px-3 focus-within:border-green rounded-xl text-[length:inherit] transition-colors",
 						error ? "border-red" : "border-border",
 						props.type !== "checkbox"
 							? "bg-gray-50 border border-gray-200"

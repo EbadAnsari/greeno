@@ -3,7 +3,7 @@ import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
 import { orderCollection } from "@services";
 import { Profile } from "@shared/types";
-import { profileCollection, useProfile } from "@stores";
+import { useProfile } from "@stores";
 import { useAdminOrder, useAdminProduct, useAdminUser } from "@stores/admin";
 import { productCollection } from "@stores/client";
 import { useEffect } from "react";
@@ -13,16 +13,18 @@ export default function AdminRouter() {
 	const { user, profile, loading } = useProfile();
 
 	const { initProduct } = useAdminProduct();
-	const { initProfile } = useAdminUser();
+	const { initProfile, searchQuery } = useAdminUser();
 	const { initOrder } = useAdminOrder();
 
 	useEffect(() => {
+		return initProfile(searchQuery);
+	}, [searchQuery]);
+
+	useEffect(() => {
+		if (!user?.uid) return;
+
 		const unSubProduct = productCollection.onSnapshot((snapshot) => {
 			initProduct(snapshot.docs.map((doc) => doc.data()));
-		});
-
-		const unSubProfile = profileCollection.onSnapshot((snapshot) => {
-			initProfile(snapshot.docs.map((doc) => doc.data()));
 		});
 
 		const unSubOrder = orderCollection.onSnapshot((snapshot) => {
@@ -31,7 +33,6 @@ export default function AdminRouter() {
 
 		return () => {
 			unSubProduct();
-			unSubProfile();
 			unSubOrder();
 		};
 	}, []);

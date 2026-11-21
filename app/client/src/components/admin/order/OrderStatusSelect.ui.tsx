@@ -52,7 +52,7 @@ export function OrderStatusSelect({
 				label: statusOptions[key as OrderType.Status].label,
 				value: key,
 			}))}
-			className={`inline-block rounded-xl text-xs p-2 w-min font-semibold ${statusOptions[value].color}`}
+			className={`inline-block rounded-xl text-xs w-min font-semibold ${statusOptions[value].color}`}
 			disabled={
 				disabled ||
 				loading ||

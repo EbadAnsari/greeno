@@ -35,7 +35,8 @@ service cloud.firestore {
 
 		// 4. USER PROFILES & SUBCOLLECTIONS (Strict Customer Ownership)
 		match /profiles/{uid} {
-			allow read, write: if isOwner(uid);
+			allow read, write: if isOwner(uid) || isAdmin();
+
 			match /address/{aid} {
 				allow read: if isOwner(uid);
 			}

@@ -1,14 +1,26 @@
-export function debounce<T extends (...args: any[]) => any>(
-	fn: T,
-	delay: number,
-) {
-	let timeout: ReturnType<typeof setTimeout>;
+type Unsubscribe = (() => void) | void;
 
-	return function (this: ThisParameterType<T>, ...args: Parameters<T>) {
-		clearTimeout(timeout);
+export function debounce<
+	T extends (...args: any[]) => Promise<Unsubscribe> | Unsubscribe,
+>(callback: T, delay = 500) {
+	let timer: ReturnType<typeof setTimeout>;
+	let unsubscribe: Unsubscribe | undefined;
 
-		timeout = setTimeout(() => {
-			fn.apply(this, args);
+	const debounced = (...args: Parameters<T>) => {
+		clearTimeout(timer);
+
+		unsubscribe?.();
+		unsubscribe = undefined;
+
+		timer = setTimeout(async () => {
+			unsubscribe = (await callback(...args)) ?? undefined;
 		}, delay);
+		return () => {
+			clearTimeout(timer);
+			unsubscribe?.();
+			unsubscribe = undefined;
+		};
 	};
+
+	return debounced;
 }

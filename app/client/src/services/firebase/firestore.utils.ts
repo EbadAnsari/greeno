@@ -21,9 +21,12 @@ import {
 	DocumentSnapshot,
 	FieldValue,
 	collection as firestoreCollection,
+	endAt as firestoreEndAt,
+	limit as firestoreLimit,
 	onSnapshot as firestoreOnSnapshot,
 	orderBy as firestoreOrderBy,
 	query as firestoreQuery,
+	startAt as firestoreStartAt,
 	UpdateData as FirestoreUpdateData,
 	updateDoc as firestoreUpdateDoc,
 	where as firestoreWhere,
@@ -173,6 +176,18 @@ export class FirestoreWrapper<
 
 	orderBy(fieldPath: Key, directionStr?: OrderByDirection) {
 		return firestoreOrderBy(fieldPath as string, directionStr);
+	}
+
+	limit(limit: number) {
+		return firestoreLimit(limit);
+	}
+
+	startAt(...fieldValues: unknown[]) {
+		return firestoreStartAt(...fieldValues);
+	}
+
+	endAt(...fieldValues: unknown[]) {
+		return firestoreEndAt(...fieldValues);
 	}
 
 	onSnapshot<

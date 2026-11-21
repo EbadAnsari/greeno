@@ -10,7 +10,7 @@ import { Link } from "react-router-dom";
 export default function DashboardPage() {
 	const { products } = useAdminProduct();
 	const { orders } = useAdminOrder();
-	const { profile } = useAdminUser();
+	const { users: profile } = useAdminUser();
 
 	const { setTitle } = usePage();
 
