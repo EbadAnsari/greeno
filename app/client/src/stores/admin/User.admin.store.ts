@@ -1,5 +1,5 @@
 import { AdminService } from "@services";
-import { FieldPath, Profile } from "@shared/types";
+import { ChangeUserRolePayload, FieldPath, Profile } from "@shared/types";
 import { profileCollection } from "@stores";
 import { debounce } from "@utils/debounce.utils";
 import { Unsubscribe } from "firebase/firestore";
@@ -15,9 +15,7 @@ export interface AdminUserStoreState {
 
 	initProfile(searchQuery: string | null): Unsubscribe;
 	toggleUserBlock(uid: string, isBlocked: boolean): Promise<void>;
-	changeUserRole(
-		payload: Parameters<typeof AdminService.Profile.chanegUserRole>[0],
-	): Promise<void>;
+	changeUserRole(payload: ChangeUserRolePayload): Promise<void>;
 	getUserByUid(uid: string): Profile.Profile | undefined;
 }
 

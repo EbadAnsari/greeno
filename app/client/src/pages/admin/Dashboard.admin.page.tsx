@@ -10,7 +10,7 @@ import { Link } from "react-router-dom";
 export default function DashboardPage() {
 	const { products } = useAdminProduct();
 	const { orders } = useAdminOrder();
-	const { users: profile } = useAdminUser();
+	const { users } = useAdminUser();
 
 	const { setTitle } = usePage();
 
@@ -61,7 +61,7 @@ export default function DashboardPage() {
 		},
 		{
 			title: "Customers List",
-			value: profile.length,
+			value: users.length,
 			subtitle: "Registered users",
 			icon: <Users className="w-5 h-5" />,
 			colorScheme: "blue",

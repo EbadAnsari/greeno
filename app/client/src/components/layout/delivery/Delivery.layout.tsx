@@ -1,4 +1,4 @@
-import { useLocationTracker } from "@/src/services/location-tracker.delivery";
+import { useLocationTracker } from "@/src/hook/useLocationTracker.delivery";
 import { deliveryAssignmentCollection } from "@services";
 import { useDeliveryAssignment, useDeliveryProfile } from "@stores/delivery";
 import { useEffect } from "react";

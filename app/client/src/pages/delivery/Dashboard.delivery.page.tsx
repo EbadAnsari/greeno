@@ -40,8 +40,8 @@ export default function DashboardPage() {
 		(a) => a.status === AssignmentType.Status.Delivered,
 	).length;
 	const isOnline =
-		profile.status === DeliveryBoyType.Status.Online ||
-		profile.status === DeliveryBoyType.Status.OnDelivery;
+		profile.presense === DeliveryBoyType.Presence.Online ||
+		profile.availability === DeliveryBoyType.Availability.OnDelivery;
 
 	const customerName =
 		activeOrder?.delivery?.address?.details?.fullName || "Customer";

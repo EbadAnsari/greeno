@@ -92,7 +92,7 @@ export namespace AdminService {
 				Awaited<ChangeUserRoleResponse>
 			>(
 				functions,
-				"chanegUserRole",
+				"changeUserRole",
 			)(data).then((res) => res.data);
 	}
 	// Profile Operations

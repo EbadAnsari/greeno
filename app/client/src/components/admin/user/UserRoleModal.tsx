@@ -51,7 +51,8 @@ export function UserRoleModal() {
 		}
 	}, [user]);
 
-	const handleRoleChange = async () => {
+	async function handleRoleChange() {
+		if (!user?.uid) return;
 		const payload = {
 			secret: secret.trim(),
 			targetUid: user.uid,
@@ -67,7 +68,7 @@ export function UserRoleModal() {
 		}
 		await changeUserRole(payload);
 		event.onClose();
-	};
+	}
 
 	return (
 		<div className="relative bg-white shadow-2xl p-6 rounded-2xl ring-1 ring-slate-100 w-full max-w-lg overflow-hidden">
@@ -225,7 +226,7 @@ export function UserRoleModal() {
 				<div className="flex justify-end items-center gap-2 pt-3 border-slate-100 border-t">
 					<Button
 						variant="ghost"
-						loading={loading}
+						disabled={loading}
 						onClick={event.onClose}
 						className="bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg font-medium text-slate-600 text-xs transition-colors"
 					>

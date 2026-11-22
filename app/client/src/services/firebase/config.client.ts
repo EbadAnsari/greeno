@@ -5,6 +5,7 @@ import {
 	getAuth,
 	initializeAuth,
 } from "firebase/auth";
+import { connectDatabaseEmulator, getDatabase } from "firebase/database";
 import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 import { connectFunctionsEmulator, getFunctions } from "firebase/functions";
 import { connectStorageEmulator, getStorage } from "firebase/storage";
@@ -47,17 +48,21 @@ function initializeFirebase() {
 			});
 	const firestore = getFirestore(app);
 	const storage = getStorage(app);
+	const database = getDatabase(app);
 	const functions = getFunctions(app, "asia-south1");
 
 	if (import.meta.env.DEV) {
-		connectAuthEmulator(auth, "http://127.0.0.1:9099");
-		connectFunctionsEmulator(functions, "127.0.0.1", 5001);
-		connectFirestoreEmulator(firestore, "127.0.0.1", 8080);
-		connectStorageEmulator(storage, "127.0.0.1", 9199);
+		const host = "127.0.0.1";
+		connectAuthEmulator(auth, `http://${host}:9099`);
+		connectFunctionsEmulator(functions, host, 5001);
+		connectFirestoreEmulator(firestore, host, 8080);
+		connectStorageEmulator(storage, host, 9199);
+		connectDatabaseEmulator(database, host, 9000);
 		console.log("Firebase emulator connected.");
 	}
 
-	return { auth, firestore, storage, functions };
+	return { auth, firestore, storage, database, functions };
 }
 
-export const { auth, firestore, functions, storage } = initializeFirebase();
+export const { auth, firestore, functions, database, storage } =
+	initializeFirebase();

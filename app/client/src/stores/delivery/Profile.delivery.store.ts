@@ -28,14 +28,15 @@ export function useDeliveryProfile() {
 	else if (profile.role !== Profile.Role.DeliveryBoy)
 		throw new Error("Hook only for DeliveryBoy Profile");
 
-	const toggleDutyStatus = async () => {
+	function toggleDutyStatus() {
+		if (!profile) return;
 		const nextStatus =
-			profile.status === DeliveryBoyType.Status.Online
-				? DeliveryBoyType.Status.Offline
-				: DeliveryBoyType.Status.Online;
+			profile.presense === DeliveryBoyType.Presence.Online
+				? DeliveryBoyType.Presence.Offline
+				: DeliveryBoyType.Presence.Online;
 
-		await updateDeliveryProfile({ status: nextStatus });
-	};
+		return updateDeliveryProfile({ presense: nextStatus });
+	}
 
 	return {
 		user,

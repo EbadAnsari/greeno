@@ -12,13 +12,12 @@ export function useLocationTracker() {
 	const watchIdRef = useRef<number | null>(null);
 	const lastSentTimeRef = useRef<number>(0);
 
-	const dutyStatus = profile.status;
 	const uid = profile.uid;
 
 	useEffect(() => {
 		const isBroadcasting =
-			dutyStatus === DeliveryBoyType.Status.Online ||
-			dutyStatus === DeliveryBoyType.Status.OnDelivery;
+			profile.presense === DeliveryBoyType.Presence.Online ||
+			profile.availability === DeliveryBoyType.Availability.OnDelivery;
 
 		if (!isBroadcasting || !uid) {
 			if (watchIdRef.current !== null) {
@@ -62,5 +61,5 @@ export function useLocationTracker() {
 				watchIdRef.current = null;
 			}
 		};
-	}, [dutyStatus, uid, updateLocation]);
+	}, [profile.presense, profile.availability, uid, updateLocation]);
 }

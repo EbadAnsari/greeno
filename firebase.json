@@ -31,6 +31,9 @@
 			"runtime": "nodejs24"
 		}
 	],
+	"database": {
+		"rules": "./firebase/database.rules.json"
+	},
 	"emulators": {
 		"auth": {
 			"port": 9099
@@ -47,6 +50,9 @@
 		"ui": {
 			"enabled": true,
 			"port": 4000
+		},
+		"hosting": {
+			"port": 5000
 		},
 		"singleProjectMode": true
 	}

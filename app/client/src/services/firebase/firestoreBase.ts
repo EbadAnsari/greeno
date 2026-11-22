@@ -5,7 +5,7 @@ import {
 	getDoc,
 	getDocs,
 } from "firebase/firestore";
-import { firestore, isFirebaseConfigured } from "./config";
+import { firestore, isFirebaseConfigured } from "./config.client";
 
 /**
  * Reusable Typed Firestore CRUD Helpers using Firebase Modular SDK

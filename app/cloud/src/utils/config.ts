@@ -6,7 +6,7 @@ import { CallableOptions } from "firebase-functions/https";
 initializeApp();
 export const db = getFirestore();
 export const auth = getAuth();
-export const MAKE_ADMIN_SECRET = {
+export const USER_ROLE_UPDATE_SECRET = {
 	value: () => "A1B2C3D4E5F6G7H8",
 };
 // export const MAKE_ADMIN_SECRET = defineSecret("MAKE_ADMIN_SECRET");
@@ -17,7 +17,7 @@ export const MAKE_ADMIN_SECRET = {
 export const serverConfig: CallableOptions = {
 	region: "asia-south1",
 	cors: ["http://localhost:5173"],
-	// secrets: [MAKE_ADMIN_SECRET],
+	secrets: [USER_ROLE_UPDATE_SECRET.value()],
 };
 
 // export const settings = new Settings(db);

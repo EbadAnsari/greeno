@@ -5,9 +5,9 @@ import { Radio } from "lucide-react";
 export function Header() {
 	const { profile, toggleDutyStatus } = useDeliveryProfile();
 
-	const isOnline =
-		profile.status === DeliveryBoyType.Status.Online ||
-		profile.status === DeliveryBoyType.Status.OnDelivery;
+	const isOnlineAndAvailable =
+		profile.presense === DeliveryBoyType.Presence.Online ||
+		profile.availability === DeliveryBoyType.Availability.OnDelivery;
 
 	return (
 		<>
@@ -31,24 +31,24 @@ export function Header() {
 				<button
 					onClick={toggleDutyStatus}
 					className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-xs ${
-						isOnline
+						isOnlineAndAvailable
 							? "bg-emerald-50 text-emerald-700 border border-emerald-200"
 							: "bg-slate-100 text-slate-600 border border-slate-200"
 					}`}
 				>
 					<span
 						className={`h-2 w-2 rounded-full ${
-							isOnline
+							isOnlineAndAvailable
 								? "bg-emerald-500 animate-pulse"
 								: "bg-slate-400"
 						}`}
 					/>
-					{isOnline ? "ONLINE" : "OFFLINE"}
+					{isOnlineAndAvailable ? "ONLINE" : "OFFLINE"}
 				</button>
 			</header>
 
 			{/* Tracking Indicator Pill */}
-			{isOnline && (
+			{isOnlineAndAvailable && (
 				<div className="flex justify-between items-center bg-emerald-600 px-4 py-1.5 font-semibold text-[11px] text-white">
 					<div className="flex items-center gap-1.5">
 						<Radio className="w-3.5 h-3.5 animate-pulse" />

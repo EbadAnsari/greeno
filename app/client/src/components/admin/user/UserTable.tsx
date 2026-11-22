@@ -1,7 +1,7 @@
 import { Button } from "@components/ui/Button";
 import { PaginationConfig, Table } from "@components/ui/Table";
 import { ModalType, useModal } from "@modal";
-import { ChangeUserRolePayload, Profile } from "@shared/types";
+import { Profile } from "@shared/types";
 import { useAdminUser } from "@stores/admin";
 import {
 	Bike,
@@ -21,33 +21,9 @@ interface UserTableProps {
 }
 
 export function UserTable({ filteredUsers, pagination }: UserTableProps) {
-	const { changeUserRole, toggleUserBlock } = useAdminUser();
+	const { toggleUserBlock } = useAdminUser();
 
 	const { modal } = useModal();
-
-	async function onConfirm(payload: ChangeUserRolePayload) {
-		console.log(payload);
-		if (
-			payload.roleToSet === Profile.Role.DeliveryBoy &&
-			payload.vehicleDetails
-		) {
-			await changeUserRole({
-				targetUid: payload.targetUid,
-				secret: payload.secret,
-				roleToSet: Profile.Role.DeliveryBoy,
-				vehicleDetails: payload.vehicleDetails,
-			});
-		} else if (
-			payload.roleToSet === Profile.Role.Admin ||
-			payload.roleToSet === Profile.Role.User
-		) {
-			await changeUserRole({
-				targetUid: payload.targetUid,
-				secret: payload.secret,
-				roleToSet: payload.roleToSet,
-			});
-		}
-	}
 
 	if (filteredUsers.length === 0)
 		return (
@@ -184,7 +160,6 @@ export function UserTable({ filteredUsers, pagination }: UserTableProps) {
 										state: {
 											user: item,
 										},
-										onConfirm,
 									},
 								);
 							}}

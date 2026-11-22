@@ -10,7 +10,7 @@ import {
 } from "@shared/types";
 import { profileCollection } from "@stores";
 import { doc, serverTimestamp, updateDoc } from "firebase/firestore";
-import { firestore } from "./firebase/config";
+import { firestore } from "./firebase/config.client";
 import { FirestoreWrapper } from "./firebase/firestore.utils";
 
 export const deliveryAssignmentCollection = new FirestoreWrapper(
@@ -41,12 +41,12 @@ export namespace DeliveryService {
 	 */
 	export async function updateDutyStatus(
 		uid: string,
-		status: DeliveryBoyType.Status,
+		presence: DeliveryBoyType.Presence,
 	) {
 		return profileCollection.updateDoc(
 			uid as DocID,
 			{
-				status,
+				presence,
 				updatedAt: serverTimestamp(),
 			} as any,
 		);
@@ -115,7 +115,7 @@ export namespace DeliveryService {
 		});
 
 		await updateDoc(boyRef, {
-			status: DeliveryBoyType.Status.OnDelivery,
+			availability: DeliveryBoyType.Availability.OnDelivery,
 		});
 	}
 
@@ -175,7 +175,7 @@ export namespace DeliveryService {
 				rating: 5,
 			};
 			await updateDoc(boyRef, {
-				status: DeliveryBoyType.Status.Online,
+				presence: DeliveryBoyType.Presence.Online,
 				"metrics.totalDeliveries": (metrics.totalDeliveries || 0) + 1,
 				"metrics.completedToday": (metrics.completedToday || 0) + 1,
 			});

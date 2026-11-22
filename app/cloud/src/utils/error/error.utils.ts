@@ -1,4 +1,5 @@
 import { CollectionType, Profile } from "@shared/types";
+import { USER_ROLE_UPDATE_SECRET } from "@utils/config";
 import { HttpsError } from "firebase-functions/https";
 import { AuthData } from "firebase-functions/tasks";
 
@@ -46,6 +47,15 @@ export function userAuthenticated(
 		throw ServerError.failedAuthentication(
 			"You must be logged in to place an order.",
 		);
+}
+
+export function verifySecret(secret: string) {
+	if (
+		typeof secret === "string" &&
+		secret === USER_ROLE_UPDATE_SECRET.value()
+	)
+		return true as const;
+	throw ServerError.failedAuthentication("Invalid secret.");
 }
 
 export function userFound(

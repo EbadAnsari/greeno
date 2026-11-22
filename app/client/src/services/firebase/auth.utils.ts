@@ -6,7 +6,7 @@ import {
 	signInWithRedirect,
 	signOut,
 } from "firebase/auth";
-import { auth } from "./config";
+import { auth } from "./config.client";
 
 export type PhoneNumber = `+${string}`;
 

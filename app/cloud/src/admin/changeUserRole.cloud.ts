@@ -5,7 +5,7 @@ import {
 	Profile,
 } from "@shared/types";
 import { auth, serverConfig } from "@utils/config";
-import { ServerError } from "@utils/error/error.utils";
+import { ServerError, verifySecret } from "@utils/error/error.utils";
 import { profileCollection } from "@utils/firestore.utils";
 import { Sanitize } from "@utils/sanitize/index.sanitize";
 import { verifyAdmin } from "@utils/verifyAdmin.utils";
@@ -17,6 +17,7 @@ function createClientUser(profile: Profile.Profile): Profile.Client {
 		uid: profile.uid,
 		role: Profile.Role.User,
 		details: profile.details,
+
 		createdAt: FieldValue.serverTimestamp(),
 	};
 }
@@ -26,6 +27,7 @@ function createAdminUser(profile: Profile.Profile): Profile.Admin {
 		uid: profile.uid,
 		role: Profile.Role.Admin,
 		details: profile.details,
+
 		createdAt: FieldValue.serverTimestamp(),
 	};
 }
@@ -45,8 +47,10 @@ function createdeliveryBoyUser(
 			rating: 0,
 			totalDeliveries: 0,
 		},
-		status: DeliveryBoyType.Status.Offline,
+		presense: DeliveryBoyType.Presence.Offline,
+		availability: DeliveryBoyType.Availability.Unavailable,
 		vehicleDetails: profile.vehicleDetails,
+
 		createdAt: FieldValue.serverTimestamp(),
 	};
 }
@@ -58,14 +62,12 @@ export const changeUserRole = onCall<
 	ChangeUserRolePayload,
 	ChangeUserRoleResponse
 >(serverConfig, async (request) => {
-	await verifyAdmin(request.auth);
+	const { uid } = await verifyAdmin(request.auth);
+	verifySecret(request.data.secret);
 
 	const { targetUid, ...user } = await Sanitize.UserRole(request.data);
 
-	if (
-		request.auth?.uid === targetUid &&
-		user.roleToSet !== Profile.Role.Admin
-	)
+	if (uid === targetUid && user.roleToSet !== Profile.Role.Admin)
 		throw ServerError.permissionDenied(
 			"You can't revoke admin to your self",
 		);

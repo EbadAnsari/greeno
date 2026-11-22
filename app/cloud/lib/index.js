@@ -104,13 +104,18 @@ var Convertor;
 // ../../package/shared/src/types/collections/delivery/DeliveryBoyProfile.type.ts
 var DeliveryBoyType;
 ((DeliveryBoyType2) => {
-  let Status;
-  ((Status2) => {
-    Status2["Online"] = "online";
-    Status2["Offline"] = "offline";
-    Status2["OnDelivery"] = "on-delivery";
-    Status2["Busy"] = "busy";
-  })(Status = DeliveryBoyType2.Status || (DeliveryBoyType2.Status = {}));
+  let Presence;
+  ((Presence2) => {
+    Presence2["Online"] = "online";
+    Presence2["Offline"] = "offline";
+  })(Presence = DeliveryBoyType2.Presence || (DeliveryBoyType2.Presence = {}));
+  let Availability;
+  ((Availability2) => {
+    Availability2["Available"] = "available";
+    Availability2["Unavailable"] = "unavailable";
+    Availability2["Busy"] = "busy";
+    Availability2["OnDelivery"] = "on-delivery";
+  })(Availability = DeliveryBoyType2.Availability || (DeliveryBoyType2.Availability = {}));
   let VehicleType;
   ((VehicleType2) => {
     VehicleType2["Bike"] = "bike";
@@ -20109,13 +20114,13 @@ import { getFirestore } from "firebase-admin/firestore";
 initializeApp();
 var db = getFirestore();
 var auth = getAuth();
-var MAKE_ADMIN_SECRET = {
+var USER_ROLE_UPDATE_SECRET = {
   value: () => "A1B2C3D4E5F6G7H8"
 };
 var serverConfig = {
   region: "asia-south1",
-  cors: ["http://localhost:5173"]
-  // secrets: [MAKE_ADMIN_SECRET],
+  cors: ["http://localhost:5173"],
+  secrets: [USER_ROLE_UPDATE_SECRET.value()]
 };
 
 // src/utils/error/error.utils.ts
@@ -20160,6 +20165,11 @@ function userAuthenticated(user) {
     throw ServerError.failedAuthentication(
       "You must be logged in to place an order."
     );
+}
+function verifySecret(secret) {
+  if (typeof secret === "string" && secret === USER_ROLE_UPDATE_SECRET.value())
+    return true;
+  throw ServerError.failedAuthentication("Invalid secret.");
 }
 
 // src/utils/firestore.utils.ts
@@ -20648,7 +20658,7 @@ async function sanitizeUserRole(payload) {
     throw ServerError.invalidArgument(
       "Admin key must be exactly 16 alphanumeric characters."
     );
-  if (trimmedSecret !== MAKE_ADMIN_SECRET.value())
+  if (trimmedSecret !== USER_ROLE_UPDATE_SECRET.value())
     throw ServerError.permissionDenied("Invalid admin invitation key.");
   const targetUidDocument = await profileCollection.get(targetUid);
   const profile = targetUidDocument.data();
@@ -20682,16 +20692,13 @@ var Sanitize;
 })(Sanitize || (Sanitize = {}));
 
 // src/utils/verifyAdmin.utils.ts
-import { getAuth as getAuth2 } from "firebase-admin/auth";
 async function verifyAdmin(auth2) {
   userAuthenticated(auth2);
-  const user = await getAuth2().getUser(auth2.uid);
-  if (!user.customClaims?.admin) {
-    const adminProfile = (await profileCollection.get(auth2.uid)).data();
-    documentFound(adminProfile, "User profile");
-    if (adminProfile.role !== Profile.Role.Admin)
-      throw ServerError.permissionDenied("Admin only");
-  }
+  const adminProfile = (await profileCollection.get(auth2.uid)).data();
+  documentFound(adminProfile, "User profile");
+  if (adminProfile.role !== Profile.Role.Admin)
+    throw ServerError.permissionDenied("Admin only");
+  return auth2;
 }
 
 // src/admin/changeUserRole.cloud.ts
@@ -20724,15 +20731,17 @@ function createdeliveryBoyUser(profile) {
       rating: 0,
       totalDeliveries: 0
     },
-    status: DeliveryBoyType.Status.Offline,
+    presense: DeliveryBoyType.Presence.Offline,
+    availability: DeliveryBoyType.Availability.Unavailable,
     vehicleDetails: profile.vehicleDetails,
     createdAt: FieldValue3.serverTimestamp()
   };
 }
 var changeUserRole = onCall(serverConfig, async (request) => {
-  await verifyAdmin(request.auth);
+  const { uid } = await verifyAdmin(request.auth);
+  verifySecret(request.data.secret);
   const { targetUid, ...user } = await Sanitize.UserRole(request.data);
-  if (request.auth?.uid === targetUid && user.roleToSet !== Profile.Role.Admin)
+  if (uid === targetUid && user.roleToSet !== Profile.Role.Admin)
     throw ServerError.permissionDenied(
       "You can't revoke admin to your self"
     );

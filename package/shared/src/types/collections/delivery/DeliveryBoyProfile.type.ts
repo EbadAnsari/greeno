@@ -2,11 +2,16 @@ import { FieldValue } from "../../../utils/firestore.utils";
 import { AddressType, Profile } from "../index.type";
 
 export namespace DeliveryBoyType {
-	export enum Status {
+	export enum Presence {
 		Online = "online",
 		Offline = "offline",
-		OnDelivery = "on-delivery",
+	}
+
+	export enum Availability {
+		Available = "available",
+		Unavailable = "unavailable",
 		Busy = "busy",
+		OnDelivery = "on-delivery",
 	}
 
 	export enum VehicleType {
@@ -43,7 +48,9 @@ export interface DeliveryBoyProfile extends Profile.BaseProfile {
 
 	vehicleDetails: DeliveryBoyType.VehicleDetails;
 
-	status: DeliveryBoyType.Status;
+	presense: DeliveryBoyType.Presence;
+	availability: DeliveryBoyType.Availability;
+
 	metrics: DeliveryBoyType.Metrics;
 
 	currentLocation?: {

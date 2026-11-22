@@ -1,5 +1,5 @@
 import { ChangeUserRolePayload, DeliveryBoyType, Profile } from "@shared/types";
-import { MAKE_ADMIN_SECRET } from "@utils/config";
+import { USER_ROLE_UPDATE_SECRET } from "@utils/config";
 import { ServerError } from "@utils/error/error.utils";
 import { profileCollection } from "@utils/firestore.utils";
 
@@ -20,7 +20,7 @@ export async function sanitizeUserRole(payload: ChangeUserRolePayload) {
 		throw ServerError.invalidArgument(
 			"Admin key must be exactly 16 alphanumeric characters.",
 		);
-	if (trimmedSecret !== MAKE_ADMIN_SECRET.value())
+	if (trimmedSecret !== USER_ROLE_UPDATE_SECRET.value())
 		throw ServerError.permissionDenied("Invalid admin invitation key.");
 
 	// Target user exist

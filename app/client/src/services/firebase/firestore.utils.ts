@@ -41,7 +41,7 @@ import {
 	WithFieldValue,
 	writeBatch,
 } from "firebase/firestore";
-import { firestore } from "./config";
+import { firestore } from "./config.client";
 
 export class FirestoreWrapper<
 	Type extends Collections | SubCollections,
