@@ -4,10 +4,10 @@ import { onAuthStateChanged } from "firebase/auth";
 import { PropsWithChildren, useEffect } from "react";
 
 export default function AuthWrapper({ children }: PropsWithChildren) {
-	const { user, setUser } = useProfile();
+	const { setUser } = useProfile();
 
 	useEffect(() => {
-		return onAuthStateChanged(auth, (firebaseUser) => {
+		return onAuthStateChanged(auth, async (firebaseUser) => {
 			setUser(firebaseUser);
 		});
 	}, []);

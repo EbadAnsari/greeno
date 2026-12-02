@@ -1,7 +1,7 @@
 import { ToggleUserBlockPayload, ToggleUserBlockResponse } from "@shared/types";
 import { serverConfig } from "@utils/config";
 import { ServerError } from "@utils/error/error.utils";
-import { profileCollection } from "@utils/firestore.utils";
+import { clientProfileCollection } from "@utils/firestore.utils";
 import { Sanitize } from "@utils/sanitize/index.sanitize";
 import { verifyAdmin } from "@utils/verifyAdmin.utils";
 import { onCall } from "firebase-functions/https";
@@ -17,11 +17,11 @@ export const toggleUserBlock = onCall<
 
 	const { uid, isBlocked } = Sanitize.UserBlock(request.data);
 
-	const existingDoc = await profileCollection.get(uid);
+	const existingDoc = await clientProfileCollection.get(uid);
 	if (!existingDoc.exists)
 		throw ServerError.notFound(`User with UID ${uid} does not exist.`);
 
-	await profileCollection.update(uid, {
+	await clientProfileCollection.update(uid, {
 		"details.isBlocked": isBlocked,
 	});
 

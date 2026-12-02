@@ -31,7 +31,7 @@ export const createProduct = onCall<
 
 	return {
 		success: true,
-		pid: addedDocRef.id,
+		pid: (await addedDocRef[0]).id,
 	};
 });
 

@@ -20,4 +20,14 @@ export const serverConfig: CallableOptions = {
 	secrets: [USER_ROLE_UPDATE_SECRET.value()],
 };
 
-// export const settings = new Settings(db);
+export const Setting = {
+	geoFencing: {
+		nagpur: {
+			ellipse: {
+				x: 7500,
+				y: 5000,
+				center: { lat: 21.1458, lng: 79.076 },
+			},
+		},
+	},
+} as const;

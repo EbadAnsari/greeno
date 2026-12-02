@@ -3,7 +3,9 @@ import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
 import { deliveryAssignmentCollection, orderCollection } from "@services";
 import { Profile } from "@shared/types";
-import { profileCollection, useProfile } from "@stores";
+import { useProfile } from "@stores";
+import { deliveryBoyProfileCollection } from "@stores/delivery";
+import { documentId } from "firebase/firestore";
 import { Navigate } from "react-router-dom";
 
 export default function DeliveryRouter() {
@@ -19,14 +21,15 @@ export default function DeliveryRouter() {
 	else if (profile.role === Profile.Role.Admin)
 		return <Navigate to={AppRoutes.admin.dashboard} replace />;
 
-	profileCollection.constraint = profileCollection.where(
-		"uid",
-		"==",
-		profile.uid,
-	);
+	deliveryBoyProfileCollection.constraint =
+		deliveryBoyProfileCollection.where(documentId(), "==", profile.uid);
 
 	deliveryAssignmentCollection.constraint =
-		deliveryAssignmentCollection.where("uid", "==", profile.uid);
+		deliveryAssignmentCollection.where(
+			"deliveryBoy.uid",
+			"==",
+			profile.uid,
+		);
 
 	orderCollection.constraint = null;
 

@@ -50,6 +50,7 @@ export async function sanitizePlaceOrder(
 			);
 		computedSubTotal += dbProduct.pricing.price * quantity;
 		return {
+			pid: dbProduct.pid,
 			product: dbProduct,
 			quantity,
 		};

@@ -24,11 +24,13 @@ import { Link } from "react-router-dom";
 export function CheckoutPage() {
 	// Address Modal state
 	const { cartItems } = useCart();
-	const { address, defaultAddress: activeAddress } = useAddress();
+	const { address, defaultAddress } = useAddress();
 	const { placeOrder } = useOrder();
 
 	const selectedAddress =
-		activeAddress || address.find((a) => a.details.isDefault) || address[0];
+		defaultAddress ||
+		address.find((a) => a.details.isDefault) ||
+		address[0];
 
 	// Delivery Slot info calculation
 	const deliverySlotInfo = getDeliverySlotInfo();

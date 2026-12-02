@@ -1,14 +1,15 @@
 import { DocID, FieldValue } from "../../../utils/firestore.utils";
 import { Order, OrderType } from "../client/Order.type";
-import { Profile } from "../index.type";
+import { DeliveryBoyProfile, Profile } from "../index.type";
+import { Vehicle } from "./Vehicle.type";
 
 export namespace AssignmentType {
 	export enum Status {
 		Assigned = "assigned",
-		Unassigned = "unassigned",
+		// Unassigned = "unassigned",
 
-		Accepted = "accepted",
-		Rejected = "rejected",
+		// Accepted = "accepted",
+		// Rejected = "rejected",
 
 		PickedUp = "picked-up",
 
@@ -18,13 +19,13 @@ export namespace AssignmentType {
 		Failed = "failed",
 	}
 
-	export interface ProofOfDelivery {
+	export interface ProofOfDelivery extends Pick<
+		OrderType.DeliveryBoyDetails,
+		"otp"
+	> {
 		otpVerified?: boolean;
 
-		otp?: OrderType.DeliveryBoyDetails["otp"];
-
 		recipientName?: Profile.Profile["details"]["fullName"];
-
 		deliveryNotes?: OrderType.DeliveryBoyDetails["notes"];
 
 		deliveredAt?: FieldValue;
@@ -38,12 +39,14 @@ export namespace AssignmentType {
 	}
 }
 
-export interface DeliveryAssignment
-	extends Pick<Order, "oid">, Pick<Profile.Profile, "uid"> {
+export interface Assignment extends Pick<Order, "oid"> {
 	aid: DocID;
 
 	status: AssignmentType.Status;
-	failedReason?: string;
 
-	proof?: AssignmentType.ProofOfDelivery;
+	deliveryVehicle: Vehicle;
+	deliveryBoy: Pick<DeliveryBoyProfile, "uid" | "details">;
+
+	failedReason?: string;
+	proof: AssignmentType.ProofOfDelivery | null;
 }

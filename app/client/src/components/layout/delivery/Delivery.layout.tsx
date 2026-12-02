@@ -21,7 +21,7 @@ export function DeliveryLayout() {
 	}, [loading]);
 
 	return (
-		<div className="flex flex-col bg-slate-50 shadow-xl mx-auto border-slate-200/60 border-x max-w-md min-h-screen">
+		<div className="flex flex-col bg-slate-50 shadow-xl mx-auto border-slate-200/60 border-x max-w-full min-h-screen">
 			<Header />
 
 			{/* Page Content */}

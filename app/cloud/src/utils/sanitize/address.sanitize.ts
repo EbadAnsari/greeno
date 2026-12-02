@@ -12,9 +12,7 @@ export function sanitizeAddress<
 	Update extends boolean,
 	Return = Update extends false ? CreateAddress : UpdateAddress,
 >(address: Partial<Address> | DeepPartial<Address>, isUpdate: Update): Return {
-	const schema = isUpdate
-		? AddressSchema.UpdateAddress
-		: AddressSchema.CreateAddress;
+	const schema = isUpdate ? AddressSchema.Update : AddressSchema.Create;
 
 	const result = schema.safeParse(address);
 

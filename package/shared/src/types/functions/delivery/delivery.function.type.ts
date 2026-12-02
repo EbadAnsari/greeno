@@ -1,6 +1,8 @@
 import { DocID } from "../../../utils/firestore.utils";
-import { AssignmentType } from "../../collections/delivery/DeliveryAssignment.type";
-import { DeliveryBoyProfile } from "../../collections/delivery/DeliveryBoyProfile.type";
+import {
+	AssignmentType,
+	DeliveryBoyProfile,
+} from "../../collections/index.type";
 import { Response } from "../index.function.type";
 
 export interface RegisterDeliveryBoyPayload {
@@ -10,7 +12,7 @@ export type RegisterDeliveryBoyResponse = Response<{ did: DocID }>;
 
 export interface UpdateDeliveryBoyStatusPayload extends Pick<
 	DeliveryBoyProfile,
-	"availability" | "presense" | "uid" | "currentLocation"
+	"availability" | "presense" | "uid"
 > {}
 export type UpdateDeliveryBoyStatusResponse = Response<{ did: DocID }>;
 

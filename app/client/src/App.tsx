@@ -5,13 +5,15 @@ import { Routing } from "@routes";
 import { BrowserRouter } from "react-router-dom";
 import MediaQuery from "./MediaQuery";
 
-export const App = () => (
-	<BrowserRouter>
-		<MediaQuery />
-		<AuthWrapper>
-			<ModalComponent />
-			<Toast />
-			<Routing />
-		</AuthWrapper>
-	</BrowserRouter>
-);
+export function App() {
+	return (
+		<BrowserRouter>
+			<MediaQuery />
+			<AuthWrapper>
+				<ModalComponent />
+				<Toast />
+				<Routing />
+			</AuthWrapper>
+		</BrowserRouter>
+	);
+}

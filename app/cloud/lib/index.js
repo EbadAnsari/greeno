@@ -6,124 +6,17 @@ var __export = (target, all) => {
 
 // ../../package/shared/src/types/collections/collection.utils.ts
 var CollectionIDs = {
+  ["admin-profiles" /* AdminProfile */]: "uid",
+  ["client-profiles" /* ClientProfile */]: "uid",
+  ["delivery-boy-profiles" /* DeliveryBoyProfile */]: "uid",
+  ["delivery-assignments" /* Assignment */]: "aid",
+  ["vehicles" /* Vehicle */]: "vid",
   ["products" /* Product */]: "pid",
-  ["profiles" /* Profile */]: "uid",
   ["orders" /* Order */]: "oid",
-  ["deliveryAssignments" /* DeliveryAssignment */]: "aid",
-  ["profiles:cart" /* Cart */]: "pid",
-  ["profiles:address" /* Address */]: "aid",
-  ["profiles:wishlist" /* Wishlist */]: "pid"
+  ["client-profiles:cart" /* Cart */]: "pid",
+  ["client-profiles:address" /* Address */]: "aid",
+  ["client-profiles:wishlist" /* Wishlist */]: "pid"
 };
-
-// ../../package/shared/src/utils/prepareForFirestore.ts
-function profiles(profile) {
-  return profile;
-}
-function orders(order) {
-  return order;
-}
-function products(product) {
-  return product;
-}
-function cart(cart2) {
-  return cart2;
-}
-function address(address2) {
-  return address2;
-}
-function wishlist(wishlist2) {
-  return wishlist2;
-}
-function deliveryAssignments(assignment) {
-  return assignment;
-}
-var prepareForFirestore = {
-  profiles,
-  products,
-  orders,
-  "profiles:address": address,
-  "profiles:cart": cart,
-  "profiles:wishlist": wishlist,
-  deliveryAssignments
-};
-
-// ../../package/shared/src/utils/removeUndefined.ts
-function removeUndefined(data) {
-  if (data === null || typeof data !== "object" || Array.isArray(data)) {
-    return data;
-  }
-  return Object.fromEntries(
-    Object.entries(data).filter(([, value]) => value !== void 0).map(([key, value]) => [
-      key,
-      value !== null && typeof value === "object" && value.constructor === Object ? removeUndefined(value) : value
-    ])
-  );
-}
-
-// ../../package/shared/src/convertor.ts
-var Convertor;
-((Convertor2) => {
-  function toFirestoreDocument(collection, schema) {
-    const { [CollectionIDs[collection]]: _, ...data } = prepareForFirestore[collection](schema);
-    return removeUndefined(data);
-  }
-  function fromFirestoreDocument(collection, snapshot, options) {
-    return {
-      ...snapshot.data(options),
-      [CollectionIDs[collection]]: snapshot.id
-    };
-  }
-  function clientConverter(collection) {
-    function toFirestore(schema) {
-      return toFirestoreDocument(collection, schema);
-    }
-    function fromFirestore(snapshot, options) {
-      return fromFirestoreDocument(collection, snapshot, options);
-    }
-    return {
-      toFirestore,
-      fromFirestore
-    };
-  }
-  Convertor2.clientConverter = clientConverter;
-  function serverConverter(collection) {
-    function toFirestore(schema) {
-      return toFirestoreDocument(collection, schema);
-    }
-    function fromFirestore(snapshot) {
-      return fromFirestoreDocument(collection, snapshot);
-    }
-    return {
-      toFirestore,
-      fromFirestore
-    };
-  }
-  Convertor2.serverConverter = serverConverter;
-})(Convertor || (Convertor = {}));
-
-// ../../package/shared/src/types/collections/delivery/DeliveryBoyProfile.type.ts
-var DeliveryBoyType;
-((DeliveryBoyType2) => {
-  let Presence;
-  ((Presence2) => {
-    Presence2["Online"] = "online";
-    Presence2["Offline"] = "offline";
-  })(Presence = DeliveryBoyType2.Presence || (DeliveryBoyType2.Presence = {}));
-  let Availability;
-  ((Availability2) => {
-    Availability2["Available"] = "available";
-    Availability2["Unavailable"] = "unavailable";
-    Availability2["Busy"] = "busy";
-    Availability2["OnDelivery"] = "on-delivery";
-  })(Availability = DeliveryBoyType2.Availability || (DeliveryBoyType2.Availability = {}));
-  let VehicleType;
-  ((VehicleType2) => {
-    VehicleType2["Bike"] = "bike";
-    VehicleType2["Scooter"] = "scooter";
-    VehicleType2["ElectricBike"] = "electric-bike";
-    VehicleType2["Van"] = "van";
-  })(VehicleType = DeliveryBoyType2.VehicleType || (DeliveryBoyType2.VehicleType = {}));
-})(DeliveryBoyType || (DeliveryBoyType = {}));
 
 // ../../node_modules/zod/v4/classic/external.js
 var external_exports = {};
@@ -3108,7 +3001,7 @@ function isValidCIDRv6(value) {
   const parts = value.split("/");
   if (parts.length !== 2)
     return false;
-  const [address2, prefix] = parts;
+  const [address, prefix] = parts;
   if (!prefix)
     return false;
   const prefixNum = Number(prefix);
@@ -3116,7 +3009,7 @@ function isValidCIDRv6(value) {
     return false;
   if (prefixNum < 0 || prefixNum > 128)
     return false;
-  return isValidIPv6(address2);
+  return isValidIPv6(address);
 }
 var $ZodCIDRv6 = /* @__PURE__ */ $constructor("$ZodCIDRv6", (inst, def) => {
   def.pattern ?? (def.pattern = cidrv6);
@@ -19962,7 +19855,7 @@ var AddressSchema;
     aid: DocIDSchema,
     details: AddressSchema2.Details,
     location: AddressSchema2.Location,
-    coordinates: AddressSchema2.Coordinates.optional()
+    coordinates: AddressSchema2.Coordinates
   }).strict();
   AddressSchema2.UpdateAddress = AddressSchema2.Address.extend({
     details: AddressSchema2.Details.partial().optional(),
@@ -19976,7 +19869,7 @@ var AddressSchema;
     details: true,
     location: true
   }).extend({
-    coordinates: AddressSchema2.Coordinates.optional()
+    coordinates: AddressSchema2.Coordinates
   }).strict();
 })(AddressSchema || (AddressSchema = {}));
 
@@ -19992,6 +19885,7 @@ var CartSchema;
   });
   CartSchema2.CartToOrder = external_exports.array(
     CartSchema2.Cart.pick({
+      pid: true,
       quantity: true,
       product: true
     })
@@ -20064,15 +19958,12 @@ var OrderSchema;
   }).strict();
 })(OrderSchema || (OrderSchema = {}));
 
-// ../../package/shared/src/types/collections/delivery/DeliveryAssignment.type.ts
+// ../../package/shared/src/types/collections/delivery/Assignment.type.ts
 var AssignmentType;
 ((AssignmentType2) => {
   let Status;
   ((Status2) => {
     Status2["Assigned"] = "assigned";
-    Status2["Unassigned"] = "unassigned";
-    Status2["Accepted"] = "accepted";
-    Status2["Rejected"] = "rejected";
     Status2["PickedUp"] = "picked-up";
     Status2["OutForDelivery"] = "out-for-delivery";
     Status2["Delivered"] = "delivered";
@@ -20080,16 +19971,158 @@ var AssignmentType;
   })(Status = AssignmentType2.Status || (AssignmentType2.Status = {}));
 })(AssignmentType || (AssignmentType = {}));
 
+// ../../package/shared/src/types/collections/delivery/Vehicle.type.ts
+var VehicleType;
+((VehicleType2) => {
+  let Category;
+  ((Category2) => {
+    Category2["TwoWheeler"] = "2-wheeler";
+    Category2["FourWheeler"] = "4-wheeler";
+  })(Category = VehicleType2.Category || (VehicleType2.Category = {}));
+  let Availability;
+  ((Availability2) => {
+    Availability2["Available"] = "available";
+    Availability2["Unavailable"] = "unavailable";
+    Availability2["OnDelivery"] = "on-delivery";
+  })(Availability = VehicleType2.Availability || (VehicleType2.Availability = {}));
+})(VehicleType || (VehicleType = {}));
+var VehicleSchema;
+((VehicleSchema2) => {
+  VehicleSchema2.Category = external_exports.enum(VehicleType.Category);
+  VehicleSchema2.Availability = external_exports.enum(VehicleType.Availability);
+  VehicleSchema2.VehicleDetails = external_exports.object({
+    numberPlate: external_exports.string().trim().toUpperCase().refine(
+      (vehicleNumber) => /^[A-Z]{2}[0-9]{2}[A-HJ-NP-Z]{1,2}[0-9]{4}$/.test(
+        vehicleNumber
+      ) || /^[0-9]{2}BH[0-9]{4}[A-HJ-NP-Z]{1,2}$/.test(vehicleNumber),
+      {
+        message: "Invalid vehicle registration number"
+      }
+    )
+  });
+})(VehicleSchema || (VehicleSchema = {}));
+
+// ../../package/shared/src/types/collections/delivery/DeliveryBoy.type.ts
+var DeliveryBoyType;
+((DeliveryBoyType2) => {
+  let Presence;
+  ((Presence2) => {
+    Presence2["Online"] = "online";
+    Presence2["Offline"] = "offline";
+  })(Presence = DeliveryBoyType2.Presence || (DeliveryBoyType2.Presence = {}));
+  let Availability;
+  ((Availability2) => {
+    Availability2["Available"] = "available";
+    Availability2["Unavailable"] = "unavailable";
+    Availability2["OnDelivery"] = "on-delivery";
+  })(Availability = DeliveryBoyType2.Availability || (DeliveryBoyType2.Availability = {}));
+})(DeliveryBoyType || (DeliveryBoyType = {}));
+var DeliveryBoySchema;
+((DeliveryBoySchema2) => {
+  DeliveryBoySchema2.Location = external_exports.object({
+    updatedAt: external_exports.any().optional()
+  }).extend(
+    AddressSchema.Coordinates.pick({
+      lat: true,
+      lng: true
+    }).shape
+  );
+  DeliveryBoySchema2.Metrics = external_exports.object({
+    totalDeliveries: external_exports.number(),
+    rating: external_exports.number(),
+    completedToday: external_exports.number(),
+    totalEarnings: external_exports.number().optional()
+  });
+  DeliveryBoySchema2.DrivingLicense = external_exports.object({
+    number: external_exports.string().trim().toUpperCase().refine(
+      (drivingLicenseNumber) => /^[A-Z]{2}[0-9]{2}(19|20)[0-9]{2}[0-9]{7}$/.test(
+        drivingLicenseNumber
+      ),
+      {
+        message: "Invalid driving license number"
+      }
+    ),
+    wheeler: external_exports.enum(VehicleType.Category)
+  });
+})(DeliveryBoySchema || (DeliveryBoySchema = {}));
+
 // ../../package/shared/src/types/collections/Profile.type.ts
-var Profile;
-((Profile2) => {
+var Profile2;
+((Profile3) => {
   let Role;
   ((Role2) => {
     Role2["DeliveryBoy"] = "delivery-boy";
     Role2["User"] = "user";
     Role2["Admin"] = "admin";
-  })(Role = Profile2.Role || (Profile2.Role = {}));
-})(Profile || (Profile = {}));
+  })(Role = Profile3.Role || (Profile3.Role = {}));
+})(Profile2 || (Profile2 = {}));
+
+// ../../package/shared/src/utils/prepareForFirestore.ts
+var prepareForFirestore = {
+  ["client-profiles" /* ClientProfile */]: (data) => data,
+  ["products" /* Product */]: (data) => data,
+  ["orders" /* Order */]: (data) => data,
+  ["delivery-assignments" /* Assignment */]: (data) => data,
+  ["delivery-boy-profiles" /* DeliveryBoyProfile */]: (data) => data,
+  ["vehicles" /* Vehicle */]: (data) => data,
+  ["client-profiles:address" /* Address */]: (data) => data,
+  ["client-profiles:cart" /* Cart */]: (data) => data,
+  ["client-profiles:wishlist" /* Wishlist */]: (data) => data
+};
+
+// ../../package/shared/src/utils/removeUndefined.ts
+function removeUndefined(data) {
+  if (data === null || typeof data !== "object" || Array.isArray(data)) {
+    return data;
+  }
+  return Object.fromEntries(
+    Object.entries(data).filter(([, value]) => value !== void 0).map(([key, value]) => [
+      key,
+      value !== null && typeof value === "object" && value.constructor === Object ? removeUndefined(value) : value
+    ])
+  );
+}
+
+// ../../package/shared/src/convertor.ts
+var Convertor;
+((Convertor2) => {
+  function toFirestoreDocument(collection, schema) {
+    const { [CollectionIDs[collection]]: _, ...data } = prepareForFirestore[collection](schema);
+    return removeUndefined(data);
+  }
+  function fromFirestoreDocument(collection, snapshot, options) {
+    return {
+      ...snapshot.data(options),
+      [CollectionIDs[collection]]: snapshot.id
+    };
+  }
+  function clientConverter(collection) {
+    function toFirestore(schema) {
+      return toFirestoreDocument(collection, schema);
+    }
+    function fromFirestore(snapshot, options) {
+      return fromFirestoreDocument(collection, snapshot, options);
+    }
+    return {
+      toFirestore,
+      fromFirestore
+    };
+  }
+  Convertor2.clientConverter = clientConverter;
+  function serverConverter(collection) {
+    function toFirestore(schema) {
+      return toFirestoreDocument(collection, schema);
+    }
+    function fromFirestore(snapshot) {
+      return fromFirestoreDocument(collection, snapshot);
+    }
+    return {
+      toFirestore,
+      fromFirestore
+    };
+  }
+  Convertor2.serverConverter = serverConverter;
+})(Convertor || (Convertor = {}));
 
 // ../../package/shared/src/utils/objectToDotedKeys.ts
 function flatten(object2, parent, result) {
@@ -20121,6 +20154,17 @@ var serverConfig = {
   region: "asia-south1",
   cors: ["http://localhost:5173"],
   secrets: [USER_ROLE_UPDATE_SECRET.value()]
+};
+var Setting = {
+  geoFencing: {
+    nagpur: {
+      ellipse: {
+        x: 7500,
+        y: 5e3,
+        center: { lat: 21.1458, lng: 79.076 }
+      }
+    }
+  }
 };
 
 // src/utils/error/error.utils.ts
@@ -20217,10 +20261,12 @@ var CollectionFactory = class {
   get(id) {
     return id ? this.doc(id).get() : this.query.get();
   }
-  async add(data) {
-    const docRef = this.doc();
-    await docRef.set(data);
-    return docRef;
+  async add(...data) {
+    return data.map(async (data2) => {
+      const docRef = this.doc();
+      await docRef.set(data2);
+      return docRef;
+    });
   }
   set(id, data) {
     return this.doc(id).set(data);
@@ -20232,6 +20278,14 @@ var CollectionFactory = class {
     return db.getAll(...ref);
   }
   where(fieldPath, opStr, value) {
+    this.query = this.collectionRef.where(
+      fieldPath,
+      opStr,
+      value
+    );
+    return this;
+  }
+  and(fieldPath, opStr, value) {
     this.query = this.collectionRef.where(
       fieldPath,
       opStr,
@@ -20252,9 +20306,18 @@ var productCollection = new CollectionFactory(
   "products" /* Product */
 );
 var orderCollection = new CollectionFactory("orders" /* Order */);
-var profileCollection = new CollectionFactory("profiles" /* Profile */);
-var cartCollection = new CollectionFactory("profiles:cart" /* Cart */);
-var addressCollection = new CollectionFactory("profiles:address" /* Address */);
+var clientProfileCollection = new CollectionFactory(
+  "client-profiles" /* ClientProfile */
+);
+var deliveryBoyCollection = new CollectionFactory(
+  "delivery-boy-profiles" /* DeliveryBoyProfile */
+);
+var vehicleCollection = new CollectionFactory("vehicles" /* Vehicle */);
+var cartCollection = new CollectionFactory("client-profiles:cart" /* Cart */);
+var addressCollection = new CollectionFactory("client-profiles:address" /* Address */);
+var assignmentCollection = new CollectionFactory(
+  "delivery-assignments" /* Assignment */
+);
 
 // src/utils/sanitize/orderUpdate.sanitize.ts
 function sanitizeOrderUpdate(payload) {
@@ -20334,6 +20397,7 @@ async function sanitizePlaceOrder(order) {
       );
     computedSubTotal += dbProduct.pricing.price * quantity;
     return {
+      pid: dbProduct.pid,
       product: dbProduct,
       quantity
     };
@@ -20587,7 +20651,7 @@ function sanitizeProduct(payload, isUpdate = false) {
 function sanitizeProfile(payload) {
   if (!payload || typeof payload !== "object")
     throw ServerError.invalidArgument("Profile payload must be an object.");
-  else if (payload.role !== Profile.Role.Admin)
+  else if (payload.role !== Profile2.Role.Admin)
     throw ServerError.permissionDenied("Profile payload admin user.");
   if (payload["details.fullName"] !== void 0) {
     if (typeof payload["details.fullName"] !== "string" || !payload["details.fullName"].trim())
@@ -20602,7 +20666,7 @@ function sanitizeProfile(payload) {
     ).trim();
   return {
     createdAt: payload.createdAt,
-    role: Profile.Role.Admin,
+    role: Profile2.Role.Admin,
     uid: payload.uid,
     details: payload.details
   };
@@ -20610,11 +20674,11 @@ function sanitizeProfile(payload) {
 
 // src/utils/sanitize/sanitizeAddress.ts
 import { logger } from "firebase-functions";
-function sanitizeAddress(address2, isUpdate) {
+function sanitizeAddress(address, isUpdate) {
   const schema = isUpdate ? AddressSchema.UpdateAddress : AddressSchema.CreateAddress;
-  const result = schema.safeParse(address2);
+  const result = schema.safeParse(address);
   if (!result.success) {
-    logger.error(`Address validation failed for: aid #${address2.aid}`, {
+    logger.error(`Address validation failed for: aid #${address.aid}`, {
       issues: result.error.issues.map((issue2) => ({
         path: issue2.path.join("."),
         message: issue2.message,
@@ -20650,7 +20714,7 @@ async function sanitizeUserRole(payload) {
   const { secret, targetUid, roleToSet: updateRole } = payload;
   if (!secret || typeof secret !== "string")
     throw ServerError.invalidArgument("Secret key is required.");
-  if (!Object.values(Profile.Role).includes(updateRole))
+  if (!Object.values(Profile2.Role).includes(updateRole))
     throw ServerError.invalidArgument("Invalid user type provided.");
   const trimmedSecret = secret.trim();
   const isValidKeyFormat = /^[A-Za-z0-9]{16}$/.test(trimmedSecret);
@@ -20660,22 +20724,16 @@ async function sanitizeUserRole(payload) {
     );
   if (trimmedSecret !== USER_ROLE_UPDATE_SECRET.value())
     throw ServerError.permissionDenied("Invalid admin invitation key.");
-  const targetUidDocument = await profileCollection.get(targetUid);
+  const targetUidDocument = await clientProfileCollection.get(targetUid);
   const profile = targetUidDocument.data();
   if (!profile)
     throw ServerError.notFound(
       `Profile for user ${targetUid} does not exist. Please set up a profile first.`
     );
-  if (updateRole !== Profile.Role.DeliveryBoy) return { ...payload, profile };
-  const { vehicleDetails } = payload;
-  if (typeof vehicleDetails.drivingLicenseNumber !== "string")
+  if (updateRole !== Profile2.Role.DeliveryBoy) return { ...payload, profile };
+  const { drivingLicense } = payload;
+  if (typeof drivingLicense.number !== "string")
     throw ServerError.invalidArgument("Invalid driving license number.");
-  else if (typeof vehicleDetails.vehicleNumber !== "string")
-    throw ServerError.invalidArgument("Invalid vehicle number.");
-  else if (!Object.values(DeliveryBoyType.VehicleType).includes(
-    vehicleDetails.vehicleType
-  ))
-    throw ServerError.invalidArgument("Invalid vehicle type.");
   return { ...payload, profile };
 }
 
@@ -20694,9 +20752,9 @@ var Sanitize;
 // src/utils/verifyAdmin.utils.ts
 async function verifyAdmin(auth2) {
   userAuthenticated(auth2);
-  const adminProfile = (await profileCollection.get(auth2.uid)).data();
+  const adminProfile = (await clientProfileCollection.get(auth2.uid)).data();
   documentFound(adminProfile, "User profile");
-  if (adminProfile.role !== Profile.Role.Admin)
+  if (adminProfile.role !== Profile2.Role.Admin)
     throw ServerError.permissionDenied("Admin only");
   return auth2;
 }
@@ -20707,7 +20765,7 @@ import { onCall } from "firebase-functions/https";
 function createClientUser(profile) {
   return {
     uid: profile.uid,
-    role: Profile.Role.User,
+    role: Profile2.Role.User,
     details: profile.details,
     createdAt: FieldValue3.serverTimestamp()
   };
@@ -20715,7 +20773,7 @@ function createClientUser(profile) {
 function createAdminUser(profile) {
   return {
     uid: profile.uid,
-    role: Profile.Role.Admin,
+    role: Profile2.Role.Admin,
     details: profile.details,
     createdAt: FieldValue3.serverTimestamp()
   };
@@ -20723,9 +20781,8 @@ function createAdminUser(profile) {
 function createdeliveryBoyUser(profile) {
   return {
     uid: profile.uid,
-    role: Profile.Role.DeliveryBoy,
+    role: Profile2.Role.DeliveryBoy,
     details: profile.details,
-    isActive: false,
     metrics: {
       completedToday: 0,
       rating: 0,
@@ -20733,7 +20790,7 @@ function createdeliveryBoyUser(profile) {
     },
     presense: DeliveryBoyType.Presence.Offline,
     availability: DeliveryBoyType.Availability.Unavailable,
-    vehicleDetails: profile.vehicleDetails,
+    drivingLicense: profile.drivingLicense,
     createdAt: FieldValue3.serverTimestamp()
   };
 }
@@ -20741,20 +20798,26 @@ var changeUserRole = onCall(serverConfig, async (request) => {
   const { uid } = await verifyAdmin(request.auth);
   verifySecret(request.data.secret);
   const { targetUid, ...user } = await Sanitize.UserRole(request.data);
-  if (uid === targetUid && user.roleToSet !== Profile.Role.Admin)
+  if (uid === targetUid && user.roleToSet !== Profile2.Role.Admin)
     throw ServerError.permissionDenied(
       "You can't revoke admin to your self"
     );
-  if (user.roleToSet === Profile.Role.User)
-    profileCollection.set(user.profile.uid, createClientUser(user.profile));
-  else if (user.roleToSet === Profile.Role.Admin)
-    profileCollection.set(user.profile.uid, createAdminUser(user.profile));
-  else if (user.roleToSet === Profile.Role.DeliveryBoy)
-    profileCollection.set(
+  if (user.roleToSet === Profile2.Role.User)
+    clientProfileCollection.set(
+      user.profile.uid,
+      createClientUser(user.profile)
+    );
+  else if (user.roleToSet === Profile2.Role.Admin)
+    clientProfileCollection.set(
+      user.profile.uid,
+      createAdminUser(user.profile)
+    );
+  else if (user.roleToSet === Profile2.Role.DeliveryBoy)
+    clientProfileCollection.set(
       user.profile.uid,
       createdeliveryBoyUser({
         ...user.profile,
-        vehicleDetails: user.vehicleDetails
+        drivingLicense: user.drivingLicense
       })
     );
   await auth.setCustomUserClaims(targetUid, {
@@ -20773,10 +20836,10 @@ import { onCall as onCall2 } from "firebase-functions/https";
 var toggleUserBlock = onCall2(serverConfig, async (request) => {
   await verifyAdmin(request.auth);
   const { uid, isBlocked } = Sanitize.UserBlock(request.data);
-  const existingDoc = await profileCollection.get(uid);
+  const existingDoc = await clientProfileCollection.get(uid);
   if (!existingDoc.exists)
     throw ServerError.notFound(`User with UID ${uid} does not exist.`);
-  await profileCollection.update(uid, {
+  await clientProfileCollection.update(uid, {
     "details.isBlocked": isBlocked
   });
   return {
@@ -20825,7 +20888,7 @@ var createProduct = onCall4(serverConfig, async (request) => {
   const addedDocRef = await productCollection.add(sanitized);
   return {
     success: true,
-    pid: addedDocRef.id
+    pid: (await addedDocRef[0]).id
   };
 });
 var updateProduct = onCall4(serverConfig, async (request) => {
@@ -20897,18 +20960,73 @@ var updateAdminProfile = onCall5(serverConfig, async (request) => {
   if (!profile)
     throw ServerError.invalidArgument("Profile payload is required.");
   const sanitized = Sanitize.Profile(profile);
-  await profileCollection.update(uid, sanitized);
+  await clientProfileCollection.update(uid, sanitized);
   return {
     success: true,
     uid
   };
 });
 
-// src/utils/findDefaultAddress.utils.ts
-async function findPreviousDefaultAddresses(uid, tx) {
-  const query = addressCollection.subCollection(uid).where("details.isDefault", "==", true);
-  return (await tx.get(query)).docs.map((doc) => doc.ref);
+// src/utils/calculateCluster.ts
+import { kmeans } from "kmeans-wasm";
+function calculateClusters(points, numberOfClusters, maxIter = 300) {
+  const cluster = kmeans(
+    points.map(
+      ({
+        delivery: {
+          address: { coordinates }
+        }
+      }) => [coordinates.lat, coordinates.lng]
+    ),
+    numberOfClusters,
+    maxIter,
+    1e-6
+  );
+  const clusterCollection = cluster.idxs.reduce(
+    (clusters, idx, index) => {
+      clusters[idx] = [
+        ...clusters[idx],
+        { ...points[index], clusterId: idx }
+      ];
+      return clusters;
+    },
+    Array.from({ length: numberOfClusters }, () => [])
+  );
+  return { ...cluster, clusterCollection };
 }
+
+// src/utils/Ellipse.ts
+var Ellipse = class {
+  constructor(center, x, y) {
+    this.center = center;
+    this.x = x;
+    this.y = y;
+  }
+  center;
+  x;
+  y;
+  isInside(point) {
+    const lat = this.center.lat * Math.PI / 180;
+    const dx = (point.lng - this.center.lng) * 111320 * Math.cos(lat);
+    const dy = (point.lat - this.center.lat) * 111320;
+    return (dx / this.x) ** 2 + (dy / this.y) ** 2 <= 1;
+  }
+  randomPoints(n) {
+    const points = [];
+    const lat = this.center.lat * Math.PI / 180;
+    for (let i = 0; i < n; i++) {
+      const angle = Math.random() * 2 * Math.PI;
+      const radius = Math.sqrt(Math.random());
+      const dx = radius * this.x * Math.cos(angle);
+      const dy = radius * this.y * Math.sin(angle);
+      points.push({
+        lat: this.center.lat + dy / 111320,
+        lng: this.center.lng + dx / (111320 * Math.cos(lat))
+      });
+    }
+    return points;
+  }
+};
 
 // src/utils/transaction.ts
 import {
@@ -20947,6 +21065,83 @@ function runTransaction(updateFunction, transactionOptions) {
   } catch (err) {
     throw ServerError.internal(err.message);
   }
+}
+
+// src/admin/deliveryRouting.cloud.ts
+import { onSchedule } from "firebase-functions/scheduler";
+function createClusterForDelivery(orders, numberOfDeliveryVehicle) {
+  return calculateClusters(orders, numberOfDeliveryVehicle);
+}
+var deliveryRouting = onSchedule(
+  {
+    schedule: "0 8 * * *",
+    timeZone: "Asia/Kolkata",
+    retryCount: 3,
+    minBackoffSeconds: 10,
+    maxBackoffSeconds: 60,
+    maxDoublings: 3,
+    maxRetrySeconds: 300
+  },
+  async () => {
+    const preparingOrderFactory = orderCollection.where(
+      "status",
+      "==",
+      OrderType.Status.Preparing
+    );
+    const ellipse = new Ellipse(
+      Setting.geoFencing.nagpur.ellipse.center,
+      Setting.geoFencing.nagpur.ellipse.x,
+      Setting.geoFencing.nagpur.ellipse.y
+    );
+    runTransaction(async (tx) => {
+      const preparingOrder = await tx.get(preparingOrderFactory);
+      const activeVehicles = await tx.get(
+        vehicleCollection.where(
+          "availability",
+          "==",
+          VehicleType.Availability.Available
+        )
+      );
+      const { twoWheeler, fourWheeler } = (await tx.get(
+        deliveryBoyCollection.where(
+          "presense",
+          "==",
+          DeliveryBoyType.Presence.Online
+        ).where(
+          "availability",
+          "==",
+          DeliveryBoyType.Availability.Available
+        )
+      )).docs.reduce(
+        (prev, doc) => {
+          const deliveryBoy = doc.data();
+          const wheeler = deliveryBoy.drivingLicense.wheeler === VehicleType.Category.TwoWheeler ? "twoWheeler" : "fourWheeler";
+          return {
+            ...prev,
+            [wheeler]: [...prev[wheeler], deliveryBoy]
+          };
+        },
+        {
+          twoWheeler: [],
+          fourWheeler: []
+        }
+      );
+      const minDeliveryAgents = Math.min(
+        activeVehicles.docs.length,
+        twoWheeler.length + fourWheeler.length
+      );
+      const cluster = createClusterForDelivery(
+        preparingOrder.docs.map((doc) => doc.data()),
+        minDeliveryAgents
+      );
+    });
+  }
+);
+
+// src/utils/findDefaultAddress.utils.ts
+async function findPreviousDefaultAddresses(uid, tx) {
+  const query = addressCollection.subCollection(uid).where("details.isDefault", "==", true);
+  return (await tx.get(query)).docs.map((doc) => doc.ref);
 }
 
 // src/client/address/makeDefaultAddress.client.cloud.ts
@@ -21206,6 +21401,7 @@ export {
   createAddress,
   createProduct,
   deleteProduct,
+  deliveryRouting,
   makeDefaultAddress,
   placeOrder,
   toggleProductStatus,

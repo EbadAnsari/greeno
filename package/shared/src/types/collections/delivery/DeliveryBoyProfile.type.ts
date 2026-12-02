@@ -1,5 +1,6 @@
-import { FieldValue } from "../../../utils/firestore.utils";
-import { AddressType, Profile } from "../index.type";
+import z from "zod";
+import { AddressSchema, Profile } from "../index.type";
+import { VehicleType } from "./Vehicle.type";
 
 export namespace DeliveryBoyType {
 	export enum Presence {
@@ -10,55 +11,78 @@ export namespace DeliveryBoyType {
 	export enum Availability {
 		Available = "available",
 		Unavailable = "unavailable",
-		Busy = "busy",
 		OnDelivery = "on-delivery",
 	}
-
-	export enum VehicleType {
-		Bike = "bike",
-		Scooter = "scooter",
-		ElectricBike = "electric-bike",
-		Van = "van",
-	}
-
-	export interface Location {
-		latitude: number;
-		longitude: number;
-		updatedAt?: FieldValue | string;
-		addressName?: string;
-	}
-
-	export interface Metrics {
-		totalDeliveries: number;
-		rating: number;
-		completedToday: number;
-		totalEarnings?: number;
-	}
-
-	export interface VehicleDetails {
-		vehicleType: VehicleType;
-		vehicleNumber: string;
-		drivingLicenseNumber: string;
-	}
 }
 
-export interface DeliveryBoyProfile extends Profile.BaseProfile {
-	details: Profile.ProfileDetails;
-	role: Profile.Role.DeliveryBoy;
+export namespace DeliveryBoyProfileSchema {
+	export const Location = z
+		.object({
+			updatedAt: z.any().optional(),
+		})
+		.extend(
+			AddressSchema.Coordinates.pick({
+				lat: true,
+				lng: true,
+			}).shape,
+		);
 
-	vehicleDetails: DeliveryBoyType.VehicleDetails;
+	export const Metrics = z.object({
+		totalDeliveries: z.number(),
+		rating: z.number(),
+		completedToday: z.number(),
+		totalEarnings: z.number().optional(),
+	});
 
-	presense: DeliveryBoyType.Presence;
-	availability: DeliveryBoyType.Availability;
+	export const DrivingLicense = z.object({
+		number: z
+			.string()
+			.trim()
+			.toUpperCase()
+			.refine(
+				(drivingLicenseNumber) =>
+					/^[A-Z]{2}[0-9]{2}(19|20)[0-9]{2}[0-9]{7}$/.test(
+						drivingLicenseNumber,
+					),
+				{
+					message: "Invalid driving license number",
+				},
+			),
+		wheeler: z.enum(VehicleType.Category),
+	});
 
-	metrics: DeliveryBoyType.Metrics;
+	export const Create = Profile.BaseProfileSchema.extend({
+		role: z.literal(Profile.Role.DeliveryBoy),
 
-	currentLocation?: {
-		location: AddressType.Location;
-		coordinates: AddressType.Coordinates;
-	};
+		drivingLicense: DrivingLicense,
 
-	assignedZone?: string;
+		presense: z.enum(DeliveryBoyType.Presence),
+		availability: z.enum(DeliveryBoyType.Availability),
 
-	isActive: boolean;
+		metrics: Metrics,
+
+		tracking: z
+			.object({
+				location: Location,
+			})
+			.optional(),
+	}).strict();
+
+	export const Update = Create.partial()
+		.extend(Profile.UpdateBaseProfileSchema.shape)
+		.strict();
 }
+
+export namespace DeliveryBoyType {
+	export type Location = z.infer<typeof DeliveryBoyProfileSchema.Location>;
+
+	export type Metrics = z.infer<typeof DeliveryBoyProfileSchema.Metrics>;
+
+	export type DrivingLicense = z.infer<
+		typeof DeliveryBoyProfileSchema.DrivingLicense
+	>;
+}
+
+export interface DeliveryBoyProfile extends z.infer<
+	typeof DeliveryBoyProfileSchema.Create
+> {}

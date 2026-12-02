@@ -1,0 +1,53 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Dev Server",
+			"type": "shell",
+			"command": "npm run dev:client",
+			"runOptions": {
+				"runOn": "folderOpen"
+			},
+			"presentation": {
+				"focus": true,
+				"clear": true,
+				"revealProblems": "onProblem",
+			}
+		},
+		{
+			"label": "Start Emulator",
+			"type": "shell",
+			"command": "npm run dev:cloud",
+			"runOptions": {
+				"runOn": "folderOpen"
+			},
+			"presentation": {
+				"focus": true,
+				"clear": true,
+				"revealProblems": "onProblem",
+			}
+		},
+		{
+			"label": "Compile & watch cloud",
+			"type": "shell",
+			"command": "npm run build:cloud:watch",
+			"runOptions": {
+				"runOn": "folderOpen"
+			},
+			"presentation": {
+				"focus": true,
+				"clear": true,
+				"revealProblems": "onProblem",
+			}
+		},
+		{
+			"label": "Run All Tasks",
+			"dependsOn": [
+				"Start Dev Server",
+				"Start Emulator",
+				"Compile & watch cloud",
+			],
+			"dependsOrder": "parallel"
+		}
+	]
+}

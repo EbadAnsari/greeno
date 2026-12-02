@@ -1,4 +1,4 @@
-type Unsubscribe = (() => void) | void;
+type Unsubscribe = (() => void) | undefined;
 
 export function debounce<
 	T extends (...args: any[]) => Promise<Unsubscribe> | Unsubscribe,

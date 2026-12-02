@@ -3,8 +3,10 @@ import {
 	Collections,
 	CollectionType,
 	Convertor,
+	DeepPartial,
 	DocID,
 	FieldPath,
+	objectToDottedKeys,
 	Operator,
 	SubCollections,
 	UpdateData,
@@ -95,18 +97,27 @@ export class CollectionFactory<Type extends Collections | SubCollections> {
 		return id ? this.doc(id).get() : this.query.get();
 	}
 
-	async add(data: Omit<CollectionType[Type], (typeof CollectionIDs)[Type]>) {
-		const docRef = this.doc();
-		await docRef.set(data as CollectionType[Type]);
-		return docRef;
+	async add(
+		...data: Omit<CollectionType[Type], (typeof CollectionIDs)[Type]>[]
+	) {
+		return data.map(async (data) => {
+			const docRef = this.doc();
+			await docRef.set(data as CollectionType[Type]);
+			return docRef;
+		});
 	}
 
 	set(id: DocID, data: CollectionType[Type]) {
 		return this.doc(id).set(data);
 	}
 
-	update(id: DocID, data: UpdateData<CollectionType[Type]>) {
-		return this.doc(id).update({ ...data });
+	update(
+		id: DocID,
+		data:
+			| UpdateData<CollectionType[Type]>
+			| DeepPartial<CollectionType[Type]>,
+	) {
+		return this.doc(id).update({ ...objectToDottedKeys(data) });
 	}
 
 	getAll<CType extends CollectionType[Type]>(
@@ -118,6 +129,19 @@ export class CollectionFactory<Type extends Collections | SubCollections> {
 	}
 
 	where<Key extends FieldPath<CollectionType[Type]>>(
+		fieldPath: Key | FieldValue,
+		opStr: Operator<CollectionType[Type], Key>,
+		value: WhereValue<CollectionType[Type], Key>,
+	) {
+		this.query = this.collectionRef.where(
+			fieldPath as string,
+			opStr,
+			value,
+		);
+		return this;
+	}
+
+	and<Key extends FieldPath<CollectionType[Type]>>(
 		fieldPath: Key | FieldValue,
 		opStr: Operator<CollectionType[Type], Key>,
 		value: WhereValue<CollectionType[Type], Key>,
@@ -148,7 +172,24 @@ export const productCollection = new CollectionFactory<Collections.Product>(
 	Collections.Product,
 );
 export const orderCollection = new CollectionFactory(Collections.Order);
-export const profileCollection = new CollectionFactory(Collections.Profile);
+export const adminProfileCollection = new CollectionFactory(
+	Collections.AdminProfile,
+);
+export const clientProfileCollection = new CollectionFactory(
+	Collections.ClientProfile,
+);
+export const deliveryBoyProfileCollection = new CollectionFactory(
+	Collections.DeliveryBoyProfile,
+);
+export const deliveryBoyCollection = new CollectionFactory(
+	Collections.DeliveryBoyProfile,
+);
+
+export const vehicleCollection = new CollectionFactory(Collections.Vehicle);
 
 export const cartCollection = new CollectionFactory(SubCollections.Cart);
 export const addressCollection = new CollectionFactory(SubCollections.Address);
+
+export const assignmentCollection = new CollectionFactory(
+	Collections.Assignment,
+);

@@ -14,6 +14,7 @@ export namespace CartSchema {
 	export const CartToOrder = z
 		.array(
 			Cart.pick({
+				pid: true,
 				quantity: true,
 				product: true,
 			}),

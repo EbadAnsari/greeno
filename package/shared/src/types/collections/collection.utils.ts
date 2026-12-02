@@ -1,31 +1,44 @@
+import { Assignment } from "./delivery/Assignment.type";
+import { Vehicle } from "./delivery/Vehicle.type";
 import {
 	Address,
+	AdminProfile,
 	Cart,
-	DeliveryAssignment,
+	ClientProfile,
+	DeliveryBoyProfile,
 	Order,
 	Product,
-	Profile,
 	Wishlist,
 } from "./index.type";
 
-export enum SubCollections {
-	Cart = "profiles:cart",
-	Address = "profiles:address",
-	Wishlist = "profiles:wishlist",
+export enum Collections {
+	AdminProfile = "admin-profiles",
+	ClientProfile = "client-profiles",
+
+	DeliveryBoyProfile = "delivery-boy-profiles",
+	Assignment = "delivery-assignments",
+	Vehicle = "vehicles",
+
+	Product = "products",
+	Order = "orders",
 }
 
-export enum Collections {
-	Product = "products",
-	Profile = "profiles",
-	Order = "orders",
-	DeliveryAssignment = "deliveryAssignments",
+export enum SubCollections {
+	Cart = `${Collections.ClientProfile}:cart`,
+	Address = `${Collections.ClientProfile}:address`,
+	Wishlist = `${Collections.ClientProfile}:wishlist`,
 }
 
 export interface CollectionType {
+	[Collections.AdminProfile]: AdminProfile;
+	[Collections.ClientProfile]: ClientProfile;
+
+	[Collections.DeliveryBoyProfile]: DeliveryBoyProfile;
+	[Collections.Assignment]: Assignment;
+	[Collections.Vehicle]: Vehicle;
+
 	[Collections.Product]: Product;
-	[Collections.Profile]: Profile.Profile;
 	[Collections.Order]: Order;
-	[Collections.DeliveryAssignment]: DeliveryAssignment;
 
 	[SubCollections.Cart]: Cart;
 	[SubCollections.Address]: Address;
@@ -33,12 +46,17 @@ export interface CollectionType {
 }
 
 export const CollectionIDs = {
-	[Collections.Product]: "pid",
-	[Collections.Profile]: "uid",
-	[Collections.Order]: "oid",
-	[Collections.DeliveryAssignment]: "aid",
+	[Collections.AdminProfile]: "uid" as const,
+	[Collections.ClientProfile]: "uid" as const,
 
-	[SubCollections.Cart]: "pid",
-	[SubCollections.Address]: "aid",
-	[SubCollections.Wishlist]: "pid",
+	[Collections.DeliveryBoyProfile]: "uid" as const,
+	[Collections.Assignment]: "aid" as const,
+	[Collections.Vehicle]: "vid" as const,
+
+	[Collections.Product]: "pid" as const,
+	[Collections.Order]: "oid" as const,
+
+	[SubCollections.Cart]: "pid" as const,
+	[SubCollections.Address]: "aid" as const,
+	[SubCollections.Wishlist]: "pid" as const,
 } as const;

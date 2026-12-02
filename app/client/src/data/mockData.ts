@@ -179,6 +179,7 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		availability: {
+			isDeactivated: false,
 			inStock: true,
 			popular: true,
 			recommended: true,
@@ -232,7 +233,12 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 			healthTags: ["iron", "hemoglobin", "blood", "antioxidants"],
 		},
 
-		availability: { inStock: true, popular: true, recommended: true },
+		availability: {
+			isDeactivated: false,
+			inStock: true,
+			popular: true,
+			recommended: true,
+		},
 
 		source: {
 			farm: "Solapur Organic Orchards",
@@ -274,7 +280,12 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 			healthTags: ["immunity", "vitamin c", "skin"],
 		},
 
-		availability: { inStock: true, popular: true, recommended: true },
+		availability: {
+			isDeactivated: false,
+			inStock: true,
+			popular: true,
+			recommended: true,
+		},
 
 		source: { farm: "Katol Citrus Orchards, Nagpur" },
 
@@ -314,7 +325,12 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 			healthTags: ["weight loss", "diabetes", "low gi", "fiber"],
 		},
 
-		availability: { inStock: true, recommended: true },
+		availability: {
+			isDeactivated: false,
+			inStock: true,
+			recommended: true,
+			popular: false,
+		},
 
 		source: { farm: "Kinnaur Cold Orchards" },
 
@@ -352,6 +368,7 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		availability: {
+			isDeactivated: false,
 			inStock: true,
 			popular: true,
 			recommended: true,
@@ -401,7 +418,12 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 			healthTags: ["glowing skin", "heart health"],
 		},
 
-		availability: { inStock: true, recommended: true },
+		availability: {
+			isDeactivated: false,
+			inStock: true,
+			popular: false,
+			recommended: true,
+		},
 
 		source: { farm: "Mihan Agri-Tech Greenhouse" },
 
@@ -443,7 +465,12 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 			healthTags: ["glowing skin", "vision", "juicing"],
 		},
 
-		availability: { inStock: true },
+		availability: {
+			inStock: true,
+			isDeactivated: false,
+			popular: false,
+			recommended: false,
+		},
 
 		source: { farm: "Saoner Local Farm" },
 
@@ -480,7 +507,12 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 			healthTags: ["diabetes", "low gi", "blood sugar"],
 		},
 
-		availability: { inStock: true },
+		availability: {
+			inStock: true,
+			isDeactivated: false,
+			popular: false,
+			recommended: false,
+		},
 
 		source: { farm: "Umred Organic Valley" },
 
@@ -527,7 +559,12 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 			healthTags: ["hydration", "recovery", "energy"],
 		},
 
-		availability: { inStock: true, popular: true },
+		availability: {
+			inStock: true,
+			popular: true,
+			isDeactivated: false,
+			recommended: false,
+		},
 
 		source: { farm: "Konkan Coastal Groves" },
 
@@ -565,6 +602,8 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		availability: {
+			isDeactivated: false,
+			popular: false,
 			inStock: true,
 			recommended: true,
 		},
@@ -610,6 +649,7 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		availability: {
+			isDeactivated: false,
 			inStock: true,
 			popular: true,
 			recommended: true,
@@ -652,6 +692,9 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 
 		availability: {
 			inStock: true,
+			isDeactivated: false,
+			popular: false,
+			recommended: false,
 		},
 
 		source: { farm: "Nilgiri High Altitude Farms" },
@@ -694,6 +737,8 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		availability: {
 			inStock: true,
 			recommended: true,
+			isDeactivated: false,
+			popular: false,
 		},
 
 		source: { farm: "Nagpur Herb Garden" },
@@ -736,6 +781,8 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		availability: {
 			inStock: true,
 			popular: true,
+			isDeactivated: false,
+			recommended: false,
 		},
 
 		source: { farm: "Meghalaya Organic Co-op" },

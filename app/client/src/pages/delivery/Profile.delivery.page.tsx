@@ -1,3 +1,4 @@
+import { DeliveryBoyType } from "@shared/types";
 import { useDeliveryProfile } from "@stores/delivery";
 import { Bike, LogOut, ShieldCheck } from "lucide-react";
 
@@ -36,15 +37,13 @@ export default function ProfilePage() {
 						Vehicle Number
 					</span>
 					<span className="font-mono font-bold text-slate-800">
-						{profile.vehicleDetails?.vehicleNumber ||
-							"GJ 01 AB 1234"}
+						profile.vehicleDetails?.vehicleNumber
 					</span>
 				</div>
 				<div className="flex justify-between items-center pt-2 border-slate-100 border-t text-sm">
 					<span className="text-slate-500">Driving License</span>
 					<span className="font-mono font-bold text-slate-800">
-						{profile.vehicleDetails?.drivingLicenseNumber ||
-							"DL-PENDING"}
+						profile.vehicleDetails?.drivingLicenseNumber
 					</span>
 				</div>
 			</div>
@@ -87,13 +86,14 @@ export default function ProfilePage() {
 				<button
 					onClick={toggleDutyStatus}
 					className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
-						profile.status === "online" ||
-						profile.status === "on-delivery"
+						profile.presense === DeliveryBoyType.Presence.Online ||
+						profile.availability ===
+							DeliveryBoyType.Availability.OnDelivery
 							? "bg-emerald-600 text-white"
 							: "bg-slate-200 text-slate-700"
 					}`}
 				>
-					{profile.status.toUpperCase()}
+					{`${profile.presense.toUpperCase()} & ${DeliveryBoyType.Availability.OnDelivery}`}
 				</button>
 			</div>
 

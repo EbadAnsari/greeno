@@ -55,7 +55,7 @@ export class Transaction {
 	 */
 	get<Type extends Collections | SubCollections>(
 		collectionFactory: CollectionFactory<Type>,
-	): Promise<QuerySnapshot<Type>>;
+	): Promise<QuerySnapshot<CollectionType[Type]>>;
 
 	get(
 		ref:

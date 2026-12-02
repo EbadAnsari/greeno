@@ -4,7 +4,7 @@ import {
 } from "@shared/types";
 import { serverConfig } from "@utils/config";
 import { ServerError } from "@utils/error/error.utils";
-import { profileCollection } from "@utils/firestore.utils";
+import { adminProfileCollection } from "@utils/firestore.utils";
 import { Sanitize } from "@utils/sanitize/index.sanitize";
 import { verifyAdmin } from "@utils/verifyAdmin.utils";
 import { onCall } from "firebase-functions/https";
@@ -23,9 +23,9 @@ export const updateAdminProfile = onCall<
 	if (!profile)
 		throw ServerError.invalidArgument("Profile payload is required.");
 
-	const sanitized = Sanitize.Profile(profile);
+	const sanitized = Sanitize.AdminProfile(profile);
 
-	await profileCollection.update(uid, sanitized);
+	await adminProfileCollection.update(uid, sanitized);
 
 	return {
 		success: true,

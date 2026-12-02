@@ -6,3 +6,5 @@ export * from "./manageOrder.admin.cloud";
 export * from "./manageProduct.cloud";
 
 export * from "./updateAdminProfile.cloud";
+
+export * from "./deliveryRouting.cloud";

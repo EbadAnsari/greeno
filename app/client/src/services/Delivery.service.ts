@@ -2,19 +2,20 @@ import { orderCollection } from "@services";
 import {
 	AssignmentType,
 	Collections,
+	DeliveryBoyProfile,
 	DeliveryBoyType,
 	DocID,
 	Order,
 	OrderType,
 	Profile,
 } from "@shared/types";
-import { profileCollection } from "@stores";
+import { deliveryBoyProfileCollection } from "@stores/delivery";
 import { doc, serverTimestamp, updateDoc } from "firebase/firestore";
 import { firestore } from "./firebase/config.client";
 import { FirestoreWrapper } from "./firebase/firestore.utils";
 
 export const deliveryAssignmentCollection = new FirestoreWrapper(
-	Collections.DeliveryAssignment,
+	Collections.Assignment,
 );
 
 export namespace DeliveryService {
@@ -23,10 +24,10 @@ export namespace DeliveryService {
 	 */
 	export function subscribeToDeliveryBoy(
 		uid: string,
-		callback: (boy: Profile.DeliveryBoy | null) => void,
+		callback: (boy: DeliveryBoyProfile | null) => void,
 	) {
-		const docRef = profileCollection.doc(uid);
-		return profileCollection.onSnapshot((snap) => {
+		const docRef = deliveryBoyProfileCollection.doc(uid);
+		return deliveryBoyProfileCollection.onSnapshot((snap) => {
 			const profile = snap.data() ?? null;
 			callback(
 				profile && profile.role === Profile.Role.DeliveryBoy
@@ -43,7 +44,7 @@ export namespace DeliveryService {
 		uid: string,
 		presence: DeliveryBoyType.Presence,
 	) {
-		return profileCollection.updateDoc(
+		return deliveryBoyProfileCollection.updateDoc(
 			uid as DocID,
 			{
 				presence,
@@ -63,7 +64,7 @@ export namespace DeliveryService {
 			addressName?: string;
 		},
 	) {
-		return profileCollection.updateDoc(uid, {
+		return deliveryBoyProfileCollection.updateDoc(uid, {
 			currentLocation: {
 				coordinates: {
 					latitude: coordinates.latitude,
@@ -97,13 +98,9 @@ export namespace DeliveryService {
 		oid: string,
 		uid: string,
 	) {
-		const assignRef = doc(
-			firestore,
-			Collections.DeliveryAssignment,
-			assignmentId,
-		);
+		const assignRef = doc(firestore, Collections.Assignment, assignmentId);
 		const orderRef = doc(firestore, Collections.Order, oid);
-		const boyRef = doc(firestore, Collections.Profile, uid);
+		const boyRef = doc(firestore, Collections.ClientProfile, uid);
 
 		await updateDoc(assignRef, {
 			status: AssignmentType.Status.PickedUp,
@@ -145,8 +142,8 @@ export namespace DeliveryService {
 			};
 		}
 
-		const assignRef = doc(firestore, Collections.DeliveryAssignment, aid);
-		const boyRef = doc(firestore, Collections.Profile, uid);
+		const assignRef = doc(firestore, Collections.Assignment, aid);
+		const boyRef = doc(firestore, Collections.ClientProfile, uid);
 
 		await updateDoc(assignRef, {
 			status: AssignmentType.Status.Delivered,
@@ -166,9 +163,9 @@ export namespace DeliveryService {
 			} as any,
 		);
 
-		const boySnap = await profileCollection.getDoc(uid as DocID);
+		const boySnap = await deliveryBoyProfileCollection.getDoc(uid as DocID);
 		if (boySnap.exists()) {
-			const boyData = boySnap.data() as Profile.DeliveryBoy;
+			const boyData = boySnap.data() as DeliveryBoyProfile;
 			const metrics = boyData.metrics || {
 				totalDeliveries: 0,
 				completedToday: 0,

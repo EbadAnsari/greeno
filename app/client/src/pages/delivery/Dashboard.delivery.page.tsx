@@ -66,12 +66,9 @@ export default function DashboardPage() {
 						</h2>
 						<p className="flex items-center gap-1.5 mt-1 text-slate-300 text-xs">
 							<Bike className="w-3.5 h-3.5 text-emerald-400" />
-							{profile.vehicleDetails?.vehicleNumber ||
-								"Fleet Vehicle"}{" "}
-							•{" "}
+							profile.vehicleDetails?.vehicleNumber •{" "}
 							<span className="capitalize">
-								{profile.vehicleDetails?.vehicleType ||
-									"Scooter"}
+								profile.vehicleDetails?.vehicleType
 							</span>
 						</p>
 					</div>

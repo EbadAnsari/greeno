@@ -1,7 +1,8 @@
 import { Button } from "@components/ui/Button";
 import { Input } from "@components/ui/Input.ui";
 import { useModal } from "@modal";
-import { ChangeUserRolePayload, DeliveryBoyType, Profile } from "@shared/types";
+import { ChangeUserRolePayload, DeliveryBoyProfile, Profile } from "@shared/types";
+import { VehicleType } from "@shared/types/src/types/collections/delivery/Vehicle.type";
 import { useAdminUser } from "@stores/admin";
 import { Shield, Truck, User, X } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -11,7 +12,7 @@ export function UserRoleModal() {
 
 	const { loading, changeUserRole } = useAdminUser();
 
-	const user = event.state?.user as Profile.Profile | undefined;
+	const user = event.state?.user as Profile.Profile | DeliveryBoyProfile | undefined;
 
 	if (!user) return null;
 
@@ -19,10 +20,6 @@ export function UserRoleModal() {
 		Profile.Role.User,
 	);
 	const [secret, setSecret] = useState("");
-	const [vehicleType, setVehicleType] = useState<DeliveryBoyType.VehicleType>(
-		DeliveryBoyType.VehicleType.Bike,
-	);
-	const [vehicleNumber, setVehicleNumber] = useState("");
 	const [drivingLicenseNumber, setDrivingLicenseNumber] = useState("");
 	const [error, setError] = useState<string | null>(null);
 
@@ -31,23 +28,12 @@ export function UserRoleModal() {
 			setSelectedRole(user.role);
 			setSecret("");
 			setError(null);
-			if (
-				user.role === Profile.Role.DeliveryBoy &&
-				"vehicleDetails" in user
-			) {
-				setVehicleType(
-					user.vehicleDetails?.vehicleType ||
-						DeliveryBoyType.VehicleType.Bike,
-				);
-				setVehicleNumber(user.vehicleDetails?.vehicleNumber || "");
-				setDrivingLicenseNumber(
-					user.vehicleDetails?.drivingLicenseNumber || "",
-				);
-			} else {
-				setVehicleType(DeliveryBoyType.VehicleType.Bike);
-				setVehicleNumber("");
-				setDrivingLicenseNumber("");
-			}
+
+			setDrivingLicenseNumber(
+				user.role === Profile.Role.DeliveryBoy
+					? user.drivingLicense.number
+					: "",
+			);
 		}
 	}, [user]);
 
@@ -59,16 +45,17 @@ export function UserRoleModal() {
 			roleToSet: selectedRole,
 		} as ChangeUserRolePayload;
 
-		if (payload.roleToSet === Profile.Role.DeliveryBoy) {
-			payload.vehicleDetails = {
-				vehicleType,
-				vehicleNumber: vehicleNumber.trim().toUpperCase(),
-				drivingLicenseNumber: drivingLicenseNumber.trim().toUpperCase(),
+		if (payload.roleToSet === Profile.Role.DeliveryBoy)
+			payload.drivingLicense = {
+				number: drivingLicenseNumber.trim().toUpperCase(),
+				wheeler: VehicleType.Category.FourWheeler,
 			};
-		}
+
 		await changeUserRole(payload);
 		event.onClose();
 	}
+
+	if (1 + 1) throw new Error("Handle Wheeler for delivery boy");
 
 	return (
 		<div className="relative bg-white shadow-2xl p-6 rounded-2xl ring-1 ring-slate-100 w-full max-w-lg overflow-hidden">
@@ -155,42 +142,6 @@ export function UserRoleModal() {
 							Delivery Vehicle Details
 						</h4>
 						<div className="gap-3 grid grid-cols-1 sm:grid-cols-2">
-							<div>
-								<Input
-									type="select"
-									value={vehicleType}
-									label="Vehicle Type"
-									onChange={(e) =>
-										setVehicleType(
-											e.target
-												.value as DeliveryBoyType.VehicleType,
-										)
-									}
-									options={Object.values(
-										DeliveryBoyType.VehicleType,
-									).map((vehicleType) => ({
-										label: vehicleType
-											.replaceAll("-", " ")
-											.toUpperCase(),
-										value: vehicleType,
-									}))}
-								/>
-							</div>
-							<div>
-								<Input
-									type="text"
-									value={vehicleNumber}
-									placeholder="e.g. MH 12 AB 1234"
-									label="Vehicle Number"
-									onChange={(e) =>
-										setVehicleNumber(e.target.value)
-									}
-									// className="bg-white px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full text-xs uppercase"
-								/>
-							</div>
-						</div>
-						<div>
-							<label className="block mb-1 font-medium text-slate-600 text-xs"></label>
 							<Input
 								type="text"
 								value={drivingLicenseNumber}

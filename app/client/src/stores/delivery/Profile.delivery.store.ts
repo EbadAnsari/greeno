@@ -1,27 +1,32 @@
-import { DeliveryBoyType, Profile } from "@shared/types";
+import { FirestoreWrapper } from "@services";
+import {
+	Collections,
+	DeliveryBoyProfile,
+	DeliveryBoyType,
+	Profile,
+	UpdateData,
+} from "@shared/types";
 import { useEffect } from "react";
-import { profileCollection, useProfile } from "../Profile.store";
+import { useProfile } from "../Profile.store";
+
+export const deliveryBoyProfileCollection = new FirestoreWrapper(
+	Collections.DeliveryBoyProfile,
+);
 
 export function useDeliveryProfile() {
-	const {
-		user,
-		profile,
-		loading,
-		logOut,
-		setProfile,
-		updateProfile: updateDeliveryProfile,
-	} = useProfile<Profile.DeliveryBoy>();
+	const { user, profile, loading, logOut, setProfile } =
+		useProfile<Collections.DeliveryBoyProfile>();
 
 	useEffect(() => {
 		if (profile)
-			return profileCollection.onSnapshot((snapshot) => {
+			return deliveryBoyProfileCollection.onSnapshot((snapshot) => {
 				const profile = snapshot.data();
 				setProfile(
 					profile && profile?.role === Profile.Role.DeliveryBoy
 						? profile
 						: null,
 				);
-			}, profileCollection.doc(profile.uid));
+			}, deliveryBoyProfileCollection.doc(profile.uid));
 	}, [profile]);
 
 	if (!user || !profile) throw new Error("Hook used after authentication");
@@ -35,7 +40,18 @@ export function useDeliveryProfile() {
 				? DeliveryBoyType.Presence.Offline
 				: DeliveryBoyType.Presence.Online;
 
-		return updateDeliveryProfile({ presense: nextStatus });
+		return updateDeliveryBoyProfile({ presense: nextStatus });
+	}
+
+	async function updateDeliveryBoyProfile(
+		deliveryBoyProfile: UpdateData<DeliveryBoyProfile>,
+	) {
+		if (!user) return;
+		const targetUid = user.uid;
+		await deliveryBoyProfileCollection.updateDoc(
+			targetUid,
+			deliveryBoyProfile,
+		);
 	}
 
 	return {
@@ -45,6 +61,6 @@ export function useDeliveryProfile() {
 
 		logOut,
 		toggleDutyStatus,
-		updateDeliveryProfile,
+		updateDeliveryBoyProfile,
 	};
 }

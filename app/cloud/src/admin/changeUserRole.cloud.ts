@@ -1,18 +1,25 @@
 import {
+	AdminProfile,
 	ChangeUserRolePayload,
 	ChangeUserRoleResponse,
+	ClientProfile,
+	DeliveryBoyProfile,
 	DeliveryBoyType,
 	Profile,
 } from "@shared/types";
 import { auth, serverConfig } from "@utils/config";
 import { ServerError, verifySecret } from "@utils/error/error.utils";
-import { profileCollection } from "@utils/firestore.utils";
+import {
+	adminProfileCollection,
+	clientProfileCollection,
+	deliveryBoyCollection,
+} from "@utils/firestore.utils";
 import { Sanitize } from "@utils/sanitize/index.sanitize";
 import { verifyAdmin } from "@utils/verifyAdmin.utils";
 import { FieldValue } from "firebase-admin/firestore";
 import { onCall } from "firebase-functions/https";
 
-function createClientUser(profile: Profile.Profile): Profile.Client {
+function createClientUser(profile: Profile.Profile): ClientProfile {
 	return {
 		uid: profile.uid,
 		role: Profile.Role.User,
@@ -22,7 +29,7 @@ function createClientUser(profile: Profile.Profile): Profile.Client {
 	};
 }
 
-function createAdminUser(profile: Profile.Profile): Profile.Admin {
+function createAdminUser(profile: Profile.Profile): AdminProfile {
 	return {
 		uid: profile.uid,
 		role: Profile.Role.Admin,
@@ -33,15 +40,12 @@ function createAdminUser(profile: Profile.Profile): Profile.Admin {
 }
 
 function createdeliveryBoyUser(
-	profile: Profile.Profile & {
-		vehicleDetails: DeliveryBoyType.VehicleDetails;
-	},
-): Profile.DeliveryBoy {
+	profile: Profile.Profile & Pick<DeliveryBoyProfile, "drivingLicense">,
+): DeliveryBoyProfile {
 	return {
 		uid: profile.uid,
 		role: Profile.Role.DeliveryBoy,
 		details: profile.details,
-		isActive: false,
 		metrics: {
 			completedToday: 0,
 			rating: 0,
@@ -49,7 +53,7 @@ function createdeliveryBoyUser(
 		},
 		presense: DeliveryBoyType.Presence.Offline,
 		availability: DeliveryBoyType.Availability.Unavailable,
-		vehicleDetails: profile.vehicleDetails,
+		drivingLicense: profile.drivingLicense,
 
 		createdAt: FieldValue.serverTimestamp(),
 	};
@@ -73,15 +77,21 @@ export const changeUserRole = onCall<
 		);
 
 	if (user.roleToSet === Profile.Role.User)
-		profileCollection.set(user.profile.uid, createClientUser(user.profile));
+		clientProfileCollection.set(
+			user.profile.uid,
+			createClientUser(user.profile),
+		);
 	else if (user.roleToSet === Profile.Role.Admin)
-		profileCollection.set(user.profile.uid, createAdminUser(user.profile));
+		adminProfileCollection.set(
+			user.profile.uid,
+			createAdminUser(user.profile),
+		);
 	else if (user.roleToSet === Profile.Role.DeliveryBoy)
-		profileCollection.set(
+		deliveryBoyCollection.set(
 			user.profile.uid,
 			createdeliveryBoyUser({
 				...user.profile,
-				vehicleDetails: user.vehicleDetails,
+				drivingLicense: user.drivingLicense,
 			}),
 		);
 

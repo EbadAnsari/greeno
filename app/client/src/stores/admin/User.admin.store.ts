@@ -1,9 +1,9 @@
 import { AdminService } from "@services";
 import { ChangeUserRolePayload, FieldPath, Profile } from "@shared/types";
-import { profileCollection } from "@stores";
 import { debounce } from "@utils/debounce.utils";
 import { Unsubscribe } from "firebase/firestore";
 import { create } from "zustand";
+import { adminProfileCollection } from "./Profile.admin.store";
 
 export interface AdminUserStoreState {
 	users: Profile.Profile[];
@@ -26,16 +26,16 @@ export const useAdminUser = create<AdminUserStoreState>((set, get) => {
 		field?: Exclude<FieldPath<Profile.Profile>, "uid">,
 	) {
 		if (search && field)
-			return profileCollection.query(
-				profileCollection.orderBy(field),
-				profileCollection.startAt(search),
-				profileCollection.endAt(search + "\uf8ff"),
-				profileCollection.limit(limit),
+			return adminProfileCollection.query(
+				adminProfileCollection.orderBy(field),
+				adminProfileCollection.startAt(search),
+				adminProfileCollection.endAt(search + "\uf8ff"),
+				adminProfileCollection.limit(limit),
 			);
 
-		return profileCollection.query(
-			profileCollection.orderBy("createdAt", "desc"),
-			profileCollection.limit(limit),
+		return adminProfileCollection.query(
+			adminProfileCollection.orderBy("createdAt", "desc"),
+			adminProfileCollection.limit(limit),
 		);
 	}
 
@@ -44,7 +44,7 @@ export const useAdminUser = create<AdminUserStoreState>((set, get) => {
 		const srch = search?.trim();
 
 		if (!srch)
-			return profileCollection.onSnapshot((snapshot) => {
+			return adminProfileCollection.onSnapshot((snapshot) => {
 				set({
 					users: snapshot.docs.map((doc) => doc.data()),
 					loading: false,
@@ -59,7 +59,9 @@ export const useAdminUser = create<AdminUserStoreState>((set, get) => {
 					"uid"
 				>[]
 			).map((field) =>
-				profileCollection.getDocs(getProfileQuery(limit, srch, field)),
+				adminProfileCollection.getDocs(
+					getProfileQuery(limit, srch, field),
+				),
 			),
 		);
 		const result = snapshots.reduce(

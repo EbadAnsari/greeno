@@ -1,6 +1,7 @@
 import { Button } from "@components/ui/Button";
 import { Profile } from "@shared/types";
 import { useProfile } from "@stores";
+import { clientProfileCollection } from "@stores/client";
 import { serverTimestamp } from "firebase/firestore";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -28,7 +29,7 @@ export function ProfileSetupPage() {
 			else if (!user.phoneNumber)
 				throw new Error("Phone Number not found");
 
-			await createProfile({
+			await createProfile(clientProfileCollection, {
 				uid: user.uid,
 				role: Profile.Role.User,
 				details: {

@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import { defineConfig, Plugin } from "vite";
+import wasm from "vite-plugin-wasm";
 
 /**
  * Extracts the original source path from a Vite module ID.
@@ -70,7 +71,10 @@ export function sourceUrlPath(): Plugin {
 
 export default defineConfig(() => {
 	return {
-		plugins: [sourceUrlPath(), react(), tailwindcss()],
+		plugins: [sourceUrlPath(), react(), tailwindcss(), wasm()],
+		optimizeDeps: {
+			include: ["kmeans-wasm"],
+		},
 		build: {
 			chunkSizeWarningLimit: 500,
 			rollupOptions: {

@@ -1,8 +1,12 @@
+import { sanitizeAddress } from "./address.sanitize";
 import { sanitizeOrderUpdate } from "./orderUpdate.sanitize";
 import { sanitizePlaceOrder } from "./placeOrder.sanitize";
 import { sanitizeProduct } from "./product.sanitize";
-import { sanitizeProfile } from "./profile.sanitize";
-import { sanitizeAddress } from "./sanitizeAddress";
+import {
+	sanitizeAdminProfile,
+	sanitizeClientProfile,
+	sanitizeDeliveryBoyProfile,
+} from "./profile";
 import { sanitizeUserBlock } from "./userBlock.sanitize";
 import { sanitizeUserRole } from "./userRole.sanitize";
 
@@ -11,7 +15,10 @@ export namespace Sanitize {
 	export const OrderUpdate = sanitizeOrderUpdate;
 	export const Product = sanitizeProduct;
 	export const UserBlock = sanitizeUserBlock;
-	export const Profile = sanitizeProfile;
+
+	export const AdminProfile = sanitizeAdminProfile;
+	export const ClientProfile = sanitizeClientProfile;
+	export const DeliveryBoyProfile = sanitizeDeliveryBoyProfile;
 
 	export const UserRole = sanitizeUserRole;
 

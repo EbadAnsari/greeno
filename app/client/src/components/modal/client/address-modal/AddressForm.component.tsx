@@ -42,9 +42,7 @@ export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
 		formState: { errors, isSubmitting },
 	} = useForm({
 		resolver: zodResolver(
-			editAddressId
-				? AddressSchema.UpdateAddress
-				: AddressSchema.CreateAddress,
+			editAddressId ? AddressSchema.Update : AddressSchema.Create,
 		),
 		defaultValues: initialAddress,
 	});
@@ -55,8 +53,8 @@ export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
 	async function submit(address: CreateAddress | UpdateAddress) {
 		try {
 			const result =
-				(editAddressId && AddressSchema.UpdateAddress.parse(address)) ||
-				AddressSchema.CreateAddress.parse(address);
+				(editAddressId && AddressSchema.Update.parse(address)) ||
+				AddressSchema.Create.parse(address);
 
 			if (editAddressId) {
 				await updateAddress({

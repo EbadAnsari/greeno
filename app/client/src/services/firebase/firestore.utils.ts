@@ -206,7 +206,7 @@ export class FirestoreWrapper<
 	): Unsubscribe {
 		if (!ref || ref.type === "query")
 			return firestoreOnSnapshot(
-				ref ?? this.query(),
+				(ref ?? this.query()) as Query<CollectionType[Type]>,
 				cb as (snapshot: QuerySnapshot<CollectionType[Type]>) => void,
 			);
 

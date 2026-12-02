@@ -110,16 +110,14 @@ export function UserTable({ filteredUsers, pagination }: UserTableProps) {
 							<div className="space-y-0.5">
 								<div className="flex items-center gap-1 font-medium text-slate-800">
 									<Bike className="w-3.5 h-3.5 text-slate-400" />
-									{item.vehicleDetails?.vehicleNumber ||
-										"No Plate"}
+									item.vehicleDetails?.vehicleNumber
 									<span className="text-[10px] text-slate-400 uppercase">
-										{item.vehicleDetails?.vehicleType}
+										item.vehicleDetails?.vehicleType
 									</span>
 								</div>
 								<div className="text-[11px] text-slate-400">
 									DL:{" "}
-									{item.vehicleDetails
-										?.drivingLicenseNumber || "N/A"}
+									item.vehicleDetails?.drivingLicenseNumber
 								</div>
 							</div>
 						) : item.role === Profile.Role.Admin ? (

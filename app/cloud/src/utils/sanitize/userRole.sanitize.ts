@@ -1,7 +1,7 @@
-import { ChangeUserRolePayload, DeliveryBoyType, Profile } from "@shared/types";
+import { ChangeUserRolePayload, Profile } from "@shared/types";
 import { USER_ROLE_UPDATE_SECRET } from "@utils/config";
 import { ServerError } from "@utils/error/error.utils";
-import { profileCollection } from "@utils/firestore.utils";
+import { clientProfileCollection } from "@utils/firestore.utils";
 
 export async function sanitizeUserRole(payload: ChangeUserRolePayload) {
 	const { secret, targetUid, roleToSet: updateRole } = payload;
@@ -24,7 +24,7 @@ export async function sanitizeUserRole(payload: ChangeUserRolePayload) {
 		throw ServerError.permissionDenied("Invalid admin invitation key.");
 
 	// Target user exist
-	const targetUidDocument = await profileCollection.get(targetUid);
+	const targetUidDocument = await clientProfileCollection.get(targetUid);
 	const profile = targetUidDocument.data();
 	if (!profile)
 		throw ServerError.notFound(
@@ -33,17 +33,10 @@ export async function sanitizeUserRole(payload: ChangeUserRolePayload) {
 
 	if (updateRole !== Profile.Role.DeliveryBoy) return { ...payload, profile };
 
-	const { vehicleDetails } = payload;
+	const { drivingLicense } = payload;
 
-	if (typeof vehicleDetails.drivingLicenseNumber !== "string")
+	if (typeof drivingLicense.number !== "string")
 		throw ServerError.invalidArgument("Invalid driving license number.");
-	else if (typeof vehicleDetails.vehicleNumber !== "string")
-		throw ServerError.invalidArgument("Invalid vehicle number.");
-	else if (
-		!Object.values(DeliveryBoyType.VehicleType).includes(
-			vehicleDetails.vehicleType,
-		)
-	)
-		throw ServerError.invalidArgument("Invalid vehicle type.");
+
 	return { ...payload, profile };
 }

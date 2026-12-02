@@ -65,11 +65,21 @@ export namespace AddressSchema {
 			aid: DocIDSchema,
 			details: Details,
 			location: Location,
-			coordinates: Coordinates.optional(),
+			coordinates: Coordinates,
 		})
 		.strict();
 
-	export const UpdateAddress = Address.extend({
+	export const Create = Address.pick({
+		coordinates: true,
+		details: true,
+		location: true,
+	})
+		.extend({
+			coordinates: Coordinates,
+		})
+		.strict();
+
+	export const Update = Address.extend({
 		details: Details.partial().optional(),
 		location: Location.partial().optional(),
 		coordinates: Coordinates.optional(),
@@ -78,20 +88,10 @@ export namespace AddressSchema {
 			message: "At least one field must be updated.",
 		})
 		.strict();
-
-	export const CreateAddress = Address.pick({
-		coordinates: true,
-		details: true,
-		location: true,
-	})
-		.extend({
-			coordinates: Coordinates.optional(),
-		})
-		.strict();
 }
 
-export type CreateAddress = z.infer<typeof AddressSchema.CreateAddress>;
-export type UpdateAddress = z.infer<typeof AddressSchema.UpdateAddress>;
+export type CreateAddress = z.infer<typeof AddressSchema.Create>;
+export type UpdateAddress = z.infer<typeof AddressSchema.Update>;
 
 export namespace AddressType {
 	export type Location = z.infer<typeof AddressSchema.Location>;
@@ -106,7 +106,7 @@ export interface Address {
 	details: AddressType.Details;
 
 	location: AddressType.Location;
-	coordinates: AddressType.Coordinates | undefined;
+	coordinates: AddressType.Coordinates;
 
 	createdAt: FieldValue;
 }

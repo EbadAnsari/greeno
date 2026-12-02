@@ -1,52 +1,22 @@
 import { CollectionType } from "../types/collections/collection.utils";
-import {
-	Address,
-	Cart,
-	DeliveryAssignment,
-	Order,
-	Product,
-	Profile,
-	Wishlist,
-} from "../types/collections/index.type";
-
-function profiles(profile: Profile.Profile): Profile.Profile {
-	return profile;
-}
-function orders(order: Order): Order {
-	return order;
-}
-function products(product: Product): Product {
-	return product;
-}
-
-function cart(cart: Cart): Cart {
-	return cart;
-}
-
-function address(address: Address): Address {
-	return address;
-}
-
-function wishlist(wishlist: Wishlist): Wishlist {
-	return wishlist;
-}
-
-function deliveryAssignments(
-	assignment: DeliveryAssignment,
-): DeliveryAssignment {
-	return assignment;
-}
+import { Collections, SubCollections } from "../types/collections/index.type";
 
 export const prepareForFirestore: {
 	[K in keyof CollectionType]: (
 		schema: CollectionType[K],
 	) => CollectionType[K];
 } = {
-	profiles,
-	products,
-	orders,
-	"profiles:address": address,
-	"profiles:cart": cart,
-	"profiles:wishlist": wishlist,
-	deliveryAssignments,
+	[Collections.AdminProfile]: (data) => data,
+	[Collections.ClientProfile]: (data) => data,
+
+	[Collections.DeliveryBoyProfile]: (data) => data,
+	[Collections.Assignment]: (data) => data,
+	[Collections.Vehicle]: (data) => data,
+
+	[Collections.Product]: (data) => data,
+	[Collections.Order]: (data) => data,
+
+	[SubCollections.Address]: (data) => data,
+	[SubCollections.Cart]: (data) => data,
+	[SubCollections.Wishlist]: (data) => data,
 };

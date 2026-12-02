@@ -1,7 +1,8 @@
 import { Vomit } from "../../utility";
 import { DocID } from "../../utils/firestore.utils";
 import {
-	DeliveryBoyType,
+	AdminProfile,
+	DeliveryBoyProfile,
 	Order,
 	Product,
 	Profile,
@@ -11,42 +12,44 @@ import { Response } from "./index.function.type";
 export interface CreateProductPayload {
 	product: Vomit<Product, "pid">;
 }
-export type CreateProductResponse = Response<{ pid: DocID }>;
+export interface CreateProductResponse extends Response<{ pid: DocID }> {}
 
 export interface UpdateProductPayload {
 	pid: DocID;
 	product: Partial<Product>;
 }
-export type UpdateProductResponse = Response<{ pid: DocID }>;
+export interface UpdateProductResponse extends Response<{ pid: DocID }> {}
 
 export interface ToggleProductStatusPayload {
 	pid: DocID;
 	inStock?: boolean;
 	isDeactivated?: boolean;
 }
-export type ToggleProductStatusResponse = Response<{ pid: DocID }>;
+export interface ToggleProductStatusResponse extends Response<{ pid: DocID }> {}
 
 export interface DeleteProductPayload {
 	pid: DocID;
 }
-export type DeleteProductResponse = Response<{ pid: DocID }>;
+export interface DeleteProductResponse extends Response<{ pid: DocID }> {}
 
 export interface ToggleUserBlockPayload {
 	uid: DocID;
 	isBlocked: boolean;
 }
-export type ToggleUserBlockResponse = Response<{ uid: DocID }>;
+export interface ToggleUserBlockResponse extends Response<{ uid: DocID }> {}
 
 export interface UpdateAdminProfilePayload {
-	profile: Partial<Profile.Admin>;
+	profile: Partial<AdminProfile>;
 }
-export type UpdateAdminProfileResponse = Response<{ success: true }>;
+export interface UpdateAdminProfileResponse extends Response<{
+	success: true;
+}> {}
 
 export interface UpdateOrderStatusPayload {
 	oid: DocID;
 	status: Order["status"];
 }
-export type UpdateOrderStatusResponse = Response<{ oid: DocID }>;
+export interface UpdateOrderStatusResponse extends Response<{ oid: DocID }> {}
 
 export interface UpdateOrderDetailsPayload {
 	oid: DocID;
@@ -57,31 +60,28 @@ export interface UpdateOrderDetailsPayload {
 	deliveryBoyName?: string;
 	deliveryBoyPhone?: string;
 }
-export type UpdateOrderDetailsResponse = Response<{ oid: DocID }>;
+export interface UpdateOrderDetailsResponse extends Response<{ oid: DocID }> {}
 
 export type ChangeUserRolePayload = {
 	targetUid: DocID;
 	secret: string;
 } & (
 	| {
-			roleToSet: Profile.Role.User | Profile.Role.Admin;
+			roleToSet: Exclude<Profile.Role, Profile.Role.DeliveryBoy>;
 	  }
-	| {
+	| ({
 			roleToSet: Profile.Role.DeliveryBoy;
-			vehicleDetails: DeliveryBoyType.VehicleDetails;
-	  }
+	  } & Pick<DeliveryBoyProfile, "drivingLicense">)
 );
-export type ChangeUserRoleResponse = Response<{
+export interface ChangeUserRoleResponse extends Response<{
 	targetUid: DocID;
 	role: Profile.Role;
-}>;
+}> {}
 
 export interface MakeDeliveryBoyPayload {
-	uid?: DocID;
-	vehicleDetails?: DeliveryBoyType.VehicleDetails;
-	assignedZone?: Profile.DeliveryBoy["assignedZone"];
+	uid: DocID;
 }
-export type MakeDeliveryBoyResponse = Response<{
+export interface MakeDeliveryBoyResponse extends Response<{
 	uid: DocID;
 	type: Profile.Role.DeliveryBoy;
-}>;
+}> {}

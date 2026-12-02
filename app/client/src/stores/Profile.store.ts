@@ -1,24 +1,67 @@
 import { Authentication, FirestoreWrapper, PhoneNumber } from "@services";
-import { Collections, Profile, UpdateData } from "@shared/types";
+import {
+	CollectionIDs,
+	Collections,
+	CollectionType,
+	FieldPath,
+	Profile,
+	UpdateData,
+} from "@shared/types";
+import { adminProfileCollection } from "@stores/admin";
+import { clientProfileCollection } from "@stores/client";
+import { deliveryBoyProfileCollection } from "@stores/delivery";
 import { UserCredential, type User as FirebaseUser } from "firebase/auth";
 import { create } from "zustand";
 
-export const profileCollection = new FirestoreWrapper(Collections.Profile);
+function collectionFromRole(role: Profile.Role) {
+	switch (role) {
+		case Profile.Role.Admin:
+			return adminProfileCollection;
+		case Profile.Role.User:
+			return clientProfileCollection;
+		case Profile.Role.DeliveryBoy:
+			return deliveryBoyProfileCollection;
+	}
+}
+
+type ProfileType =
+	| Collections.AdminProfile
+	| Collections.ClientProfile
+	| Collections.DeliveryBoyProfile;
 
 const userAuth = new Authentication();
 
-interface ProfileStoreState<T extends Profile.Profile> {
+interface ProfileStoreState<
+	Type extends ProfileType,
+	Collection = CollectionType[Type],
+	Key extends Exclude<
+		FieldPath<CollectionType[Type]>,
+		(typeof CollectionIDs)[Type]
+	> = Exclude<FieldPath<CollectionType[Type]>, (typeof CollectionIDs)[Type]>,
+> {
 	user: FirebaseUser | null;
 	loading: boolean;
-	profile: T | null;
+	profile: Collection | null;
 
 	initCaptcha(): void;
 
-	setProfile(profile: T | null): void;
+	setProfile(profile: Collection | null): void;
 	setUser(user: FirebaseUser | null | undefined): Promise<void>;
 
-	updateProfile(profile: UpdateData<T>): Promise<void>;
-	createProfile(profile: T): Promise<void>;
+	updateProfile(
+		collection: FirestoreWrapper<Type, Key>,
+		profile: UpdateData<CollectionType[Type]>,
+	): Promise<void>;
+
+	createProfile<
+		Key extends Exclude<
+			FieldPath<CollectionType[Type]>,
+			(typeof CollectionIDs)[Type]
+		>,
+	>(
+		collection: FirestoreWrapper<Type, Key>,
+		profile: CollectionType[Type],
+	): Promise<void>;
 
 	loginWithOtp(phone: PhoneNumber): Promise<void>;
 	verifyOTP(code: string): Promise<UserCredential>;
@@ -27,7 +70,7 @@ interface ProfileStoreState<T extends Profile.Profile> {
 	logOut(): Promise<void>;
 }
 
-const profile = create<ProfileStoreState<Profile.Profile>>((set, get) => {
+const profile = create<ProfileStoreState<ProfileType>>((set, get) => {
 	// Initialize captcha if DOM is ready
 	if (typeof window !== "undefined") {
 		// FIXME initialize captcha should be in the AuthRouteWrapper
@@ -36,13 +79,13 @@ const profile = create<ProfileStoreState<Profile.Profile>>((set, get) => {
 		// }, 0);
 	}
 
-	function setProfile(profile: Profile.Profile | null) {
+	function setProfile(profile: CollectionType[ProfileType] | null) {
 		set({ profile: profile ? { ...profile } : null, loading: false });
 	}
 
 	function setUser(
-		user: ProfileStoreState<Profile.Profile>["user"],
-		profile: ProfileStoreState<Profile.Profile>["profile"],
+		user: ProfileStoreState<ProfileType>["user"],
+		profile: ProfileStoreState<ProfileType>["profile"],
 	) {
 		set({
 			user: user ? { ...user } : null,
@@ -65,12 +108,15 @@ const profile = create<ProfileStoreState<Profile.Profile>>((set, get) => {
 		},
 
 		async setUser(user) {
-			let profile: Profile.Profile | null = null;
+			let profile: CollectionType[ProfileType] | null = null;
 			if (user) {
+				const { claims } = await user.getIdTokenResult(true);
+				const collection = collectionFromRole(
+					claims.role as Profile.Role,
+				);
 				try {
 					profile =
-						(await profileCollection.getDoc(user.uid)).data() ??
-						null;
+						(await collection.getDoc(user.uid)).data() ?? null;
 					setUser(user, profile);
 				} catch (err) {
 					console.error("Failed to load user profile:", err);
@@ -79,18 +125,21 @@ const profile = create<ProfileStoreState<Profile.Profile>>((set, get) => {
 			setUser(user, profile);
 		},
 
-		async updateProfile(profile) {
+		async updateProfile(collection, profile) {
 			const targetUid = get().user?.uid;
 			if (!targetUid) return;
-			await profileCollection.updateDoc(targetUid, profile);
+			await collection.updateDoc(targetUid, profile);
 			const current = get().profile;
 			if (current)
 				set({
-					profile: { ...current, ...profile } as Profile.Profile,
+					profile: {
+						...current,
+						...profile,
+					} as CollectionType[ProfileType],
 				});
 		},
 
-		async createProfile(profile: Profile.Profile) {
+		async createProfile(collection, profile) {
 			const { user } = get();
 
 			if (!user) throw new Error("No authenticated user found");
@@ -98,7 +147,7 @@ const profile = create<ProfileStoreState<Profile.Profile>>((set, get) => {
 				throw new Error("Phone Number not found");
 
 			const uid = user.uid;
-			await profileCollection.setDoc(uid, profile);
+			await collection.setDoc(uid, profile);
 			set({ profile: { ...profile, uid } });
 		},
 
@@ -122,6 +171,6 @@ const profile = create<ProfileStoreState<Profile.Profile>>((set, get) => {
 	};
 });
 
-export function useProfile<T extends Profile.Profile>() {
+export function useProfile<T extends ProfileType>() {
 	return profile() as ProfileStoreState<T>;
 }

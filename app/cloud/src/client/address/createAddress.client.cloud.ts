@@ -30,7 +30,7 @@ export const createAddress = onCall<
 
 	const addressToCreate: Address = {
 		aid: newAddressRef.id,
-		coordinates: coordinates,
+		coordinates,
 		details,
 		location,
 		createdAt: FieldValue.serverTimestamp(),

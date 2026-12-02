@@ -1,16 +1,16 @@
 import { DeliveryService } from "@services";
-import { AssignmentType, DeliveryAssignment, Order } from "@shared/types";
+import { Assignment, AssignmentType, Order } from "@shared/types";
 import { create } from "zustand";
 
 interface AssignmentStoreState {
-	assignments: DeliveryAssignment[];
-	activeAssignment: DeliveryAssignment | null;
+	assignments: Assignment[];
+	activeAssignment: Assignment | null;
 	activeOrder: Order | null;
 	isLoading: boolean;
 	error: string | null;
 
 	// Actions
-	setAssignments: (assignments: DeliveryAssignment[]) => void;
+	setAssignments: (assignments: Assignment[]) => void;
 	setActiveOrder: (order: Order | null) => void;
 	updateLocation: (
 		uid: string,

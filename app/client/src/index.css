@@ -192,5 +192,6 @@
 }
 
 html body p.firebase-emulator-warning {
-	position: relative !important;
+	/* position: relative !important; */
+	display: none !important;
 }
