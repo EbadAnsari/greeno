@@ -17,7 +17,7 @@ export namespace Sanitize {
 	export const UserBlock = sanitizeUserBlock;
 
 	export const AdminProfile = sanitizeAdminProfile;
-	export const ClientProfile = sanitizeClientProfile;
+	export const UserProfile = sanitizeClientProfile;
 	export const DeliveryBoyProfile = sanitizeDeliveryBoyProfile;
 
 	export const UserRole = sanitizeUserRole;

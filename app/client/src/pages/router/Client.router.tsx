@@ -1,5 +1,5 @@
 import { wishlistCollection } from "@/src/services/Wishlist.service";
-import { Layout } from "@components/layout/index.layout";
+import { Layout } from "@components/layout";
 import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
 import { addressCollection, cartCollection, orderCollection } from "@services";

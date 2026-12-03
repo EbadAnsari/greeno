@@ -4,7 +4,7 @@
 		{
 			"label": "Start Dev Server",
 			"type": "shell",
-			"command": "npm run dev/client",
+			"command": "npm run dev:client",
 			"runOptions": {
 				"runOn": "folderOpen"
 			},
@@ -17,7 +17,7 @@
 		{
 			"label": "Start Emulator",
 			"type": "shell",
-			"command": "npm run dev/cloud",
+			"command": "npm run dev:cloud",
 			"runOptions": {
 				"runOn": "folderOpen"
 			},
@@ -30,7 +30,7 @@
 		{
 			"label": "Compile & watch cloud",
 			"type": "shell",
-			"command": "npm run build:watch/cloud",
+			"command": "npm run build:watch:cloud",
 			"runOptions": {
 				"runOn": "folderOpen"
 			},

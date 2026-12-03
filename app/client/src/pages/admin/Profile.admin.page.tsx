@@ -50,7 +50,7 @@ export function ProfilePage() {
 					</div>
 					<div>
 						<h3 className="font-bold text-slate-900 text-lg">
-							{fullName || "Admin ClientProfile"}
+							{fullName || "Admin UserProfile"}
 						</h3>
 						<div className="flex items-center gap-2 mt-1">
 							<span className="inline-flex items-center gap-1 bg-emerald-50 px-2.5 py-0.5 rounded-full ring-1 ring-emerald-600/15 font-semibold text-emerald-700 text-xs">

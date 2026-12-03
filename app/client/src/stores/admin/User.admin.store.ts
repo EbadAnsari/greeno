@@ -1,9 +1,9 @@
 import { AdminService } from "@services";
 import { ChangeUserRolePayload, FieldPath, Profile } from "@shared/types";
+import { adminProfileCollection } from "@stores";
 import { debounce } from "@utils/debounce.utils";
 import { Unsubscribe } from "firebase/firestore";
 import { create } from "zustand";
-import { adminProfileCollection } from "./Profile.admin.store";
 
 export interface AdminUserStoreState {
 	users: Profile.Profile[];

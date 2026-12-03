@@ -1,10 +1,9 @@
-import { Layout } from "@components/layout/index.layout";
+import { Layout } from "@components/layout";
 import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
 import { deliveryAssignmentCollection, orderCollection } from "@services";
 import { Profile } from "@shared/types";
-import { useProfile } from "@stores";
-import { deliveryBoyProfileCollection } from "@stores/delivery";
+import { deliveryBoyProfileCollection, useProfile } from "@stores";
 import { documentId } from "firebase/firestore";
 import { Navigate } from "react-router-dom";
 

@@ -176,7 +176,7 @@ export const adminProfileCollection = new CollectionFactory(
 	Collections.AdminProfile,
 );
 export const clientProfileCollection = new CollectionFactory(
-	Collections.ClientProfile,
+	Collections.UserProfile,
 );
 export const deliveryBoyProfileCollection = new CollectionFactory(
 	Collections.DeliveryBoyProfile,

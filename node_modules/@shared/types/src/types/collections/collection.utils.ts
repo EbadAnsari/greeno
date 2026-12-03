@@ -4,16 +4,16 @@ import {
 	Address,
 	AdminProfile,
 	Cart,
-	ClientProfile,
 	DeliveryBoyProfile,
 	Order,
 	Product,
+	UserProfile,
 	Wishlist,
 } from "./index.type";
 
 export enum Collections {
 	AdminProfile = "admin-profiles",
-	ClientProfile = "client-profiles",
+	UserProfile = "user-profiles",
 
 	DeliveryBoyProfile = "delivery-boy-profiles",
 	Assignment = "delivery-assignments",
@@ -24,14 +24,14 @@ export enum Collections {
 }
 
 export enum SubCollections {
-	Cart = `${Collections.ClientProfile}:cart`,
-	Address = `${Collections.ClientProfile}:address`,
-	Wishlist = `${Collections.ClientProfile}:wishlist`,
+	Cart = `${Collections.UserProfile}:cart`,
+	Address = `${Collections.UserProfile}:address`,
+	Wishlist = `${Collections.UserProfile}:wishlist`,
 }
 
 export interface CollectionType {
 	[Collections.AdminProfile]: AdminProfile;
-	[Collections.ClientProfile]: ClientProfile;
+	[Collections.UserProfile]: UserProfile;
 
 	[Collections.DeliveryBoyProfile]: DeliveryBoyProfile;
 	[Collections.Assignment]: Assignment;
@@ -47,7 +47,7 @@ export interface CollectionType {
 
 export const CollectionIDs = {
 	[Collections.AdminProfile]: "uid" as const,
-	[Collections.ClientProfile]: "uid" as const,
+	[Collections.UserProfile]: "uid" as const,
 
 	[Collections.DeliveryBoyProfile]: "uid" as const,
 	[Collections.Assignment]: "aid" as const,

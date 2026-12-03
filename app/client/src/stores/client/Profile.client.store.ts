@@ -1,10 +1,5 @@
-import { FirestoreWrapper } from "@services";
-import { ClientProfile, Collections, Profile, UpdateData } from "@shared/types";
-import { useProfile } from "../Profile.store";
-
-export const clientProfileCollection = new FirestoreWrapper(
-	Collections.ClientProfile,
-);
+import { Profile, UpdateData, UserProfile } from "@shared/types";
+import { clientProfileCollection, useProfile } from "../Profile.store";
 
 export function useClientProfile() {
 	const { user, profile, logOut, createProfile, updateProfile } =
@@ -19,7 +14,7 @@ export function useClientProfile() {
 		profile,
 		logOut,
 		createProfile,
-		updateClientProfile(profile: UpdateData<ClientProfile>) {
+		updateClientProfile(profile: UpdateData<UserProfile>) {
 			updateProfile(clientProfileCollection, profile);
 		},
 	};

@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+// TODO remove this productFormSchema
 export const productFormSchema = z.object({
 	name: z.string().trim().min(1, "Product name is required"),
 	description: z.string().trim().min(1, "Description is required"),
@@ -273,7 +274,7 @@ export function ProductEntryFormModal() {
 		const payload = {
 			name: data.name,
 			description: data.description,
-			tag: data.tag || undefined,
+			tag: data.tag,
 			pricing: {
 				price: Number(data.price),
 				unit: data.unit,

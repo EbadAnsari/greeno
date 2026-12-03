@@ -1,4 +1,3 @@
-import { FirestoreWrapper } from "@services";
 import {
 	Collections,
 	DeliveryBoyProfile,
@@ -7,11 +6,7 @@ import {
 	UpdateData,
 } from "@shared/types";
 import { useEffect } from "react";
-import { useProfile } from "../Profile.store";
-
-export const deliveryBoyProfileCollection = new FirestoreWrapper(
-	Collections.DeliveryBoyProfile,
-);
+import { deliveryBoyProfileCollection, useProfile } from "../Profile.store";
 
 export function useDeliveryProfile() {
 	const { user, profile, loading, logOut, setProfile } =

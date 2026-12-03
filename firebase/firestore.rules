@@ -34,8 +34,9 @@ service cloud.firestore {
 
 
 		// 4. USER PROFILES & SUBCOLLECTIONS (Strict Customer Ownership)
-		match /profiles/{uid} {
+		match /user-profiles/{uid} {
 			allow read, write: if isOwner(uid) || isAdmin();
+			allow create: if true;
 
 			match /address/{aid} {
 				allow read: if isOwner(uid);
@@ -46,6 +47,14 @@ service cloud.firestore {
 			match /cart/{cid} {
 				allow read, write, delete: if isOwner(uid);
 			}
+		}
+
+		match /admin-profiles/{uid} {
+			allow read, write, create, update: if true;
+		}
+
+		match /delivery-boy-profiles/{uid} {
+			allow read, write, create, update: if true;
 		}
 
 		// 6. ORDERS (Customer Creation & Read Own Orders Only; Admin Full Control)

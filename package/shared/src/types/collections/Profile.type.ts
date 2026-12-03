@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { DocIDSchema } from "../../utils/firestore.utils";
 import { AdminProfile } from "./admin/AdminProfile.type";
-import { ClientProfile } from "./client/ClientProfile.type";
+import { UserProfile } from "./client/UserProfile.type";
 import { DeliveryBoyProfile } from "./delivery/DeliveryBoyProfile.type";
 
 export namespace ProfileSchema {
@@ -39,5 +39,5 @@ export namespace Profile {
 		typeof ProfileSchema.Details
 	> {}
 
-	export type Profile = ClientProfile | AdminProfile | DeliveryBoyProfile;
+	export type Profile = UserProfile | AdminProfile | DeliveryBoyProfile;
 }

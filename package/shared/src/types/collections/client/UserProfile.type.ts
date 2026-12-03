@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { Profile, ProfileSchema } from "../index.type";
 
-export namespace ClientProfileSchema {
+export namespace UserProfileSchema {
 	export const Create = ProfileSchema.BaseProfile.extend({
 		role: z.literal(Profile.Role.User),
 		primaryHealthGoal: z
@@ -15,9 +15,7 @@ export namespace ClientProfileSchema {
 		.strict();
 }
 
-export type CreateClientProfile = z.infer<typeof ClientProfileSchema.Create>;
-export type UpdateClientProfile = z.infer<typeof ClientProfileSchema.Update>;
+export type CreateUserProfile = z.infer<typeof UserProfileSchema.Create>;
+export type UpdateUserProfile = z.infer<typeof UserProfileSchema.Update>;
 
-export interface ClientProfile extends z.infer<
-	typeof ClientProfileSchema.Create
-> {}
+export interface UserProfile extends z.infer<typeof UserProfileSchema.Create> {}

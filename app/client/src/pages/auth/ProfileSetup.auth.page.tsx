@@ -1,7 +1,6 @@
 import { Button } from "@components/ui/Button";
 import { Profile } from "@shared/types";
-import { useProfile } from "@stores";
-import { clientProfileCollection } from "@stores/client";
+import { clientProfileCollection, useProfile } from "@stores";
 import { serverTimestamp } from "firebase/firestore";
 import { useState } from "react";
 import { Link } from "react-router-dom";

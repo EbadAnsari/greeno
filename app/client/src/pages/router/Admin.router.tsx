@@ -1,4 +1,4 @@
-import { Layout } from "@components/layout/index.layout";
+import { Layout } from "@components/layout";
 import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
 import { orderCollection } from "@services";

@@ -1,4 +1,4 @@
-import { Layout } from "@components/layout/index.layout";
+import { Layout } from "@components/layout";
 import { AppRoutes } from "@routes";
 import { Profile } from "@shared/types";
 import { useProfile } from "@stores";

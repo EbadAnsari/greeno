@@ -2,10 +2,10 @@ import {
 	AdminProfile,
 	ChangeUserRolePayload,
 	ChangeUserRoleResponse,
-	ClientProfile,
 	DeliveryBoyProfile,
 	DeliveryBoyType,
 	Profile,
+	UserProfile,
 } from "@shared/types";
 import { auth, serverConfig } from "@utils/config";
 import { ServerError, verifySecret } from "@utils/error/error.utils";
@@ -19,7 +19,7 @@ import { verifyAdmin } from "@utils/verifyAdmin.utils";
 import { FieldValue } from "firebase-admin/firestore";
 import { onCall } from "firebase-functions/https";
 
-function createClientUser(profile: Profile.Profile): ClientProfile {
+function createClientUser(profile: Profile.Profile): UserProfile {
 	return {
 		uid: profile.uid,
 		role: Profile.Role.User,

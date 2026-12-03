@@ -7,13 +7,23 @@ import {
 	Profile,
 	UpdateData,
 } from "@shared/types";
-import { adminProfileCollection } from "@stores/admin";
-import { clientProfileCollection } from "@stores/client";
-import { deliveryBoyProfileCollection } from "@stores/delivery";
 import { UserCredential, type User as FirebaseUser } from "firebase/auth";
 import { create } from "zustand";
 
-function collectionFromRole(role: Profile.Role) {
+export const clientProfileCollection = new FirestoreWrapper(
+	Collections.UserProfile,
+);
+
+export const deliveryBoyProfileCollection = new FirestoreWrapper(
+	Collections.DeliveryBoyProfile,
+);
+export const adminProfileCollection = new FirestoreWrapper(
+	Collections.AdminProfile,
+);
+
+async function collectionFromRole(user: FirebaseUser) {
+	const { claims } = await user.getIdTokenResult(true);
+	const { role } = claims as { role: Profile.Role };
 	switch (role) {
 		case Profile.Role.Admin:
 			return adminProfileCollection;
@@ -26,7 +36,7 @@ function collectionFromRole(role: Profile.Role) {
 
 type ProfileType =
 	| Collections.AdminProfile
-	| Collections.ClientProfile
+	| Collections.UserProfile
 	| Collections.DeliveryBoyProfile;
 
 const userAuth = new Authentication();
@@ -110,10 +120,8 @@ const profile = create<ProfileStoreState<ProfileType>>((set, get) => {
 		async setUser(user) {
 			let profile: CollectionType[ProfileType] | null = null;
 			if (user) {
-				const { claims } = await user.getIdTokenResult(true);
-				const collection = collectionFromRole(
-					claims.role as Profile.Role,
-				);
+				const collection = await collectionFromRole(user);
+
 				try {
 					profile =
 						(await collection.getDoc(user.uid)).data() ?? null;

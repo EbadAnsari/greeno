@@ -9,7 +9,7 @@ import {
 	OrderType,
 	Profile,
 } from "@shared/types";
-import { deliveryBoyProfileCollection } from "@stores/delivery";
+import { deliveryBoyProfileCollection } from "@stores";
 import { doc, serverTimestamp, updateDoc } from "firebase/firestore";
 import { firestore } from "./firebase/config.client";
 import { FirestoreWrapper } from "./firebase/firestore.utils";
@@ -100,7 +100,7 @@ export namespace DeliveryService {
 	) {
 		const assignRef = doc(firestore, Collections.Assignment, assignmentId);
 		const orderRef = doc(firestore, Collections.Order, oid);
-		const boyRef = doc(firestore, Collections.ClientProfile, uid);
+		const boyRef = doc(firestore, Collections.UserProfile, uid);
 
 		await updateDoc(assignRef, {
 			status: AssignmentType.Status.PickedUp,
@@ -143,7 +143,7 @@ export namespace DeliveryService {
 		}
 
 		const assignRef = doc(firestore, Collections.Assignment, aid);
-		const boyRef = doc(firestore, Collections.ClientProfile, uid);
+		const boyRef = doc(firestore, Collections.UserProfile, uid);
 
 		await updateDoc(assignRef, {
 			status: AssignmentType.Status.Delivered,

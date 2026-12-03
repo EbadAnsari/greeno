@@ -1,10 +1,5 @@
-import { FirestoreWrapper } from "@services";
-import { AdminProfile, Collections, Profile, UpdateData } from "@shared/types";
-import { useProfile } from "../Profile.store";
-
-export const adminProfileCollection = new FirestoreWrapper(
-	Collections.AdminProfile,
-);
+import { AdminProfile, Profile, UpdateData } from "@shared/types";
+import { adminProfileCollection, useProfile } from "../Profile.store";
 
 export function useAdminProfile() {
 	const { user, profile, loading, logOut } = useProfile();

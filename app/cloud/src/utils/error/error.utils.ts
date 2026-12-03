@@ -1,4 +1,4 @@
-import { ClientProfile, CollectionType } from "@shared/types";
+import { CollectionType, UserProfile } from "@shared/types";
 import { USER_ROLE_UPDATE_SECRET } from "@utils/config";
 import { HttpsError } from "firebase-functions/https";
 import { AuthData } from "firebase-functions/tasks";
@@ -59,8 +59,8 @@ export function verifySecret(secret: string) {
 }
 
 export function userFound(
-	user: ClientProfile | undefined,
+	user: UserProfile | undefined,
 	userType: string,
-): asserts user is ClientProfile {
+): asserts user is UserProfile {
 	if (user === undefined) throw ServerError.notFound(`${userType} not found`);
 }

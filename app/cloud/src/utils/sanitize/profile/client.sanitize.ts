@@ -1,16 +1,16 @@
 import {
-	ClientProfile,
-	ClientProfileSchema,
 	DeepPartial,
 	UpdateData,
+	UserProfile,
+	UserProfileSchema,
 } from "@shared/types";
 import { ServerError } from "@utils/error/error.utils";
 import { logger } from "firebase-functions";
 
 export function sanitizeClientProfile(
-	adminProfile: UpdateData<ClientProfile>,
-): DeepPartial<ClientProfile> {
-	const result = ClientProfileSchema.Update.safeParse(adminProfile);
+	adminProfile: UpdateData<UserProfile>,
+): DeepPartial<UserProfile> {
+	const result = UserProfileSchema.Update.safeParse(adminProfile);
 
 	if (!result.success) {
 		logger.error(

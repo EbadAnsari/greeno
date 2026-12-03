@@ -7,7 +7,7 @@ export const prepareForFirestore: {
 	) => CollectionType[K];
 } = {
 	[Collections.AdminProfile]: (data) => data,
-	[Collections.ClientProfile]: (data) => data,
+	[Collections.UserProfile]: (data) => data,
 
 	[Collections.DeliveryBoyProfile]: (data) => data,
 	[Collections.Assignment]: (data) => data,
