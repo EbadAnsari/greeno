@@ -7,19 +7,23 @@
 	"scripts": {
 		"dev/client": "npm run dev --prefix app/client",
 		"dev:clean/client": "npm run dev:clean --prefix app/client",
-		"dev/cloud": "npm run lint:cloud && npm run build/cloud && firebase emulators:start --import=./firebase-backup --export-on-exit=./firebase-backup",
+		"dev/cloud": "npm run lint/cloud && npm run build/cloud && firebase emulators:start --import=./firebase-backup --export-on-exit=./firebase-backup",
 		"lint/client": "npm run lint --prefix app/client",
 		"lint/cloud": "npm run lint --prefix app/cloud",
 		"lint": "npm run lint/client && npm run lint/cloud",
 		"build/client": "npm run build --prefix app/client",
 		"build/cloud": "npm run build --prefix app/cloud",
 		"build:watch/cloud": "npm run build:watch --prefix app/cloud",
-		"build": "npm run build/client && npm run build/cloud"
+		"build": "npm run build/client && npm run build/cloud",
+		"build:deploy/cloud": "cross-env FUNCTIONS_DISCOVERY_TIMEOUT=60 npm run lint/cloud && npm run build/cloud && firebase deploy --only functions"
 	},
 	"workspaces": [
 		"package/*"
 	],
 	"dependencies": {
 		"@shared/types": "^1.0.0"
+	},
+	"devDependencies": {
+		"cross-env": "^10.1.0"
 	}
 }

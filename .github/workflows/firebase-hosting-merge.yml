@@ -40,6 +40,11 @@ jobs:
         - name: Install frontend dependencies
           working-directory: app/client
           run: npm ci && npm run build
+        
+        - name: Deploy Firebase Functions
+          run: npm run build:deploy/cloud
+          env:
+            FUNCTIONS_DISCOVERY_TIMEOUT: 60
 
         - uses: FirebaseExtended/action-hosting-deploy@v0
           with:
