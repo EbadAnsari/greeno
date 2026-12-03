@@ -4,14 +4,8 @@ import { AdminProfile } from "./admin/AdminProfile.type";
 import { ClientProfile } from "./client/ClientProfile.type";
 import { DeliveryBoyProfile } from "./delivery/DeliveryBoyProfile.type";
 
-export namespace Profile {
-	export enum Role {
-		DeliveryBoy = "delivery-boy",
-		User = "user",
-		Admin = "admin",
-	}
-
-	export const ProfileDetailsSchema = z.object({
+export namespace ProfileSchema {
+	export const Details = z.object({
 		fullName: z.string().min(1, "Full name is required"),
 		mobileNumber: z.string().min(10).max(15),
 
@@ -21,25 +15,29 @@ export namespace Profile {
 		isBlocked: z.boolean(),
 	});
 
-	export interface ProfileDetails extends z.infer<
-		typeof ProfileDetailsSchema
-	> {}
-
-	export const BaseProfileSchema = z.object({
+	export const BaseProfile = z.object({
 		uid: DocIDSchema,
 		createdAt: z.any(),
-		details: ProfileDetailsSchema,
+		details: Details,
 	});
 
-	export const UpdateBaseProfileSchema = BaseProfileSchema.extend({
-		details: Profile.ProfileDetailsSchema.partial(),
+	export const UpdateBaseProfile = BaseProfile.extend({
+		details: Details.partial(),
 	})
 		.partial()
 		.required({ uid: true });
+}
 
-	export interface BaseProfile extends z.infer<typeof BaseProfileSchema> {}
+export namespace Profile {
+	export enum Role {
+		DeliveryBoy = "delivery-boy",
+		User = "user",
+		Admin = "admin",
+	}
 
-	export interface Client extends ClientProfile {}
+	export interface ProfileDetails extends z.infer<
+		typeof ProfileSchema.Details
+	> {}
 
-	export type Profile = Client | AdminProfile | DeliveryBoyProfile;
+	export type Profile = ClientProfile | AdminProfile | DeliveryBoyProfile;
 }

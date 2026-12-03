@@ -19735,6 +19735,15 @@ function date4(params) {
   return _coercedDate(ZodDate, params);
 }
 
+// ../../package/shared/src/types/collections/admin/AdminProfile.type.ts
+var AdminProfileSchema;
+((AdminProfileSchema2) => {
+  AdminProfileSchema2.Create = Profile.BaseProfileSchema.extend({
+    role: external_exports.literal(Profile.Role.Admin)
+  }).strict();
+  AdminProfileSchema2.Update = AdminProfileSchema2.Create.partial().extend(Profile.UpdateBaseProfileSchema.shape).strict();
+})(AdminProfileSchema || (AdminProfileSchema = {}));
+
 // ../../package/shared/src/utils/firestore.utils.ts
 var DocIDSchema = external_exports.string().min(1);
 
@@ -19857,19 +19866,19 @@ var AddressSchema;
     location: AddressSchema2.Location,
     coordinates: AddressSchema2.Coordinates
   }).strict();
-  AddressSchema2.UpdateAddress = AddressSchema2.Address.extend({
-    details: AddressSchema2.Details.partial().optional(),
-    location: AddressSchema2.Location.partial().optional(),
-    coordinates: AddressSchema2.Coordinates.optional()
-  }).refine((data) => Object.keys(data).some((key) => key !== "aid"), {
-    message: "At least one field must be updated."
-  }).strict();
-  AddressSchema2.CreateAddress = AddressSchema2.Address.pick({
+  AddressSchema2.Create = AddressSchema2.Address.pick({
     coordinates: true,
     details: true,
     location: true
   }).extend({
     coordinates: AddressSchema2.Coordinates
+  }).strict();
+  AddressSchema2.Update = AddressSchema2.Address.extend({
+    details: AddressSchema2.Details.partial().optional(),
+    location: AddressSchema2.Location.partial().optional(),
+    coordinates: AddressSchema2.Coordinates.optional()
+  }).refine((data) => Object.keys(data).some((key) => key !== "aid"), {
+    message: "At least one field must be updated."
   }).strict();
 })(AddressSchema || (AddressSchema = {}));
 
@@ -19891,6 +19900,16 @@ var CartSchema;
     })
   ).nonempty().nonoptional();
 })(CartSchema || (CartSchema = {}));
+
+// ../../package/shared/src/types/collections/client/ClientProfile.type.ts
+var ClientProfileSchema;
+((ClientProfileSchema2) => {
+  ClientProfileSchema2.Create = Profile.BaseProfileSchema.extend({
+    role: external_exports.literal(Profile.Role.User),
+    primaryHealthGoal: external_exports.string().min(2, "Invalid Primary Haelth Goal").optional()
+  }).strict();
+  ClientProfileSchema2.Update = ClientProfileSchema2.Create.partial().extend(Profile.UpdateBaseProfileSchema.shape).strict();
+})(ClientProfileSchema || (ClientProfileSchema = {}));
 
 // ../../package/shared/src/types/collections/client/Order.type.ts
 var OrderType;
@@ -20002,7 +20021,7 @@ var VehicleSchema;
   });
 })(VehicleSchema || (VehicleSchema = {}));
 
-// ../../package/shared/src/types/collections/delivery/DeliveryBoy.type.ts
+// ../../package/shared/src/types/collections/delivery/DeliveryBoyProfile.type.ts
 var DeliveryBoyType;
 ((DeliveryBoyType2) => {
   let Presence;
@@ -20017,9 +20036,9 @@ var DeliveryBoyType;
     Availability2["OnDelivery"] = "on-delivery";
   })(Availability = DeliveryBoyType2.Availability || (DeliveryBoyType2.Availability = {}));
 })(DeliveryBoyType || (DeliveryBoyType = {}));
-var DeliveryBoySchema;
-((DeliveryBoySchema2) => {
-  DeliveryBoySchema2.Location = external_exports.object({
+var DeliveryBoyProfileSchema;
+((DeliveryBoyProfileSchema2) => {
+  DeliveryBoyProfileSchema2.Location = external_exports.object({
     updatedAt: external_exports.any().optional()
   }).extend(
     AddressSchema.Coordinates.pick({
@@ -20027,13 +20046,13 @@ var DeliveryBoySchema;
       lng: true
     }).shape
   );
-  DeliveryBoySchema2.Metrics = external_exports.object({
+  DeliveryBoyProfileSchema2.Metrics = external_exports.object({
     totalDeliveries: external_exports.number(),
     rating: external_exports.number(),
     completedToday: external_exports.number(),
     totalEarnings: external_exports.number().optional()
   });
-  DeliveryBoySchema2.DrivingLicense = external_exports.object({
+  DeliveryBoyProfileSchema2.DrivingLicense = external_exports.object({
     number: external_exports.string().trim().toUpperCase().refine(
       (drivingLicenseNumber) => /^[A-Z]{2}[0-9]{2}(19|20)[0-9]{2}[0-9]{7}$/.test(
         drivingLicenseNumber
@@ -20044,27 +20063,57 @@ var DeliveryBoySchema;
     ),
     wheeler: external_exports.enum(VehicleType.Category)
   });
-})(DeliveryBoySchema || (DeliveryBoySchema = {}));
+  DeliveryBoyProfileSchema2.Create = Profile.BaseProfileSchema.extend({
+    role: external_exports.literal(Profile.Role.DeliveryBoy),
+    drivingLicense: DeliveryBoyProfileSchema2.DrivingLicense,
+    presense: external_exports.enum(DeliveryBoyType.Presence),
+    availability: external_exports.enum(DeliveryBoyType.Availability),
+    metrics: DeliveryBoyProfileSchema2.Metrics,
+    tracking: external_exports.object({
+      location: DeliveryBoyProfileSchema2.Location
+    }).optional()
+  }).strict();
+  DeliveryBoyProfileSchema2.Update = DeliveryBoyProfileSchema2.Create.partial().extend(Profile.UpdateBaseProfileSchema.shape).strict();
+})(DeliveryBoyProfileSchema || (DeliveryBoyProfileSchema = {}));
 
 // ../../package/shared/src/types/collections/Profile.type.ts
-var Profile2;
-((Profile3) => {
+var ProfileSchema;
+((ProfileSchema2) => {
+  ProfileSchema2.Details = external_exports.object({
+    fullName: external_exports.string().min(1, "Full name is required"),
+    mobileNumber: external_exports.string().min(10).max(15),
+    email: external_exports.email("Invalid email address"),
+    emailVerified: external_exports.boolean(),
+    isBlocked: external_exports.boolean()
+  });
+  ProfileSchema2.BaseProfile = external_exports.object({
+    uid: DocIDSchema,
+    createdAt: external_exports.any(),
+    details: ProfileSchema2.Details
+  });
+  ProfileSchema2.UpdateBaseProfile = ProfileSchema2.BaseProfile.extend({
+    details: ProfileSchema2.Details.partial()
+  }).partial().required({ uid: true });
+})(ProfileSchema || (ProfileSchema = {}));
+var Profile;
+((Profile2) => {
   let Role;
   ((Role2) => {
     Role2["DeliveryBoy"] = "delivery-boy";
     Role2["User"] = "user";
     Role2["Admin"] = "admin";
-  })(Role = Profile3.Role || (Profile3.Role = {}));
-})(Profile2 || (Profile2 = {}));
+  })(Role = Profile2.Role || (Profile2.Role = {}));
+})(Profile || (Profile = {}));
 
 // ../../package/shared/src/utils/prepareForFirestore.ts
 var prepareForFirestore = {
+  ["admin-profiles" /* AdminProfile */]: (data) => data,
   ["client-profiles" /* ClientProfile */]: (data) => data,
+  ["delivery-boy-profiles" /* DeliveryBoyProfile */]: (data) => data,
+  ["delivery-assignments" /* Assignment */]: (data) => data,
+  ["vehicles" /* Vehicle */]: (data) => data,
   ["products" /* Product */]: (data) => data,
   ["orders" /* Order */]: (data) => data,
-  ["delivery-assignments" /* Assignment */]: (data) => data,
-  ["delivery-boy-profiles" /* DeliveryBoyProfile */]: (data) => data,
-  ["vehicles" /* Vehicle */]: (data) => data,
   ["client-profiles:address" /* Address */]: (data) => data,
   ["client-profiles:cart" /* Cart */]: (data) => data,
   ["client-profiles:wishlist" /* Wishlist */]: (data) => data
@@ -20272,7 +20321,7 @@ var CollectionFactory = class {
     return this.doc(id).set(data);
   }
   update(id, data) {
-    return this.doc(id).update({ ...data });
+    return this.doc(id).update({ ...objectToDottedKeys(data) });
   }
   getAll(...ref) {
     return db.getAll(...ref);
@@ -20306,8 +20355,14 @@ var productCollection = new CollectionFactory(
   "products" /* Product */
 );
 var orderCollection = new CollectionFactory("orders" /* Order */);
+var adminProfileCollection = new CollectionFactory(
+  "admin-profiles" /* AdminProfile */
+);
 var clientProfileCollection = new CollectionFactory(
   "client-profiles" /* ClientProfile */
+);
+var deliveryBoyProfileCollection = new CollectionFactory(
+  "delivery-boy-profiles" /* DeliveryBoyProfile */
 );
 var deliveryBoyCollection = new CollectionFactory(
   "delivery-boy-profiles" /* DeliveryBoyProfile */
@@ -20318,6 +20373,24 @@ var addressCollection = new CollectionFactory("client-profiles:address" /* Addre
 var assignmentCollection = new CollectionFactory(
   "delivery-assignments" /* Assignment */
 );
+
+// src/utils/sanitize/address.sanitize.ts
+import { logger } from "firebase-functions";
+function sanitizeAddress(address, isUpdate) {
+  const schema = isUpdate ? AddressSchema.Update : AddressSchema.Create;
+  const result = schema.safeParse(address);
+  if (!result.success) {
+    logger.error(`Address validation failed for: aid #${address.aid}`, {
+      issues: result.error.issues.map((issue2) => ({
+        path: issue2.path.join("."),
+        message: issue2.message,
+        code: issue2.code
+      }))
+    });
+    throw ServerError.invalidArgument("Invalid address data");
+  }
+  return result.data;
+}
 
 // src/utils/sanitize/orderUpdate.sanitize.ts
 function sanitizeOrderUpdate(payload) {
@@ -20647,45 +20720,62 @@ function sanitizeProduct(payload, isUpdate = false) {
   return sanitized;
 }
 
-// src/utils/sanitize/profile.sanitize.ts
-function sanitizeProfile(payload) {
-  if (!payload || typeof payload !== "object")
-    throw ServerError.invalidArgument("Profile payload must be an object.");
-  else if (payload.role !== Profile2.Role.Admin)
-    throw ServerError.permissionDenied("Profile payload admin user.");
-  if (payload["details.fullName"] !== void 0) {
-    if (typeof payload["details.fullName"] !== "string" || !payload["details.fullName"].trim())
-      throw ServerError.invalidArgument("Full name cannot be empty.");
-    payload["details.fullName"] = payload["details.fullName"].trim();
+// src/utils/sanitize/profile/admin.sanitize.ts
+import { logger as logger2 } from "firebase-functions";
+function sanitizeAdminProfile(adminProfile) {
+  const result = AdminProfileSchema.Update.safeParse(adminProfile);
+  if (!result.success) {
+    logger2.error(
+      `Admin Profile validation failed for: uid #${adminProfile.uid}`,
+      {
+        issues: result.error.issues.map((issue2) => ({
+          path: issue2.path.join("."),
+          message: issue2.message,
+          code: issue2.code
+        }))
+      }
+    );
+    throw ServerError.invalidArgument("Invalid admin profile data");
   }
-  if (payload["details.email"] !== void 0)
-    payload["details.email"] = String(payload["details.email"]).trim();
-  if (payload["details.mobileNumber"] !== void 0)
-    payload["details.mobileNumber"] = String(
-      payload["details.mobileNumber"]
-    ).trim();
-  return {
-    createdAt: payload.createdAt,
-    role: Profile2.Role.Admin,
-    uid: payload.uid,
-    details: payload.details
-  };
+  return result.data;
 }
 
-// src/utils/sanitize/sanitizeAddress.ts
-import { logger } from "firebase-functions";
-function sanitizeAddress(address, isUpdate) {
-  const schema = isUpdate ? AddressSchema.UpdateAddress : AddressSchema.CreateAddress;
-  const result = schema.safeParse(address);
+// src/utils/sanitize/profile/client.sanitize.ts
+import { logger as logger3 } from "firebase-functions";
+function sanitizeClientProfile(adminProfile) {
+  const result = ClientProfileSchema.Update.safeParse(adminProfile);
   if (!result.success) {
-    logger.error(`Address validation failed for: aid #${address.aid}`, {
-      issues: result.error.issues.map((issue2) => ({
-        path: issue2.path.join("."),
-        message: issue2.message,
-        code: issue2.code
-      }))
-    });
-    throw ServerError.invalidArgument("Invalid address data");
+    logger3.error(
+      `Admin Profile validation failed for: uid #${adminProfile.uid}`,
+      {
+        issues: result.error.issues.map((issue2) => ({
+          path: issue2.path.join("."),
+          message: issue2.message,
+          code: issue2.code
+        }))
+      }
+    );
+    throw ServerError.invalidArgument("Invalid admin profile data");
+  }
+  return result.data;
+}
+
+// src/utils/sanitize/profile/delivery-boy.sanitize.ts
+import { logger as logger4 } from "firebase-functions";
+function sanitizeDeliveryBoyProfile(adminProfile) {
+  const result = DeliveryBoyProfileSchema.Update.safeParse(adminProfile);
+  if (!result.success) {
+    logger4.error(
+      `Delivery Boy Profile validation failed for: uid #${adminProfile.uid}`,
+      {
+        issues: result.error.issues.map((issue2) => ({
+          path: issue2.path.join("."),
+          message: issue2.message,
+          code: issue2.code
+        }))
+      }
+    );
+    throw ServerError.invalidArgument("Invalid delivery boy profile data");
   }
   return result.data;
 }
@@ -20714,7 +20804,7 @@ async function sanitizeUserRole(payload) {
   const { secret, targetUid, roleToSet: updateRole } = payload;
   if (!secret || typeof secret !== "string")
     throw ServerError.invalidArgument("Secret key is required.");
-  if (!Object.values(Profile2.Role).includes(updateRole))
+  if (!Object.values(Profile.Role).includes(updateRole))
     throw ServerError.invalidArgument("Invalid user type provided.");
   const trimmedSecret = secret.trim();
   const isValidKeyFormat = /^[A-Za-z0-9]{16}$/.test(trimmedSecret);
@@ -20730,7 +20820,7 @@ async function sanitizeUserRole(payload) {
     throw ServerError.notFound(
       `Profile for user ${targetUid} does not exist. Please set up a profile first.`
     );
-  if (updateRole !== Profile2.Role.DeliveryBoy) return { ...payload, profile };
+  if (updateRole !== Profile.Role.DeliveryBoy) return { ...payload, profile };
   const { drivingLicense } = payload;
   if (typeof drivingLicense.number !== "string")
     throw ServerError.invalidArgument("Invalid driving license number.");
@@ -20744,7 +20834,9 @@ var Sanitize;
   Sanitize2.OrderUpdate = sanitizeOrderUpdate;
   Sanitize2.Product = sanitizeProduct;
   Sanitize2.UserBlock = sanitizeUserBlock;
-  Sanitize2.Profile = sanitizeProfile;
+  Sanitize2.AdminProfile = sanitizeAdminProfile;
+  Sanitize2.ClientProfile = sanitizeClientProfile;
+  Sanitize2.DeliveryBoyProfile = sanitizeDeliveryBoyProfile;
   Sanitize2.UserRole = sanitizeUserRole;
   Sanitize2.Address = sanitizeAddress;
 })(Sanitize || (Sanitize = {}));
@@ -20752,9 +20844,9 @@ var Sanitize;
 // src/utils/verifyAdmin.utils.ts
 async function verifyAdmin(auth2) {
   userAuthenticated(auth2);
-  const adminProfile = (await clientProfileCollection.get(auth2.uid)).data();
+  const adminProfile = (await adminProfileCollection.get(auth2.uid)).data();
   documentFound(adminProfile, "User profile");
-  if (adminProfile.role !== Profile2.Role.Admin)
+  if (adminProfile.role !== Profile.Role.Admin)
     throw ServerError.permissionDenied("Admin only");
   return auth2;
 }
@@ -20765,7 +20857,7 @@ import { onCall } from "firebase-functions/https";
 function createClientUser(profile) {
   return {
     uid: profile.uid,
-    role: Profile2.Role.User,
+    role: Profile.Role.User,
     details: profile.details,
     createdAt: FieldValue3.serverTimestamp()
   };
@@ -20773,7 +20865,7 @@ function createClientUser(profile) {
 function createAdminUser(profile) {
   return {
     uid: profile.uid,
-    role: Profile2.Role.Admin,
+    role: Profile.Role.Admin,
     details: profile.details,
     createdAt: FieldValue3.serverTimestamp()
   };
@@ -20781,7 +20873,7 @@ function createAdminUser(profile) {
 function createdeliveryBoyUser(profile) {
   return {
     uid: profile.uid,
-    role: Profile2.Role.DeliveryBoy,
+    role: Profile.Role.DeliveryBoy,
     details: profile.details,
     metrics: {
       completedToday: 0,
@@ -20798,22 +20890,22 @@ var changeUserRole = onCall(serverConfig, async (request) => {
   const { uid } = await verifyAdmin(request.auth);
   verifySecret(request.data.secret);
   const { targetUid, ...user } = await Sanitize.UserRole(request.data);
-  if (uid === targetUid && user.roleToSet !== Profile2.Role.Admin)
+  if (uid === targetUid && user.roleToSet !== Profile.Role.Admin)
     throw ServerError.permissionDenied(
       "You can't revoke admin to your self"
     );
-  if (user.roleToSet === Profile2.Role.User)
+  if (user.roleToSet === Profile.Role.User)
     clientProfileCollection.set(
       user.profile.uid,
       createClientUser(user.profile)
     );
-  else if (user.roleToSet === Profile2.Role.Admin)
-    clientProfileCollection.set(
+  else if (user.roleToSet === Profile.Role.Admin)
+    adminProfileCollection.set(
       user.profile.uid,
       createAdminUser(user.profile)
     );
-  else if (user.roleToSet === Profile2.Role.DeliveryBoy)
-    clientProfileCollection.set(
+  else if (user.roleToSet === Profile.Role.DeliveryBoy)
+    deliveryBoyCollection.set(
       user.profile.uid,
       createdeliveryBoyUser({
         ...user.profile,
@@ -20959,8 +21051,8 @@ var updateAdminProfile = onCall5(serverConfig, async (request) => {
   const { profile } = request.data || {};
   if (!profile)
     throw ServerError.invalidArgument("Profile payload is required.");
-  const sanitized = Sanitize.Profile(profile);
-  await clientProfileCollection.update(uid, sanitized);
+  const sanitized = Sanitize.AdminProfile(profile);
+  await adminProfileCollection.update(uid, sanitized);
   return {
     success: true,
     uid
@@ -21145,12 +21237,12 @@ async function findPreviousDefaultAddresses(uid, tx) {
 }
 
 // src/client/address/makeDefaultAddress.client.cloud.ts
-import { logger as logger2 } from "firebase-functions";
+import { logger as logger5 } from "firebase-functions";
 import { onCall as onCall6 } from "firebase-functions/https";
 var makeDefaultAddress = onCall6(serverConfig, async (request) => {
   userAuthenticated(request.auth);
   const { uid } = request.auth;
-  logger2.info(
+  logger5.info(
     `Make default address request: uid #${uid} aid #${request.data.aid}`
   );
   if (typeof request.data.aid !== "string")
@@ -21184,7 +21276,7 @@ var makeDefaultAddress = onCall6(serverConfig, async (request) => {
       throw ServerError.internal(err.message);
     }
   });
-  logger2.info(`Made default address: uid #${uid} aid #${request.data.aid}`);
+  logger5.info(`Made default address: uid #${uid} aid #${request.data.aid}`);
   return {
     success: true,
     defaultAddress
@@ -21192,7 +21284,7 @@ var makeDefaultAddress = onCall6(serverConfig, async (request) => {
 });
 
 // src/client/manageOrder.client.cloud.ts
-import { logger as logger3 } from "firebase-functions";
+import { logger as logger6 } from "firebase-functions";
 import { onCall as onCall7 } from "firebase-functions/https";
 var placeOrder = onCall7(
   serverConfig,
@@ -21200,7 +21292,7 @@ var placeOrder = onCall7(
     userAuthenticated(request.auth);
     const { uid } = request.auth;
     const { orderPayload } = request.data;
-    logger3.info(
+    logger6.info(
       `Order ${OrderType.Status.Placed} request: uid #${request.auth.uid}`
     );
     const { createdAt, delivery, items, paymentDetails, price } = await Sanitize.PlaceOrder(orderPayload);
@@ -21229,14 +21321,14 @@ var placeOrder = onCall7(
       });
     } catch (err) {
       if (err instanceof Error) {
-        logger3.error("Transaction failed", {
+        logger6.error("Transaction failed", {
           message: err.message,
           stack: err.stack
         });
         throw ServerError.internal(err.message);
       }
     }
-    logger3.info(
+    logger6.info(
       `Order ${OrderType.Status.Placed}: uid #${request.auth.uid} oid #${orderDocumentRef.id}`
     );
     return {
@@ -21252,7 +21344,7 @@ var cancelOrder = onCall7(
     const { oid } = request.data;
     if (typeof oid !== "string")
       throw ServerError.invalidArgument("Invalid order id");
-    logger3.info(
+    logger6.info(
       `Order ${OrderType.Status.Cancelled} request: uid #${request.auth.uid} oid #${oid}`
     );
     let isOrderCancelled = false;
@@ -21283,14 +21375,14 @@ var cancelOrder = onCall7(
       });
     } catch (err) {
       if (err instanceof Error) {
-        logger3.error("Transaction failed", {
+        logger6.error("Transaction failed", {
           message: err.message,
           stack: err.stack
         });
         throw ServerError.internal(err.message);
       }
     }
-    logger3.info(
+    logger6.info(
       `Order ${OrderType.Status.Cancelled}: uid #${request.auth.uid} oid #${oid}`
     );
     return {
@@ -21302,12 +21394,12 @@ var cancelOrder = onCall7(
 
 // src/client/address/createAddress.client.cloud.ts
 import { FieldValue as FieldValue4 } from "firebase-admin/firestore";
-import { logger as logger4 } from "firebase-functions";
+import { logger as logger7 } from "firebase-functions";
 import { onCall as onCall8 } from "firebase-functions/https";
 var createAddress = onCall8(serverConfig, async (request) => {
   userAuthenticated(request.auth);
   const { uid } = request.auth;
-  logger4.info(`Add address request: uid #${uid}`);
+  logger7.info(`Add address request: uid #${uid}`);
   const { coordinates, details, location } = Sanitize.Address(
     request.data.address,
     false
@@ -21329,7 +21421,7 @@ var createAddress = onCall8(serverConfig, async (request) => {
       );
     tx.set(newAddressRef, addressToCreate);
   });
-  logger4.info(`Added address: uid #${uid} aid #${addressToCreate.aid}`);
+  logger7.info(`Added address: uid #${uid} aid #${addressToCreate.aid}`);
   return {
     success: true,
     address: addressToCreate
@@ -21337,12 +21429,12 @@ var createAddress = onCall8(serverConfig, async (request) => {
 });
 
 // src/client/address/updateAddress.client.cloud.ts
-import { logger as logger5 } from "firebase-functions";
+import { logger as logger8 } from "firebase-functions";
 import { onCall as onCall9 } from "firebase-functions/https";
 var updateAddress = onCall9(serverConfig, async (request) => {
   userAuthenticated(request.auth);
   const { uid } = request.auth;
-  logger5.info(`Address update request: uid #${uid} aid #${request.data.aid}`);
+  logger8.info(`Address update request: uid #${uid} aid #${request.data.aid}`);
   const { aid, coordinates, details, location } = Sanitize.Address(
     {
       ...request.data.addressUpdates,
@@ -21389,7 +21481,7 @@ var updateAddress = onCall9(serverConfig, async (request) => {
     }
     return addressUpdates;
   });
-  logger5.info(`Address updated: uid #${uid} aid #${request.data.aid}`);
+  logger8.info(`Address updated: uid #${uid} aid #${request.data.aid}`);
   return {
     success: true,
     addressAfterUpdate

@@ -1,4 +1,7 @@
-import { AdminFilterBar, ProductsAdminTable } from "@components/admin";
+import {
+	AdminFilterBar,
+	ProductsAdminTable,
+} from "@components/admin/admin.component";
 import { ModalType, ProductEntryFormModal, useModal } from "@modal";
 import { Product } from "@shared/types";
 import { usePage } from "@stores";

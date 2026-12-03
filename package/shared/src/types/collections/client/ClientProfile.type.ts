@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { Profile } from "../index.type";
+import { Profile, ProfileSchema } from "../index.type";
 
 export namespace ClientProfileSchema {
-	export const Create = Profile.BaseProfileSchema.extend({
+	export const Create = ProfileSchema.BaseProfile.extend({
 		role: z.literal(Profile.Role.User),
 		primaryHealthGoal: z
 			.string()
@@ -11,7 +11,7 @@ export namespace ClientProfileSchema {
 	}).strict();
 
 	export const Update = Create.partial()
-		.extend(Profile.UpdateBaseProfileSchema.shape)
+		.extend(ProfileSchema.UpdateBaseProfile.shape)
 		.strict();
 }
 

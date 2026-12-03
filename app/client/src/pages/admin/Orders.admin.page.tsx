@@ -1,5 +1,5 @@
-import { AdminFilterBar, OrderTable } from "@/src/components/admin";
 import { useAdminOrder } from "@/src/stores/admin/admin.store";
+import { AdminFilterBar, OrderTable } from "@components/admin/admin.component";
 import { Order, OrderType } from "@shared/types";
 import { usePage } from "@stores";
 import {

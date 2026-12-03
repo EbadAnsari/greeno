@@ -1,6 +1,9 @@
-import { OrderItemsEditor, OrderPricingSummary } from "@/src/components/admin";
 import { AppRoutes } from "@/src/pages/router/index.router";
 import { useAdminOrder } from "@/src/stores/admin/admin.store";
+import {
+	OrderItemsEditor,
+	OrderPricingSummary,
+} from "@components/admin/admin.component";
 import { OrderStatusSelect } from "@components/admin/order/OrderStatusSelect.ui";
 import { usePage } from "@stores";
 import { ArrowLeft, Calendar, Clock, MapPin, Phone, User } from "lucide-react";

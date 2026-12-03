@@ -1,5 +1,5 @@
 import z from "zod";
-import { AddressSchema, Profile } from "../index.type";
+import { AddressSchema, Profile, ProfileSchema } from "../index.type";
 import { VehicleType } from "./Vehicle.type";
 
 export namespace DeliveryBoyType {
@@ -51,7 +51,7 @@ export namespace DeliveryBoyProfileSchema {
 		wheeler: z.enum(VehicleType.Category),
 	});
 
-	export const Create = Profile.BaseProfileSchema.extend({
+	export const Create = ProfileSchema.BaseProfile.extend({
 		role: z.literal(Profile.Role.DeliveryBoy),
 
 		drivingLicense: DrivingLicense,
@@ -69,7 +69,7 @@ export namespace DeliveryBoyProfileSchema {
 	}).strict();
 
 	export const Update = Create.partial()
-		.extend(Profile.UpdateBaseProfileSchema.shape)
+		.extend(ProfileSchema.UpdateBaseProfile.shape)
 		.strict();
 }
 

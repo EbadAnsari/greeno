@@ -1,10 +1,10 @@
-import { Order, Profile } from "@shared/types";
+import { ClientProfile, Order } from "@shared/types";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
 export const generateInvoicePDF = (
 	order: Order,
-	userProfile: Profile.Client,
+	userProfile: ClientProfile,
 ): string => {
 	const doc = new jsPDF({
 		orientation: "portrait",
