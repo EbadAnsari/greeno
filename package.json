@@ -15,7 +15,7 @@
 		"build:cloud": "npm run build --prefix app/cloud",
 		"build:watch:cloud": "npm run build:watch --prefix app/cloud",
 		"build": "npm run build:client && npm run build:cloud",
-		"deploy:cloud": "npx firebase deploy --only functions"
+		"deploy:cloud": "firebase deploy --only functions"
 	},
 	"workspaces": [
 		"package/*"
