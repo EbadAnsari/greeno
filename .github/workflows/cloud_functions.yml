@@ -4,7 +4,7 @@ on:
         branches:
             - master
 jobs:
-    cloud_functions_build_deploy:
+    cloud_functions:
         runs-on: ubuntu-latest
 
         steps:
