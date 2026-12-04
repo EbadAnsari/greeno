@@ -29,10 +29,6 @@ jobs:
             - name: Install dependencies (root)
               run: npm ci
 
-            - name: Install shared dependencies
-              working-directory: package/shared
-              run: npm ci
-
             # Frontend dependencies
             - name: Install frontend dependencies
               working-directory: app/client

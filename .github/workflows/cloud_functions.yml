@@ -24,10 +24,6 @@ jobs:
                   npm ls firebase-tools
                   npx firebase --version
 
-            - name: Install shared dependencies
-              working-directory: package/shared
-              run: npm ci
-
             - name: Install Cloud Functions dependencies
               working-directory: app/cloud
               run: npm ci
