@@ -19,10 +19,14 @@ jobs:
             - name: Install root dependencies
               run: npm ci
 
-            - name: Check Firebase CLI
+            - name: Check Cloud dependency versions
+              working-directory: app/cloud
               run: |
-                  npm ls firebase-tools
-                  npx firebase --version
+                  npm ls typescript
+                  npm ls firebase-admin
+                  npm ls firebase-functions
+                  npm ls @google-cloud/firestore
+                  npx tsc --version
 
             - name: Install Cloud Functions dependencies
               working-directory: app/cloud
