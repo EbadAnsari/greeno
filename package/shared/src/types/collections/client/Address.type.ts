@@ -78,8 +78,8 @@ export namespace AddressSchema {
 		.strict();
 
 	export namespace Types {
-		export interface Create extends z.infer<typeof Create> {}
-		export interface Update extends z.infer<typeof Update> {}
+		export interface Create extends z.infer<typeof Create> { }
+		export interface Update extends z.infer<typeof Update> { }
 	}
 }
 

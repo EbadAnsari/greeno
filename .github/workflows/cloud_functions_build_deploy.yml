@@ -1,10 +1,8 @@
 name: Deploy Firebase Functions
-
 on:
     push:
         branches:
             - master
-
 jobs:
     cloud_functions_build_deploy:
         runs-on: ubuntu-latest
@@ -19,6 +17,10 @@ jobs:
                   node-version: 20
 
             - name: Install root dependencies
+              run: npm ci
+
+            - name: Install shared dependencies
+              working-directory: package/shared
               run: npm ci
 
             - name: Install Cloud Functions dependencies

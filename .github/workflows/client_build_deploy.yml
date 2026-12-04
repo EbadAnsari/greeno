@@ -27,7 +27,11 @@ jobs:
                   cat app/client/.env
 
             - name: Install dependencies (root)
-              run: npm i
+              run: npm ci
+
+            - name: Install shared dependencies
+              working-directory: package/shared
+              run: npm ci
 
             # Frontend dependencies
             - name: Install frontend dependencies

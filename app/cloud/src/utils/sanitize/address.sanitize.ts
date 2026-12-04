@@ -5,8 +5,8 @@ import { logger } from "firebase-functions";
 export function sanitizeAddress<
 	Update extends boolean,
 	Return = Update extends false
-		? AddressSchema.Types.Create
-		: AddressSchema.Types.Update,
+	? AddressSchema.Types.Create
+	: AddressSchema.Types.Update,
 >(address: Partial<Address> | DeepPartial<Address>, isUpdate: Update): Return {
 	const schema = isUpdate ? AddressSchema.Update : AddressSchema.Create;
 
