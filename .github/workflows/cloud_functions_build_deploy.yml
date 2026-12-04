@@ -19,6 +19,11 @@ jobs:
             - name: Install root dependencies
               run: npm ci
 
+            - name: Check Firebase CLI
+              run: |
+                  npm ls firebase-tools
+                  npx firebase --version
+
             - name: Install shared dependencies
               working-directory: package/shared
               run: npm ci
