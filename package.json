@@ -15,12 +15,15 @@
 		"build:cloud": "npm run build --prefix app/cloud",
 		"build:watch:cloud": "npm run build:watch --prefix app/cloud",
 		"build": "npm run build:client && npm run build:cloud",
-		"deploy:cloud": "firebase deploy --only functions"
+		"deploy:cloud": "npx firebase deploy --only functions"
 	},
 	"workspaces": [
 		"package/*"
 	],
 	"dependencies": {
 		"@shared/types": "^1.0.0"
+	},
+	"devDependencies": {
+		"firebase-tools": "^15.38.1"
 	}
 }

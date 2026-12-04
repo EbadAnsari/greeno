@@ -1,0 +1,34 @@
+name: Deploy Firebase Functions
+
+on:
+    push:
+        branches:
+            - master
+
+jobs:
+    cloud_functions_build_deploy:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 20
+
+            - name: Install root dependencies
+              run: npm ci
+
+            - name: Install Cloud Functions dependencies
+              working-directory: app/cloud
+              run: npm ci
+
+            - name: Create Firebase credentials
+              run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT_GREENO_538B5 }}' > ${{ runner.temp }}/firebase-key.json
+
+            - name: Deploy Cloud Functions
+              run: npm run deploy:cloud
+              env:
+                  GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-key.json
