@@ -1,4 +1,4 @@
-import { Address, CreateAddress } from "@shared/types";
+import { Address, AddressSchema } from "@shared/types";
 import { z } from "zod";
 
 export const SUPPORTED_NAGPUR_AREAS = [
@@ -16,7 +16,7 @@ export const SUPPORTED_NAGPUR_AREAS = [
 	"Laxmi Nagar",
 ];
 
-export const INITIAL_ADDRESS_FORM: CreateAddress = {
+export const INITIAL_ADDRESS_FORM: AddressSchema.Types.Create = {
 	details: { fullName: "", mobileNumber: "", type: "Home", isDefault: false },
 	location: {
 		houseBuilding: "",

@@ -1,3 +1,5 @@
+import "./utils/zod-extensions";
+
 export * from "./convertor";
 export * from "./types/collections/index.type";
 export * from "./types/functions/index.function.type";

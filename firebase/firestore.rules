@@ -17,14 +17,14 @@ service cloud.firestore {
 			return isAuthenticated() && request.auth.uid == uid;
 		}
 
-		function getProfile(uid) {
-			return get(/databases/$(database)/documents/profiles/$(uid)).data
+		function getAdminProfile(uid) {
+			return get(/databases/$(database)/documents/admin-profiles/$(uid)).data
 		}
 
 		// Helper: Check for trusted Firebase Auth Custom Claim 'admin'
 		// NOTE: Admin role MUST be set server-side via Firebase Admin SDK setCustomUserClaims.
 		function isAdmin() {
-			return isAuthenticated() && getProfile(request.auth.uid).role == 'admin';
+			return isAuthenticated() && getAdminProfile(request.auth.uid).role == 'admin';
 		}
 
 		// 1. PUBLIC CATALOG READ-ONLY (Products, Health Boxes, Categories, Offers, Serviceable Areas)
@@ -68,6 +68,10 @@ service cloud.firestore {
 			// allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
 
 			// Order status updates, payment modifications & deletion restricted strictly to Admin
+		}
+
+		match /vehicles/{vid} {
+			allow read, write, create, delete: if isAdmin();
 		}
 
 	}

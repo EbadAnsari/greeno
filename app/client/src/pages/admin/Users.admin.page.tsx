@@ -1,4 +1,4 @@
-import { AdminFilterBar, UserTable } from "@components/admin/admin.component";
+import { AdminFilterBar, UserTable } from "@components/admin";
 import { Profile } from "@shared/types";
 import { usePage } from "@stores";
 import { useAdminUser } from "@stores/admin";

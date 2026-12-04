@@ -1,16 +1,12 @@
-import {
-	Address,
-	AddressSchema,
-	CreateAddress,
-	DeepPartial,
-	UpdateAddress,
-} from "@shared/types";
+import { Address, AddressSchema, DeepPartial } from "@shared/types";
 import { ServerError } from "@utils/error/error.utils";
 import { logger } from "firebase-functions";
 
 export function sanitizeAddress<
 	Update extends boolean,
-	Return = Update extends false ? CreateAddress : UpdateAddress,
+	Return = Update extends false
+		? AddressSchema.Types.Create
+		: AddressSchema.Types.Update,
 >(address: Partial<Address> | DeepPartial<Address>, isUpdate: Update): Return {
 	const schema = isUpdate ? AddressSchema.Update : AddressSchema.Create;
 

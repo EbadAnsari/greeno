@@ -4,7 +4,7 @@ import { AdminSidebar } from "./Sidebar.admin.layout";
 
 export function AdminLayout() {
 	return (
-		<div className="flex bg-[#f8fafc] selection:bg-emerald-500 min-h-screen font-sans text-slate-800 selection:text-white">
+		<div className="flex bg-[#f8fafc] min-h-screen font-sans text-slate-800">
 			{/* Sidebar navigation */}
 			<AdminSidebar />
 

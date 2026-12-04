@@ -1,7 +1,7 @@
-import { useAdminOrder } from "@/src/stores/admin/admin.store";
-import { AdminFilterBar, OrderTable } from "@components/admin/admin.component";
+import { AdminFilterBar, OrderTable } from "@components/admin";
 import { Order, OrderType } from "@shared/types";
 import { usePage } from "@stores";
+import { useAdminOrder } from "@stores/admin";
 import {
 	ColumnDef,
 	ColumnFiltersState,
@@ -45,7 +45,7 @@ const columns: ColumnDef<Order>[] = [
 export default function OrdersPage() {
 	const { orders } = useAdminOrder();
 
-	const [search, setSearch] = useState("");
+	const [search, setSearch] = useState<string | null>(null);
 	const [status, setStatus] = useState("");
 
 	const [pagination, setPagination] = useState<PaginationState>({

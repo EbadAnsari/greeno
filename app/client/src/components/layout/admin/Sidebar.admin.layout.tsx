@@ -7,6 +7,7 @@ import {
 	Package,
 	ShieldCheck,
 	ShoppingBag,
+	TruckElectric,
 	User,
 	Users,
 } from "lucide-react";
@@ -41,6 +42,11 @@ export function AdminSidebar() {
 			label: "Profile",
 			href: AppRoutes.admin.profile,
 			icon: <User className="w-5 h-5" />,
+		},
+		{
+			label: "Vehicle",
+			href: AppRoutes.admin.vehicle,
+			icon: <TruckElectric className="w-5 h-5" />,
 		},
 	];
 

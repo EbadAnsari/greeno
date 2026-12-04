@@ -3,13 +3,7 @@ import { Button } from "@components/ui/Button";
 import { Input } from "@components/ui/Input.ui";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useModal } from "@modal";
-import {
-	AddressSchema,
-	CreateAddress,
-	CreateAddressPayload,
-	DocID,
-	UpdateAddress,
-} from "@shared/types";
+import { AddressSchema, CreateAddressPayload, DocID } from "@shared/types";
 import { useAddress } from "@stores/client";
 import { INITIAL_ADDRESS_FORM } from "@utils/address.utils";
 import { Milestone } from "lucide-react";
@@ -50,7 +44,9 @@ export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
 	const addressType = watch("details.type");
 	const streetArea = watch("location.streetArea");
 
-	async function submit(address: CreateAddress | UpdateAddress) {
+	async function submit(
+		address: AddressSchema.Types.Create | AddressSchema.Types.Update,
+	) {
 		try {
 			const result =
 				(editAddressId && AddressSchema.Update.parse(address)) ||

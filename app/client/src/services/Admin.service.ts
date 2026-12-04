@@ -6,6 +6,7 @@ import {
 	CreateProductResponse,
 	DeleteProductPayload,
 	DeleteProductResponse,
+	DocID,
 	ToggleProductStatusPayload,
 	ToggleProductStatusResponse,
 	ToggleUserBlockPayload,
@@ -18,7 +19,10 @@ import {
 	UpdateOrderStatusResponse,
 	UpdateProductPayload,
 	UpdateProductResponse,
+	Vehicle,
+	VehicleSchema,
 } from "@shared/types";
+import { vehicleCollection } from "@stores/admin";
 import { httpsCallable } from "firebase/functions";
 
 /**
@@ -83,6 +87,18 @@ export namespace AdminService {
 				functions,
 				"toggleUserBlock",
 			)(data).then((res) => res.data);
+	}
+
+	export namespace Vehicle {
+		export function create(vehicle: Vehicle) {
+			return vehicleCollection.addDoc(vehicle);
+		}
+		export function update(
+			vid: DocID,
+			vehicle: VehicleSchema.Types.Update,
+		) {
+			return vehicleCollection.updateDoc(vid, vehicle);
+		}
 	}
 
 	export namespace Profile {

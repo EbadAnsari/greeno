@@ -60,38 +60,28 @@ export namespace AddressSchema {
 		})
 		.strict();
 
-	export const Address = z
+	export const Create = z
 		.object({
-			aid: DocIDSchema,
+			aid: DocIDSchema.optional(),
 			details: Details,
 			location: Location,
 			coordinates: Coordinates,
 		})
 		.strict();
 
-	export const Create = Address.pick({
-		coordinates: true,
-		details: true,
-		location: true,
-	})
+	export const Update = z
+		.deepPartial(Create)
 		.extend({
-			coordinates: Coordinates,
+			aid: DocIDSchema,
 		})
+		.nonempty({ aid: true }, "At least one field must be updated.")
 		.strict();
 
-	export const Update = Address.extend({
-		details: Details.partial().optional(),
-		location: Location.partial().optional(),
-		coordinates: Coordinates.optional(),
-	})
-		.refine((data) => Object.keys(data).some((key) => key !== "aid"), {
-			message: "At least one field must be updated.",
-		})
-		.strict();
+	export namespace Types {
+		export interface Create extends z.infer<typeof Create> {}
+		export interface Update extends z.infer<typeof Update> {}
+	}
 }
-
-export type CreateAddress = z.infer<typeof AddressSchema.Create>;
-export type UpdateAddress = z.infer<typeof AddressSchema.Update>;
 
 export namespace AddressType {
 	export type Location = z.infer<typeof AddressSchema.Location>;

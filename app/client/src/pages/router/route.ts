@@ -66,6 +66,7 @@ export const AppRoutes = {
 		},
 		users: "/admin/users",
 		profile: "/admin/profile",
+		vehicle: "/admin/vehicle",
 	},
 
 	delivery: {

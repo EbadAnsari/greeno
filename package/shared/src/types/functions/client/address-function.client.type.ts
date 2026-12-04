@@ -1,9 +1,9 @@
 import { DeepPartial } from "../../../utility";
-import { Address, CreateAddress } from "../../collections/index.type";
+import { Address, AddressSchema } from "../../collections/index.type";
 import { Response } from "../index.function.type";
 
 export interface CreateAddressPayload {
-	address: CreateAddress;
+	address: AddressSchema.Types.Create;
 }
 export type CreateAddressResponse = Response<{
 	address: Address;

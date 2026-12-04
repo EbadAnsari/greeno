@@ -50,7 +50,7 @@ export namespace OrderSchema {
 
 	export const DeliveryDetails = z
 		.object({
-			address: AddressSchema.Address,
+			address: AddressSchema.Create,
 			deliverySlot: z.string(),
 			boy: DeliveryBoyDetails.nullable(),
 			estimatedDelivery: z.string().optional(),

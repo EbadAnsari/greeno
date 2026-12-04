@@ -95,13 +95,18 @@ export default defineConfig(() => {
 			alias: {
 				"@": path.resolve(__dirname, "."),
 				"@utils": path.resolve(__dirname, "./src/utils"),
-				"@components": path.resolve(__dirname, "./src/components"),
 				"@pages": path.resolve(__dirname, "./src/pages/index.page.ts"),
 
 				"@routes": path.resolve(
 					__dirname,
 					"./src/pages/router/index.router.tsx",
 				),
+
+				"@components/admin": path.resolve(
+					__dirname,
+					"./src/components/admin/admin.component.ts",
+				),
+				"@components": path.resolve(__dirname, "./src/components"),
 
 				"@stores/client": path.resolve(
 					__dirname,

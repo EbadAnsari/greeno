@@ -47,6 +47,9 @@
 			"@modal": [
 				"./src/components/modal/index.modal.ts",
 			],
+			"@components/admin": [
+				"./src/components/admin/admin.component.ts"
+			],
 			"@components/*": [
 				"./src/components/*"
 			],

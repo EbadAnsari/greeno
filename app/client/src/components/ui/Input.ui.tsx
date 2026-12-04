@@ -248,7 +248,7 @@ export const Input = forwardRef<
 						</span>
 					)}
 				</div>
-				{error && <p className="text-red text-xs">{error}</p>}
+				{error && <p className="text-red-500 text-xs">{error}</p>}
 			</div>
 		);
 	},

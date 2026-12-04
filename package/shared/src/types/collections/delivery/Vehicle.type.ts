@@ -1,4 +1,5 @@
 import z from "zod";
+import { DocID, DocIDSchema } from "../../../utils/firestore.utils";
 
 export namespace VehicleType {
 	export enum Category {
@@ -24,23 +25,44 @@ export namespace VehicleSchema {
 			.refine(
 				(vehicleNumber) =>
 					/^[A-Z]{2}[0-9]{2}[A-HJ-NP-Z]{1,2}[0-9]{4}$/.test(
-						vehicleNumber,
+						vehicleNumber.replaceAll(" ", ""),
 					) ||
-					/^[0-9]{2}BH[0-9]{4}[A-HJ-NP-Z]{1,2}$/.test(vehicleNumber),
+					/^[0-9]{2}BH[0-9]{4}[A-HJ-NP-Z]{1,2}$/.test(
+						vehicleNumber.replaceAll(" ", ""),
+					),
 				{
 					message: "Invalid vehicle registration number",
 				},
 			),
 	});
+
+	export const Create = z
+		.object({
+			vid: DocIDSchema.optional(),
+			category: Category,
+			availability: Availability,
+			vehicleDetails: VehicleDetails,
+		})
+		.strict();
+
+	export const Update = z
+		.deepPartial(Create)
+		.extend({ vid: DocIDSchema })
+		.nonempty({
+			vid: true,
+		})
+		.strict();
+
+	export namespace Types {
+		export interface Create extends z.infer<typeof Create> {}
+		export interface Update extends z.infer<typeof Update> {}
+	}
 }
 
 export namespace VehicleType {
 	export type Details = z.infer<typeof VehicleSchema.VehicleDetails>;
 }
 
-export interface Vehicle {
-	vid?: string;
-	category: VehicleType.Category;
-	availability: VehicleType.Availability;
-	vehicleDetails: z.infer<typeof VehicleSchema.VehicleDetails>;
+export interface Vehicle extends VehicleSchema.Types.Create {
+	vid: DocID;
 }

@@ -35,14 +35,10 @@ jobs:
             # Frontend dependencies
             - name: Install frontend dependencies
               working-directory: app/client
-              run: npm ci && npm run build:client
-
-            - name: Install cloud dependencies
-              working-directory: app/cloud
-              run: npm ci && npm run build:cloud
+              run: npm ci && npm run build
 
             # Deploy cloud functions
-            - name: Deploy Firebase Functions
+            - name: Build & Deploy Firebase Functions
               run: npm run deploy:cloud
               env:
                   FUNCTIONS_DISCOVERY_TIMEOUT: 60

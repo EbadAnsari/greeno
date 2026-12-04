@@ -2,7 +2,7 @@ import {
 	MetricCard,
 	MetricCardProps,
 	OrderTable,
-} from "@components/admin/admin.component";
+} from "@components/admin";
 import { AppRoutes } from "@routes";
 import { OrderType } from "@shared/types";
 import { usePage } from "@stores";

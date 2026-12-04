@@ -51,4 +51,12 @@ export namespace Admin {
 			fallback={<Skeleton.Admin.Profile />}
 		/>
 	);
+
+	export const VehiclePage = () => (
+		<LazyLoadingWrapper
+			callerUrl={adminCallerURL}
+			path="Vehicle.admin.page.tsx"
+			// fallback={<Skeleton.Admin.Profile />}
+		/>
+	);
 }

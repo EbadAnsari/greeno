@@ -104,6 +104,7 @@ export function Routing() {
 					/>
 					<Route path="users" element={<Admin.UsersPage />} />
 					<Route path="profile" element={<Admin.ProfilePage />} />
+					<Route path="vehicle" element={<Admin.VehiclePage />} />
 				</Route>
 
 				{/* Delivery Partner Portal Routes */}

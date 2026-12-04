@@ -1,7 +1,4 @@
-import {
-	AdminFilterBar,
-	ProductsAdminTable,
-} from "@components/admin/admin.component";
+import { AdminFilterBar, ProductsAdminTable } from "@components/admin";
 import { ModalType, ProductEntryFormModal, useModal } from "@modal";
 import { Product } from "@shared/types";
 import { usePage } from "@stores";
@@ -82,7 +79,7 @@ const columns: ColumnDef<Product>[] = [
 export default function ProductsPage() {
 	const { products } = useAdminProduct();
 
-	const [search, setSearch] = useState("");
+	const [search, setSearch] = useState<string | null>(null);
 	const [category, setCategory] = useState("");
 	const [status, setStatus] = useState("");
 
