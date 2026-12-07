@@ -1,9 +1,9 @@
 import { Button } from "@components/ui/Button";
 import { AppRoutes } from "@routes";
 import { deliveryAssignmentCollection } from "@services";
-import { Order, OrderType, VehicleType } from "@shared/types";
+import { OrderType, VehicleType } from "@shared/types";
 import { usePage } from "@stores";
-import { useAdminAssignment, useAdminOrder } from "@stores/admin";
+import { useAdminAssignment } from "@stores/admin";
 import { deleteDoc } from "firebase/firestore";
 import {
 	Bike,
@@ -13,7 +13,7 @@ import {
 	Package,
 	Trash2,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 const ORDER_STATUS_STYLES: Record<OrderType.Status, string> = {
@@ -33,7 +33,6 @@ export default function AssignmentDetailPage() {
 	const { aid } = useParams<{ aid: string }>();
 	const { setTitle } = usePage();
 	const navigate = useNavigate();
-	const { orders } = useAdminOrder();
 	const { getAssignmentById, assignmentOperationLoading } =
 		useAdminAssignment();
 
@@ -43,20 +42,9 @@ export default function AssignmentDetailPage() {
 		setTitle("Assignment Details");
 	}, [setTitle]);
 
-	const orderMap = useMemo(() => {
-		const map = new Map<string, Order>();
-		for (const order of orders) {
-			map.set(order.oid, order);
-		}
-		return map;
-	}, [orders]);
-
 	if (!aid) return "404 id";
 	const assignment = getAssignmentById(aid);
-
 	if (!assignment) return "404 object";
-
-	console.log(assignment);
 
 	const handleRemoveAssignment = async (targetAid: string) => {
 		setDeletingAid(targetAid);

@@ -10,3 +10,5 @@ coverage/
 
 firebase-backup/
 firebase-export-*/
+
+temp/
