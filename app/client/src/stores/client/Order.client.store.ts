@@ -11,7 +11,8 @@ import { create } from "zustand";
 
 export interface OrderStoreState {
 	orders: Order[];
-	loading: boolean;
+	ordersLoading: boolean;
+	orderOperationLoading: boolean;
 	error: string | null;
 
 	initializeOrder(orders: Order[]): void;
@@ -31,18 +32,20 @@ export interface OrderStoreState {
 
 export const useOrder = create<OrderStoreState>((set, get) => ({
 	orders: [],
-	loading: true,
+	ordersLoading: true,
+	orderOperationLoading: false,
 	error: null,
 	uid: null,
 
 	initializeOrder(orders) {
 		set({
 			orders,
+			ordersLoading: false
 		});
 	},
 
 	async placeOrder(placeOrderPayload) {
-		set({ loading: true, error: null });
+		set({ orderOperationLoading: true, error: null });
 
 		try {
 			return (await OrderService.place(placeOrderPayload)).order;
@@ -50,14 +53,14 @@ export const useOrder = create<OrderStoreState>((set, get) => ({
 			console.error("❌ [useOrder] Error placing order:", err);
 			set({
 				error: err.message || "Failed to place order",
-				loading: false,
+				orderOperationLoading: false,
 			});
 			throw err;
 		}
 	},
 
 	async cancelOrder(cancelOrderPayload) {
-		set({ loading: true, error: null });
+		set({ orderOperationLoading: true, error: null });
 		try {
 			return (await OrderService.cancel(cancelOrderPayload))
 				.isOrderCancelled;
@@ -65,7 +68,7 @@ export const useOrder = create<OrderStoreState>((set, get) => ({
 			console.error("❌ [useOrder] Error cancelling order:", err);
 			set({
 				error: err.message || "Failed to cancel order",
-				loading: false,
+				orderOperationLoading: false,
 			});
 			throw err;
 		}

@@ -11,6 +11,15 @@ export type ProfileTabs =
 	| "edit";
 
 export const AppRoutes = {
+	public: {
+		landing: "/",
+		about: "/about",
+		help: "/help",
+		faq: "/faq",
+		terms: "/terms",
+		privacy: "/privacy",
+	},
+
 	landing: "/",
 	about: "/about",
 	help: "/help",
@@ -61,11 +70,17 @@ export const AppRoutes = {
 		orders: {
 			index: "/admin/orders",
 			detail(oid: Order["oid"]) {
-				return `/admin/orders/${oid}`;
+				return `${this.index}/${oid}`;
 			},
 		},
 		users: "/admin/users",
 		profile: "/admin/profile",
+		assignment: {
+			index: "/admin/delivery-assignment",
+			details(aid: string) {
+				return `${this.index}/${aid}`;
+			},
+		},
 		vehicle: "/admin/vehicle",
 	},
 

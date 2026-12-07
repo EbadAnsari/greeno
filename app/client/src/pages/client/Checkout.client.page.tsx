@@ -1,7 +1,7 @@
 import { Button } from "@components/ui/Button";
 import { AddressModal, ModalType, useModal } from "@modal";
 import { AppRoutes } from "@routes";
-import { OrderType } from "@shared/types";
+import { OrderSchema, OrderType, ZodError } from "@shared/types";
 import { useAddress, useCart, useOrder } from "@stores/client";
 import { getDeliverySlotInfo } from "@utils/delivery.utils";
 import {
@@ -18,19 +18,18 @@ import {
 	Truck,
 	X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 export function CheckoutPage() {
 	// Address Modal state
 	const { cartItems } = useCart();
 	const { address, defaultAddress } = useAddress();
-	const { placeOrder } = useOrder();
+	const { placeOrder, orderOperationLoading } = useOrder();
 
-	const selectedAddress =
-		defaultAddress ||
-		address.find((a) => a.details.isDefault) ||
-		address[0];
+	const [selectedAddress, setSelectedAddress] = useState(
+		(defaultAddress || address.at(0)) ?? null,
+	);
 
 	// Delivery Slot info calculation
 	const deliverySlotInfo = getDeliverySlotInfo();
@@ -52,7 +51,6 @@ export function CheckoutPage() {
 	const [upiOption, setUpiOption] = useState<string>("GPay");
 
 	// Loading & error state
-	const [isPlacingOrder, setIsPlacingOrder] = useState(false);
 	const [validationError, setValidationError] = useState<string | null>(null);
 
 	// Calculate totals from cartItems
@@ -64,46 +62,51 @@ export function CheckoutPage() {
 	const deliveryFee = subtotal >= 399 || cartItems.length === 0 ? 0 : 49;
 	const grandTotal = Math.max(0, subtotal - discountAmount + deliveryFee);
 
+	useEffect(() => {
+		setSelectedAddress(defaultAddress);
+	}, [defaultAddress]);
+
 	// Place Order handler
 	async function handlePlaceOrder() {
 		setValidationError(null);
-
-		if (cartItems.length === 0) {
-			setValidationError(
-				"Your basket is empty. Please add products to proceed.",
-			);
+		if (!selectedAddress) {
+			setValidationError("Address not found");
 			return;
 		}
 
-		if (!selectedSlot) {
-			setValidationError("Please select a delivery slot.");
-			return;
-		}
+		const data: OrderSchema.Types.PlaceOrder = {
+			delivery: {
+				address: {
+					coordinates: selectedAddress.coordinates,
+					aid: selectedAddress.aid,
+					details: selectedAddress.details,
+					location: selectedAddress.location,
+				},
+				deliverySlot: "09:00 - 12:00",
+			},
+			items: cartItems.map(({ createdAt: _, ...item }) => item),
+			paymentDetails: {
+				method: paymentMethod,
+			},
+		};
 
 		try {
-			setIsPlacingOrder(true);
-			await placeOrder({
-				orderPayload: {
-					delivery: {
-						address: selectedAddress,
-						deliverySlot: "09:00 - 12:00",
-					},
-					items: cartItems,
-					paymentDetails: {
-						method: paymentMethod,
-					},
-				},
-			});
-			setIsPlacingOrder(false);
-		} catch (e: any) {
-			console.log(e.msg);
+			const placeOrderPayload = OrderSchema.PlaceOrder.parse(data);
+			await placeOrder({ orderPayload: placeOrderPayload });
+		} catch (error: any) {
+			if (error instanceof ZodError) {
+				console.log(error.issues);
+				setValidationError(error.issues[0].message);
+			} else if (error instanceof Error) {
+				setValidationError(error.message);
+			}
 		}
 	}
 
 	function handleAddAddress() {
 		modal({
 			type: ModalType.Modal,
-			name: <AddressModal />,
+			name: <AddressModal onSelectAddress={setSelectedAddress} />,
 		});
 	}
 
@@ -539,12 +542,12 @@ export function CheckoutPage() {
 					</div>
 
 					{/* Place Order CTA Button */}
-					<button
+					<Button
 						onClick={handlePlaceOrder}
-						disabled={isPlacingOrder}
-						className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] shadow-[#2e7d32]/25 shadow-lg px-6 py-4 rounded-2xl w-full font-black text-white text-base active:scale-[0.98] transition-all cursor-pointer"
+						disabled={orderOperationLoading}
+						className="px-6 py-4 font-black text-base active:scale-[0.98] transition-all cursor-pointer"
 					>
-						{isPlacingOrder ? (
+						{orderOperationLoading ? (
 							<>
 								<span className="border-2 border-white border-t-transparent rounded-full w-5 h-5 animate-spin" />
 								<span>CONFIRMING ORDER...</span>
@@ -555,7 +558,7 @@ export function CheckoutPage() {
 								<ArrowRight className="w-5 h-5" />
 							</>
 						)}
-					</button>
+					</Button>
 				</div>
 			</div>
 		</div>

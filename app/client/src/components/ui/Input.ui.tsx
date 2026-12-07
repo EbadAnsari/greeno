@@ -17,6 +17,7 @@ export interface SelectOption {
 	label: string;
 	value: string | number;
 	disabled?: boolean;
+	selected?: boolean;
 }
 
 interface BaseInputProps {
@@ -85,10 +86,11 @@ const SelectValue = forwardRef<
 		{...selectProps}
 		ref={ref}
 	>
-		{options.map(({ value, label, ...optionProps }, index) => (
+		{options.map(({ value, label, selected, ...optionProps }, index) => (
 			<option
 				key={index}
 				value={value}
+				selected={selected}
 				className="bg-white py-1 text-gray-800"
 				{...optionProps}
 			>

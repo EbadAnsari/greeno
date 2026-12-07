@@ -22,7 +22,10 @@ interface TableProps<T> {
 	pagination?: PaginationConfig;
 }
 
-function getVisiblePages(currentPage: number, totalPages: number): (number | string)[] {
+function getVisiblePages(
+	currentPage: number,
+	totalPages: number,
+): (number | string)[] {
 	if (totalPages <= 7) {
 		return Array.from({ length: totalPages }, (_, i) => i + 1);
 	}
@@ -32,10 +35,26 @@ function getVisiblePages(currentPage: number, totalPages: number): (number | str
 	}
 
 	if (currentPage >= totalPages - 3) {
-		return [1, "...", totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+		return [
+			1,
+			"...",
+			totalPages - 4,
+			totalPages - 3,
+			totalPages - 2,
+			totalPages - 1,
+			totalPages,
+		];
 	}
 
-	return [1, "...", currentPage - 1, currentPage, currentPage + 1, "...", totalPages];
+	return [
+		1,
+		"...",
+		currentPage - 1,
+		currentPage,
+		currentPage + 1,
+		"...",
+		totalPages,
+	];
 }
 
 function TableComponent<T>({
@@ -47,7 +66,7 @@ function TableComponent<T>({
 	const showPagination = Boolean(pagination && pagination.totalPages > 0);
 
 	return (
-		<div className="bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.03),0_1px_2px_-1px_rgba(0,0,0,0.02)] rounded-2xl ring-1 ring-slate-100 overflow-hidden">
+		<div className="bg-white shadow-sm rounded-2xl ring-1 ring-slate-100 overflow-hidden">
 			<div className="overflow-x-auto">
 				<table className="w-full text-left border-collapse">
 					<thead>
@@ -61,7 +80,10 @@ function TableComponent<T>({
 					</thead>
 					<tbody className="divide-y divide-slate-100 text-sm">
 						{items.map((item, index) => (
-							<tr key={index} className="hover:bg-slate-50/50 transition-colors">
+							<tr
+								key={index}
+								className="hover:bg-slate-50/50 transition-colors"
+							>
 								{rowStructure.map((Element, cellIndex) => (
 									<td
 										key={cellIndex}
@@ -77,21 +99,26 @@ function TableComponent<T>({
 			</div>
 
 			{showPagination && pagination && (
-				<div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 py-3 border-t border-slate-100 bg-white text-sm text-slate-600">
-					<div className="flex items-center gap-4 text-xs text-slate-500">
+				<div className="flex sm:flex-row flex-col justify-between items-center gap-4 bg-white px-4 py-3 border-slate-100 border-t text-slate-600 text-sm">
+					<div className="flex items-center gap-4 text-slate-500 text-xs">
 						{pagination.totalItems !== undefined && (
 							<span>
 								Showing{" "}
 								<span className="font-semibold text-slate-700">
 									{pagination.totalItems === 0
 										? 0
-										: ((pagination.currentPage - 1) * (pagination.pageSize || items.length)) + 1}
+										: (pagination.currentPage - 1) *
+												(pagination.pageSize ||
+													items.length) +
+											1}
 								</span>{" "}
 								to{" "}
 								<span className="font-semibold text-slate-700">
 									{Math.min(
-										pagination.currentPage * (pagination.pageSize || items.length),
-										pagination.totalItems
+										pagination.currentPage *
+											(pagination.pageSize ||
+												items.length),
+										pagination.totalItems,
 									)}
 								</span>{" "}
 								of{" "}
@@ -102,24 +129,29 @@ function TableComponent<T>({
 							</span>
 						)}
 
-						{pagination.pageSizeOptions && pagination.onPageSizeChange && (
-							<div className="flex items-center gap-1.5">
-								<span>Rows:</span>
-								<select
-									value={pagination.pageSize}
-									onChange={(e) =>
-										pagination.onPageSizeChange?.(Number(e.target.value))
-									}
-									className="px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-								>
-									{pagination.pageSizeOptions.map((opt) => (
-										<option key={opt} value={opt}>
-											{opt}
-										</option>
-									))}
-								</select>
-							</div>
-						)}
+						{pagination.pageSizeOptions &&
+							pagination.onPageSizeChange && (
+								<div className="flex items-center gap-1.5">
+									<span>Rows:</span>
+									<select
+										value={pagination.pageSize}
+										onChange={(e) =>
+											pagination.onPageSizeChange?.(
+												Number(e.target.value),
+											)
+										}
+										className="bg-slate-50 px-2 py-1 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-700 text-xs"
+									>
+										{pagination.pageSizeOptions.map(
+											(opt) => (
+												<option key={opt} value={opt}>
+													{opt}
+												</option>
+											),
+										)}
+									</select>
+								</div>
+							)}
 					</div>
 
 					<div className="flex items-center gap-1">
@@ -130,7 +162,9 @@ function TableComponent<T>({
 								if (pagination.onPreviousPage) {
 									pagination.onPreviousPage();
 								} else {
-									pagination.onPageChange(pagination.currentPage - 1);
+									pagination.onPageChange(
+										pagination.currentPage - 1,
+									);
 								}
 							}}
 							disabled={
@@ -138,7 +172,7 @@ function TableComponent<T>({
 									? !pagination.canPreviousPage
 									: pagination.currentPage <= 1
 							}
-							className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+							className="inline-flex items-center gap-1 hover:bg-slate-100 disabled:opacity-40 px-2.5 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 text-xs transition-colors disabled:cursor-not-allowed"
 							aria-label="Previous page"
 						>
 							<ChevronLeft className="w-4 h-4" />
@@ -147,37 +181,43 @@ function TableComponent<T>({
 
 						{/* Page numbers bar */}
 						<div className="flex items-center gap-1 px-1">
-							{getVisiblePages(pagination.currentPage, pagination.totalPages).map(
-								(page, idx) => {
-									if (typeof page === "string") {
-										return (
-											<span
-												key={`ellipsis-${idx}`}
-												className="px-2 py-1 text-slate-400 text-xs select-none"
-											>
-												...
-											</span>
-										);
-									}
-
-									const isActive = page === pagination.currentPage;
+							{getVisiblePages(
+								pagination.currentPage,
+								pagination.totalPages,
+							).map((page, idx) => {
+								if (typeof page === "string") {
 									return (
-										<button
-											key={page}
-											type="button"
-											onClick={() => pagination.onPageChange(page)}
-											aria-current={isActive ? "page" : undefined}
-											className={`min-w-8 h-8 flex items-center justify-center rounded-lg text-xs font-medium transition-colors ${
-												isActive
-													? "bg-emerald-600 text-white shadow-xs font-semibold"
-													: "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-											}`}
+										<span
+											key={`ellipsis-${idx}`}
+											className="px-2 py-1 text-slate-400 text-xs select-none"
 										>
-											{page}
-										</button>
+											...
+										</span>
 									);
 								}
-							)}
+
+								const isActive =
+									page === pagination.currentPage;
+								return (
+									<button
+										key={page}
+										type="button"
+										onClick={() =>
+											pagination.onPageChange(page)
+										}
+										aria-current={
+											isActive ? "page" : undefined
+										}
+										className={`min-w-8 h-8 flex items-center justify-center rounded-lg text-xs font-medium transition-colors ${
+											isActive
+												? "bg-emerald-600 text-white shadow-xs font-semibold"
+												: "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+										}`}
+									>
+										{page}
+									</button>
+								);
+							})}
 						</div>
 
 						{/* Next button */}
@@ -187,15 +227,18 @@ function TableComponent<T>({
 								if (pagination.onNextPage) {
 									pagination.onNextPage();
 								} else {
-									pagination.onPageChange(pagination.currentPage + 1);
+									pagination.onPageChange(
+										pagination.currentPage + 1,
+									);
 								}
 							}}
 							disabled={
 								pagination.canNextPage !== undefined
 									? !pagination.canNextPage
-									: pagination.currentPage >= pagination.totalPages
+									: pagination.currentPage >=
+										pagination.totalPages
 							}
-							className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+							className="inline-flex items-center gap-1 hover:bg-slate-100 disabled:opacity-40 px-2.5 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 text-xs transition-colors disabled:cursor-not-allowed"
 							aria-label="Next page"
 						>
 							<span className="hidden sm:inline">Next</span>

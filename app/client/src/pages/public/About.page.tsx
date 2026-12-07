@@ -9,7 +9,7 @@ export function AboutPage() {
 			{/* Breadcrumb / Top bar */}
 			<div className="flex items-center gap-2 font-medium text-gray-500 text-xs">
 				<Link
-					to={AppRoutes.landing}
+					to={AppRoutes.public.landing}
 					className="hover:text-[#2e7d32] transition-colors"
 				>
 					Home
@@ -47,7 +47,7 @@ export function AboutPage() {
 							<ArrowRight />
 						</Link>
 						<Link
-							to={AppRoutes.help}
+							to={AppRoutes.public.help}
 							className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-3 border border-white/15 rounded-full font-bold text-white text-xs transition-colors"
 						>
 							<span>How It Works</span>

@@ -1,5 +1,5 @@
 import z from "zod";
-import { DocID, DocIDSchema } from "../../../utils/firestore.utils";
+import { DocIDSchema } from "../../../utils/firestore.utils";
 
 export namespace VehicleType {
 	export enum Category {
@@ -36,13 +36,14 @@ export namespace VehicleSchema {
 			),
 	});
 
-	export const Create = z
-		.object({
-			vid: DocIDSchema.optional(),
-			category: Category,
-			availability: Availability,
-			vehicleDetails: VehicleDetails,
-		})
+	export const Vehicle = z.object({
+		vid: DocIDSchema,
+		category: Category,
+		availability: Availability,
+		vehicleDetails: VehicleDetails
+	}).strict()
+
+	export const Create = Vehicle.omit({ vid: true })
 		.strict();
 
 	export const Update = z
@@ -54,8 +55,9 @@ export namespace VehicleSchema {
 		.strict();
 
 	export namespace Types {
-		export interface Create extends z.infer<typeof Create> {}
-		export interface Update extends z.infer<typeof Update> {}
+		export interface Vehicle extends z.infer<typeof Vehicle> { }
+		export interface Create extends z.infer<typeof Create> { }
+		export interface Update extends z.infer<typeof Update> { }
 	}
 }
 
@@ -63,6 +65,5 @@ export namespace VehicleType {
 	export type Details = z.infer<typeof VehicleSchema.VehicleDetails>;
 }
 
-export interface Vehicle extends VehicleSchema.Types.Create {
-	vid: DocID;
+export interface Vehicle extends VehicleSchema.Types.Vehicle {
 }

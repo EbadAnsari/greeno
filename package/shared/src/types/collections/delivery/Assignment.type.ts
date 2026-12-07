@@ -1,12 +1,18 @@
-import { DocID, FieldValue } from "../../../utils/firestore.utils";
-import { Order, OrderType } from "../client/Order.type";
-import { DeliveryBoyProfile, Profile } from "../index.type";
-import { Vehicle } from "./Vehicle.type";
+import z from "zod";
+import { DocIDSchema, FieldValue } from "../../../utils/firestore.utils";
+import { OrderType } from "../client/Order.type";
+import {
+	DeliveryBoyProfileSchema,
+	OrderSchema,
+	Profile,
+	ProfileSchema,
+} from "../index.type";
+import { VehicleSchema } from "./Vehicle.type";
 
 export namespace AssignmentType {
 	export enum Status {
 		Assigned = "assigned",
-		// Unassigned = "unassigned",
+		Unassigned = "unassigned",
 
 		// Accepted = "accepted",
 		// Rejected = "rejected",
@@ -39,14 +45,60 @@ export namespace AssignmentType {
 	}
 }
 
-export interface Assignment extends Pick<Order, "oid"> {
-	aid: DocID;
+export namespace AssignmentSchema {
+	export const ProofOfDelivery = OrderSchema.DeliveryBoyDetails.pick({
+		otp: true,
+	}).extend({
+		otpVerified: z.boolean().default(false),
+		recipientName: ProfileSchema.Details.pick({ fullName: true }),
+		deliveryNotes: OrderSchema.DeliveryBoyDetails.pick({ notes: true }),
+	});
 
-	status: AssignmentType.Status;
+	export const TimingInfo = z.object({
+		assignedAt: z.any(),
+		acceptedAt: z.any().optional(),
+		pickedUpAt: z.any().optional(),
+		deliveredAt: z.any().optional(),
+	});
 
-	deliveryVehicle: Vehicle;
-	deliveryBoy: Pick<DeliveryBoyProfile, "uid" | "details">;
+	export const Assignment = z
+		.object({
+			aid: DocIDSchema,
+			orders: OrderSchema.Order.pick({
+				oid: true,
+				price: true,
+				status: true,
+				delivery: true,
+			}).array(),
+			status: z
+				.enum(AssignmentType.Status)
+				.default(AssignmentType.Status.Unassigned),
+			deliveryVehicle: VehicleSchema.Vehicle,
+			deliveryBoy: DeliveryBoyProfileSchema.Create.pick({
+				uid: true,
+				details: true,
+			}).optional(),
+			failedReason: z.string().nonempty().optional(),
+			proof: ProofOfDelivery.optional(),
+			timingInfo: TimingInfo.optional(),
+		})
+		.strict();
 
-	failedReason?: string;
-	proof: AssignmentType.ProofOfDelivery | null;
+	export const Create = Assignment.omit({
+		aid: true,
+	}).strict();
+
+	export const Update = Assignment.pick({
+		deliveryVehicle: true,
+		orders: true,
+		timingInfo: true,
+	}).strict();
+
+	export namespace Types {
+		export interface Assignment extends z.infer<typeof Assignment> {}
+		export interface Update extends z.infer<typeof Update> {}
+		export interface Create extends z.infer<typeof Create> {}
+	}
 }
+
+export interface Assignment extends AssignmentSchema.Types.Assignment {}

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DocID, FieldValue } from "../../../utils/firestore.utils";
+import { DocID, DocIDSchema, FieldValue } from "../../../utils/firestore.utils";
 import { AddressSchema } from "./Address.type";
 import { CartSchema } from "./Cart.type";
 
@@ -20,7 +20,14 @@ export namespace OrderType {
 }
 
 export namespace OrderSchema {
-	export const Item = CartSchema.CartToOrder;
+	export const Item = CartSchema.Cart.pick({
+		pid: true,
+		product: true,
+		quantity: true,
+	})
+		.strict()
+		.array()
+		.nonempty();
 
 	export const PaymentDetails = z
 		.object({
@@ -50,7 +57,7 @@ export namespace OrderSchema {
 
 	export const DeliveryDetails = z
 		.object({
-			address: AddressSchema.Create,
+			address: AddressSchema.Address.nonnullable("Address is empty"),
 			deliverySlot: z.string(),
 			boy: DeliveryBoyDetails.nullable(),
 			estimatedDelivery: z.string().optional(),
@@ -59,9 +66,9 @@ export namespace OrderSchema {
 
 	export const Order = z
 		.object({
-			oid: z.string().min(1),
-			uid: z.string().min(1),
-			items: CartSchema.CartToOrder,
+			oid: DocIDSchema,
+			uid: DocIDSchema,
+			items: Item,
 
 			status: z.enum(OrderType.Status),
 			paymentDetails: PaymentDetails,
@@ -74,7 +81,6 @@ export namespace OrderSchema {
 
 	export const PlaceOrder = Order.pick({
 		items: true,
-		delivery: true,
 		paymentDetails: true,
 	})
 		.extend({
@@ -84,6 +90,10 @@ export namespace OrderSchema {
 			}),
 		})
 		.strict();
+
+	export namespace Types {
+		export interface PlaceOrder extends z.infer<typeof PlaceOrder> {}
+	}
 }
 
 export type PlaceOrder = z.infer<typeof OrderSchema.PlaceOrder>;

@@ -1,5 +1,7 @@
+import { Button } from "@components/ui/Button";
 import { useModal } from "@modal";
 import { Address } from "@shared/types";
+import { useAddress } from "@stores/client";
 import { Edit3, MapPin, Plus, Trash2 } from "lucide-react";
 
 interface AddressSelectProps {
@@ -22,6 +24,7 @@ export function AddressSelect({
 	onSelectAddress,
 }: Readonly<AddressSelectProps>) {
 	const { setState } = useModal();
+	const { addressOperationLoading } = useAddress();
 	return (
 		<div className="space-y-4">
 			{address.length === 0 ? (
@@ -38,14 +41,16 @@ export function AddressSelect({
 							farm harvest.
 						</p>
 					</div>
-					<button
-						type="button"
-						onClick={onAddAddress}
-						className="inline-flex items-center gap-1.5 bg-[#2e7d32] hover:bg-[#256828] shadow-xs px-4 py-2 rounded-xl font-bold text-white text-xs transition-colors cursor-pointer"
-					>
-						<Plus className="w-3.5 h-3.5" />
-						<span>Add Your First Address</span>
-					</button>
+					<div className="flex justify-center w-full">
+						<Button
+							onClick={onAddAddress}
+							loading={addressOperationLoading}
+							// className="inline-flex items-center gap-1.5 bg-[#2e7d32] hover:bg-[#256828] shadow-xs px-4 py-2 rounded-xl font-bold text-white text-xs transition-colors cursor-pointer"
+						>
+							<Plus className="w-3.5 h-3.5" />
+							<span>Add Your First Address</span>
+						</Button>
+					</div>
 				</div>
 			) : (
 				<div className="space-y-2.5">
@@ -92,29 +97,33 @@ export function AddressSelect({
 									</div>
 
 									{/* Card Actions: Edit & Delete */}
-									<div className="flex items-center gap-1">
-										<button
-											type="button"
+									<div className="flex items-center gap-4">
+										<Button
+											variant="ghost"
 											onClick={(e) => {
+												e.stopPropagation();
 												setState({ aid: addr.aid });
 												onEditAddress?.(addr);
 											}}
+											disabled={addressOperationLoading}
 											className="hover:bg-gray-100 p-1 rounded-lg text-gray-400 hover:text-[#2e7d32] transition-colors cursor-pointer"
 											title="Edit Address"
 										>
 											<Edit3 className="w-3.5 h-3.5" />
-										</button>
+										</Button>
 
-										<button
-											type="button"
+										<Button
+											variant="ghost"
 											onClick={(e) => {
+												e.stopPropagation();
 												onDeleteAddress?.(addr);
 											}}
+											disabled={addressOperationLoading}
 											className="hover:bg-rose-50 p-1 rounded-lg text-gray-400 hover:text-rose-500 transition-colors cursor-pointer"
 											title="Delete Address"
 										>
 											<Trash2 className="w-3.5 h-3.5" />
-										</button>
+										</Button>
 									</div>
 								</div>
 
@@ -145,14 +154,15 @@ export function AddressSelect({
 					})}
 
 					{/* Add new address trigger */}
-					<button
-						type="button"
+					<Button
+						variant="outline"
 						onClick={onAddAddress}
-						className="flex justify-center items-center gap-2 bg-emerald-50/30 hover:bg-emerald-50 py-3 border-2 border-emerald-600/60 hover:border-emerald-600 border-dashed rounded-2xl w-full font-bold text-[#2e7d32] text-xs transition-colors cursor-pointer"
+						loading={addressOperationLoading}
+						className="w-full"
 					>
 						<Plus className="w-4 h-4" />
 						<span>Add Another Address</span>
-					</button>
+					</Button>
 				</div>
 			)}
 		</div>

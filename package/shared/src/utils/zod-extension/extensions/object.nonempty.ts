@@ -1,7 +1,6 @@
-// zod-extensions.ts
-import * as z from "zod";
+import z from "zod";
 
-function nonempty<
+export function nonempty<
 	T extends z.ZodObject,
 	M extends z.util.Mask<keyof z.infer<T>>,
 >(
@@ -23,18 +22,4 @@ function nonempty<
 			message,
 		},
 	);
-}
-
-// 1. Attach to runtime prototype
-z.ZodObject.prototype.nonempty = nonempty;
-
-// 2. Augment both "zod" and "zod/v4" without re-declaring generic parameters
-declare module "zod" {
-	interface ZodObject {
-		nonempty<T extends ZodObject, M extends z.util.Mask<keyof z.infer<T>>>(
-			this: T,
-			omit?: M & Record<Exclude<keyof M, keyof z.infer<T>>, never>,
-			message?: string,
-		): T;
-	}
 }

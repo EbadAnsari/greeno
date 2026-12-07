@@ -60,7 +60,7 @@ export namespace AddressSchema {
 		})
 		.strict();
 
-	export const Create = z
+	export const Address = z
 		.object({
 			aid: DocIDSchema.optional(),
 			details: Details,
@@ -68,6 +68,8 @@ export namespace AddressSchema {
 			coordinates: Coordinates,
 		})
 		.strict();
+
+	export const Create = Address.partial({ aid: true })
 
 	export const Update = z
 		.deepPartial(Create)

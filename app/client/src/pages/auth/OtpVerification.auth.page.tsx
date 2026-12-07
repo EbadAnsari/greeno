@@ -140,7 +140,7 @@ export function OtpVerificationPage() {
 										handleChange(index, e.target.value)
 									}
 									onKeyDown={(e) => handleKeyDown(index, e)}
-									className="bg-slate-50/70 focus:bg-white py-3.5 border border-slate-200 focus:border-[#2e7d32] rounded-2xl outline-none focus:ring-[#2e7d32]/20 focus:ring-2 w-full font-black text-slate-900 text-2xl text-center tracking-[0.4em] transition-all"
+									className="bg-slate-50/70 focus:bg-white py-3.5 border border-slate-200 focus:border-[#2e7d32] rounded-2xl outline-none focus:ring-[#2e7d32]/20 focus:ring-2 w-full font-black text-slate-900 text-2xl text-center tracking-[0.4em] tracking-normal transition-all"
 								/>
 							))}
 						</div>

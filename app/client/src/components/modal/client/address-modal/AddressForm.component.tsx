@@ -17,8 +17,13 @@ interface AddressFormProps {
 
 export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
 	const [areaUnserviceable, setAreaUnserviceable] = useState(false);
-	const { address, loading, getAddressById, addAddress, updateAddress } =
-		useAddress();
+	const {
+		address,
+		addressesLoading: loading,
+		getAddressById,
+		addAddress,
+		updateAddress,
+	} = useAddress();
 	const { success, error } = useToast();
 	const { event } = useModal();
 

@@ -114,8 +114,9 @@ export class CollectionFactory<Type extends Collections | SubCollections> {
 	update(
 		id: DocID,
 		data:
-			| UpdateData<CollectionType[Type]>
-			| DeepPartial<CollectionType[Type]>,
+			| Partial<CollectionType[Type]>
+			| DeepPartial<CollectionType[Type]>
+			| UpdateData<CollectionType[Type]>,
 	) {
 		return this.doc(id).update({ ...objectToDottedKeys(data) });
 	}

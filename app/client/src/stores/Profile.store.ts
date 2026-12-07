@@ -43,11 +43,9 @@ const userAuth = new Authentication();
 
 interface ProfileStoreState<
 	Type extends ProfileType,
-	Collection = CollectionType[Type],
-	Key extends Exclude<
-		FieldPath<CollectionType[Type]>,
-		(typeof CollectionIDs)[Type]
-	> = Exclude<FieldPath<CollectionType[Type]>, (typeof CollectionIDs)[Type]>,
+	Collection extends CollectionType[Type] = CollectionType[Type],
+	Key extends Exclude<FieldPath<Collection>, (typeof CollectionIDs)[Type]> =
+		Exclude<FieldPath<Collection>, (typeof CollectionIDs)[Type]>,
 > {
 	user: FirebaseUser | null;
 	loading: boolean;
@@ -59,17 +57,12 @@ interface ProfileStoreState<
 	setUser(user: FirebaseUser | null | undefined): Promise<void>;
 
 	updateProfile(
-		collection: FirestoreWrapper<Type, Key>,
+		collection: FirestoreWrapper<Type, Collection, Key>,
 		profile: UpdateData<CollectionType[Type]>,
 	): Promise<void>;
 
-	createProfile<
-		Key extends Exclude<
-			FieldPath<CollectionType[Type]>,
-			(typeof CollectionIDs)[Type]
-		>,
-	>(
-		collection: FirestoreWrapper<Type, Key>,
+	createProfile(
+		collection: FirestoreWrapper<Type, Collection, Key>,
 		profile: CollectionType[Type],
 	): Promise<void>;
 

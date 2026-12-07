@@ -81,7 +81,7 @@ const PRIVACY_SECTIONS: PolicySectionItem[] = [
 export function TermsPrivacyPage() {
 	const location = useLocation();
 	const initialTab =
-		location.pathname === AppRoutes.privacy ? "privacy" : "terms";
+		location.pathname === AppRoutes.public.privacy ? "privacy" : "terms";
 	const [activeTab, setActiveTab] = useState<"terms" | "privacy">(initialTab);
 
 	return (

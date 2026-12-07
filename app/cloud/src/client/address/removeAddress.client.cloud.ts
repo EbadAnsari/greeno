@@ -1,7 +1,12 @@
-import { RemoveAddressPayload, RemoveAddressResponse } from "@shared/types";
+import {
+	DocIDSchema,
+	RemoveAddressPayload,
+	RemoveAddressResponse,
+} from "@shared/types";
 import { serverConfig } from "@utils/config";
 import { ServerError, userAuthenticated } from "@utils/error/error.utils";
 import { addressCollection } from "@utils/firestore.utils";
+import { runTransaction } from "@utils/transaction";
 import { logger } from "firebase-functions";
 import { onCall } from "firebase-functions/https";
 
@@ -12,39 +17,48 @@ export const removeAddress = onCall<
 	userAuthenticated(request.auth);
 
 	const { uid } = request.auth;
-	const { aid } = request.data;
+	const { data, error, success } = DocIDSchema.safeParse(request.data.aid);
+
+	if (error && !success)
+		throw ServerError.invalidArgument(error.issues[0].message);
+
+	const aid = data as string;
 
 	logger.info(`Delete address request: uid #${uid} aid #${aid}`);
 
 	const addressCollectionRef = addressCollection.subCollection(uid);
-
 	const addressToDeleteRef = addressCollectionRef.doc(aid);
-	const addressToDeleteData = (await addressToDeleteRef.get()).data();
 
-	if (!addressToDeleteData)
-		throw ServerError.notFound(`Address not found in database #${aid}`);
+	const deletedAddress = await runTransaction(async (tx) => {
+		const addressToDeleteData = (await tx.get(addressToDeleteRef)).data();
 
-	if (addressToDeleteData.details.isDefault) {
-		const latestAddressSnapshot = await addressCollectionRef
-			.orderBy("createdAt")
-			.limit(2)
-			.get();
+		if (!addressToDeleteData)
+			throw ServerError.notFound(`Address not found in database #${aid}`);
 
-		for (const doc of latestAddressSnapshot.docs)
-			if (doc.id !== aid) {
-				addressCollectionRef.update(doc.id, {
-					"details.isDefault": true,
-				});
-				break;
-			}
-	}
+		// do not touch this code if you don't understand it 100%
+		if (addressToDeleteData.details.isDefault) {
+			const latestAddressSnapshot = await addressCollectionRef
+				.orderBy("createdAt")
+				.limit(2)
+				.get();
 
-	await addressToDeleteRef.delete();
+			for (const doc of latestAddressSnapshot.docs)
+				if (doc.id !== aid) {
+					addressCollectionRef.update(doc.id, {
+						"details.isDefault": true,
+					});
+					break;
+				}
+		}
+
+		tx.delete(addressToDeleteRef);
+		return addressToDeleteData;
+	});
 
 	logger.info(`Deleted address: uid #${uid} aid #${aid}`);
 
 	return {
 		success: true,
-		deletedAddress: addressToDeleteData,
+		deletedAddress,
 	};
 });

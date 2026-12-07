@@ -46,17 +46,17 @@ export interface CollectionType {
 }
 
 export const CollectionIDs = {
-	[Collections.AdminProfile]: "uid" as const,
-	[Collections.UserProfile]: "uid" as const,
+	[Collections.AdminProfile]: "uid",
+	[Collections.UserProfile]: "uid",
 
-	[Collections.DeliveryBoyProfile]: "uid" as const,
-	[Collections.Assignment]: "aid" as const,
-	[Collections.Vehicle]: "vid" as const,
+	[Collections.DeliveryBoyProfile]: "uid",
+	[Collections.Assignment]: "aid",
+	[Collections.Vehicle]: "vid",
 
-	[Collections.Product]: "pid" as const,
-	[Collections.Order]: "oid" as const,
+	[Collections.Product]: "pid",
+	[Collections.Order]: "oid",
 
-	[SubCollections.Cart]: "pid" as const,
-	[SubCollections.Address]: "aid" as const,
-	[SubCollections.Wishlist]: "pid" as const,
+	[SubCollections.Cart]: "pid",
+	[SubCollections.Address]: "aid",
+	[SubCollections.Wishlist]: "pid",
 } as const;

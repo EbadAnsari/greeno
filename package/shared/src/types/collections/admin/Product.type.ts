@@ -57,7 +57,7 @@ export namespace ProductSchema {
 		.optional();
 
 	export const Category = z.object({
-		name: z.string().optional().default("Vegetables"),
+		name: z.string().default("Vegetables"),
 		type: z.enum([
 			"vegetable",
 			"fruit",
@@ -89,25 +89,54 @@ export namespace ProductSchema {
 		})
 		.optional();
 
-	export const Product = z.object({
-		pid: DocIDSchema,
-		name: z.string().trim().min(1, "Product name is required"),
-		description: z.string().trim().min(1, "Description is required"),
-		tag: z.string().trim().optional().default(""),
+	export const Product = z
+		.object({
+			pid: DocIDSchema,
+			name: z.string().trim().nonempty("Product name is required"),
+			description: z.string().trim().min(1, "Description is required"),
+			tag: z.string().trim().optional().default(""),
 
-		pricing: Pricing,
-		media: Media,
-		freshness: Freshness,
-		nutrition: Nutrition,
+			pricing: Pricing,
+			media: Media,
+			freshness: Freshness,
+			nutrition: Nutrition.optional(),
 
-		category: Category,
+			category: Category,
 
-		availability: Availability,
+			availability: Availability,
 
-		source: Source,
+			source: Source.optional(),
 
-		reviews: Reviews,
-	});
+			reviews: Reviews.optional(),
+		})
+		.strict();
+
+	export const Create = Product.pick({
+		name: true,
+		description: true,
+		tag: true,
+		pricing: true,
+		media: true,
+		freshness: true,
+		category: true,
+		availability: true,
+		nutrition: true,
+		source: true,
+	}).strict();
+
+	export const Update = z
+		.deepPartial(Product)
+		.extend({ pid: DocIDSchema })
+		.nonempty({
+			pid: true,
+		})
+		.strict();
+
+	export namespace Types {
+		export interface Product extends z.infer<typeof Product> {}
+		export interface Create extends z.infer<typeof Create> {}
+		export interface Update extends z.infer<typeof Update> {}
+	}
 }
 
 export namespace ProductsType {

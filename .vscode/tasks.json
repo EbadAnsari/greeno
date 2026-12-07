@@ -11,7 +11,7 @@
 			"presentation": {
 				"focus": true,
 				"clear": true,
-				"revealProblems": "onProblem",
+				"revealProblems": "onProblem"
 			}
 		},
 		{
@@ -24,7 +24,7 @@
 			"presentation": {
 				"focus": true,
 				"clear": true,
-				"revealProblems": "onProblem",
+				"revealProblems": "onProblem"
 			}
 		},
 		{
@@ -37,7 +37,17 @@
 			"presentation": {
 				"focus": true,
 				"clear": true,
-				"revealProblems": "onProblem",
+				"revealProblems": "onProblem"
+			}
+		},
+		{
+			"label": "ADB Run",
+			"type": "shell",
+			"command": "npm run adb:run",
+			"presentation": {
+				"focus": true,
+				"clear": true,
+				"revealProblems": "onProblem"
 			}
 		},
 		{
@@ -45,7 +55,7 @@
 			"dependsOn": [
 				"Start Dev Server",
 				"Start Emulator",
-				"Compile & watch cloud",
+				"Compile & watch cloud"
 			],
 			"dependsOrder": "parallel"
 		}

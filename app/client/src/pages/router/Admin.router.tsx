@@ -35,7 +35,7 @@ export default function AdminRouter() {
 			unSubProduct();
 			unSubOrder();
 		};
-	}, []);
+	}, [user]);
 
 	if (loading) return <GenericLoading />;
 	else if (!user) return <Navigate to={AppRoutes.auth.login} replace />;

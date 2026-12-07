@@ -1,3 +1,5 @@
+export * from "./assignment/index.assignment";
+
 export * from "./changeUserRole.cloud";
 export * from "./manageUser.cloud";
 

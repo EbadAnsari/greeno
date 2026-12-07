@@ -59,4 +59,26 @@ export namespace Admin {
 			// fallback={<Skeleton.Admin.Profile />}
 		/>
 	);
+
+	export const AssignmentLayout = () => (
+		<LazyLoadingWrapper
+			callerUrl={adminCallerURL}
+			path="AssignmentLayout.admin.page.tsx"
+		/>
+	);
+
+	export const AssignmentPage = () => (
+		<LazyLoadingWrapper
+			callerUrl={adminCallerURL}
+			path="Assignment.admin.page.tsx"
+			// fallback={<Skeleton.Admin.Profile />}
+		/>
+	);
+
+	export const AssignmentDetailPage = () => (
+		<LazyLoadingWrapper
+			callerUrl={adminCallerURL}
+			path="AssignmentDetail.admin.page.tsx"
+		/>
+	);
 }

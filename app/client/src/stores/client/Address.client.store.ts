@@ -2,7 +2,7 @@ import { AddressService } from "@services";
 import {
 	Address,
 	CreateAddressPayload,
-	DocID,
+	RemoveAddressPayload,
 	UpdateAddressPayload,
 } from "@shared/types";
 import { create } from "zustand";
@@ -11,11 +11,12 @@ export interface AddressStoreState {
 	address: Address[];
 	defaultAddress: Address | null;
 
-	loading: boolean;
+	addressesLoading: boolean;
+	addressOperationLoading: boolean;
 
 	addAddress(createAddressPayload: CreateAddressPayload): Promise<void>;
 	updateAddress(updatesAddressPayload: UpdateAddressPayload): Promise<void>;
-	deleteAddress(aid: DocID): Promise<void>;
+	deleteAddress(deleteAddressPayload: RemoveAddressPayload): Promise<void>;
 
 	initializeAddress(addresss: Address[]): void;
 
@@ -30,12 +31,13 @@ export const useAddress = create<AddressStoreState>((set, get) => {
 		address: [],
 		defaultAddress: null,
 
-		loading: true,
+		addressesLoading: true,
+		addressOperationLoading: false,
 
 		initializeAddress(address) {
 			set({
 				address: address,
-				loading: false,
+				addressesLoading: false,
 				defaultAddress:
 					address.find(({ details: { isDefault } }) => isDefault) ??
 					null,
@@ -43,32 +45,28 @@ export const useAddress = create<AddressStoreState>((set, get) => {
 		},
 
 		async addAddress(createAddressPayload) {
-			set({ loading: true });
+			set({ addressOperationLoading: true });
 			await AddressService.create(createAddressPayload);
-			set({ loading: false });
+			set({ addressOperationLoading: false });
 		},
 		async updateAddress(updateAddressPayload) {
-			set({ loading: true });
+			set({ addressOperationLoading: true });
 			await AddressService.update(updateAddressPayload);
-			set({ loading: false });
+			set({ addressOperationLoading: false });
 		},
-		async deleteAddress(aid) {
-			set({ loading: true });
-			await AddressService.remove(aid);
-			const currentActive = get().defaultAddress;
-			if (currentActive?.aid === aid) {
-				set({ defaultAddress: currentActive });
-			}
-			set({ loading: false });
+		async deleteAddress(deleteAddressPayload) {
+			set({ addressOperationLoading: true });
+			await AddressService.remove(deleteAddressPayload);
+			set({ addressOperationLoading: false });
 		},
 
 		setAddresss(addresss) {
-			set({ address: addresss, loading: false });
+			set({ address: addresss, addressesLoading: false });
 		},
 
 		async setDefaultAddress(address) {
 			const defaultAddress = await (async () => {
-				set({ defaultAddress: address });
+				set({ defaultAddress: address, addressOperationLoading: true });
 				try {
 					return (
 						await AddressService.makeDefaultAddress({
@@ -80,7 +78,7 @@ export const useAddress = create<AddressStoreState>((set, get) => {
 					throw err;
 				}
 			})();
-			set({ defaultAddress });
+			set({ defaultAddress, addressOperationLoading: false });
 		},
 
 		getAddressById(aid) {

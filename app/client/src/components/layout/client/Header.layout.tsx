@@ -40,13 +40,13 @@ export function Header() {
 					{/* Navigation Links for Desktop */}
 					<nav className="hidden md:flex items-center gap-1 pl-2">
 						<Link
-							to={AppRoutes.about}
+							to={AppRoutes.public.about}
 							className="hover:bg-[#2e7d32]/5 px-3 py-1.5 rounded-full font-bold text-gray-600 hover:text-[#2e7d32] text-xs transition-colors"
 						>
 							About Us
 						</Link>
 						<Link
-							to={AppRoutes.help}
+							to={AppRoutes.public.help}
 							className="hover:bg-[#2e7d32]/5 px-3 py-1.5 rounded-full font-bold text-gray-600 hover:text-[#2e7d32] text-xs transition-colors"
 						>
 							Help & FAQ

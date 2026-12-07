@@ -4,7 +4,7 @@ import { useModal } from "@modal";
 import { Address } from "@shared/types";
 import { useAddress } from "@stores/client";
 import { Plus } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AddressForm } from "./address-modal/AddressForm.component";
 import { AddressModalHeader } from "./address-modal/AddressModalHeader.component";
 import { AddressSelect } from "./address-modal/AddressSelect.component";
@@ -12,11 +12,11 @@ import { AddressSelect } from "./address-modal/AddressSelect.component";
 type AddressModalTab = "select" | "form";
 
 interface AddressModalProps {
-	onSelectAddress?: (address: Address) => void;
+	onSelectAddress(address: Address): void;
 }
 
 export function AddressModal({ onSelectAddress }: AddressModalProps) {
-	const { address, defaultAddress } = useAddress();
+	const { address, defaultAddress, deleteAddress } = useAddress();
 	const { event, setState, removeState } = useModal();
 	const { error } = useToast();
 
@@ -29,6 +29,10 @@ export function AddressModal({ onSelectAddress }: AddressModalProps) {
 	const [selectedAddress, setSelectedAddress] = useState<Address | null>(
 		defaultAddress,
 	);
+
+	useEffect(() => {
+		setSelectedAddress(defaultAddress);
+	}, [defaultAddress]);
 
 	// Switch to edit mode for a specific address
 	function handleEditAddress(addr: Address) {
@@ -44,16 +48,10 @@ export function AddressModal({ onSelectAddress }: AddressModalProps) {
 
 	// Delete address handler
 	async function handleDeleteAddress(address: Address) {
-		// e.stopPropagation();
 		try {
-			// FIXME
-			// await AddressService.remove(address.aid);
-			// success("Address removed successfully.");
-			if (selectedAddress?.aid === address.aid) {
-				// FIXME
-				// const remaining = address.filter((a) => a.aid !== address.aid);
-				// setSelectedAddress(remaining[0] ?? null);
-			}
+			console.log("here");
+			await deleteAddress({ aid: address.aid });
+			console.log("delet");
 		} catch (err: any) {
 			error(err?.message || "Failed to delete address.");
 		}
@@ -119,7 +117,10 @@ export function AddressModal({ onSelectAddress }: AddressModalProps) {
 						onAddAddress={handleAddAddress}
 						onEditAddress={handleEditAddress}
 						onDeleteAddress={handleDeleteAddress}
-						onSelectAddress={setSelectedAddress}
+						onSelectAddress={(address) => {
+							setSelectedAddress(address);
+							event.onClose();
+						}}
 					/>
 				)}
 

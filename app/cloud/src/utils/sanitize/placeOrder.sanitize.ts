@@ -1,11 +1,11 @@
-import { Order, OrderSchema, PlaceOrder, Product } from "@shared/types";
+import { Order, OrderSchema, Product } from "@shared/types";
 import { ServerError } from "@utils/error/error.utils";
 import { productCollection } from "@utils/firestore.utils";
 import { FieldValue } from "firebase-admin/firestore";
 
 export async function sanitizePlaceOrder(
-	order: unknown,
-): Promise<PlaceOrder & Pick<Order, "price" | "createdAt">> {
+	order: OrderSchema.Types.PlaceOrder,
+): Promise<OrderSchema.Types.PlaceOrder & Pick<Order, "price" | "createdAt">> {
 	// 1. Validate payload
 	const result = OrderSchema.PlaceOrder.safeParse(order);
 

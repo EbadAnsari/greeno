@@ -1,4 +1,5 @@
 import { sanitizeAddress } from "./address.sanitize";
+import { sanitizeAssign } from "./admin/sanitizeAssign";
 import { sanitizeOrderUpdate } from "./orderUpdate.sanitize";
 import { sanitizePlaceOrder } from "./placeOrder.sanitize";
 import { sanitizeProduct } from "./product.sanitize";
@@ -23,4 +24,6 @@ export namespace Sanitize {
 	export const UserRole = sanitizeUserRole;
 
 	export const Address = sanitizeAddress;
+
+	export const Assign = sanitizeAssign;
 }

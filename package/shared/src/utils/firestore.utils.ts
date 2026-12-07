@@ -4,7 +4,7 @@ export interface FieldValue {
 	isEqual(other: FieldValue): boolean;
 }
 
-export interface DeleteField extends FieldValue {}
+export interface DeleteField extends FieldValue { }
 
 export declare class Timestamp {
 	readonly seconds: number;
@@ -26,7 +26,7 @@ export declare class Timestamp {
 	valueOf(): string;
 }
 
-export const DocIDSchema = z.string().min(1);
+export const DocIDSchema = z.string().min(1, "Id never be empty");
 export type DocID = z.infer<typeof DocIDSchema>;
 
 export type Date = FieldValue | Timestamp;
@@ -37,13 +37,13 @@ type AddPrefixToKeys<
 	Prefix extends string,
 	T extends Record<string, unknown>,
 > = {
-	[K in keyof T & string as `${Prefix}.${K}`]+?: T[K];
-};
+		[K in keyof T & string as `${Prefix}.${K}`]+?: T[K];
+	};
 
 export type ChildUpdateFields<K extends string, V> =
 	V extends Record<string, unknown>
-		? AddPrefixToKeys<K, UpdateData<V>>
-		: never;
+	? AddPrefixToKeys<K, UpdateData<V>>
+	: never;
 
 export type UnionToIntersection<U> = (
 	U extends unknown ? (k: U) => void : never
@@ -76,10 +76,10 @@ type ArrayFilterOp = "array-contains" | "array-contains-any";
 
 export type FieldPath<T> = {
 	[K in keyof T & string]-?: NonNullable<T[K]> extends readonly (infer U)[]
-		? K | `${K}.${number}` | `${K}.${number}.${FieldPath<U>}`
-		: NonNullable<T[K]> extends object
-			? K | `${K}.${FieldPath<NonNullable<T[K]>>}`
-			: K;
+	? K | `${K}.${number}` | `${K}.${number}.${FieldPath<U>}`
+	: NonNullable<T[K]> extends object
+	? K | `${K}.${FieldPath<NonNullable<T[K]>>}`
+	: K;
 }[keyof T & string];
 
 export type FieldPathType<
@@ -87,13 +87,13 @@ export type FieldPathType<
 	P extends string,
 > = P extends `${infer K}.${infer Rest}`
 	? K extends keyof T
-		?
-				| FieldPathType<NonNullable<T[K]>, Rest>
-				| (undefined extends T[K] ? undefined : never)
-		: never
+	?
+	| FieldPathType<NonNullable<T[K]>, Rest>
+	| (undefined extends T[K] ? undefined : never)
+	: never
 	: P extends keyof T
-		? T[P]
-		: never;
+	? T[P]
+	: never;
 
 export type Operator<T, Key extends FieldPath<T>> =
 	FieldPathType<T, Key> extends Array<any> ? ArrayFilterOp : NonArrayFilterOp;

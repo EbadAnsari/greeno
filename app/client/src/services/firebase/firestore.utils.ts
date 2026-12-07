@@ -45,10 +45,8 @@ import { firestore } from "./config.client";
 
 export class FirestoreWrapper<
 	Type extends Collections | SubCollections,
-	Key extends Exclude<
-		FieldPath<CollectionType[Type]>,
-		(typeof CollectionIDs)[Type]
-	>,
+	Collection extends CollectionType[Type],
+	Key extends Exclude<FieldPath<Collection>, (typeof CollectionIDs)[Type]>,
 > {
 	private readonly collectionName: Collections | SubCollections;
 	private collectionPath: string | undefined;
@@ -79,7 +77,11 @@ export class FirestoreWrapper<
 		collection: Type extends Collections | SubCollections ? Type : never,
 		config?: {
 			subID?: Type extends SubCollections ? DocID[] : undefined;
-			queryConstraint?: FirestoreWrapper<Type, Key>["constraint"];
+			queryConstraint?: FirestoreWrapper<
+				Type,
+				Collection,
+				Key
+			>["constraint"];
 		},
 	) {
 		this.collectionName = collection;
@@ -105,14 +107,14 @@ export class FirestoreWrapper<
 			this.collectionPath,
 		).withConverter(
 			Convertor.clientConverter(this.collectionName),
-		) as CollectionReference<CollectionType[Type]>;
+		) as CollectionReference<Collection>;
 	}
 
-	addDoc(document: CollectionType[Type]) {
+	addDoc(document: Omit<Collection, (typeof CollectionIDs)[Type]>) {
 		return addDoc(this.collection(), { ...document });
 	}
 
-	addDocs(documents: CollectionType[Type][]) {
+	addDocs(documents: Collection[]) {
 		return documents.map((document) => this.addDoc(document));
 	}
 
@@ -120,26 +122,24 @@ export class FirestoreWrapper<
 		return getDoc(this.ref(id));
 	}
 
-	getDocs(query: Query<CollectionType[Type]> = this.query()) {
+	getDocs(query: Query<Collection> = this.query()) {
 		return getDocs(query);
 	}
 
-	setDoc(id: DocID, data: WithFieldValue<CollectionType[Type]>) {
+	setDoc(id: DocID, data: WithFieldValue<Collection>) {
 		return setDoc(this.ref(id), { ...data });
 	}
 
 	updateDoc(
 		id: DocID,
 		data:
-			| Partial<CollectionType[Type]>
-			| DeepPartial<CollectionType[Type]>
-			| UpdateData<CollectionType[Type]>,
+			| Partial<Collection>
+			| DeepPartial<Collection>
+			| UpdateData<Collection>,
 	) {
 		return firestoreUpdateDoc(
 			this.ref(id),
-			objectToDottedKeys(data) as FirestoreUpdateData<
-				CollectionType[Type]
-			>,
+			objectToDottedKeys(data) as FirestoreUpdateData<Collection>,
 		);
 	}
 
@@ -163,13 +163,15 @@ export class FirestoreWrapper<
 		const constraints = this.constraint
 			? [this.constraint].concat(queryConstraints)
 			: queryConstraints;
+		if (this.collectionName === Collections.Order)
+			console.log("Order table");
 		return firestoreQuery(this.collection(), ...constraints);
 	}
 
 	where(
 		fieldPath: Key | FieldValue,
-		opStr: Operator<CollectionType[Type], Key>,
-		value: WhereValue<CollectionType[Type], Key>,
+		opStr: Operator<Collection, Key>,
+		value: WhereValue<Collection, Key>,
 	) {
 		return firestoreWhere(fieldPath as string, opStr, value);
 	}
@@ -191,28 +193,25 @@ export class FirestoreWrapper<
 	}
 
 	onSnapshot<
-		Ref extends
-			| Query<CollectionType[Type]>
-			| DocumentReference<CollectionType[Type]> = Query<
-			CollectionType[Type]
-		>,
+		Ref extends Query<Collection> | DocumentReference<Collection> =
+			Query<Collection>,
 	>(
 		cb: (
-			snapshot: Ref extends Query<CollectionType[Type]>
-				? QuerySnapshot<CollectionType[Type]>
-				: DocumentSnapshot<CollectionType[Type]>,
+			snapshot: Ref extends Query<Collection>
+				? QuerySnapshot<Collection>
+				: DocumentSnapshot<Collection>,
 		) => void,
 		ref?: Ref,
 	): Unsubscribe {
 		if (!ref || ref.type === "query")
 			return firestoreOnSnapshot(
-				(ref ?? this.query()) as Query<CollectionType[Type]>,
-				cb as (snapshot: QuerySnapshot<CollectionType[Type]>) => void,
+				(ref ?? this.query()) as Query<Collection>,
+				cb as (snapshot: QuerySnapshot<Collection>) => void,
 			);
 
 		return firestoreOnSnapshot(
-			ref as DocumentReference<CollectionType[Type]>,
-			cb as (snapshot: DocumentSnapshot<CollectionType[Type]>) => void,
+			ref as DocumentReference<Collection>,
+			cb as (snapshot: DocumentSnapshot<Collection>) => void,
 		);
 	}
 }

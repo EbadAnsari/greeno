@@ -10,6 +10,7 @@ import {
 	TruckElectric,
 	User,
 	Users,
+	Workflow,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -42,6 +43,11 @@ export function AdminSidebar() {
 			label: "Profile",
 			href: AppRoutes.admin.profile,
 			icon: <User className="w-5 h-5" />,
+		},
+		{
+			label: "Delivery Assignment",
+			href: AppRoutes.admin.assignment.index,
+			icon: <Workflow className="w-5 h-5" />,
 		},
 		{
 			label: "Vehicle",

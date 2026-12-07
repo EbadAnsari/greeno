@@ -104,6 +104,16 @@ export function Routing() {
 					/>
 					<Route path="users" element={<Admin.UsersPage />} />
 					<Route path="profile" element={<Admin.ProfilePage />} />
+					<Route
+						path="delivery-assignment"
+						element={<Admin.AssignmentLayout />}
+					>
+						<Route index element={<Admin.AssignmentPage />} />
+						<Route
+							path=":aid"
+							element={<Admin.AssignmentDetailPage />}
+						/>
+					</Route>
 					<Route path="vehicle" element={<Admin.VehiclePage />} />
 				</Route>
 

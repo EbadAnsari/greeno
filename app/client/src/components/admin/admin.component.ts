@@ -14,3 +14,6 @@ export * from "./order/OrderTable";
 // Users
 export * from "./user/UserRoleModal";
 export * from "./user/UserTable";
+
+// Assignment
+export * from "./assignment/AssignmentCard.component";

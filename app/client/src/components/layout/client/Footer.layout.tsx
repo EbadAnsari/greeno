@@ -123,11 +123,11 @@ export function Footer() {
 							{[
 								{
 									label: "About UPGRADE MANDI",
-									route: AppRoutes.about,
+									route: AppRoutes.public.about,
 								},
 								{
 									label: "Help & FAQs",
-									route: AppRoutes.help,
+									route: AppRoutes.public.help,
 								},
 								{
 									label: "Order Tracking",
@@ -308,14 +308,14 @@ export function Footer() {
 				<div className="flex sm:flex-row flex-col justify-between items-center gap-3 pt-4 border-gray-100 border-t text-gray-500 text-xs">
 					<div className="flex items-center gap-4 font-semibold text-[11px]">
 						<Link
-							to={AppRoutes.terms}
+							to={AppRoutes.public.terms}
 							className="hover:text-[#2e7d32] transition-colors"
 						>
 							Terms of Service
 						</Link>
 						<span>•</span>
 						<Link
-							to={AppRoutes.privacy}
+							to={AppRoutes.public.privacy}
 							className="hover:text-[#2e7d32] transition-colors"
 						>
 							Privacy Policy

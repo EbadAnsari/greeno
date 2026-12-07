@@ -37,16 +37,19 @@ export const createAddress = onCall<
 	};
 
 	runTransaction(async (tx) => {
+		// get previous default address(s)
+		const previousDefaultAddressSnapshot = (await tx.get(
+			addressCollection
+				.subCollection(uid)
+				.where("details.isDefault", "==", true),
+		));
+
 		if (addressToCreate.details.isDefault)
-			(
-				await tx.get(
-					addressCollection
-						.subCollection(uid)
-						.where("details.isDefault", "==", true),
-				)
-			).docs.map((doc) =>
-				tx.update(doc.ref, { "details.isDefault": false }),
-			);
+			// revoke previous default address(s)
+			previousDefaultAddressSnapshot.docs.forEach(doc => tx.update(doc.ref, { "details.isDefault": false }))
+		else if (previousDefaultAddressSnapshot.docs.length === 0)
+			// make current address as default address
+			addressToCreate.details.isDefault = true
 
 		tx.set(newAddressRef, addressToCreate);
 	});

@@ -69,28 +69,7 @@ export type AddressFormErrors = {
 	location?: Partial<Record<keyof Address["location"], string>>;
 };
 
-function validateAddressForm(formData: Address): AddressFormErrors {
-	const result = addressFormSchema.safeParse(formData);
-	if (result.success) {
-		return {};
-	}
 
-	const errors: AddressFormErrors = {};
-	for (const issue of result.error.issues) {
-		const [section, field] = issue.path as [
-			keyof AddressFormErrors,
-			string,
-		];
-		if (section === "details" || section === "location") {
-			if (!errors[section]) {
-				errors[section] = {};
-			}
-			(errors[section] as Record<string, string>)[field] = issue.message;
-		}
-	}
-
-	return errors;
-}
 
 export const createAddressFromForm = (formData: Address): Address => ({
 	...formData,

@@ -2,9 +2,10 @@ import { FirestoreWrapper, functions } from "@services";
 import {
 	CreateAddressPayload,
 	CreateAddressResponse,
-	DocID,
 	MakeDefaultAddressPayload,
 	MakeDefaultAddressResponse,
+	RemoveAddressPayload,
+	RemoveAddressResponse,
 	SubCollections,
 	UpdateAddressPayload,
 	UpdateAddressResponse,
@@ -26,7 +27,11 @@ export namespace AddressService {
 			"updateAddress",
 		)(updateAddressPayload).then((res) => res.data);
 
-	export const remove = (aid: DocID) => addressCollection.deleteDoc(aid);
+	export const remove = (deleteAddressPayload: RemoveAddressPayload) =>
+		httpsCallable<RemoveAddressPayload, Awaited<RemoveAddressResponse>>(
+			functions,
+			"removeAddress",
+		)(deleteAddressPayload).then((res) => res.data);
 
 	export const makeDefaultAddress = (
 		makeDefaultAddressPayload: MakeDefaultAddressPayload,

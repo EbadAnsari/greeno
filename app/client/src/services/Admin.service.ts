@@ -1,5 +1,7 @@
 import { functions } from "@services";
 import {
+	AssignVehicleForDeliveryPayload,
+	AssignVehicleForDeliveryResponse,
 	ChangeUserRolePayload,
 	ChangeUserRoleResponse,
 	CreateProductPayload,
@@ -19,7 +21,6 @@ import {
 	UpdateOrderStatusResponse,
 	UpdateProductPayload,
 	UpdateProductResponse,
-	Vehicle,
 	VehicleSchema,
 } from "@shared/types";
 import { vehicleCollection } from "@stores/admin";
@@ -90,7 +91,7 @@ export namespace AdminService {
 	}
 
 	export namespace Vehicle {
-		export function create(vehicle: Vehicle) {
+		export function create(vehicle: VehicleSchema.Types.Create) {
 			return vehicleCollection.addDoc(vehicle);
 		}
 		export function update(
@@ -99,6 +100,17 @@ export namespace AdminService {
 		) {
 			return vehicleCollection.updateDoc(vid, vehicle);
 		}
+	}
+
+	export namespace Assignment {
+		export const assignVehicle = (data: AssignVehicleForDeliveryPayload) =>
+			httpsCallable<
+				AssignVehicleForDeliveryPayload,
+				Awaited<AssignVehicleForDeliveryResponse>
+			>(
+				functions,
+				"assignVehicleForDelivery",
+			)(data).then((res) => res.data);
 	}
 
 	export namespace Profile {
