@@ -163,8 +163,6 @@ export class FirestoreWrapper<
 		const constraints = this.constraint
 			? [this.constraint].concat(queryConstraints)
 			: queryConstraints;
-		if (this.collectionName === Collections.Order)
-			console.log("Order table");
 		return firestoreQuery(this.collection(), ...constraints);
 	}
 

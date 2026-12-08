@@ -18,12 +18,10 @@ export function OtpVerificationPage() {
 
 	const inputRef = useRef<HTMLInputElement[]>([]);
 
-	// Auto-focus input
 	useEffect(() => {
 		inputRef.current[0]?.focus();
 	}, []);
 
-	// Resend countdown timer
 	useEffect(() => {
 		if (timer <= 0) return;
 		const interval = setInterval(() => {
@@ -82,116 +80,134 @@ export function OtpVerificationPage() {
 	}
 
 	return (
-		<div className="flex justify-center items-center px-4 py-8 min-h-[calc(100vh-14rem)]">
-			<div className="relative bg-white shadow-slate-100/80 shadow-xl p-8 sm:p-10 border border-slate-100 rounded-3xl w-full max-w-md">
-				{/* Top Header */}
-				<div className="mb-8 text-center">
-					<Link to="/" className="group inline-block mb-3">
-						<span className="font-heading font-black text-slate-900 text-2xl tracking-tight">
-							UPGRADE{" "}
-							<span className="font-serif font-normal text-[#2e7d32] italic">
-								MANDI
-							</span>
-						</span>
-					</Link>
-					<h1 className="font-heading font-bold text-slate-900 text-xl">
-						Verify OTP
-					</h1>
-					<p className="mt-1.5 font-medium text-slate-500 text-xs">
-						Code sent to{" "}
-						<span className="font-bold text-slate-800">
-							{state.phoneNumber}
-						</span>
-					</p>
+		<main className="flex flex-col bg-[#faf7f0] px-5 pt-4.5 pb-13.75 min-h-dvh text-[#60635b] text-[15px] leading-[1.45]">
+			<div className="flex flex-col gap-[clamp(12px,2.3vh,23px)] m-auto w-full max-w-105 min-[600px]:max-w-92.5 text-center">
+				<header className="flex justify-between items-center min-h-15">
 					<Link
 						to={AppRoutes.auth.login}
-						className="inline-block mt-1 font-bold text-[#2e7d32] text-[11px] hover:underline"
+						aria-label="Back to login"
+						className="place-items-center grid bg-[#fcfaf5] shadow-[0_2px_6px_#00000012] rounded-full w-12 h-12 text-[#29451c]"
 					>
-						Change Number
+						<svg
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							strokeWidth="2.5"
+							strokeLinecap="round"
+							strokeLinejoin="round"
+						>
+							<path d="M19 12H5m7-7-7 7 7 7" />
+						</svg>
 					</Link>
-				</div>
+					<img
+						src="/public/company-logo.webp"
+						alt="greenO"
+						className="w-24 h-auto mix-blend-multiply"
+					/>
+					<span className="w-12" aria-hidden="true" />
+				</header>
 
-				{/* Error Alert */}
-				{error && (
-					<div className="flex items-start gap-2.5 bg-rose-50 mb-6 p-3.5 border border-rose-200 rounded-2xl font-medium text-rose-800 text-xs">
-						<span className="text-base leading-none">⚠️</span>
-						<span className="flex-1">{error}</span>
+				<img
+					src="/public/otp-page-banner.webp"
+					alt=""
+					className="self-center w-[clamp(140px,45vw,175px)] min-[600px]:w-43.75 h-auto mix-blend-multiply"
+				/>
+
+				<section>
+					<h1 className="m-0 mb-2.5 font-serif font-bold text-[#29451c] text-[clamp(24px,7vw,28px)] leading-[1.15]">
+						Verify your number
+					</h1>
+					<p id="instruction" className="m-0">
+						Enter the 6-digit code sent to
+					</p>
+					<div className="flex flex-wrap justify-center items-center gap-2.5 mt-1 font-bold text-[#29451c] text-[16px]">
+						<span id="masked">{state?.phoneNumber}</span>
+						<Link
+							to={AppRoutes.auth.login}
+							className="inline-flex items-center pl-2.5 border-[#c8c7bd] border-l min-h-12 text-[#4f7d26] text-[14px] hover:underline"
+						>
+							Change
+						</Link>
 					</div>
-				)}
+				</section>
 
-				{/* Form */}
-				<div className="space-y-6">
-					<div>
-						<label className="block mb-2 font-bold text-slate-700 text-xs text-center">
-							Enter 6-Digit Code
-						</label>
-						<div className="flex gap-3">
-							{otpCode.map((code, index) => (
-								<input
-									key={index}
-									ref={(el) => {
-										inputRef.current[index] = el!;
-									}}
-									type="text"
-									inputMode="numeric"
-									maxLength={1}
-									value={code}
-									onChange={(e) =>
-										handleChange(index, e.target.value)
-									}
-									onKeyDown={(e) => handleKeyDown(index, e)}
-									className="bg-slate-50/70 focus:bg-white py-3.5 border border-slate-200 focus:border-[#2e7d32] rounded-2xl outline-none focus:ring-[#2e7d32]/20 focus:ring-2 w-full font-black text-slate-900 text-2xl text-center tracking-[0.4em] tracking-normal transition-all"
-								/>
-							))}
-						</div>
+				<div className="flex flex-col gap-[clamp(14px,2.6vh,24px)]">
+					<div className="gap-[clamp(5px,2vw,8px)] grid grid-cols-6 mx-auto w-full max-w-85">
+						{otpCode.map((code, index) => (
+							<input
+								key={index}
+								ref={(el) => {
+									inputRef.current[index] = el!;
+								}}
+								type="text"
+								inputMode="numeric"
+								maxLength={1}
+								value={code}
+								onChange={(e) =>
+									handleChange(index, e.target.value)
+								}
+								onKeyDown={(e) => handleKeyDown(index, e)}
+								aria-label={`Digit ${index + 1}`}
+								className={`h-13 w-full rounded-[11px] bg-transparent text-center text-[#29451c] text-[24px] font-semibold outline-none border focus:border-2 focus:border-[#4f7d26] focus:shadow-[0_0_0_2px_#4f7d2622] ${
+									error
+										? "border-[#a3332c]"
+										: "border-[#b8b9ae]"
+								}`}
+							/>
+						))}
 					</div>
 
-					<button
-						type="submit"
-						disabled={loading || otpCode.length !== 6}
-						className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] disabled:opacity-50 shadow-[#2e7d32]/20 shadow-md px-4 py-3.5 rounded-2xl w-full font-bold text-white text-sm active:scale-[0.99] transition-all cursor-pointer disabled:cursor-not-allowed"
-					>
-						{loading ? (
-							<>
-								<span className="border-2 border-white border-t-transparent rounded-full w-4 h-4 animate-spin" />
-								<span>Verifying...</span>
-							</>
-						) : (
-							<span>Verify & Continue</span>
-						)}
-					</button>
-				</div>
-
-				{/* Resend OTP */}
-				<div className="mt-6 text-center">
-					{timer > 0 ? (
-						<p className="font-medium text-slate-400 text-xs">
-							Resend code in{" "}
-							<span className="font-bold text-slate-600">
-								{timer}s
-							</span>
+					{error && (
+						<p
+							className="m-0 text-[#a3332c] text-[14px]"
+							role="status"
+							aria-live="polite"
+						>
+							{error}
 						</p>
-					) : (
+					)}
+
+					<div>
+						<p className="m-0">Didn't receive the code?</p>
 						<Button
 							loading={loading}
+							disabled={timer > 0 || loading}
 							onClick={handleResend}
-							className="disabled:opacity-50 font-bold text-[#2e7d32] hover:text-[#256828] text-xs hover:underline cursor-pointer"
+							className="bg-transparent disabled:bg-transparent px-2 border-0 min-h-12 font-semibold text-[#4f7d26] disabled:text-[#65695f] cursor-pointer disabled:cursor-default"
 						>
-							Resend Code
+							{timer > 0
+								? `Resend OTP in ${String(Math.floor(timer / 60)).padStart(2, "0")}:${String(timer % 60).padStart(2, "0")}`
+								: "Resend OTP"}
 						</Button>
-					)}
+					</div>
+
+					<Button
+						loading={loading}
+						disabled={loading || otpCode.some((d) => !d)}
+						onClick={() => submit(otpCode.join(""))}
+						className="bg-[#4f7d26] disabled:bg-[#dce4d0] border-0 rounded-[26px] w-full min-h-13 font-bold text-[16px] text-white disabled:text-[#536049] cursor-pointer disabled:cursor-default"
+					>
+						Verify &amp; Continue →
+					</Button>
 				</div>
 
-				{/* Bottom back to store */}
-				<div className="mt-8 pt-6 border-slate-100 border-t text-center">
-					<Link
-						to="/"
-						className="font-semibold text-slate-500 hover:text-slate-800 text-xs transition-colors"
+				<p className="flex justify-center items-center gap-2 m-0 text-[12px]">
+					<svg
+						width="21"
+						height="23"
+						viewBox="0 0 24 26"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="1.8"
+						className="flex-none text-[#4f7d26]"
 					>
-						← Back to Store
-					</Link>
-				</div>
+						<path d="M12 2 21 6v8c0 5-5 8-9 10-4-2-9-5-9-10V6Z M7 12l4 4 6-7" />
+					</svg>
+					We use your number to verify your account.
+				</p>
 			</div>
-		</div>
+		</main>
 	);
 }

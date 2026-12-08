@@ -1,4 +1,5 @@
 import { Button } from "@components/ui/Button";
+import { Input } from "@components/ui/Input.ui";
 import { AppRoutes } from "@routes";
 import { PhoneNumber } from "@services";
 import { useProfile } from "@stores";
@@ -64,90 +65,98 @@ export function LoginPage() {
 	}
 
 	return (
-		<div className="flex justify-center items-center px-4 py-8 min-h-[calc(100vh-14rem)]">
+		<div className="flex justify-center bg-[#f1f7df] min-[600px]:bg-[#e7efda] min-h-dvh">
 			<div
 				id="recaptcha-container"
 				className="hidden"
 				aria-hidden="true"
 			/>
-			{/* Clean, focused auth card */}
-			<div className="relative bg-white shadow-slate-100/80 shadow-xl p-8 sm:p-10 border border-slate-100 rounded-3xl w-full max-w-md">
-				{/* Top Brand Logo / Header */}
-				<div className="mb-8 text-center">
-					<Link to="/" className="group inline-block mb-3">
-						<span className="font-heading font-black text-slate-900 text-2xl tracking-tight">
-							UPGRADE{" "}
-							<span className="font-serif font-normal text-[#2e7d32] italic">
-								MANDI
-							</span>
-						</span>
-					</Link>
-					<h1 className="font-heading font-bold text-slate-900 text-xl">
-						Login / Register
-					</h1>
-					<p className="mt-1.5 font-medium text-slate-500 text-xs">
-						Enter your 10-digit phone number to receive a
-						verification OTP
-					</p>
-				</div>
-
-				{/* Error Alert */}
-				{error && (
-					<div className="flex items-start gap-2.5 bg-rose-50 mb-6 p-3.5 border border-rose-200 rounded-2xl font-medium text-rose-800 text-xs">
-						<span className="text-base leading-none">⚠️</span>
-						<span className="flex-1">{error}</span>
-					</div>
-				)}
-
-				{/* Form */}
-				<form className="space-y-5">
-					<div>
-						<label className="block mb-1.5 font-bold text-slate-700 text-xs">
-							Mobile Number
-						</label>
-						<div className="flex bg-slate-50/50 focus-within:bg-white border border-slate-200 focus-within:border-[#2e7d32] rounded-2xl focus-within:ring-[#2e7d32]/20 focus-within:ring-2 overflow-hidden transition-all">
-							<span className="inline-flex items-center bg-slate-100/80 px-4 border-slate-200 border-r font-bold text-slate-600 text-xs">
-								🇮🇳 +91
-							</span>
-							<input
-								type="tel"
-								inputMode="numeric"
-								pattern="[0-9]*"
-								maxLength={10}
-								autoFocus
-								value={phoneDigits ?? ""}
-								onChange={(e) => {
-									setError("");
-									setPhoneDigits(
-										e.target.value.replace(/\D/g, ""),
-									);
-								}}
-								placeholder="Enter 10-digit number"
-								className="flex-1 bg-transparent px-4 py-3.5 outline-none placeholder:font-normal font-semibold text-slate-900 placeholder:text-slate-400 text-sm tracking-wider"
-							/>
-						</div>
-					</div>
-
-					<Button
-						onClick={handleClick}
-						disabled={phoneDigits?.length !== 10}
-						loading={loading}
-						className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] disabled:opacity-50 shadow-[#2e7d32]/20 shadow-md px-4 py-3.5 rounded-2xl w-full font-bold text-white text-sm active:scale-[0.99] transition-all cursor-pointer disabled:cursor-not-allowed"
+			<main className="flex flex-col bg-[#f1f7df] min-[600px]:shadow-[0_0_30px_#243a1710] w-full max-w-120 min-h-dvh">
+				<header className="flex-none bg-[#edf5e2] w-full h-[clamp(245px,44.5dvh,420px)] overflow-hidden">
+					<img
+						src="/public/login-page-banner.webp"
+						alt="greenO — Freshness for Every Need. Fresh vegetable basket in a farm landscape."
+						className="block w-full h-full object-bottom object-cover"
+					/>
+				</header>
+				<section
+					className="flex-none bg-[#fffffc] mx-3.5 px-[clamp(18px,5vw,24px)] pt-6 pb-4.5 rounded-[28px] text-[#142b13] text-center"
+					aria-labelledby="heading"
+				>
+					<h1
+						id="heading"
+						className="m-0 mb-2.25 font-bold text-[clamp(23px,6.5vw,29px)] leading-[1.2]"
 					>
-						Send OTP
-					</Button>
-				</form>
+						Log In / Sign Up
+					</h1>
+					<p className="m-0 mb-5.75 text-[#50534e] text-[15px] leading-[1.45]">
+						Enter your mobile number to continue.
+					</p>
 
-				{/* Bottom back to store */}
-				<div className="mt-8 pt-6 border-slate-100 border-t text-center">
+					<form className="text-left" noValidate>
+						<Input
+							name="mobile"
+							type="tel"
+							label="Mobile Number"
+							prefix="phone"
+							inputMode="numeric"
+							autoComplete="tel-national"
+							pattern="[0-9]*"
+							maxLength={10}
+							autoFocus
+							value={phoneDigits ?? ""}
+							onChange={(e) => {
+								setError("");
+								setPhoneDigits(
+									e.target.value.replace(/\D/g, ""),
+								);
+							}}
+							placeholder="Enter 10-digit mobile number"
+							error={error}
+							required
+						/>
+
+						<Button
+							onClick={handleClick}
+							disabled={phoneDigits?.length !== 10}
+							loading={loading}
+							className="mt-2 rounded-xl w-full font-bold cursor-pointer disabled:cursor-not-allowed"
+						>
+							Send OTP
+						</Button>
+					</form>
+
+					<p className="mt-3.75 mb-1 text-[#50534e] text-[12px] leading-[1.55]">
+						By continuing, you agree to our{" "}
+						<Link
+							to="/terms"
+							className="font-semibold text-[#285d20] underline underline-offset-[3px]"
+						>
+							Terms of Service
+						</Link>{" "}
+						and acknowledge our{" "}
+						<Link
+							to="/privacy"
+							className="font-semibold text-[#285d20] underline underline-offset-[3px]"
+						>
+							Privacy Policy
+						</Link>
+						.
+					</p>
 					<Link
 						to="/"
-						className="font-semibold text-slate-500 hover:text-slate-800 text-xs transition-colors"
+						className="inline-flex justify-center items-center min-h-12 font-semibold text-[#285d20] text-[15px] underline underline-offset-[3px]"
 					>
-						← Back to Store
+						Continue as Guest
 					</Link>
-				</div>
-			</div>
+				</section>
+				<img
+					src="/public/login-page-banner-2.webp"
+					alt=""
+					aria-hidden="true"
+					className="block mt-auto w-full h-auto"
+				/>
+			</main>
 		</div>
 	);
 }
