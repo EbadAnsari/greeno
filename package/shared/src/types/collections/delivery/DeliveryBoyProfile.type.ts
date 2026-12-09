@@ -10,6 +10,7 @@ export namespace DeliveryBoyType {
 
 	export enum Availability {
 		Available = "available",
+		Assigned = "assigned",
 		Unavailable = "unavailable",
 		OnDelivery = "on-delivery",
 	}

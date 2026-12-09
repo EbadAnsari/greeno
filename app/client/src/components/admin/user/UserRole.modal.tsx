@@ -1,7 +1,11 @@
 import { Button } from "@components/ui/Button";
 import { Input } from "@components/ui/Input.ui";
 import { useModal } from "@modal";
-import { ChangeUserRolePayload, DeliveryBoyProfile, Profile } from "@shared/types";
+import {
+	ChangeUserRolePayload,
+	DeliveryBoyProfile,
+	Profile,
+} from "@shared/types";
 import { VehicleType } from "@shared/types/src/types/collections/delivery/Vehicle.type";
 import { useAdminUser } from "@stores/admin";
 import { Shield, Truck, User, X } from "lucide-react";
@@ -12,7 +16,10 @@ export function UserRoleModal() {
 
 	const { loading, changeUserRole } = useAdminUser();
 
-	const user = event.state?.user as Profile.Profile | DeliveryBoyProfile | undefined;
+	const user = event.state?.user as
+		| Profile.Profile
+		| DeliveryBoyProfile
+		| undefined;
 
 	if (!user) return null;
 
@@ -55,7 +62,7 @@ export function UserRoleModal() {
 		event.onClose();
 	}
 
-	if (1 + 1) throw new Error("Handle Wheeler for delivery boy");
+	// if (1 + 1) throw new Error("Handle Wheeler for delivery boy");
 
 	return (
 		<div className="relative bg-white shadow-2xl p-6 rounded-2xl ring-1 ring-slate-100 w-full max-w-lg overflow-hidden">
@@ -141,18 +148,16 @@ export function UserRoleModal() {
 						<h4 className="font-bold text-blue-900 text-xs uppercase tracking-wider">
 							Delivery Vehicle Details
 						</h4>
-						<div className="gap-3 grid grid-cols-1 sm:grid-cols-2">
-							<Input
-								type="text"
-								value={drivingLicenseNumber}
-								placeholder="e.g. DL-1420110012345"
-								label="Driving License Number"
-								onChange={(e) =>
-									setDrivingLicenseNumber(e.target.value)
-								}
-								// className="bg-white px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full text-xs uppercase"
-							/>
-						</div>
+						<Input
+							type="text"
+							value={drivingLicenseNumber}
+							placeholder="e.g. DL-1420110012345"
+							label="Driving License Number"
+							onChange={(e) =>
+								setDrivingLicenseNumber(e.target.value)
+							}
+							// className="bg-white px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full text-xs uppercase"
+						/>
 					</div>
 				)}
 
@@ -176,10 +181,11 @@ export function UserRoleModal() {
 
 				<div className="flex justify-end items-center gap-2 pt-3 border-slate-100 border-t">
 					<Button
-						variant="ghost"
+						variant="secondary"
 						disabled={loading}
 						onClick={event.onClose}
-						className="bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg font-medium text-slate-600 text-xs transition-colors"
+						size="sm"
+						// className="bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg font-medium text-slate-600 text-xs transition-colors"
 					>
 						Cancel
 					</Button>
@@ -187,7 +193,8 @@ export function UserRoleModal() {
 						variant="primary"
 						loading={loading}
 						onClick={handleRoleChange}
-						className="bg-slate-900 hover:bg-slate-800 disabled:opacity-50 px-4 py-2 rounded-lg font-medium text-white text-xs transition-colors"
+						size="sm"
+						// className="bg-slate-900 hover:bg-slate-800 disabled:opacity-50 px-4 py-2 rounded-lg font-medium text-white text-xs transition-colors"
 					>
 						Save Role Change
 					</Button>

@@ -1,5 +1,5 @@
 import { AdminService } from "@services";
-import { Assignment, AssignVehicleForDeliveryPayload } from "@shared/types";
+import { Assignment, CreateAssignmentPayload } from "@shared/types";
 import { create } from "zustand";
 
 export interface AdminAssignmentStoreState {
@@ -9,9 +9,7 @@ export interface AdminAssignmentStoreState {
 	assignmentOperationLoading: boolean;
 
 	initAssignments(assignments: Assignment[]): void;
-	addAssignment(
-		assignmentPayload: AssignVehicleForDeliveryPayload,
-	): Promise<void>;
+	createAssignment(assignmentPayload: CreateAssignmentPayload): Promise<void>;
 
 	getAssignmentById(aid: Assignment["aid"]): Assignment | null;
 }
@@ -32,12 +30,12 @@ export const useAdminAssignment = create<AdminAssignmentStoreState>(
 			});
 		},
 
-		async addAssignment(assignmentPayload) {
+		async createAssignment(assignmentPayload) {
 			set({
 				assignmentOperationLoading: true,
 				error: null,
 			});
-			await AdminService.Assignment.assignVehicle(assignmentPayload);
+			await AdminService.Assignment.createAssignment(assignmentPayload);
 			set({
 				assignmentOperationLoading: false,
 			});

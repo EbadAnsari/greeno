@@ -9,4 +9,4 @@ export * from "./manageProduct.cloud";
 
 export * from "./updateAdminProfile.cloud";
 
-export * from "./deliveryRouting.cloud";
+// export * from "./deliveryRouting.cloud";

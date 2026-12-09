@@ -79,7 +79,7 @@ export default function AssignmentDetailPage() {
 				</div>
 
 				{vehicle && (
-					<div className="flex items-center gap-2 bg-white px-3 py-2 border border-gray-200 rounded-lg text-gray-700 text-sm">
+					<div className="flex items-center gap-2 bg-white px-3 py-2 border border-gray-200 rounded-lg w-fit text-gray-700 text-sm">
 						{isTwoWheeler ? (
 							<Bike className="w-4 h-4 text-emerald-600" />
 						) : (

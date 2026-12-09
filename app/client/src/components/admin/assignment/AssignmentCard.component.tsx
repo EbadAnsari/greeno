@@ -1,6 +1,6 @@
 import { AppRoutes } from "@routes";
 import { Assignment, AssignmentType, VehicleType } from "@shared/types";
-import { Bike, ChevronRight, Package, Truck } from "lucide-react";
+import { Bike, ChevronRight, Package, Phone, Truck, User } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const CATEGORY_LABELS: Record<VehicleType.Category, string> = {
@@ -11,6 +11,8 @@ const CATEGORY_LABELS: Record<VehicleType.Category, string> = {
 const AVAILABILITY_STYLES: Record<VehicleType.Availability, string> = {
 	[VehicleType.Availability.Available]:
 		"bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+	[VehicleType.Availability.Assigned]:
+		"bg-violet-50 text-violet-700 ring-violet-600/20",
 	[VehicleType.Availability.Unavailable]:
 		"bg-rose-50 text-rose-700 ring-rose-600/20",
 	[VehicleType.Availability.OnDelivery]:
@@ -22,9 +24,9 @@ const STATUS_STYLES: Record<AssignmentType.Status, string> = {
 		"bg-blue-50 text-blue-700 ring-blue-600/20",
 	// TODO different unassigned
 	[AssignmentType.Status.Unassigned]:
-		"bg-blue-50 text-blue-700 ring-blue-600/20",
-	[AssignmentType.Status.PickedUp]:
 		"bg-indigo-50 text-indigo-700 ring-indigo-600/20",
+	[AssignmentType.Status.PickedUp]:
+		"bg-lime-50 text-lime-700 ring-lime-600/20",
 	[AssignmentType.Status.OutForDelivery]:
 		"bg-amber-50 text-amber-700 ring-amber-600/20",
 	[AssignmentType.Status.Delivered]:
@@ -38,6 +40,7 @@ interface AssignmentCardProps {
 
 export function AssignmentCard({ assignment }: Readonly<AssignmentCardProps>) {
 	const vehicle = assignment.deliveryVehicle;
+	const deliveryBoy = assignment.deliveryBoy;
 	const isTwoWheeler = vehicle?.category === VehicleType.Category.TwoWheeler;
 	return (
 		<div className="group flex flex-col justify-between bg-white shadow-sm hover:shadow-md p-5 border border-gray-200 hover:border-emerald-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-left transition">
@@ -83,15 +86,12 @@ export function AssignmentCard({ assignment }: Readonly<AssignmentCardProps>) {
 						<span className="text-gray-500">Orders</span>
 						<span className="inline-flex items-center gap-1 font-mono font-medium text-gray-800">
 							<Package className="w-3.5 h-3.5 text-gray-400" />
-							{assignment.orders?.length ?? 0}
-							{assignment.orders?.length === 1
-								? "order"
-								: "orders"}
+							{`${assignment.orders.length} ${assignment.orders?.length === 1 ? "order" : "orders"}`}
 						</span>
 					</div>
-					{vehicle?.availability && (
+					{vehicle.availability && (
 						<div className="flex justify-between items-center">
-							<span className="text-gray-500">Availability</span>
+							<span className="text-gray-500">Vehicle</span>
 							<span
 								className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset ${
 									AVAILABILITY_STYLES[vehicle.availability]
@@ -101,6 +101,27 @@ export function AssignmentCard({ assignment }: Readonly<AssignmentCardProps>) {
 							</span>
 						</div>
 					)}
+					<div className="flex justify-between items-center pt-1.5 border-gray-200 border-t">
+						<span className="text-gray-500">Delivery Boy</span>
+						{deliveryBoy ? (
+							<div className="flex items-center gap-2 font-medium text-gray-800">
+								<span className="inline-flex items-center gap-1">
+									<User className="w-3.5 h-3.5 text-gray-400" />
+									{deliveryBoy.details.fullName}
+								</span>
+								{deliveryBoy.details.mobileNumber && (
+									<span className="inline-flex items-center gap-1 font-mono text-gray-500">
+										<Phone className="w-3 h-3 text-gray-400" />
+										{deliveryBoy.details.mobileNumber}
+									</span>
+								)}
+							</div>
+						) : (
+							<span className="text-gray-400 italic">
+								Unassigned
+							</span>
+						)}
+					</div>
 				</div>
 			</div>
 			<Link

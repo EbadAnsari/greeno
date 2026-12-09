@@ -2,16 +2,15 @@ import { AssignmentCard } from "@components/admin";
 import { Button } from "@components/ui/Button";
 import { AssignmentEntryFormModal, ModalType, useModal } from "@modal";
 import { usePage } from "@stores";
-import { useAdminAssignment, useAdminVehicle } from "@stores/admin";
-import { Loader2, Plus, Truck } from "lucide-react";
+import { useAdminAssignment } from "@stores/admin";
+import { Loader2, Truck } from "lucide-react";
 import { useEffect } from "react";
 
 export default function AssignmentPage() {
 	const { setTitle } = usePage();
 	const { modal } = useModal();
 
-	const { assignments, loading, initAssignments } = useAdminAssignment();
-	const { initVehicle } = useAdminVehicle();
+	const { assignments, loading } = useAdminAssignment();
 
 	useEffect(() => {
 		setTitle("Delivery Assignments");
@@ -31,15 +30,15 @@ export default function AssignmentPage() {
 					</p>
 				</div>
 				<Button
+					variant="primary"
+					prefix="plus"
 					onClick={() =>
 						modal({
 							type: ModalType.Modal,
 							name: <AssignmentEntryFormModal />,
 						})
 					}
-					className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 shadow-sm px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 font-medium text-white text-sm text-center"
 				>
-					<Plus className="w-4 h-4" />
 					Add Assignment
 				</Button>
 			</div>

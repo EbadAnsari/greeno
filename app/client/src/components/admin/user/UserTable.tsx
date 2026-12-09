@@ -13,7 +13,7 @@ import {
 	User,
 	UserCog,
 } from "lucide-react";
-import { UserRoleModal } from "./UserRoleModal";
+import { UserRoleModal } from "./UserRole.modal";
 
 interface UserTableProps {
 	filteredUsers: Profile.Profile[];
@@ -147,7 +147,7 @@ export function UserTable({ filteredUsers, pagination }: UserTableProps) {
 				),
 				({ item }) => (
 					<div className="flex justify-end items-center gap-2">
-						<button
+						<Button
 							onClick={() => {
 								modal(
 									{
@@ -161,12 +161,13 @@ export function UserTable({ filteredUsers, pagination }: UserTableProps) {
 									},
 								);
 							}}
-							className="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg font-medium text-slate-700 text-xs transition-colors"
+							variant="secondary"
+							size="sm"
 							title="Edit user role"
 						>
 							<UserCog className="w-3.5 h-3.5" />
 							Edit Role
-						</button>
+						</Button>
 						<Button
 							onClick={() => {
 								const isBlocked = !!item.details.isBlocked;
@@ -199,11 +200,10 @@ export function UserTable({ filteredUsers, pagination }: UserTableProps) {
 									},
 								);
 							}}
-							className={`p-1.5 rounded-lg text-xs font-medium transition-colors ${
-								item.details.isBlocked
-									? "text-emerald-700 bg-emerald-50 hover:bg-emerald-100"
-									: "text-rose-700 bg-rose-50 hover:bg-rose-100"
-							}`}
+							size="sm"
+							variant={
+								item.details.isBlocked ? "success" : "danger"
+							}
 							title={
 								item.details.isBlocked
 									? "Unblock account"

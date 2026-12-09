@@ -1,14 +1,16 @@
 import { functions } from "@services";
 import {
-	AssignVehicleForDeliveryPayload,
-	AssignVehicleForDeliveryResponse,
 	ChangeUserRolePayload,
 	ChangeUserRoleResponse,
+	CreateAssignmentPayload,
+	CreateAssignmentResponse,
 	CreateProductPayload,
 	CreateProductResponse,
 	DeleteProductPayload,
 	DeleteProductResponse,
 	DocID,
+	RemoveAssignmentPayload,
+	RemoveAssignmentResponse,
 	ToggleProductStatusPayload,
 	ToggleProductStatusResponse,
 	ToggleUserBlockPayload,
@@ -103,13 +105,22 @@ export namespace AdminService {
 	}
 
 	export namespace Assignment {
-		export const assignVehicle = (data: AssignVehicleForDeliveryPayload) =>
+		export const createAssignment = (data: CreateAssignmentPayload) =>
 			httpsCallable<
-				AssignVehicleForDeliveryPayload,
-				Awaited<AssignVehicleForDeliveryResponse>
+				CreateAssignmentPayload,
+				Awaited<CreateAssignmentResponse>
 			>(
 				functions,
-				"assignVehicleForDelivery",
+				"createAssignment",
+			)(data).then((res) => res.data);
+
+		export const removeAssignment = (data: RemoveAssignmentPayload) =>
+			httpsCallable<
+				RemoveAssignmentPayload,
+				Awaited<RemoveAssignmentResponse>
+			>(
+				functions,
+				"removeAssignment",
 			)(data).then((res) => res.data);
 	}
 

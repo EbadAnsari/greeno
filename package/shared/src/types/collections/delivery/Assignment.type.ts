@@ -10,12 +10,13 @@ import {
 import { VehicleSchema } from "./Vehicle.type";
 
 export namespace AssignmentType {
+	export enum Type {
+		PickUp = "pick-up",
+		Delivery = "delivery",
+	}
 	export enum Status {
 		Assigned = "assigned",
 		Unassigned = "unassigned",
-
-		// Accepted = "accepted",
-		// Rejected = "rejected",
 
 		PickedUp = "picked-up",
 
@@ -54,16 +55,17 @@ export namespace AssignmentSchema {
 		deliveryNotes: OrderSchema.DeliveryBoyDetails.pick({ notes: true }),
 	});
 
-	export const TimingInfo = z.object({
-		assignedAt: z.any(),
-		acceptedAt: z.any().optional(),
-		pickedUpAt: z.any().optional(),
-		deliveredAt: z.any().optional(),
-	});
+	// export const TimingInfo = z.object({
+	// 	assignedAt: z.any(),
+	// 	acceptedAt: z.any().optional(),
+	// 	pickedUpAt: z.any().optional(),
+	// 	deliveredAt: z.any().optional(),
+	// });
 
 	export const Assignment = z
 		.object({
 			aid: DocIDSchema,
+			type: z.enum(AssignmentType.Type),
 			orders: OrderSchema.Order.pick({
 				oid: true,
 				price: true,
@@ -80,18 +82,19 @@ export namespace AssignmentSchema {
 			}).optional(),
 			failedReason: z.string().nonempty().optional(),
 			proof: ProofOfDelivery.optional(),
-			timingInfo: TimingInfo.optional(),
+			// timingInfo: TimingInfo.optional(),
 		})
 		.strict();
 
-	export const Create = Assignment.omit({
-		aid: true,
+	export const Create = Assignment.pick({
+		deliveryVehicle: true,
+		type: true,
 	}).strict();
 
 	export const Update = Assignment.pick({
 		deliveryVehicle: true,
 		orders: true,
-		timingInfo: true,
+		// timingInfo: true,
 	}).strict();
 
 	export namespace Types {

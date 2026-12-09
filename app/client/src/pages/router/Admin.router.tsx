@@ -2,9 +2,14 @@ import { Layout } from "@components/layout";
 import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
 import { orderCollection } from "@services";
-import { Profile } from "@shared/types";
+import { Profile, VehicleType } from "@shared/types";
 import { useProfile } from "@stores";
-import { useAdminOrder, useAdminProduct, useAdminUser } from "@stores/admin";
+import {
+	useAdminOrder,
+	useAdminProduct,
+	useAdminUser,
+	vehicleCollection,
+} from "@stores/admin";
 import { productCollection } from "@stores/client";
 import { useEffect } from "react";
 import { Navigate } from "react-router-dom";

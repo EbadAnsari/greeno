@@ -3,13 +3,8 @@ import { Input } from "@components/ui/Input.ui";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useModal } from "@modal";
 import { AssignmentSchema, AssignmentType, VehicleType } from "@shared/types";
-import {
-	useAdminAssignment,
-	useAdminOrder,
-	useAdminVehicle,
-} from "@stores/admin";
+import { useAdminAssignment, useAdminVehicle } from "@stores/admin";
 import { X } from "lucide-react";
-import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 
 const CATEGORY_LABELS: Record<VehicleType.Category, string> = {
@@ -19,9 +14,8 @@ const CATEGORY_LABELS: Record<VehicleType.Category, string> = {
 
 export function AssignmentEntryFormModal() {
 	const { event } = useModal();
-	const { assignments, addAssignment } = useAdminAssignment();
+	const { createAssignment } = useAdminAssignment();
 	const { vehicles } = useAdminVehicle();
-	const { orders } = useAdminOrder();
 
 	const {
 		handleSubmit,
@@ -29,36 +23,21 @@ export function AssignmentEntryFormModal() {
 		setValue,
 		watch,
 		formState: { errors, isSubmitting },
-	} = useForm({
+	} = useForm<AssignmentSchema.Types.Create>({
 		resolver: zodResolver(AssignmentSchema.Create),
 		defaultValues: {
-			orders: [],
-			status: AssignmentType.Status.Unassigned,
 			deliveryVehicle: vehicles.at(0),
+			type: AssignmentType.Type.Delivery,
 		},
 	});
 
-	const selectedOrders = watch("orders") ?? [];
 	const selectedVehicleId = watch("deliveryVehicle")?.vid ?? "";
-
-	const assignedOrderIds = useMemo(
-		() =>
-			new Set(
-				assignments.flatMap((a) => a.orders?.map((o) => o.oid) ?? []),
-			),
-		[assignments],
-	);
-
-	const unassignedOrders = useMemo(
-		() => orders.filter((o) => !assignedOrderIds.has(o.oid)),
-		[orders, assignedOrderIds],
-	);
 
 	async function onSubmit(assignmentPayload: AssignmentSchema.Types.Create) {
 		try {
 			console.log(assignmentPayload);
-			await addAssignment({
-				assignmentPayload,
+			await createAssignment({
+				assignment: assignmentPayload,
 			});
 			event.onClose();
 		} catch (err: any) {
@@ -94,66 +73,38 @@ export function AssignmentEntryFormModal() {
 				onSubmit={handleSubmit(onSubmit)}
 				className="flex flex-col flex-1 gap-4 pt-4 overflow-y-auto"
 			>
-				<div>
-					<label className="block mb-1.5 font-medium text-gray-700 text-sm">
-						Select Orders
-					</label>
-					<div className="space-y-1.5 max-h-44 overflow-y-auto">
-						{unassignedOrders.length === 0 ? (
-							<p className="py-4 border border-gray-300 rounded-lg h-full text-gray-500 text-xs text-center">
-								No unassigned orders available.
-							</p>
-						) : (
-							unassignedOrders.map((order) => {
-								const isChecked = selectedOrders.some(
-									(o) => o.oid === order.oid,
-								);
-								return (
-									<label
-										key={order.oid}
-										className="flex items-center gap-2 hover:bg-gray-50 p-1.5 rounded text-sm cursor-pointer"
-									>
-										<Input
-											type="checkbox"
-											checked={isChecked}
-											error={errors.orders?.message}
-											onChange={(e) => {
-												const next = e.target.checked
-													? [
-															...selectedOrders,
-															{
-																oid: order.oid,
-																price: order.price,
-																status: order.status,
-																delivery:
-																	order.delivery,
-															},
-														]
-													: selectedOrders.filter(
-															(o) =>
-																o.oid !==
-																order.oid,
-														);
-												setValue("orders", next, {
-													shouldValidate: true,
-												});
-											}}
-											className="border-gray-300 rounded focus:ring-emerald-500 text-emerald-600"
-										/>
-										<span className="font-mono text-gray-800 text-xs">
-											{order.oid}
-										</span>
-										<span className="ml-auto text-gray-500 text-xs">
-											₹{order.price?.totalAmount ?? 0} ·{" "}
-											{order.status}
-										</span>
-									</label>
-								);
-							})
-						)}
-					</div>
-				</div>
+				<Input
+					type="select"
+					options={Object.values(AssignmentType.Type).map(
+						(assignmentType) => ({
+							label: assignmentType
+								.replaceAll("-", " ")
+								.toUpperCase(),
+							value: assignmentType,
+						}),
+					)}
+					label="Select Vehicle"
+					value={AssignmentType.Type.Delivery}
+					onChange={(e) => {
+						const vehicle = vehicles.find(
+							(v) => v.vid === e.target.value,
+						);
 
+						if (vehicle)
+							setValue("deliveryVehicle", vehicle, {
+								shouldValidate: true,
+							});
+						else
+							setError("deliveryVehicle", {
+								message: "Vehicle not found",
+							});
+					}}
+					error={
+						errors.deliveryVehicle?.vid?.message ??
+						errors.deliveryVehicle?.message
+					}
+					required
+				/>
 				<Input
 					type="select"
 					options={vehicles.map((vehicle) => ({
@@ -180,7 +131,6 @@ export function AssignmentEntryFormModal() {
 						errors.deliveryVehicle?.vid?.message ??
 						errors.deliveryVehicle?.message
 					}
-					// className="px-3 py-2 border border-gray-300 focus:border-emerald-500 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500 w-full text-sm"
 					required
 				/>
 

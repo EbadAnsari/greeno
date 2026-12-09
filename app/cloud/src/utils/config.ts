@@ -23,7 +23,7 @@ export const USER_ROLE_UPDATE_SECRET = {
 export const serverConfig: CallableOptions = {
 	region: "asia-south1",
 	cors: ["http://localhost:5173"],
-	secrets: [USER_ROLE_UPDATE_SECRET.value()],
+	// secrets: [USER_ROLE_UPDATE_SECRET.value()],
 };
 
 export const Setting = {

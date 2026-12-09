@@ -83,12 +83,12 @@ export class Transaction {
 	 * @throws Error If the provided input is not valid Firestore data.
 	 * @returns This `Transaction` instance. Used for chaining method calls.
 	 */
-	update<Type extends Collections | SubCollections>(
-		ref: DocumentReference<Type>,
+	update<Collection = CollectionType[keyof CollectionType]>(
+		ref: DocumentReference<Collection>,
 		data:
-			| Partial<CollectionType[Type]>
-			| DeepPartial<CollectionType[Type]>
-			| UpdateData<CollectionType[Type]>,
+			| Partial<Collection>
+			| DeepPartial<Collection>
+			| UpdateData<Collection>,
 	): FirestroreTransaction;
 	/**
 	 * Updates fields in the document referred to by the provided

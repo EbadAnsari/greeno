@@ -10,6 +10,7 @@ export namespace VehicleType {
 	export enum Availability {
 		Available = "available",
 		Unavailable = "unavailable",
+		Assigned = "assigned",
 		OnDelivery = "on-delivery",
 	}
 }
@@ -36,15 +37,16 @@ export namespace VehicleSchema {
 			),
 	});
 
-	export const Vehicle = z.object({
-		vid: DocIDSchema,
-		category: Category,
-		availability: Availability,
-		vehicleDetails: VehicleDetails
-	}).strict()
-
-	export const Create = Vehicle.omit({ vid: true })
+	export const Vehicle = z
+		.object({
+			vid: DocIDSchema,
+			category: Category,
+			availability: Availability,
+			vehicleDetails: VehicleDetails,
+		})
 		.strict();
+
+	export const Create = Vehicle.omit({ vid: true }).strict();
 
 	export const Update = z
 		.deepPartial(Create)
@@ -55,9 +57,9 @@ export namespace VehicleSchema {
 		.strict();
 
 	export namespace Types {
-		export interface Vehicle extends z.infer<typeof Vehicle> { }
-		export interface Create extends z.infer<typeof Create> { }
-		export interface Update extends z.infer<typeof Update> { }
+		export interface Vehicle extends z.infer<typeof Vehicle> {}
+		export interface Create extends z.infer<typeof Create> {}
+		export interface Update extends z.infer<typeof Update> {}
 	}
 }
 
@@ -65,5 +67,4 @@ export namespace VehicleType {
 	export type Details = z.infer<typeof VehicleSchema.VehicleDetails>;
 }
 
-export interface Vehicle extends VehicleSchema.Types.Vehicle {
-}
+export interface Vehicle extends VehicleSchema.Types.Vehicle {}

@@ -1,7 +1,13 @@
-import { AssignmentSchema } from "../../collections/delivery";
+import { Assignment, AssignmentSchema } from "../../collections/delivery";
 import { Response } from "../index.function.type";
 
-export interface AssignVehicleForDeliveryPayload {
-	assignmentPayload: AssignmentSchema.Types.Create;
+export interface CreateAssignmentPayload {
+	assignment: AssignmentSchema.Types.Create;
 }
-export interface AssignVehicleForDeliveryResponse extends Response {}
+export interface CreateAssignmentResponse extends Response {}
+
+export interface RemoveAssignmentPayload {
+	aid: Assignment["aid"];
+}
+
+export interface RemoveAssignmentResponse extends Response {}
