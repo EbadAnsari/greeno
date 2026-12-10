@@ -26,7 +26,7 @@ export function WishlistView() {
 			</div>
 			<Link
 				to={AppRoutes.app.shop.index}
-				className="inline-flex items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-black text-white text-xs transition-colors"
+				className="inline-flex items-center gap-2 bg-primary hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-black text-white text-xs transition-colors"
 			>
 				<Store />
 				<span>EXPLORE SHOP</span>
@@ -62,8 +62,8 @@ export function WishlistView() {
 								{product.name}
 							</h4>
 							<div className="flex items-center gap-1 mt-0.5">
-								<Leaf className="stroke-[#2e7d32]" />
-								<span className="font-extrabold text-[#2e7d32] text-[10px]">
+								<Leaf className="stroke-primary" />
+								<span className="font-extrabold text-[10px] text-primary">
 									{product.freshness.score}% Freshness
 								</span>
 							</div>
@@ -81,7 +81,7 @@ export function WishlistView() {
 					<div className="flex items-center gap-2 mt-3 pt-2 border-gray-100 border-t">
 						<button
 							onClick={() => addToCart(product, 1)}
-							className="flex flex-1 justify-center items-center gap-1.5 bg-[#2e7d32] hover:bg-[#256828] py-2 rounded-xl font-bold text-white text-xs transition-colors"
+							className="flex flex-1 justify-center items-center gap-1.5 bg-primary hover:bg-[#256828] py-2 rounded-xl font-bold text-white text-xs transition-colors"
 						>
 							<ShoppingCart />
 							<span>Add to Basket</span>

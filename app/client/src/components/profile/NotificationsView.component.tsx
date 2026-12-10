@@ -72,7 +72,7 @@ export function NotificationsView() {
 					<div
 						className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
 							notif.type === "harvest"
-								? "bg-emerald-100 text-[#2e7d32]"
+								? "bg-emerald-100 text-primary"
 								: notif.type === "order"
 									? "bg-blue-100 text-blue-800"
 									: notif.type === "delivery"
@@ -106,7 +106,7 @@ export function NotificationsView() {
 					</div>
 
 					{!notif.isRead && (
-						<span className="bg-[#2e7d32] mt-1 rounded-full w-2.5 h-2.5 shrink-0" />
+						<span className="bg-primary mt-1 rounded-full w-2.5 h-2.5 shrink-0" />
 					)}
 				</div>
 			))}

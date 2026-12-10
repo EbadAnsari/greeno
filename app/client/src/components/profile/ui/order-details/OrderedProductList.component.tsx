@@ -43,7 +43,7 @@ export function OrderedProductList({
 							<div className="flex-1 min-w-0">
 								<div className="flex flex-wrap items-center gap-1.5 mb-1">
 									{prod?.tag && (
-										<span className="bg-emerald-50 px-2 py-0.5 rounded-md font-extrabold text-[#2e7d32] text-[10px] uppercase tracking-wider">
+										<span className="bg-emerald-50 px-2 py-0.5 rounded-md font-extrabold text-[10px] text-primary uppercase tracking-wider">
 											{prod.tag}
 										</span>
 									)}
@@ -53,8 +53,8 @@ export function OrderedProductList({
 										</span>
 									)}
 									{prod?.freshness?.score && (
-										<span className="inline-flex items-center gap-0.5 font-extrabold text-[#2e7d32] text-[10px]">
-											<Leaf className="w-3 h-3 text-[#2e7d32]" />
+										<span className="inline-flex items-center gap-0.5 font-extrabold text-[10px] text-primary">
+											<Leaf className="w-3 h-3 text-primary" />
 											<span>
 												{prod.freshness.score}% Fresh
 											</span>
@@ -64,7 +64,7 @@ export function OrderedProductList({
 
 								<Link
 									to={AppRoutes.app.product.pdp(item.pid)}
-									className="group inline-flex items-center gap-1 font-extrabold text-gray-900 hover:text-[#2e7d32] text-sm line-clamp-1 transition-colors"
+									className="group inline-flex items-center gap-1 font-extrabold text-gray-900 hover:text-primary text-sm line-clamp-1 transition-colors"
 								>
 									<span>{prod?.name || item.pid}</span>
 									<ExternalLink className="opacity-0 group-hover:opacity-100 w-3 h-3 transition-opacity" />

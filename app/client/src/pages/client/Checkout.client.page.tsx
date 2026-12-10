@@ -127,7 +127,7 @@ export function CheckoutPage() {
 				<Link
 					to={AppRoutes.app.home}
 					replace
-					className="bg-[#2e7d32] hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-extrabold text-white text-sm transition-all"
+					className="bg-primary hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-extrabold text-white text-sm transition-all"
 				>
 					Continue Shopping
 				</Link>
@@ -162,14 +162,14 @@ export function CheckoutPage() {
 					<div className="bg-white shadow-sm p-4 sm:p-5 border border-gray-100 rounded-2xl">
 						<div className="flex justify-between items-center mb-3 pb-2 border-gray-100 border-b">
 							<div className="flex items-center gap-2">
-								<ShoppingCart className="w-5 h-5 text-[#2e7d32]" />
+								<ShoppingCart className="w-5 h-5 text-primary" />
 								<h2 className="font-black text-gray-900 text-xs uppercase tracking-wider">
 									YOUR ORDER ({cartItems.length} ITEMS)
 								</h2>
 							</div>
 							<Link
 								to={AppRoutes.app.cart.index}
-								className="font-extrabold text-[#2e7d32] text-xs hover:underline"
+								className="font-extrabold text-primary text-xs hover:underline"
 							>
 								Modify Basket
 							</Link>
@@ -212,7 +212,7 @@ export function CheckoutPage() {
 					<div className="bg-white shadow-sm p-4 sm:p-5 border border-gray-100 rounded-2xl">
 						<div className="flex justify-between items-center mb-3 pb-2 border-gray-100 border-b">
 							<div className="flex items-center gap-2">
-								<MapPin className="w-5 h-5 text-[#2e7d32]" />
+								<MapPin className="w-5 h-5 text-primary" />
 								<h2 className="font-black text-gray-900 text-xs uppercase tracking-wider">
 									DELIVER TO
 								</h2>
@@ -221,7 +221,7 @@ export function CheckoutPage() {
 							<Button
 								onClick={handleAddAddress}
 								variant="ghost"
-								className="w-max font-extrabold text-[#2e7d32] text-xs hover:underline"
+								className="w-max font-extrabold text-primary text-xs hover:underline"
 							>
 								{selectedAddress ? "Change" : "+ Add Address"}
 							</Button>
@@ -259,7 +259,7 @@ export function CheckoutPage() {
 							<Button
 								onClick={handleAddAddress}
 								variant="ghost"
-								className="flex justify-center items-center gap-2 hover:bg-emerald-50/50 py-4 border-2 border-emerald-600 border-dashed rounded-xl w-full font-black text-[#2e7d32] text-xs transition-colors"
+								className="flex justify-center items-center gap-2 hover:bg-emerald-50/50 py-4 border-2 border-emerald-600 border-dashed rounded-xl w-full font-black text-primary text-xs transition-colors"
 							>
 								<Plus className="w-4 h-4" />
 								<span>SELECT DELIVERY ADDRESS FOR NAGPUR</span>
@@ -271,7 +271,7 @@ export function CheckoutPage() {
 					<div className="space-y-3 bg-white shadow-sm p-4 sm:p-5 border border-gray-100 rounded-2xl">
 						<div className="flex justify-between items-center pb-2 border-gray-100 border-b">
 							<div className="flex items-center gap-2">
-								<Clock className="w-5 h-5 text-[#2e7d32]" />
+								<Clock className="w-5 h-5 text-primary" />
 								<div>
 									<h2 className="font-black text-gray-900 text-xs uppercase tracking-wider">
 										{deliverySlotInfo.isBeforeCutoff
@@ -284,7 +284,7 @@ export function CheckoutPage() {
 								</div>
 							</div>
 
-							<span className="bg-emerald-50 px-2 py-1 border border-emerald-100 rounded-lg font-extrabold text-[#2e7d32] text-[10px]">
+							<span className="bg-emerald-50 px-2 py-1 border border-emerald-100 rounded-lg font-extrabold text-[10px] text-primary">
 								{deliverySlotInfo.isBeforeCutoff
 									? "Next Morning"
 									: deliverySlotInfo.dateLabel}
@@ -323,11 +323,11 @@ export function CheckoutPage() {
 									`${deliverySlotInfo.dateLabel} · MORNING RUSH (9:00 AM – 12:00 PM)`,
 								)
 							}
-							className="flex justify-between items-center bg-emerald-50/60 shadow-xs p-3.5 border border-[#2e7d32] rounded-2xl cursor-pointer"
+							className="flex justify-between items-center bg-emerald-50/60 shadow-xs p-3.5 border border-primary rounded-2xl cursor-pointer"
 						>
 							<div className="flex items-center gap-3">
-								<div className="flex justify-center items-center border-[#2e7d32] border-2 rounded-full w-5 h-5">
-									<div className="bg-[#2e7d32] rounded-full w-2.5 h-2.5" />
+								<div className="flex justify-center items-center border-2 border-primary rounded-full w-5 h-5">
+									<div className="bg-primary rounded-full w-2.5 h-2.5" />
 								</div>
 
 								<div>
@@ -354,7 +354,7 @@ export function CheckoutPage() {
 					{/* Section 3: PAYMENT METHOD */}
 					<div className="bg-white shadow-sm p-4 sm:p-5 border border-gray-100 rounded-2xl">
 						<div className="flex items-center gap-2 mb-3 pb-2 border-gray-100 border-b">
-							<CreditCard className="w-5 h-5 text-[#2e7d32]" />
+							<CreditCard className="w-5 h-5 text-primary" />
 							<h2 className="font-black text-gray-900 text-xs uppercase tracking-wider">
 								PAYMENT METHOD
 							</h2>
@@ -371,7 +371,7 @@ export function CheckoutPage() {
 								className={`p-3.5 rounded-2xl border transition-all cursor-pointer ${
 									paymentMethod ===
 									OrderType.PaymentMethod.UPI
-										? "border-[#2e7d32] bg-emerald-50/60 shadow-xs"
+										? "border-primary bg-emerald-50/60 shadow-xs"
 										: "border-gray-200 bg-white"
 								}`}
 							>
@@ -381,13 +381,13 @@ export function CheckoutPage() {
 											className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
 												paymentMethod ===
 												OrderType.PaymentMethod.UPI
-													? "border-[#2e7d32]"
+													? "border-primary"
 													: "border-gray-300"
 											}`}
 										>
 											{paymentMethod ===
 												OrderType.PaymentMethod.UPI && (
-												<div className="bg-[#2e7d32] rounded-full w-2.5 h-2.5" />
+												<div className="bg-primary rounded-full w-2.5 h-2.5" />
 											)}
 										</div>
 										<div>
@@ -422,7 +422,7 @@ export function CheckoutPage() {
 												}}
 												className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all ${
 													upiOption === upi
-														? "bg-[#2e7d32] text-white shadow-xs"
+														? "bg-primary text-white shadow-xs"
 														: "bg-white text-gray-700 border border-gray-200"
 												}`}
 											>
@@ -443,7 +443,7 @@ export function CheckoutPage() {
 								className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
 									paymentMethod ===
 									OrderType.PaymentMethod.COD
-										? "border-[#2e7d32] bg-emerald-50/60 shadow-xs"
+										? "border-primary bg-emerald-50/60 shadow-xs"
 										: "border-gray-200 bg-white"
 								}`}
 							>
@@ -452,13 +452,13 @@ export function CheckoutPage() {
 										className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
 											paymentMethod ===
 											OrderType.PaymentMethod.COD
-												? "border-[#2e7d32]"
+												? "border-primary"
 												: "border-gray-300"
 										}`}
 									>
 										{paymentMethod ===
 											OrderType.PaymentMethod.COD && (
-											<div className="bg-[#2e7d32] rounded-full w-2.5 h-2.5" />
+											<div className="bg-primary rounded-full w-2.5 h-2.5" />
 										)}
 									</div>
 									<div>
@@ -478,7 +478,7 @@ export function CheckoutPage() {
 					{/* Bill Details Summary */}
 					<div className="space-y-3 bg-white shadow-sm p-4 sm:p-5 border border-gray-100 rounded-2xl">
 						<h3 className="flex items-center gap-2 pb-2 border-gray-100 border-b font-black text-gray-900 text-xs uppercase tracking-wider">
-							<Receipt className="w-4 h-4 text-[#2e7d32]" />
+							<Receipt className="w-4 h-4 text-primary" />
 							BILL SUMMARY
 						</h3>
 
@@ -534,7 +534,7 @@ export function CheckoutPage() {
 									</span>
 								</div>
 
-								<span className="font-black text-[#2e7d32] text-xl">
+								<span className="font-black text-primary text-xl">
 									₹{grandTotal}
 								</span>
 							</div>

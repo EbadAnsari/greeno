@@ -10,7 +10,7 @@ export function AboutPage() {
 			<div className="flex items-center gap-2 font-medium text-gray-500 text-xs">
 				<Link
 					to={AppRoutes.public.landing}
-					className="hover:text-[#2e7d32] transition-colors"
+					className="hover:text-primary transition-colors"
 				>
 					Home
 				</Link>
@@ -107,7 +107,7 @@ export function AboutPage() {
 						key={i}
 						className="space-y-2 bg-white shadow-xs p-5 border border-gray-100 hover:border-emerald-200 rounded-2xl transition-colors"
 					>
-						<div className="flex justify-center items-center bg-emerald-50 rounded-xl w-10 h-10 text-[#2e7d32]">
+						<div className="flex justify-center items-center bg-emerald-50 rounded-xl w-10 h-10 text-primary">
 							<DynamicIcon name={stat.icon} />
 						</div>
 						<div className="font-heading font-black text-gray-900 text-2xl sm:text-3xl">
@@ -126,7 +126,7 @@ export function AboutPage() {
 			{/* The 15-Hour Freshness Timeline */}
 			<div className="space-y-6 bg-white shadow-xs p-6 sm:p-8 border border-gray-200/80 rounded-3xl">
 				<div className="space-y-1">
-					<div className="inline-flex items-center gap-1.5 font-black text-[#2e7d32] text-xs uppercase tracking-wider">
+					<div className="inline-flex items-center gap-1.5 font-black text-primary text-xs uppercase tracking-wider">
 						<Clock size={16} />
 						<span>Hyper-Fresh Logistical Standard</span>
 					</div>
@@ -231,7 +231,7 @@ export function AboutPage() {
 							key={idx}
 							className="space-y-2.5 bg-white shadow-xs hover:shadow-md p-5 border border-emerald-100 rounded-2xl transition-shadow"
 						>
-							<div className="flex justify-center items-center bg-emerald-50 rounded-xl w-10 h-10 text-[#2e7d32]">
+							<div className="flex justify-center items-center bg-emerald-50 rounded-xl w-10 h-10 text-primary">
 								<DynamicIcon name={g.icon} />
 							</div>
 							<h3 className="font-extrabold text-gray-900 text-sm">
@@ -263,7 +263,7 @@ export function AboutPage() {
 				</div>
 				<Link
 					to={AppRoutes.app.shop.index}
-					className="bg-[#2e7d32] hover:bg-[#256629] shadow-sm px-6 py-3 rounded-full font-black text-white text-xs uppercase tracking-wider transition-colors shrink-0"
+					className="bg-primary hover:bg-[#256629] shadow-sm px-6 py-3 rounded-full font-black text-white text-xs uppercase tracking-wider transition-colors shrink-0"
 				>
 					Start Your Daily Basket
 				</Link>

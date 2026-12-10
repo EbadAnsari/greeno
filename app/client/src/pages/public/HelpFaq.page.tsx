@@ -174,7 +174,7 @@ export function HelpFaqPage() {
 						onClick={() => setActiveCategory(cat)}
 						className={`px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all ${
 							activeCategory === cat
-								? "bg-[#2e7d32] text-white shadow-xs scale-102"
+								? "bg-primary text-white shadow-xs scale-102"
 								: "bg-white text-gray-700 border border-gray-200/80 hover:bg-gray-50"
 						}`}
 					>
@@ -200,7 +200,7 @@ export function HelpFaqPage() {
 								setSearchQuery("");
 								setActiveCategory("All");
 							}}
-							className="font-bold text-[#2e7d32] text-xs hover:underline"
+							className="font-bold text-primary text-xs hover:underline"
 						>
 							Reset filters
 						</button>
@@ -230,7 +230,7 @@ export function HelpFaqPage() {
 			{/* Contact & Support Grid */}
 			<div className="space-y-6 bg-white shadow-sm p-6 sm:p-8 border border-emerald-200 rounded-3xl">
 				<div className="space-y-1">
-					<span className="font-black text-[#2e7d32] text-xs uppercase tracking-wider">
+					<span className="font-black text-primary text-xs uppercase tracking-wider">
 						Customer Happiness Team
 					</span>
 					<h3 className="font-heading font-black text-gray-900 text-xl">
@@ -244,7 +244,7 @@ export function HelpFaqPage() {
 
 				<div className="gap-4 grid grid-cols-1 sm:grid-cols-3 text-xs">
 					<div className="space-y-2 bg-gray-50 p-4 border border-gray-100 rounded-2xl">
-						<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-[#2e7d32]">
+						<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-primary">
 							<Mail />
 						</div>
 						<div className="font-extrabold text-gray-900">
@@ -255,14 +255,14 @@ export function HelpFaqPage() {
 						</div>
 						<a
 							href="mailto:support@upgrademandi.com"
-							className="block pt-1 font-bold text-[#2e7d32] hover:underline"
+							className="block pt-1 font-bold text-primary hover:underline"
 						>
 							support@upgrademandi.com
 						</a>
 					</div>
 
 					<div className="space-y-2 bg-gray-50 p-4 border border-gray-100 rounded-2xl">
-						<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-[#2e7d32]">
+						<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-primary">
 							<Phone />
 						</div>
 						<div className="font-extrabold text-gray-900">
@@ -273,14 +273,14 @@ export function HelpFaqPage() {
 						</div>
 						<a
 							href="tel:+917122345678"
-							className="block pt-1 font-bold text-[#2e7d32] hover:underline"
+							className="block pt-1 font-bold text-primary hover:underline"
 						>
 							+91 712 234 5678
 						</a>
 					</div>
 
 					<div className="space-y-2 bg-gray-50 p-4 border border-gray-100 rounded-2xl">
-						<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-[#2e7d32]">
+						<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-primary">
 							<MapPin />
 						</div>
 						<div className="font-extrabold text-gray-900">

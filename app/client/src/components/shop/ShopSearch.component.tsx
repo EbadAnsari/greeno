@@ -12,7 +12,7 @@ export function ShopSearch({ query, onQueryChange }: ShopSearchProps) {
 				onSubmit={(e) => e.preventDefault()}
 				className="flex items-center gap-2 bg-white/95 premium-shadow p-2.5 border-white/80 rounded-full glass"
 			>
-				<div className="flex items-center gap-3 bg-gray-50/90 px-4 py-3 rounded-full focus-within:ring-[#2e7d32]/30 focus-within:ring-2 transition-all grow">
+				<div className="flex items-center gap-3 bg-gray-50/90 px-4 py-3 rounded-full focus-within:ring-2 focus-within:ring-primary/30 transition-all grow">
 					<Search className="stroke-gray-400" />
 					<input
 						type="text"

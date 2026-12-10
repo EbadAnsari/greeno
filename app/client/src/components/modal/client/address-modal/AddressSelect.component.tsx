@@ -29,7 +29,7 @@ export function AddressSelect({
 		<div className="space-y-4">
 			{address.length === 0 ? (
 				<div className="space-y-3 py-10 text-center">
-					<div className="flex justify-center items-center bg-emerald-50 mx-auto rounded-full w-12 h-12 text-[#2e7d32]">
+					<div className="flex justify-center items-center bg-emerald-50 mx-auto rounded-full w-12 h-12 text-primary">
 						<MapPin className="w-6 h-6" />
 					</div>
 					<div>
@@ -45,7 +45,7 @@ export function AddressSelect({
 						<Button
 							onClick={onAddAddress}
 							loading={addressOperationLoading}
-							// className="inline-flex items-center gap-1.5 bg-[#2e7d32] hover:bg-[#256828] shadow-xs px-4 py-2 rounded-xl font-bold text-white text-xs transition-colors cursor-pointer"
+							// className="inline-flex items-center gap-1.5 bg-primary hover:bg-[#256828] shadow-xs px-4 py-2 rounded-xl font-bold text-white text-xs transition-colors cursor-pointer"
 						>
 							<Plus className="w-3.5 h-3.5" />
 							<span>Add Your First Address</span>
@@ -62,7 +62,7 @@ export function AddressSelect({
 								onClick={() => onSelectAddress?.(addr)}
 								className={`relative p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer ${
 									isSelected
-										? "border-[#2e7d32] bg-emerald-50/40 ring-1 ring-[#2e7d32]/25 shadow-xs"
+										? "border-primary bg-emerald-50/40 ring-1 ring-primary/25 shadow-xs"
 										: "border-gray-200/80 bg-white hover:border-gray-300"
 								}`}
 							>
@@ -72,17 +72,17 @@ export function AddressSelect({
 										<div
 											className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
 												isSelected
-													? "border-[#2e7d32]"
+													? "border-primary"
 													: "border-gray-300"
 											}`}
 										>
 											{isSelected && (
-												<div className="bg-[#2e7d32] rounded-full w-2 h-2" />
+												<div className="bg-primary rounded-full w-2 h-2" />
 											)}
 										</div>
 
 										<div className="flex flex-wrap items-center gap-1.5">
-											<span className="bg-emerald-100 px-2 py-0.5 rounded-md font-extrabold text-[#2e7d32] text-[10px] uppercase tracking-wider">
+											<span className="bg-emerald-100 px-2 py-0.5 rounded-md font-extrabold text-[10px] text-primary uppercase tracking-wider">
 												{addr.details?.type || "Home"}
 											</span>
 											{addr.details?.isDefault && (
@@ -106,7 +106,7 @@ export function AddressSelect({
 												onEditAddress?.(addr);
 											}}
 											disabled={addressOperationLoading}
-											className="hover:bg-gray-100 p-1 rounded-lg text-gray-400 hover:text-[#2e7d32] transition-colors cursor-pointer"
+											className="hover:bg-gray-100 p-1 rounded-lg text-gray-400 hover:text-primary transition-colors cursor-pointer"
 											title="Edit Address"
 										>
 											<Edit3 className="w-3.5 h-3.5" />

@@ -28,7 +28,7 @@ export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
 					}}
 					className={`flex items-center justify-center w-13 h-13 rounded-full transition-all card-interaction ${
 						isHome
-							? "bg-[#2e7d32] text-white scale-110 shadow-lg shadow-[#2e7d32]/30"
+							? "bg-primary text-white scale-110 shadow-lg shadow-primary/30"
 							: "text-gray-400 hover:text-gray-600"
 					}`}
 					aria-label="Home"
@@ -43,14 +43,14 @@ export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
 					}}
 					className={`relative flex items-center justify-center w-13 h-13 rounded-full transition-all card-interaction ${
 						isShop
-							? "bg-[#2e7d32] text-white scale-110 shadow-lg shadow-[#2e7d32]/30"
+							? "bg-primary text-white scale-110 shadow-lg shadow-primary/30"
 							: "text-gray-400 hover:text-gray-600"
 					}`}
 					aria-label="Shopping Basket"
 				>
 					<ShoppingBasket className="w-5.5 h-5.5" />
 					{totalCartQuantity > 0 && !isShop && (
-						<span className="top-2 right-2 absolute flex justify-center items-center bg-[#2e7d32] rounded-full w-4 h-4 font-bold text-[10px] text-white">
+						<span className="top-2 right-2 absolute flex justify-center items-center bg-primary rounded-full w-4 h-4 font-bold text-[10px] text-white">
 							{totalCartQuantity}
 						</span>
 					)}
@@ -63,7 +63,7 @@ export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
 					}}
 					className={`flex items-center justify-center w-13 h-13 rounded-full transition-all card-interaction ${
 						isBoxes
-							? "bg-[#2e7d32] text-white scale-110 shadow-lg shadow-[#2e7d32]/30"
+							? "bg-primary text-white scale-110 shadow-lg shadow-primary/30"
 							: "text-gray-400 hover:text-gray-600"
 					}`}
 					aria-label="Health Boxes"

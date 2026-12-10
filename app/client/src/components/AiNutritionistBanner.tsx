@@ -30,7 +30,7 @@ export function AiNutritionistBanner({
 		<section className="relative mt-5 mb-32 px-4 sm:px-6 py-12 w-full">
 			<div className="relative bg-linear-to-br from-[#242426] via-[#1c1c1e] to-[#141416] shadow-2xl mx-auto p-8 sm:p-12 md:p-16 border border-white/10 rounded-[2.5rem] max-w-5xl overflow-hidden">
 				{/* Soft ambient backlight inside the dark box */}
-				<div className="-top-24 -right-24 absolute bg-linear-to-br from-[#2e7d32]/25 to-transparent blur-[110px] rounded-full w-96 h-96 pointer-events-none"></div>
+				<div className="-top-24 -right-24 absolute bg-linear-to-br from-primary/25 to-transparent blur-[110px] rounded-full w-96 h-96 pointer-events-none"></div>
 				<div className="-bottom-24 -left-24 absolute bg-linear-to-tr from-[#ff9800]/15 to-transparent blur-[110px] rounded-full w-80 h-80 pointer-events-none"></div>
 
 				<div className="z-10 relative flex flex-col items-center mx-auto max-w-2xl text-center">

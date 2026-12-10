@@ -13,7 +13,7 @@ export function Header() {
 	return (
 		<header className="top-0 z-30 fixed inset-x-0 bg-white/95 shadow-xs backdrop-blur-xl border-gray-100 border-b transition-all">
 			{/* Signature Detail: Subtle Emerald Accent Line */}
-			<div className="bottom-0 absolute inset-x-0 bg-linear-to-r from-transparent via-[#2e7d32]/50 to-transparent h-0.5 pointer-events-none" />
+			<div className="bottom-0 absolute inset-x-0 bg-linear-to-r from-transparent via-primary/50 to-transparent h-0.5 pointer-events-none" />
 
 			<div className="flex justify-between items-center gap-3 mx-auto px-4 sm:px-6 md:px-8 lg:px-12 w-full max-w-7xl h-18 sm:h-20">
 				{/* Left: Brand Area & Location Selector */}
@@ -29,8 +29,8 @@ export function Header() {
 							}}
 						/>
 						{/* Subtle Brand Micro-Tag */}
-						<span className="hidden sm:inline-flex items-center gap-1 bg-[#2e7d32]/10 px-2 py-0.5 border border-[#2e7d32]/20 rounded-full font-black text-[#2e7d32] text-[9px] uppercase tracking-widest">
-							<span className="bg-[#2e7d32] rounded-full w-1 h-1" />
+						<span className="hidden sm:inline-flex items-center gap-1 bg-primary/10 px-2 py-0.5 border border-primary/20 rounded-full font-black text-[9px] text-primary uppercase tracking-widest">
+							<span className="bg-primary rounded-full w-1 h-1" />
 							FRESH
 						</span>
 					</div>
@@ -41,13 +41,13 @@ export function Header() {
 					<nav className="hidden md:flex items-center gap-1 pl-2">
 						<Link
 							to={AppRoutes.public.about}
-							className="hover:bg-[#2e7d32]/5 px-3 py-1.5 rounded-full font-bold text-gray-600 hover:text-[#2e7d32] text-xs transition-colors"
+							className="hover:bg-primary/5 px-3 py-1.5 rounded-full font-bold text-gray-600 hover:text-primary text-xs transition-colors"
 						>
 							About Us
 						</Link>
 						<Link
 							to={AppRoutes.public.help}
-							className="hover:bg-[#2e7d32]/5 px-3 py-1.5 rounded-full font-bold text-gray-600 hover:text-[#2e7d32] text-xs transition-colors"
+							className="hover:bg-primary/5 px-3 py-1.5 rounded-full font-bold text-gray-600 hover:text-primary text-xs transition-colors"
 						>
 							Help & FAQ
 						</Link>
@@ -60,12 +60,12 @@ export function Header() {
 					{/* Cart Button */}
 					<Link
 						to={AppRoutes.app.cart.index}
-						className="relative flex justify-center items-center bg-gray-50/90 hover:bg-[#2e7d32]/10 shadow-2xs border border-gray-200/60 hover:border-[#2e7d32]/30 rounded-full w-9 sm:w-10 h-9 sm:h-10 text-gray-700 hover:text-[#2e7d32] transition-all cursor-pointer card-interaction"
+						className="relative flex justify-center items-center bg-gray-50/90 hover:bg-primary/10 shadow-2xs border border-gray-200/60 hover:border-primary/30 rounded-full w-9 sm:w-10 h-9 sm:h-10 text-gray-700 hover:text-primary transition-all cursor-pointer card-interaction"
 						aria-label="Shopping Cart"
 					>
 						<ShoppingCart size={18} />
 						{cartQuantity > 0 && (
-							<span className="-top-0.5 -right-0.5 absolute flex justify-center items-center bg-[#2e7d32] px-1 border-2 border-white rounded-full min-w-4.5 h-4.5 font-black text-[10px] text-white">
+							<span className="-top-0.5 -right-0.5 absolute flex justify-center items-center bg-primary px-1 border-2 border-white rounded-full min-w-4.5 h-4.5 font-black text-[10px] text-white">
 								{cartQuantity}
 							</span>
 						)}
@@ -77,7 +77,7 @@ export function Header() {
 								? AppRoutes.app.profile.index
 								: AppRoutes.auth.login
 						}
-						className="flex justify-center items-center bg-gray-50/90 hover:bg-[#2e7d32]/10 shadow-2xs border border-gray-200/60 hover:border-[#2e7d32]/30 rounded-full w-9 sm:w-10 h-9 sm:h-10 text-gray-700 hover:text-[#2e7d32] transition-all cursor-pointer card-interaction"
+						className="flex justify-center items-center bg-gray-50/90 hover:bg-primary/10 shadow-2xs border border-gray-200/60 hover:border-primary/30 rounded-full w-9 sm:w-10 h-9 sm:h-10 text-gray-700 hover:text-primary transition-all cursor-pointer card-interaction"
 						aria-label="User Profile"
 					>
 						<User2 size={18} />

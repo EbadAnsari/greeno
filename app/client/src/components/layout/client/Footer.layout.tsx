@@ -33,14 +33,14 @@ export function Footer() {
 					{/* Brand Info */}
 					<div className="space-y-3 md:col-span-6">
 						<div className="flex items-center gap-2.5">
-							<div className="flex justify-center items-center bg-[#2e7d32] shadow-sm rounded-full w-9 h-9 font-black text-white">
+							<div className="flex justify-center items-center bg-primary shadow-sm rounded-full w-9 h-9 font-black text-white">
 								<Sprout className="w-5 h-5" />
 							</div>
 							<div>
 								<h3 className="font-heading font-black text-gray-900 text-xl tracking-tight">
 									UPGRADE MANDI
 								</h3>
-								<p className="font-extrabold text-[#2e7d32] text-[11px] uppercase tracking-wide">
+								<p className="font-extrabold text-[11px] text-primary uppercase tracking-wide">
 									Fresh today. Healthy tomorrow.
 								</p>
 							</div>
@@ -56,10 +56,10 @@ export function Footer() {
 					<div className="space-y-3 md:col-span-6 bg-emerald-50/80 p-4 border border-emerald-100/80 rounded-2xl">
 						<div className="flex justify-between items-center">
 							<h4 className="flex items-center gap-1.5 font-extrabold text-gray-900 text-xs uppercase tracking-wider">
-								<Verified className="w-4 h-4 text-[#2e7d32]" />
+								<Verified className="w-4 h-4 text-primary" />
 								THE UPGRADE STANDARD
 							</h4>
-							<span className="bg-[#2e7d32] px-2 py-0.5 rounded-full font-black text-[10px] text-white">
+							<span className="bg-primary px-2 py-0.5 rounded-full font-black text-[10px] text-white">
 								Zero-Pesticide
 							</span>
 						</div>
@@ -75,7 +75,7 @@ export function Footer() {
 									key={index}
 									className="flex items-center gap-1.5"
 								>
-									<CheckCircle className="w-3.5 h-3.5 text-[#2e7d32]" />
+									<CheckCircle className="w-3.5 h-3.5 text-primary" />
 									<span>{label}</span>
 								</div>
 							))}
@@ -104,7 +104,7 @@ export function Footer() {
 											to={AppRoutes.app.shop.category(
 												category,
 											)}
-											className="hover:text-[#2e7d32] text-left transition-colors"
+											className="hover:text-primary text-left transition-colors"
 										>
 											{label}
 										</Link>
@@ -141,7 +141,7 @@ export function Footer() {
 								<li key={index}>
 									<Link
 										to={route}
-										className="block hover:text-[#2e7d32] text-left transition-colors"
+										className="block hover:text-primary text-left transition-colors"
 									>
 										{label}
 									</Link>
@@ -161,7 +161,7 @@ export function Footer() {
 											variant: "primary",
 										})
 									}
-									className="hover:text-[#2e7d32] text-left transition-colors"
+									className="hover:text-primary text-left transition-colors"
 								>
 									Delivery Information
 								</button>
@@ -191,7 +191,7 @@ export function Footer() {
 										variant: "primary",
 									})
 								}
-								className="flex justify-center items-center bg-gray-100 hover:bg-[#2e7d32] shadow-xs rounded-xl w-10 h-10 text-gray-700 hover:text-white transition-colors"
+								className="flex justify-center items-center bg-gray-100 hover:bg-primary shadow-xs rounded-xl w-10 h-10 text-gray-700 hover:text-white transition-colors"
 								title="Scan QR Code"
 								aria-label="Scan QR Code"
 							>
@@ -213,7 +213,7 @@ export function Footer() {
 										// showToast("Link copied to clipboard!");
 									}
 								}}
-								className="flex justify-center items-center bg-gray-100 hover:bg-[#2e7d32] shadow-xs rounded-xl w-10 h-10 text-gray-700 hover:text-white transition-colors"
+								className="flex justify-center items-center bg-gray-100 hover:bg-primary shadow-xs rounded-xl w-10 h-10 text-gray-700 hover:text-white transition-colors"
 								title="Share Upgrade Mandi App"
 								aria-label="Share Upgrade Mandi App"
 							>
@@ -286,7 +286,7 @@ export function Footer() {
 				</div>
 
 				{/* FOOTER HERO CARD */}
-				<div className="flex md:flex-row flex-col justify-between items-center gap-4 bg-linear-to-br from-[#2e7d32] to-[#1b5e20] shadow-lg p-6 rounded-3xl text-white">
+				<div className="flex md:flex-row flex-col justify-between items-center gap-4 bg-linear-to-br from-primary to-[#1b5e20] shadow-lg p-6 rounded-3xl text-white">
 					<div className="space-y-1 md:text-left text-center">
 						<h4 className="font-heading font-black text-lg tracking-tight">
 							"Freshness isn't a promise. It's our process."
@@ -298,7 +298,7 @@ export function Footer() {
 					</div>
 					<Link
 						to={AppRoutes.app.shop.index}
-						className="bg-white hover:bg-emerald-50 shadow-md px-6 py-3 rounded-full font-black text-[#2e7d32] text-xs transition-all cursor-pointer shrink-0 card-interaction"
+						className="bg-white hover:bg-emerald-50 shadow-md px-6 py-3 rounded-full font-black text-primary text-xs transition-all cursor-pointer shrink-0 card-interaction"
 					>
 						SHOP FRESH PRODUCE
 					</Link>
@@ -309,14 +309,14 @@ export function Footer() {
 					<div className="flex items-center gap-4 font-semibold text-[11px]">
 						<Link
 							to={AppRoutes.public.terms}
-							className="hover:text-[#2e7d32] transition-colors"
+							className="hover:text-primary transition-colors"
 						>
 							Terms of Service
 						</Link>
 						<span>•</span>
 						<Link
 							to={AppRoutes.public.privacy}
-							className="hover:text-[#2e7d32] transition-colors"
+							className="hover:text-primary transition-colors"
 						>
 							Privacy Policy
 						</Link>

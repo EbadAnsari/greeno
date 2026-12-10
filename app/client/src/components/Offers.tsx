@@ -19,7 +19,7 @@ export const Offers: React.FC<OffersProps> = ({ onClaimOffer }) => {
 
 			<div className="flex gap-5 px-6 pb-4 overflow-x-auto no-scrollbar">
 				{/* Banner 1: Seasonal Summer Mangoes */}
-				<div className="group relative flex flex-col justify-end bg-[#2e7d32] premium-shadow p-7 rounded-[2.2rem] min-w-75 sm:min-w-82.5 aspect-16/10 overflow-hidden text-white shrink-0">
+				<div className="group relative flex flex-col justify-end bg-primary premium-shadow p-7 rounded-[2.2rem] min-w-75 sm:min-w-82.5 aspect-16/10 overflow-hidden text-white shrink-0">
 					<div className="z-10 relative">
 						<span className="block opacity-85 mb-1.5 font-extrabold text-[11px] uppercase tracking-widest">
 							Seasonal
@@ -32,7 +32,7 @@ export const Offers: React.FC<OffersProps> = ({ onClaimOffer }) => {
 							onClick={() =>
 								onClaimOffer("Summer Mangoes 20% Off")
 							}
-							className="bg-white hover:bg-gray-100 shadow-sm px-6 py-2.5 rounded-full font-bold text-[#2e7d32] text-sm card-interaction"
+							className="bg-white hover:bg-gray-100 shadow-sm px-6 py-2.5 rounded-full font-bold text-primary text-sm card-interaction"
 						>
 							Get Now
 						</button>

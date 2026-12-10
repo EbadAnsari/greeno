@@ -38,7 +38,7 @@ export function UpgradeStandard() {
 					>
 						<span
 							className={`inline-block font-light text-4xl origin-center ${
-								index % 2 ? "text-[#2e7d32]" : "text-[#ff9800]"
+								index % 2 ? "text-primary" : "text-[#ff9800]"
 							}`}
 						>
 							<DynamicIcon name={icon} />

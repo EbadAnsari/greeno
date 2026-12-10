@@ -1,8 +1,11 @@
 import { Banner } from "@components/home/BannerCard";
 import { BuildYourBasketBanner } from "@components/home/BuildYourBasketBanner";
+import { BulkOrderBanner } from "@components/home/BulkOrderBanner";
 import { Categories } from "@components/home/Categories";
 import { SearchBar } from "@components/home/SearchBar";
+import { SupportBanner } from "@components/home/SupportBanner";
 import { ProductSection } from "@components/shop/ProductSection";
+import { AppRoutes } from "@routes";
 import { useProduct } from "@stores/client";
 
 export function HomePage() {
@@ -41,6 +44,19 @@ export function HomePage() {
 			<Categories />
 
 			<BuildYourBasketBanner />
+
+			<ProductSection
+				icon="cooking-pot"
+				products={products.slice(0, 6)}
+				title="Ready to Cook"
+				more={{ to: AppRoutes.app.product.index, label: "View All" }}
+				// subtitle="Fresh choices, selected for your everyday."
+			/>
+
+			<BulkOrderBanner />
+
+
+			<SupportBanner />
 
 			{/* Special Offers Carousel */}
 			{/* <div id="offers-section">

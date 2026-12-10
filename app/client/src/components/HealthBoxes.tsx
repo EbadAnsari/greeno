@@ -40,7 +40,7 @@ export function HealthBoxes({ boxes }: HealthBoxesProps) {
 									<span
 										className={
 											/* isPrimaryTag */ true
-												? "text-[#2e7d32]"
+												? "text-primary"
 												: "text-[#ff9800]"
 										}
 									>
@@ -58,7 +58,7 @@ export function HealthBoxes({ boxes }: HealthBoxesProps) {
 								<div className="flex justify-between items-start mb-1.5">
 									<h3
 										onClick={() => box}
-										className="font-heading font-extrabold text-gray-900 hover:text-[#2e7d32] text-2xl tracking-tight transition-colors cursor-pointer"
+										className="font-heading font-extrabold text-gray-900 hover:text-primary text-2xl tracking-tight transition-colors cursor-pointer"
 									>
 										{box.name}
 									</h3>
@@ -66,7 +66,7 @@ export function HealthBoxes({ boxes }: HealthBoxesProps) {
 										<span className="block font-extrabold text-[10px] text-gray-400 uppercase tracking-wider">
 											FROM
 										</span>
-										<p className="font-extrabold text-[#2e7d32] text-xl">
+										<p className="font-extrabold text-primary text-xl">
 											₹{box.pricing.price}
 											{box.pricing.originalPrice && (
 												<span className="ml-1.5 font-medium text-gray-400 text-xs line-through">
@@ -80,7 +80,7 @@ export function HealthBoxes({ boxes }: HealthBoxesProps) {
 								<p
 									className={`text-sm font-bold mb-3 ${
 										/* isPrimaryTag */ true
-											? "text-[#2e7d32]"
+											? "text-primary"
 											: "text-[#ff9800]"
 									}`}
 								>
@@ -97,7 +97,7 @@ export function HealthBoxes({ boxes }: HealthBoxesProps) {
 										onClick={() => addToCart(box)}
 										className="flex flex-1 justify-center items-center gap-2.5 bg-gray-100 hover:bg-gray-200 py-4 border border-gray-200/80 rounded-full font-bold text-gray-800 text-sm transition-colors card-interaction"
 									>
-										<ShoppingCart className="w-5 h-5 text-[#2e7d32]" />
+										<ShoppingCart className="w-5 h-5 text-primary" />
 										<span>
 											{qty > 0
 												? `In Cart (${qty}) - Add More`

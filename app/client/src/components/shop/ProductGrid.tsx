@@ -18,7 +18,7 @@ export const ProductGrid = memo(
 		if (products.length === 0) {
 			return (
 				<div className="bg-white shadow-sm my-6 p-8 border border-gray-100 rounded-3xl text-center">
-					<div className="flex justify-center items-center bg-emerald-50 mx-auto mb-4 rounded-full w-16 h-16 text-[#2e7d32]">
+					<div className="flex justify-center items-center bg-emerald-50 mx-auto mb-4 rounded-full w-16 h-16 text-primary">
 						<SearchX />
 					</div>
 					<h4 className="mb-1 font-bold text-gray-900 text-base">
@@ -31,7 +31,7 @@ export const ProductGrid = memo(
 					{onResetFilters && (
 						<button
 							onClick={onResetFilters}
-							className="bg-[#2e7d32] hover:bg-[#256828] shadow-[#2e7d32]/20 shadow-md px-5 py-2.5 rounded-full font-bold text-white text-xs transition-all card-interaction"
+							className="bg-primary hover:bg-[#256828] shadow-md shadow-primary/20 px-5 py-2.5 rounded-full font-bold text-white text-xs transition-all card-interaction"
 						>
 							Reset All Filters
 						</button>

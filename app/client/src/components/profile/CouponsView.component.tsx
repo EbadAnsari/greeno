@@ -68,7 +68,7 @@ export function CouponsView() {
 					className="group relative flex sm:flex-row flex-col justify-between sm:items-center gap-3 bg-white shadow-xs p-4 border border-gray-200 hover:border-emerald-200 rounded-2xl overflow-hidden transition-all"
 				>
 					{/* Left Accent Bar */}
-					<div className="top-0 bottom-0 left-0 absolute bg-[#2e7d32] w-1.5" />
+					<div className="top-0 bottom-0 left-0 absolute bg-primary w-1.5" />
 
 					<div className="space-y-1 pl-2">
 						<div className="flex items-center gap-2">
@@ -98,13 +98,13 @@ export function CouponsView() {
 
 					{/* Copy Code Box */}
 					<div className="flex sm:flex-col justify-between sm:justify-center items-center gap-2 pt-2 sm:pt-0 sm:pl-4 border-gray-200 border-t sm:border-t-0 sm:border-l border-dashed">
-						<div className="bg-emerald-50 px-3 py-1.5 border border-emerald-200/80 rounded-xl font-mono font-black text-[#2e7d32] text-xs tracking-wider">
+						<div className="bg-emerald-50 px-3 py-1.5 border border-emerald-200/80 rounded-xl font-mono font-black text-primary text-xs tracking-wider">
 							{offer.code}
 						</div>
 
 						<button
 							onClick={() => handleCopyCode(offer.code)}
-							className="flex items-center gap-1.5 bg-[#2e7d32] hover:bg-[#256828] shadow-xs px-4 py-2 rounded-xl font-bold text-white text-xs transition-all"
+							className="flex items-center gap-1.5 bg-primary hover:bg-[#256828] shadow-xs px-4 py-2 rounded-xl font-bold text-white text-xs transition-all"
 						>
 							{copiedCode === offer.code ? (
 								<Check className="w-3.5 h-3.5" />

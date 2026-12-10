@@ -41,7 +41,7 @@ export const OrderCard = memo(
 		return orders.length === 0 ? (
 			/* Zero Orders Placed */
 			<div className="space-y-4 bg-gray-50/50 px-6 py-16 border border-gray-200 border-dashed rounded-3xl text-center">
-				<div className="flex justify-center items-center bg-emerald-50 shadow-xs mx-auto rounded-full w-16 h-16 text-[#2e7d32]">
+				<div className="flex justify-center items-center bg-emerald-50 shadow-xs mx-auto rounded-full w-16 h-16 text-primary">
 					<ShoppingBag className="w-8 h-8" />
 				</div>
 				<div>
@@ -55,7 +55,7 @@ export const OrderCard = memo(
 				</div>
 				<Link
 					to={AppRoutes.app.shop.index}
-					className="inline-flex items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-black text-white text-xs transition-colors"
+					className="inline-flex items-center gap-2 bg-primary hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-black text-white text-xs transition-colors"
 				>
 					<Store className="w-4 h-4" />
 					<span>BROWSE FRESH PRODUCE</span>
@@ -75,7 +75,7 @@ export const OrderCard = memo(
 				<button
 					type="button"
 					onClick={resetFilter}
-					className="mt-3 font-bold text-[#2e7d32] text-xs hover:underline cursor-pointer"
+					className="mt-3 font-bold text-primary text-xs hover:underline cursor-pointer"
 				>
 					Reset Filters
 				</button>
@@ -117,7 +117,7 @@ export const OrderCard = memo(
 									<div className="space-y-3">
 										<div className="flex justify-between items-center">
 											<h4 className="flex items-center gap-2 font-heading font-black text-gray-900 text-sm">
-												<Leaf className="w-4 h-4 text-[#2e7d32]" />
+												<Leaf className="w-4 h-4 text-primary" />
 												<span>
 													Harvest Produce Details (
 													{ord.items.length})

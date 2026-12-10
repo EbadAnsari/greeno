@@ -10,7 +10,7 @@ export function AddressDetails({ order }: Readonly<AddressDetailsProps>) {
 		<div className="space-y-3 bg-white shadow-2xs p-4 sm:p-5 border border-gray-200/80 rounded-2xl">
 			<div className="flex justify-between items-center pb-2.5 border-gray-100 border-b">
 				<div className="flex items-center gap-2 font-bold text-gray-900 text-xs">
-					<MapPin className="w-4 h-4 text-[#2e7d32]" />
+					<MapPin className="w-4 h-4 text-primary" />
 					<span>Delivery Address</span>
 				</div>
 				{order.delivery?.address?.details?.type && (
@@ -54,7 +54,7 @@ export function AddressDetails({ order }: Readonly<AddressDetailsProps>) {
 
 			{order.delivery?.deliverySlot && (
 				<div className="flex items-center gap-2 pt-2 border-gray-100 border-t font-semibold text-gray-700 text-xs">
-					<Clock className="w-3.5 h-3.5 text-[#2e7d32]" />
+					<Clock className="w-3.5 h-3.5 text-primary" />
 					<span>
 						Slot: <strong>{order.delivery.deliverySlot}</strong>
 					</span>

@@ -37,7 +37,7 @@ export function CartItem({ item }: CartItemProps) {
 
 				<div className="flex-1 min-w-0">
 					<div className="flex items-center gap-2 mb-1">
-						<span className="bg-emerald-50 px-2 py-0.5 border border-emerald-100/60 rounded-md font-extrabold text-[#2e7d32] text-[10px] uppercase tracking-widest">
+						<span className="bg-emerald-50 px-2 py-0.5 border border-emerald-100/60 rounded-md font-extrabold text-[10px] text-primary uppercase tracking-widest">
 							Fresh Mandi
 						</span>
 						{product.freshness.score && (
@@ -50,7 +50,7 @@ export function CartItem({ item }: CartItemProps) {
 
 					<Link
 						to={AppRoutes.app.product.pdp(product.pid)}
-						className="block font-bold text-gray-900 hover:text-[#2e7d32] text-base sm:text-lg truncate transition-colors"
+						className="block font-bold text-gray-900 hover:text-primary text-base sm:text-lg truncate transition-colors"
 					>
 						{product.name}
 					</Link>
@@ -72,7 +72,7 @@ export function CartItem({ item }: CartItemProps) {
 						<span className="font-semibold text-gray-400 text-xs">
 							× {item.quantity} =
 						</span>
-						<span className="font-bold text-[#2e7d32] text-sm">
+						<span className="font-bold text-primary text-sm">
 							₹{itemTotal}
 						</span>
 					</div>
@@ -96,7 +96,7 @@ export function CartItem({ item }: CartItemProps) {
 					<button
 						onClick={() => addToCart(product, 1)}
 						aria-label={`Increase quantity of ${product.name}`}
-						className="flex justify-center items-center bg-[#2e7d32] hover:bg-[#256628] shadow-xs rounded-full w-8 h-8 font-bold text-white text-sm transition-colors"
+						className="flex justify-center items-center bg-primary hover:bg-[#256628] shadow-xs rounded-full w-8 h-8 font-bold text-white text-sm transition-colors"
 					>
 						+
 					</button>

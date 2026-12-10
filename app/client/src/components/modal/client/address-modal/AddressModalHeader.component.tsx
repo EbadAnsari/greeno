@@ -10,7 +10,7 @@ export function AddressModalHeader({}: Readonly<AddressModalHeaderProps>) {
 	return (
 		<div className="flex justify-between items-center pb-3 border-gray-100 border-b">
 			<div className="flex items-center gap-3">
-				<div className="flex justify-center items-center bg-emerald-50 rounded-full w-10 h-10 text-[#2e7d32]">
+				<div className="flex justify-center items-center bg-emerald-50 rounded-full w-10 h-10 text-primary">
 					<MapPin className="w-5 h-5" />
 				</div>
 				<div>

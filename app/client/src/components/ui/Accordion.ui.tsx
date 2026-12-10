@@ -142,7 +142,7 @@ function Accordion({
 	const containerStyles =
 		variant === "bordered"
 			? twMerge(
-					"bg-white border shadow-xs transition-all duration-200 motion-reduce:transition-none",
+					"bg-white shadow-xs border transition-all motion-reduce:transition-none duration-200",
 					sizeConfig.borderedContainer,
 					isOpen
 						? "border-emerald-300 ring-1 ring-emerald-200/50"
@@ -153,12 +153,12 @@ function Accordion({
 					disabled && "opacity-60",
 				)
 			: twMerge(
-					"bg-transparent transition-colors duration-200 motion-reduce:transition-none",
+					"bg-transparent transition-colors motion-reduce:transition-none duration-200",
 					disabled && "opacity-60",
 				);
 
 	const triggerStyles = twMerge(
-		"flex justify-between items-center w-full text-left font-bold text-gray-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40",
+		"flex justify-between items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 w-full font-bold text-gray-900 text-left transition-colors",
 		variant === "bordered"
 			? isOpen
 				? sizeConfig.borderedTriggerRadius.open
@@ -197,9 +197,9 @@ function Accordion({
 				<ChevronDown
 					aria-hidden="true"
 					className={twMerge(
-						"shrink-0 transition-transform duration-200 motion-reduce:transition-none",
+						"transition-transform motion-reduce:transition-none duration-200 shrink-0",
 						sizeConfig.icon,
-						isOpen ? "rotate-180 text-[#2e7d32]" : "text-gray-400",
+						isOpen ? "rotate-180 text-primary" : "text-gray-400",
 					)}
 				/>
 			</button>
@@ -211,7 +211,7 @@ function Accordion({
 					aria-labelledby={triggerId}
 					aria-hidden={!isOpen}
 					className={twMerge(
-						"grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out motion-reduce:transition-none",
+						"grid transition-[grid-template-rows,opacity,visibility] motion-reduce:transition-none duration-200 ease-out",
 						isOpen
 							? "grid-rows-[1fr] opacity-100 visible"
 							: "grid-rows-[0fr] opacity-0 invisible",

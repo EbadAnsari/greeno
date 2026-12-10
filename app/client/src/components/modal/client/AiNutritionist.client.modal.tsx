@@ -144,7 +144,7 @@ export function AiNutritionistModal() {
 							<div
 								className={`max-w-[88%] p-4 rounded-2xl text-sm leading-relaxed ${
 									isUser
-										? "bg-[#2e7d32] text-white rounded-br-none"
+										? "bg-primary text-white rounded-br-none"
 										: "bg-white/10 text-gray-100 rounded-bl-none border border-white/10"
 								}`}
 							>
@@ -192,7 +192,7 @@ export function AiNutritionistModal() {
 																					: boxName}
 																			</p>
 																			{matched && (
-																				<p className="font-bold text-[#2e7d32] text-[11px]">
+																				<p className="font-bold text-[11px] text-primary">
 																					₹
 																					{
 																						matched
@@ -210,7 +210,7 @@ export function AiNutritionistModal() {
 																						1,
 																					)
 																				}
-																				className="bg-[#2e7d32] hover:bg-[#256628] px-3 py-1.5 rounded-full font-bold text-white text-xs cursor-pointer card-interaction shrink-0"
+																				className="bg-primary hover:bg-[#256628] px-3 py-1.5 rounded-full font-bold text-white text-xs cursor-pointer card-interaction shrink-0"
 																			>
 																				+
 																				Add
@@ -279,7 +279,7 @@ export function AiNutritionistModal() {
 						e.preventDefault();
 						handleSendQuery(inputQuery);
 					}}
-					className="flex items-center gap-2 bg-white/10 p-2 border border-white/10 focus-within:border-[#2e7d32] rounded-full"
+					className="flex items-center gap-2 bg-white/10 p-2 border border-white/10 focus-within:border-primary rounded-full"
 				>
 					<input
 						type="text"
@@ -297,7 +297,7 @@ export function AiNutritionistModal() {
 					<button
 						type="submit"
 						disabled={!inputQuery.trim() || isLoading}
-						className="flex justify-center items-center bg-[#2e7d32] hover:bg-[#256628] disabled:opacity-50 rounded-full w-10 h-10 text-white cursor-pointer card-interaction shrink-0"
+						className="flex justify-center items-center bg-primary hover:bg-[#256628] disabled:opacity-50 rounded-full w-10 h-10 text-white cursor-pointer card-interaction shrink-0"
 					>
 						<span className="text-xl material-symbols-outlined">
 							send

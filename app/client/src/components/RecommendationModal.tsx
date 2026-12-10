@@ -73,7 +73,7 @@ export const RecommendationModal: React.FC<RecommendationModalProps> = ({
 			>
 				{/* Header */}
 				<div className="flex justify-between items-center mb-6">
-					<div className="inline-flex items-center gap-2 bg-[#2e7d32]/10 px-3 py-1 border border-[#2e7d32]/20 rounded-full font-bold text-[#2e7d32] text-xs">
+					<div className="inline-flex items-center gap-2 bg-primary/10 px-3 py-1 border border-primary/20 rounded-full font-bold text-primary text-xs">
 						<span className="text-sm material-symbols-outlined">
 							auto_awesome
 						</span>
@@ -107,12 +107,12 @@ export const RecommendationModal: React.FC<RecommendationModalProps> = ({
 							onClick={() => {
 								onClose();
 							}}
-							className="group flex flex-col bg-gray-50 hover:bg-[#2e7d32]/5 p-3.5 sm:p-4 border border-gray-100 hover:border-[#2e7d32]/30 rounded-2xl text-left transition-all cursor-pointer card-interaction"
+							className="group flex flex-col bg-gray-50 hover:bg-primary/5 p-3.5 sm:p-4 border border-gray-100 hover:border-primary/30 rounded-2xl text-left transition-all cursor-pointer card-interaction"
 						>
 							<span className="mb-2 text-2xl group-hover:scale-110 transition-transform">
 								{goal.emoji}
 							</span>
-							<span className="font-heading font-extrabold text-gray-900 group-hover:text-[#2e7d32] text-xs sm:text-sm transition-colors">
+							<span className="font-heading font-extrabold text-gray-900 group-hover:text-primary text-xs sm:text-sm transition-colors">
 								{goal.title}
 							</span>
 							<span className="mt-0.5 font-medium text-[10px] text-gray-500 sm:text-[11px] line-clamp-2">
@@ -125,7 +125,7 @@ export const RecommendationModal: React.FC<RecommendationModalProps> = ({
 				{/* Footer info */}
 				<div className="flex justify-between items-center pt-4 border-gray-100 border-t font-medium text-gray-400 text-xs">
 					<span>No login required</span>
-					<span className="font-bold text-[#2e7d32]">
+					<span className="font-bold text-primary">
 						Upgrade Standard Certified
 					</span>
 				</div>

@@ -13,7 +13,7 @@ export function DeliveryAreas() {
 				{activeAreas.map((area) => (
 					<div
 						key={area.name}
-						className="flex items-center gap-1.5 bg-white hover:bg-green-50/50 premium-shadow px-5 py-3 border border-gray-100 rounded-full font-bold text-gray-700 hover:text-[#2e7d32] text-xs sm:text-sm transition-colors card-interaction"
+						className="flex items-center gap-1.5 bg-white hover:bg-green-50/50 premium-shadow px-5 py-3 border border-gray-100 rounded-full font-bold text-gray-700 hover:text-primary text-xs sm:text-sm transition-colors card-interaction"
 					>
 						<span className="bg-green-500 rounded-full w-1.5 h-1.5"></span>
 						<span>{area.name}</span>

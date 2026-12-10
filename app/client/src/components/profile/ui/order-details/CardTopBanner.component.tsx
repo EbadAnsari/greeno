@@ -88,7 +88,7 @@ export function CardTopBanner({
 			<div className="flex flex-wrap justify-between items-center gap-3">
 				<div className="flex items-center gap-3 min-w-0">
 					<div className="flex justify-center items-center bg-gray-50 border border-gray-200/70 rounded-xl w-10 h-10 text-gray-700 shrink-0">
-						<Package className="w-5 h-5 text-[#2e7d32]" />
+						<Package className="w-5 h-5 text-primary" />
 					</div>
 
 					<div className="min-w-0">
@@ -122,7 +122,7 @@ export function CardTopBanner({
 							{order.delivery?.deliverySlot && (
 								<>
 									<span>•</span>
-									<span className="font-medium text-[#2e7d32]">
+									<span className="font-medium text-primary">
 										{order.delivery.deliverySlot}
 									</span>
 								</>
@@ -205,7 +205,7 @@ export function CardTopBanner({
 					<button
 						type="button"
 						onClick={() => toggleExpand(order.oid)}
-						className="font-extrabold text-[#2e7d32] text-xs hover:underline cursor-pointer shrink-0"
+						className="font-extrabold text-primary text-xs hover:underline cursor-pointer shrink-0"
 					>
 						View Full Details
 					</button>

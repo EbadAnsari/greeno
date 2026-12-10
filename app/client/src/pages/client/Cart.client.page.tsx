@@ -51,7 +51,7 @@ export default function CartPage() {
 	if (cartItems.length === 0) {
 		return (
 			<div className="flex flex-col justify-center items-center mx-auto px-4 py-12 max-w-5xl text-center">
-				<div className="flex justify-center items-center bg-emerald-50 shadow-inner mb-6 border border-emerald-100 rounded-full w-24 sm:w-28 h-24 sm:h-28 text-[#2e7d32]">
+				<div className="flex justify-center items-center bg-emerald-50 shadow-inner mb-6 border border-emerald-100 rounded-full w-24 sm:w-28 h-24 sm:h-28 text-primary">
 					<ShoppingBasket className="w-12 sm:w-14 h-12 sm:h-14" />
 				</div>
 				<h1 className="font-heading font-black text-gray-900 text-2xl sm:text-3xl tracking-tight">
@@ -65,14 +65,14 @@ export default function CartPage() {
 				<div className="flex flex-wrap justify-center gap-3 mt-8">
 					<Link
 						to={AppRoutes.app.shop.index}
-						className="inline-flex items-center gap-2 bg-[#2e7d32] hover:bg-[#256628] shadow-[#2e7d32]/25 shadow-lg px-6 py-3.5 rounded-full font-bold text-white text-sm hover:scale-[1.02] active:scale-95 transition-all"
+						className="inline-flex items-center gap-2 bg-primary hover:bg-[#256628] shadow-lg shadow-primary/25 px-6 py-3.5 rounded-full font-bold text-white text-sm hover:scale-[1.02] active:scale-95 transition-all"
 					>
 						<Store className="w-5 h-5" />
 						<span>Browse Fresh Shop</span>
 					</Link>
 					<Link
 						to="/app/boxes"
-						className="inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 px-6 py-3.5 border border-emerald-200 rounded-full font-bold text-[#2e7d32] text-sm transition-all"
+						className="inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 px-6 py-3.5 border border-emerald-200 rounded-full font-bold text-primary text-sm transition-all"
 					>
 						<Package className="w-5 h-5" />
 						<span>Health Boxes</span>
@@ -97,7 +97,7 @@ export default function CartPage() {
 					<div>
 						<h1 className="flex items-center gap-2 font-heading font-black text-gray-900 text-xl sm:text-2xl tracking-tight">
 							<span>Shopping Cart</span>
-							<span className="bg-emerald-100 px-2.5 py-0.5 rounded-full font-bold text-[#2e7d32] text-xs">
+							<span className="bg-emerald-100 px-2.5 py-0.5 rounded-full font-bold text-primary text-xs">
 								{totalItemQuantity}{" "}
 								{totalItemQuantity === 1 ? "item" : "items"}
 							</span>
@@ -129,7 +129,7 @@ export default function CartPage() {
 			{/* Free Delivery Banner Progress */}
 			<div className="bg-linear-to-r from-emerald-50 to-teal-50 shadow-xs mb-6 p-4 border border-emerald-100/80 rounded-2xl">
 				<div className="flex justify-between items-center mb-2 font-bold text-gray-800 text-xs">
-					<span className="flex items-center gap-1.5 text-[#2e7d32]">
+					<span className="flex items-center gap-1.5 text-primary">
 						<Truck className="w-4 h-4" />
 						{subtotal >= freeDeliveryThreshold
 							? "🎉 You've unlocked FREE Delivery!"
@@ -141,7 +141,7 @@ export default function CartPage() {
 				</div>
 				<div className="bg-emerald-100 rounded-full w-full h-2 overflow-hidden">
 					<div
-						className="bg-[#2e7d32] rounded-full h-full transition-all duration-500"
+						className="bg-primary rounded-full h-full transition-all duration-500"
 						style={{ width: `${freeDeliveryProgress}%` }}
 					/>
 				</div>
@@ -163,12 +163,12 @@ export default function CartPage() {
 							<span className="font-extrabold text-gray-400 text-xs uppercase tracking-wider">
 								Delivery Schedule
 							</span>
-							<span className="bg-emerald-50 px-2 py-0.5 border border-emerald-100 rounded-full font-bold text-[#2e7d32] text-[11px]">
+							<span className="bg-emerald-50 px-2 py-0.5 border border-emerald-100 rounded-full font-bold text-[11px] text-primary">
 								Guaranteed Fresh Harvest
 							</span>
 						</div>
 						<div className="flex items-start gap-3 bg-emerald-50/50 p-4 border border-emerald-100 rounded-xl">
-							<Sun className="mt-0.5 w-6 h-6 text-[#2e7d32] shrink-0" />
+							<Sun className="mt-0.5 w-6 h-6 text-primary shrink-0" />
 							<div>
 								<p className="font-extrabold text-gray-900 text-sm">
 									MORNING HARVEST (9:00 AM – 12:00 PM)
@@ -216,7 +216,7 @@ export default function CartPage() {
 								<span>Delivery Partner Fee</span>
 								<span className="font-bold text-gray-900">
 									{deliveryFee === 0 ? (
-										<span className="text-[#2e7d32]">
+										<span className="text-primary">
 											FREE
 										</span>
 									) : (
@@ -234,7 +234,7 @@ export default function CartPage() {
 										Inclusive of all taxes & eco packaging
 									</p>
 								</div>
-								<span className="font-heading font-black text-[#2e7d32] text-xl">
+								<span className="font-heading font-black text-primary text-xl">
 									₹{grandTotal}
 								</span>
 							</div>
@@ -243,7 +243,7 @@ export default function CartPage() {
 						{/* Checkout CTA Button */}
 						<button
 							onClick={() => navigate("/app/checkout")}
-							className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256628] shadow-[#2e7d32]/25 shadow-lg mt-4 py-4 rounded-xl w-full font-bold text-white text-base active:scale-[0.98] transition-all cursor-pointer"
+							className="flex justify-center items-center gap-2 bg-primary hover:bg-[#256628] shadow-lg shadow-primary/25 mt-4 py-4 rounded-xl w-full font-bold text-white text-base active:scale-[0.98] transition-all cursor-pointer"
 						>
 							<span>Proceed to Checkout</span>
 							<ArrowRight className="w-5 h-5" />

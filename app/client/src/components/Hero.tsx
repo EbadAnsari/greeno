@@ -68,7 +68,7 @@ export function Hero({}: HeroProps) {
 				<div className="flex flex-col items-start md:col-span-7">
 					<h1 className="flex flex-col mb-4 font-heading font-black text-[#1d1d1f] text-[32px] sm:text-[44px] md:text-[48px] leading-[1.08] tracking-tight">
 						<span>Healthy Shopping</span>
-						<span className="font-serif font-normal text-[#2e7d32] italic">
+						<span className="font-serif font-normal text-primary italic">
 							Starts Here.
 						</span>
 					</h1>
@@ -94,18 +94,18 @@ export function Hero({}: HeroProps) {
 								<button
 									onClick={onClick}
 									key={index}
-									className="group flex flex-col justify-between bg-white/90 shadow-xs hover:shadow-md backdrop-blur-md p-4 border border-gray-100 hover:border-[#2e7d32]/40 rounded-2xl min-h-27.5 text-left transition-all duration-300 cursor-pointer"
+									className="group flex flex-col justify-between bg-white/90 shadow-xs hover:shadow-md backdrop-blur-md p-4 border border-gray-100 hover:border-primary/40 rounded-2xl min-h-27.5 text-left transition-all duration-300 cursor-pointer"
 								>
 									<div className="flex justify-between items-center mb-2">
 										<span className="text-2xl group-hover:scale-110 transition-transform">
 											{iconLabel}
 										</span>
-										<span className="text-gray-400 group-hover:text-[#2e7d32] text-lg transition-all group-hover:translate-x-1">
+										<span className="text-gray-400 group-hover:text-primary text-lg transition-all group-hover:translate-x-1">
 											<DynamicIcon name={icon} />
 										</span>
 									</div>
 									<div>
-										<h3 className="font-heading font-extrabold text-gray-900 group-hover:text-[#2e7d32] text-sm transition-colors">
+										<h3 className="font-heading font-extrabold text-gray-900 group-hover:text-primary text-sm transition-colors">
 											{title}
 										</h3>
 										<p className="mt-0.5 font-medium text-[11px] text-gray-500 line-clamp-1">
@@ -121,7 +121,7 @@ export function Hero({}: HeroProps) {
 					<div className="flex items-center gap-3 w-full sm:w-auto">
 						<Link
 							to={AppRoutes.app.shop.index}
-							className="group flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256628] shadow-[#2e7d32]/25 shadow-lg px-8 py-3.5 rounded-full font-extrabold text-white text-sm sm:text-base tracking-wide cursor-pointer card-interaction"
+							className="group flex justify-center items-center gap-2 bg-primary hover:bg-[#256628] shadow-lg shadow-primary/25 px-8 py-3.5 rounded-full font-extrabold text-white text-sm sm:text-base tracking-wide cursor-pointer card-interaction"
 						>
 							<span>Start Shopping</span>
 							<ArrowRight />
@@ -230,7 +230,7 @@ export function Hero({}: HeroProps) {
 								className="bottom-full left-1/2 z-40 absolute"
 							>
 								<div className="bg-white shadow-2xl mb-2 p-4 border border-gray-100 rounded-2xl w-64 text-left -translate-x-1/2 animate-fade-in">
-									<div className="flex items-center gap-1.5 mb-2 font-heading font-black text-[#2e7d32] text-xs">
+									<div className="flex items-center gap-1.5 mb-2 font-heading font-black text-primary text-xs">
 										<Verified />
 										<span>Today's Freshness Promise</span>
 									</div>
@@ -278,7 +278,7 @@ export function Hero({}: HeroProps) {
 			{/* Live Market Micro-Ticker at Lower Hero Portion */}
 			<div className="hidden md:block z-10 relative mt-8 pt-4 border-gray-200/60 border-t overflow-hidden">
 				<div className="flex items-center gap-3">
-					<div className="flex items-center gap-1 bg-[#2e7d32] shadow-xs px-3 py-1 rounded-full font-black text-[10px] text-white uppercase tracking-widest shrink-0">
+					<div className="flex items-center gap-1 bg-primary shadow-xs px-3 py-1 rounded-full font-black text-[10px] text-white uppercase tracking-widest shrink-0">
 						<span className="bg-white rounded-full w-1.5 h-1.5 animate-pulse" />
 						<span>TODAY AT UPGRADE MANDI</span>
 					</div>

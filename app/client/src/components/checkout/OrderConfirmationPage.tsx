@@ -17,12 +17,12 @@ export function OrderConfirmationPage({
 				{/* Animated Success Badge */}
 				<div className="relative mx-auto mb-6 w-20 h-20">
 					<div className="absolute inset-0 bg-emerald-100 opacity-40 rounded-full animate-ping" />
-					<div className="relative flex justify-center items-center bg-[#2e7d32] shadow-[#2e7d32]/30 shadow-lg rounded-full w-20 h-20 text-white">
+					<div className="relative flex justify-center items-center bg-primary shadow-lg shadow-primary/30 rounded-full w-20 h-20 text-white">
 						<CircleCheckBig />
 					</div>
 				</div>
 
-				<div className="inline-block bg-emerald-50 mb-2 px-3 py-1 border border-emerald-100 rounded-full font-black text-[#2e7d32] text-[10px] uppercase tracking-widest">
+				<div className="inline-block bg-emerald-50 mb-2 px-3 py-1 border border-emerald-100 rounded-full font-black text-[10px] text-primary uppercase tracking-widest">
 					ORDER PLACED ✓
 				</div>
 
@@ -59,7 +59,7 @@ export function OrderConfirmationPage({
 						<span className="font-semibold text-gray-500">
 							Delivery Slot
 						</span>
-						<span className="font-extrabold text-[#2e7d32]">
+						<span className="font-extrabold text-primary">
 							{order.delivery.deliverySlot || "Standard Delivery"}
 						</span>
 					</div>
@@ -94,7 +94,7 @@ export function OrderConfirmationPage({
 						<span className="font-extrabold text-gray-900 text-sm">
 							Amount Paid
 						</span>
-						<span className="font-black text-[#2e7d32] text-base">
+						<span className="font-black text-primary text-base">
 							₹{order.price.totalAmount}
 						</span>
 					</div>
@@ -131,7 +131,7 @@ export function OrderConfirmationPage({
 
 				{/* Primary Actions */}
 				<div className="space-y-3">
-					<button className="flex justify-center items-center gap-2 bg-[#2e7d32] hover:bg-[#256828] shadow-[#2e7d32]/20 shadow-md py-3.5 rounded-2xl w-full font-black text-white text-sm active:scale-[0.98] transition-all">
+					<button className="flex justify-center items-center gap-2 bg-primary hover:bg-[#256828] shadow-md shadow-primary/20 py-3.5 rounded-2xl w-full font-black text-white text-sm active:scale-[0.98] transition-all">
 						<Truck />
 						<span>TRACK ORDER</span>
 					</button>

@@ -52,12 +52,12 @@ export function ShopFilterBar({
 						onOpenFilterModal();
 					}}
 					className={
-						activeFilterCount > 0 ? "bg-[#2e7d32] text-white" : ""
+						activeFilterCount > 0 ? "bg-primary text-white" : ""
 					}
 				>
 					<span>Filter</span>
 					{activeFilterCount > 0 && (
-						<span className="flex justify-center items-center bg-white rounded-full w-4 h-4 font-black text-[#2e7d32] text-[10px]">
+						<span className="flex justify-center items-center bg-white rounded-full w-4 h-4 font-black text-[10px] text-primary">
 							{activeFilterCount}
 						</span>
 					)}

@@ -23,7 +23,7 @@ export function RoutedOrderConfirmationPage() {
 				</p>
 				<button
 					onClick={() => navigate("/shop")}
-					className="bg-[#2e7d32] px-6 py-2.5 rounded-full font-bold text-white text-xs"
+					className="bg-primary px-6 py-2.5 rounded-full font-bold text-white text-xs"
 				>
 					Return to Shop
 				</button>

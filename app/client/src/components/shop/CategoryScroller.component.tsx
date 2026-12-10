@@ -16,7 +16,7 @@ export function CategoryScroller({
 			category: "all",
 			name: "All Produce",
 			icon: "layout-grid",
-			colorClass: "text-[#2e7d32]",
+			colorClass: "text-primary",
 		},
 		...CATEGORIES,
 	];
@@ -30,7 +30,7 @@ export function CategoryScroller({
 				{selectedCategory !== "all" && (
 					<button
 						onClick={() => onSelectCategory("all")}
-						className="font-semibold text-[#2e7d32] text-xs hover:underline"
+						className="font-semibold text-primary text-xs hover:underline"
 					>
 						Reset filter
 					</button>
@@ -46,7 +46,7 @@ export function CategoryScroller({
 							onClick={() => onSelectCategory(cat.category)}
 							className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-all whitespace-nowrap shrink-0 card-interaction ${
 								isSelected
-									? "bg-[#2e7d32] text-white shadow-md shadow-[#2e7d32]/25 scale-[1.02]"
+									? "bg-primary text-white shadow-md shadow-primary/25 scale-[1.02]"
 									: "bg-white text-gray-700 hover:bg-gray-100 border border-gray-100 shadow-sm"
 							}`}
 						>

@@ -27,7 +27,7 @@ export function LocationModal() {
 		<div className="relative bg-white shadow-2xl p-6 sm:p-8 border border-gray-100 rounded-[2.5rem] w-full max-w-md animate-scale-up">
 			<div className="flex justify-between items-center mb-6">
 				<div className="flex items-center gap-3">
-					<div className="flex justify-center items-center bg-green-100 rounded-full w-10 h-10 text-[#2e7d32]">
+					<div className="flex justify-center items-center bg-green-100 rounded-full w-10 h-10 text-primary">
 						<MapPin />
 					</div>
 					<div>
@@ -61,7 +61,7 @@ export function LocationModal() {
 							}}
 							className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all ${
 								isSelected
-									? "border-[#2e7d32] bg-green-50/80 font-bold"
+									? "border-primary bg-green-50/80 font-bold"
 									: area.isAvailable
 										? "border-gray-200 hover:border-gray-300 bg-white"
 										: "border-gray-100 bg-gray-50 opacity-60 cursor-not-allowed"
@@ -110,17 +110,17 @@ export function LocationModal() {
 						value={requestPincode}
 						onChange={(e) => setRequestPincode(e.target.value)}
 						placeholder="Enter Pincode / Locality"
-						className="flex-1 bg-white px-3 py-2 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none text-xs"
+						className="flex-1 bg-white px-3 py-2 border border-gray-200 focus:border-primary rounded-xl focus:outline-none text-xs"
 					/>
 					<button
 						type="submit"
-						className="bg-[#2e7d32] hover:bg-[#256628] px-4 py-2 rounded-xl font-bold text-white text-xs transition-colors"
+						className="bg-primary hover:bg-[#256628] px-4 py-2 rounded-xl font-bold text-white text-xs transition-colors"
 					>
 						Request
 					</button>
 				</form>
 				{requestMsg && (
-					<p className="mt-2 font-bold text-[#2e7d32] text-xs">
+					<p className="mt-2 font-bold text-primary text-xs">
 						{requestMsg}
 					</p>
 				)}

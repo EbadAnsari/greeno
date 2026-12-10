@@ -10,7 +10,7 @@ export function DeliveryOTP({ deliveryBoy }: Readonly<DeliveryOTPProps>) {
 		deliveryBoy && (
 			<div className="flex sm:flex-row flex-col justify-between items-start sm:items-center gap-4 bg-emerald-50/80 p-4 sm:p-5 border border-emerald-200/90 rounded-2xl">
 				<div className="flex items-center gap-3">
-					<div className="flex justify-center items-center bg-white shadow-xs border border-emerald-200 rounded-full w-11 h-11 text-[#2e7d32] shrink-0">
+					<div className="flex justify-center items-center bg-white shadow-xs border border-emerald-200 rounded-full w-11 h-11 text-primary shrink-0">
 						<Truck className="w-5 h-5" />
 					</div>
 					<div>
@@ -26,7 +26,7 @@ export function DeliveryOTP({ deliveryBoy }: Readonly<DeliveryOTPProps>) {
 							{deliveryBoy.mobileNumber && (
 								<a
 									href={`tel:${deliveryBoy.mobileNumber}`}
-									className="inline-flex items-center gap-1 font-semibold text-[#2e7d32] hover:underline"
+									className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
 								>
 									<Phone className="w-3.5 h-3.5" />
 									<span>{deliveryBoy.mobileNumber}</span>
@@ -47,7 +47,7 @@ export function DeliveryOTP({ deliveryBoy }: Readonly<DeliveryOTPProps>) {
 						<span className="block font-extrabold text-[10px] text-gray-400 uppercase tracking-widest">
 							Delivery Verification OTP
 						</span>
-						<span className="font-mono font-black text-[#2e7d32] text-xl tracking-widest">
+						<span className="font-mono font-black text-primary text-xl tracking-widest">
 							{deliveryBoy.otp}
 						</span>
 						<span className="block text-[10px] text-gray-500">

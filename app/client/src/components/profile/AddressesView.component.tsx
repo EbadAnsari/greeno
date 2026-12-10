@@ -52,14 +52,14 @@ export function AddressesView() {
 						});
 					}}
 					prefix="map-pin-plus"
-					className="flex justify-center items-center gap-2 bg-emerald-50/40 hover:bg-emerald-50 py-3.5 border-2 border-emerald-600 border-dashed rounded-2xl w-full font-black text-[#2e7d32] text-xs transition-colors"
+					className="flex justify-center items-center gap-2 bg-emerald-50/40 hover:bg-emerald-50 py-3.5 border-2 border-emerald-600 border-dashed rounded-2xl w-full font-black text-primary text-xs transition-colors"
 				>
 					<span>ADD NEW DELIVERY ADDRESS</span>
 				</Button> */}
 			</div>
 
 			<div className="flex items-start gap-2.5 bg-gray-50 p-3.5 border border-gray-100 rounded-2xl text-gray-600 text-xs">
-				<Verified className="stroke-[#2e7d32]" size={16} />
+				<Verified className="stroke-primary" size={16} />
 				<p className="font-medium text-[11px] leading-snug">
 					Addresses saved here will automatically be available at
 					1-tap checkout for your next-morning harvest orders in

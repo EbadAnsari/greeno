@@ -6,21 +6,21 @@ interface BuildYourBasketBannerProps {
 
 export function BuildYourBasketBanner({ onAction }: BuildYourBasketBannerProps) {
 	return (
-		<section className="group relative mb-8 overflow-hidden rounded-3xl border border-[#d6e5be] bg-gradient-to-br from-[#f3f8ea] via-[#eaf3d8] to-[#dfecc7] px-6 py-6 shadow-sm sm:px-10 sm:py-8">
+		<section className="group relative bg-gradient-to-br from-[#f3f8ea] via-[#eaf3d8] to-[#dfecc7] shadow-sm mb-8 px-6 sm:px-10 py-6 sm:py-8 border border-[#d6e5be] rounded-3xl overflow-hidden">
 			{/* Subtle organic dot matrix across the background */}
 			<div
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 opacity-35 [background-image:radial-gradient(#7cb342_1px,transparent_1px)] [background-size:20px_20px] [mask-image:linear-gradient(to_right,transparent_5%,black_45%,black_80%,transparent_100%)]"
+				className="absolute inset-0 opacity-35 pointer-events-none [background-image:radial-gradient(#7cb342_1px,transparent_1px)] [background-size:20px_20px] [mask-image:linear-gradient(to_right,transparent_5%,black_45%,black_80%,transparent_100%)]"
 			/>
 
 			{/* Soft ambient glows */}
 			<div
 				aria-hidden="true"
-				className="pointer-events-none -top-16 left-1/3 absolute h-64 w-64 rounded-full bg-[#aed581]/25 blur-3xl"
+				className="-top-16 left-1/3 absolute bg-[#aed581]/25 blur-3xl rounded-full w-64 h-64 pointer-events-none"
 			/>
 			<div
 				aria-hidden="true"
-				className="pointer-events-none -bottom-20 right-1/4 absolute h-72 w-72 rounded-full bg-[#689f38]/15 blur-3xl"
+				className="right-1/4 -bottom-20 absolute bg-[#689f38]/15 blur-3xl rounded-full w-72 h-72 pointer-events-none"
 			/>
 
 			{/* Flowing botanical wave & accent silhouettes bridging left to right */}
@@ -29,7 +29,7 @@ export function BuildYourBasketBanner({ onAction }: BuildYourBasketBannerProps) 
 				viewBox="0 0 1200 260"
 				fill="none"
 				preserveAspectRatio="none"
-				className="pointer-events-none absolute inset-0 h-full w-full"
+				className="absolute inset-0 w-full h-full pointer-events-none"
 			>
 				<path
 					d="M-40 220 C 220 120, 420 260, 720 150 C 920 75, 1080 140, 1240 60"
@@ -78,39 +78,39 @@ export function BuildYourBasketBanner({ onAction }: BuildYourBasketBannerProps) 
 				/>
 			</svg>
 
-			<div className="relative z-10 flex items-center justify-between gap-6">
+			<div className="z-10 relative flex justify-between items-center gap-6">
 				<div className="max-w-lg">
-					<div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/75 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#2e7d32] ring-1 ring-[#c5dc9d]">
-						<Leaf className="h-3 w-3" />
+					<div className="inline-flex items-center gap-1.5 bg-white/75 mb-2.5 px-3 py-1 rounded-full ring-[#c5dc9d] ring-1 font-bold text-[11px] text-primary uppercase tracking-wider">
+						<Leaf className="w-3 h-3" />
 						<span>Custom Fresh Selection</span>
 					</div>
 
-					<h2 className="font-heading mb-1.5 text-2xl font-extrabold tracking-tight text-neutral-900 sm:text-3xl">
+					<h2 className="mb-1.5 font-heading font-extrabold text-neutral-900 text-2xl sm:text-3xl tracking-tight">
 						Build Your Basket
 					</h2>
-					<p className="mb-5 text-sm text-neutral-700 sm:text-base">
+					<p className="mb-5 text-neutral-700 text-sm sm:text-base">
 						Your favorites. Your budget. Handpicked fresh to order.
 					</p>
 
 					<button
 						type="button"
 						onClick={onAction}
-						className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#2e7d32] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#256628] hover:shadow-md active:scale-[0.98]"
+						className="inline-flex items-center gap-2 bg-primary hover:bg-[#256628] shadow-sm hover:shadow-md px-6 py-2.5 rounded-full font-bold text-white text-sm active:scale-[0.98] transition-all duration-200 cursor-pointer"
 					>
 						<span>Build My Basket</span>
-						<ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+						<ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 duration-200" />
 					</button>
 				</div>
 
 				<div className="relative shrink-0">
 					<div
 						aria-hidden="true"
-						className="pointer-events-none absolute inset-2 rounded-full bg-white/60 blur-2xl"
+						className="absolute inset-2 bg-white/60 blur-2xl rounded-full pointer-events-none"
 					/>
 					<img
 						src="/banners/build-your-basket.png"
 						alt="Fresh fruit and vegetable basket"
-						className="relative w-36 object-contain transition-transform duration-500 [mask-image:radial-gradient(closest-side,black_68%,transparent_100%)] group-hover:scale-105 sm:w-52 md:w-60 lg:w-72"
+						className="relative w-36 sm:w-52 md:w-60 lg:w-72 object-contain group-hover:scale-105 transition-transform duration-500 [mask-image:radial-gradient(closest-side,black_68%,transparent_100%)]"
 					/>
 				</div>
 			</div>

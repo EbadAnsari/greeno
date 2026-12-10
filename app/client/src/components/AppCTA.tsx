@@ -1,5 +1,4 @@
 import { Megaphone } from "lucide-react";
-import type { FC } from "react";
 
 interface AppCTAProps {
 	onOpenAppStoreModal?: (platform: "android" | "ios") => void;
@@ -16,7 +15,7 @@ interface SocialPost {
 	views?: string;
 }
 
-export const AppCTA: FC<AppCTAProps> = () => {
+export function AppCTA() {
 	const socialPosts: SocialPost[] = [
 		{
 			id: "1",
@@ -167,4 +166,4 @@ export const AppCTA: FC<AppCTAProps> = () => {
 			</div>
 		</section>
 	);
-};
+}

@@ -79,7 +79,7 @@ export function AddressModal({ onSelectAddress }: AddressModalProps) {
 							<span
 								className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
 									activeTab === "select"
-										? "bg-emerald-100 text-[#2e7d32]"
+										? "bg-emerald-100 text-primary"
 										: "bg-gray-200 text-gray-600"
 								}`}
 							>

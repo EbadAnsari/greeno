@@ -121,7 +121,7 @@ export function CartSkeleton() {
 									<div className="bg-gray-200 rounded-md w-12 h-4" />
 									<div className="bg-gray-100 rounded-md w-44 h-2.5" />
 								</div>
-								<div className="bg-[#2e7d32]/20 rounded-md w-16 h-6" />
+								<div className="bg-primary/20 rounded-md w-16 h-6" />
 							</div>
 						</div>
 

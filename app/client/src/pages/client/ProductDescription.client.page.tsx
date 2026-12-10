@@ -36,7 +36,7 @@ export function ProductDescriptionPage() {
 					onClick={() => {
 						navigate(-1);
 					}}
-					className="bg-[#2e7d32] hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-extrabold text-white text-sm transition-all"
+					className="bg-primary hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-extrabold text-white text-sm transition-all"
 				>
 					Back to Produce
 				</button>
@@ -186,7 +186,7 @@ export function ProductDescriptionPage() {
 								disabled={!product.availability.inStock}
 								className={`flex-1 h-12 px-6 min-w-fit rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-[0.99] shadow-sm ${
 									product.availability.inStock
-										? "bg-[#2e7d32] hover:bg-[#256828] text-white"
+										? "bg-primary hover:bg-[#256828] text-white"
 										: "bg-gray-200 text-gray-400 cursor-not-allowed"
 								}`}
 							>

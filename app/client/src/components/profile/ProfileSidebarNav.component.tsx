@@ -17,7 +17,7 @@ function Tab({ tab, activeTab, title, badge, icon }: TabProps) {
 			to={AppRoutes.app.profile.tab(tab)}
 			className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-bold text-xs transition-all text-left cursor-pointer ${
 				activeTab
-					? "bg-emerald-50 text-[#2e7d32] shadow-2xs"
+					? "bg-emerald-50 text-primary shadow-2xs"
 					: "text-gray-700 hover:bg-gray-50"
 			}`}
 		>
@@ -60,7 +60,7 @@ export function ProfileSidebarNav({ tabs, activeTab }: ProfileSidebarNavProps) {
 
 			{/* Mandi Fresh Guarantee Card */}
 			<div className="space-y-2 bg-linear-to-br from-emerald-50 to-green-50/40 p-4 border border-emerald-100 rounded-2xl">
-				<div className="flex items-center gap-2 font-bold text-[#2e7d32] text-xs">
+				<div className="flex items-center gap-2 font-bold text-primary text-xs">
 					<Verified />
 					<span>15-Hour Harvest Promise</span>
 				</div>

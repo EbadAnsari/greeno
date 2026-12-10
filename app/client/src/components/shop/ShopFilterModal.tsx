@@ -108,7 +108,7 @@ export const ShopFilterModal: React.FC<ShopFilterModalProps> = ({
 				{/* Header */}
 				<div className="flex justify-between items-center mb-5 pb-4 border-gray-100 border-b">
 					<div className="flex items-center gap-2">
-						<Sliders className="stroke-[#2e7d32]" />
+						<Sliders className="stroke-primary" />
 						<div>
 							<h3 className="font-black text-gray-900 text-lg tracking-tight">
 								Filter Produce
@@ -153,7 +153,7 @@ export const ShopFilterModal: React.FC<ShopFilterModalProps> = ({
 									}
 									className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all border ${
 										tempPriceRange === p.id
-											? "bg-[#2e7d32] text-white border-[#2e7d32] shadow-sm"
+											? "bg-primary text-white border-primary shadow-sm"
 											: "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
 									}`}
 								>
@@ -169,7 +169,7 @@ export const ShopFilterModal: React.FC<ShopFilterModalProps> = ({
 							<label className="font-bold text-gray-500 text-xs uppercase tracking-wider">
 								Min Freshness Score
 							</label>
-							<span className="font-black text-[#2e7d32] text-xs">
+							<span className="font-black text-primary text-xs">
 								{tempMinFreshness > 0
 									? `${tempMinFreshness}%+ Fresh`
 									: "Any"}
@@ -184,7 +184,7 @@ export const ShopFilterModal: React.FC<ShopFilterModalProps> = ({
 							onChange={(e) =>
 								setTempMinFreshness(Number(e.target.value))
 							}
-							className="w-full accent-[#2e7d32] cursor-pointer"
+							className="w-full accent-primary cursor-pointer"
 						/>
 						<div className="flex justify-between mt-1 font-semibold text-[10px] text-gray-400">
 							<span>All</span>
@@ -228,7 +228,7 @@ export const ShopFilterModal: React.FC<ShopFilterModalProps> = ({
 							type="button"
 							onClick={() => setTempInStockOnly((prev) => !prev)}
 							className={`w-12 h-6 rounded-full transition-colors relative p-0.5 ${
-								tempInStockOnly ? "bg-[#2e7d32]" : "bg-gray-300"
+								tempInStockOnly ? "bg-primary" : "bg-gray-300"
 							}`}
 							aria-label="Toggle in stock only"
 						>
@@ -255,7 +255,7 @@ export const ShopFilterModal: React.FC<ShopFilterModalProps> = ({
 					<button
 						type="button"
 						onClick={handleApply}
-						className="flex-1 bg-[#2e7d32] hover:bg-[#256828] shadow-[#2e7d32]/25 shadow-lg py-3 rounded-xl font-bold text-white text-xs transition-all"
+						className="flex-1 bg-primary hover:bg-[#256828] shadow-lg shadow-primary/25 py-3 rounded-xl font-bold text-white text-xs transition-all"
 					>
 						Apply Filters
 					</button>

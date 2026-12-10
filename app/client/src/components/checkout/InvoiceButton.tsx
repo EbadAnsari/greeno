@@ -49,13 +49,13 @@ export const InvoiceButton: React.FC<InvoiceButtonProps> = ({
 
 	const getVariantStyles = () => {
 		if (variant === "primary") {
-			return "bg-[#2e7d32] hover:bg-[#256628] text-white border border-[#2e7d32]";
+			return "bg-primary hover:bg-[#256628] text-white border border-primary";
 		}
 		if (variant === "outline") {
 			return "bg-white hover:bg-gray-50 text-gray-800 border border-gray-200";
 		}
 		// secondary (default)
-		return "bg-emerald-50 hover:bg-emerald-100 text-[#2e7d32] border border-emerald-200/80";
+		return "bg-emerald-50 hover:bg-emerald-100 text-primary border border-emerald-200/80";
 	};
 
 	return (

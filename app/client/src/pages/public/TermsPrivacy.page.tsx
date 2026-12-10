@@ -131,7 +131,7 @@ export function TermsPrivacyPage() {
 				{activeTab === "terms" ? (
 					<div className="space-y-8 font-medium text-gray-700 text-xs sm:text-sm leading-relaxed">
 						<div className="pb-4 border-gray-100 border-b">
-							<span className="font-extrabold text-[#2e7d32] text-[10px] uppercase tracking-widest">
+							<span className="font-extrabold text-[10px] text-primary uppercase tracking-widest">
 								Effective Date: October 2026
 							</span>
 							<h2 className="pt-1 font-heading font-black text-gray-900 text-xl sm:text-2xl">
@@ -147,7 +147,7 @@ export function TermsPrivacyPage() {
 						{TERMS_SECTIONS.map((section) => (
 							<section key={section.id} className="space-y-2">
 								<h3 className="flex items-center gap-2 font-extrabold text-gray-900 text-base">
-									<span className="flex justify-center items-center bg-emerald-100 rounded-full w-6 h-6 font-black text-[#2e7d32] text-xs">
+									<span className="flex justify-center items-center bg-emerald-100 rounded-full w-6 h-6 font-black text-primary text-xs">
 										{section.id}
 									</span>
 									<span>{section.title}</span>
@@ -171,7 +171,7 @@ export function TermsPrivacyPage() {
 				) : (
 					<div className="space-y-8 font-medium text-gray-700 text-xs sm:text-sm leading-relaxed">
 						<div className="pb-4 border-gray-100 border-b">
-							<span className="font-extrabold text-[#2e7d32] text-[10px] uppercase tracking-widest">
+							<span className="font-extrabold text-[10px] text-primary uppercase tracking-widest">
 								Effective Date: October 2026
 							</span>
 							<h2 className="pt-1 font-heading font-black text-gray-900 text-xl sm:text-2xl">
@@ -186,7 +186,7 @@ export function TermsPrivacyPage() {
 						{PRIVACY_SECTIONS.map((section) => (
 							<section key={section.id} className="space-y-2">
 								<h3 className="flex items-center gap-2 font-extrabold text-gray-900 text-base">
-									<span className="flex justify-center items-center bg-emerald-100 rounded-full w-6 h-6 font-black text-[#2e7d32] text-xs">
+									<span className="flex justify-center items-center bg-emerald-100 rounded-full w-6 h-6 font-black text-primary text-xs">
 										{section.id}
 									</span>
 									<span>{section.title}</span>
@@ -220,7 +220,7 @@ export function TermsPrivacyPage() {
 					Write to our legal & compliance desk at{" "}
 					<a
 						href="mailto:legal@upgrademandi.com"
-						className="font-bold text-[#2e7d32] hover:underline"
+						className="font-bold text-primary hover:underline"
 					>
 						legal@upgrademandi.com
 					</a>

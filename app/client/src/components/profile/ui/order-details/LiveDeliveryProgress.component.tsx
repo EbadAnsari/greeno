@@ -55,13 +55,13 @@ export function LiveDeliveryProgress({
 		<div className="space-y-3 bg-white shadow-2xs p-4 sm:p-5 border border-gray-200/80 rounded-2xl">
 			<div className="flex justify-between items-center font-bold text-gray-700 text-xs">
 				<div className="flex items-center gap-1.5">
-					<Truck className="w-4 h-4 text-[#2e7d32]" />
+					<Truck className="w-4 h-4 text-primary" />
 					<span className="font-black text-[11px] text-gray-800 uppercase tracking-wider">
 						Live Delivery Progress
 					</span>
 				</div>
 				{order.delivery?.deliverySlot && (
-					<span className="font-bold text-[#2e7d32] text-xs">
+					<span className="font-bold text-primary text-xs">
 						Slot: {order.delivery.deliverySlot}
 					</span>
 				)}
@@ -83,7 +83,7 @@ export function LiveDeliveryProgress({
 								<div
 									className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
 										isComplete
-											? "bg-[#2e7d32] text-white shadow-xs"
+											? "bg-primary text-white shadow-xs"
 											: "bg-gray-100 text-gray-400 border border-gray-200"
 									} ${isCurrent ? "ring-4 ring-emerald-100" : ""}`}
 								>

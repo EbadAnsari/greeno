@@ -55,7 +55,7 @@ export function OrderHistoryModal({
 				{/* Header */}
 				<div className="flex justify-between items-center pb-4 border-gray-100 border-b">
 					<div className="flex items-center gap-3">
-						<div className="flex justify-center items-center bg-emerald-50 rounded-full w-10 h-10 text-[#2e7d32]">
+						<div className="flex justify-center items-center bg-emerald-50 rounded-full w-10 h-10 text-primary">
 							<Truck />
 						</div>
 						<div>
@@ -92,7 +92,7 @@ export function OrderHistoryModal({
 									onClose();
 									onContinueShopping();
 								}}
-								className="bg-[#2e7d32] shadow-xs px-5 py-2.5 rounded-full font-extrabold text-white text-xs"
+								className="bg-primary shadow-xs px-5 py-2.5 rounded-full font-extrabold text-white text-xs"
 							>
 								Browse Produce
 							</button>
@@ -124,7 +124,7 @@ export function OrderHistoryModal({
 								<div className="bg-white p-3.5 border border-gray-100 rounded-xl">
 									<div className="flex justify-between items-center mb-2 font-extrabold text-[11px] text-gray-700 uppercase tracking-wider">
 										<span>Order Progress</span>
-										<span className="text-[#2e7d32]">
+										<span className="text-primary">
 											{/* {ord.deliveryDetails.deliverySlot} */}
 										</span>
 									</div>
@@ -174,7 +174,7 @@ export function OrderHistoryModal({
 												<span
 													className={`material-symbols-outlined text-lg ${
 														s.active
-															? "text-[#2e7d32]"
+															? "text-primary"
 															: "text-gray-300"
 													}`}
 												>
@@ -217,7 +217,7 @@ export function OrderHistoryModal({
 											Payment:
 										</span>{" "}
 										{ord.paymentDetails.method} •{" "}
-										<span className="font-extrabold text-[#2e7d32]">
+										<span className="font-extrabold text-primary">
 											Total ₹{ord.price.totalAmount}
 										</span>
 									</p>

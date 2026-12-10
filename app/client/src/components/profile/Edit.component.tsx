@@ -99,7 +99,7 @@ export function Edit() {
 						onChange={(e) => setMobileNumber(e.target.value)}
 						placeholder="9876543210"
 						error={errors.mobileNumber}
-						// className="bg-gray-50 py-3 pr-4 pl-12 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
+						// className="bg-gray-50 py-3 pr-4 pl-12 border border-gray-200 focus:border-primary rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
 					/>
 				</div>
 
@@ -113,7 +113,7 @@ export function Edit() {
 						onChange={(e) => setEmail(e.target.value)}
 						placeholder="name@example.com"
 						error={errors.email}
-						// className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
+						// className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-primary rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
 					/>
 				</div>
 
@@ -148,7 +148,7 @@ export function Edit() {
 							},
 						]}
 						onChange={(e) => setPrimaryHealthGoal(e.target.value)}
-						// className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-[#2e7d32] rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
+						// className="bg-gray-50 px-4 py-3 border border-gray-200 focus:border-primary rounded-xl focus:outline-none w-full font-semibold text-gray-900 text-xs"
 					/>
 				</div>
 
@@ -163,7 +163,7 @@ export function Edit() {
 					<Button
 						onClick={handleSubmit}
 						loading={isSaving}
-						className="flex-1 bg-[#2e7d32] hover:bg-[#256828] shadow-md py-3.5 rounded-2xl w-1/2 font-extrabold text-white text-xs transition-colors"
+						className="flex-1 bg-primary hover:bg-[#256828] shadow-md py-3.5 rounded-2xl w-1/2 font-extrabold text-white text-xs transition-colors"
 					>
 						Save Profile
 					</Button>

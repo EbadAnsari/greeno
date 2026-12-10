@@ -20,8 +20,8 @@ export function JourneySection() {
 			title: "Daily Harvest Allocation",
 			description:
 				"Orders placed directly reserve crops freshly picked that afternoon from verified regional farms, locking in peak botanical freshness.",
-			accentColor: "text-[#2e7d32]",
-			badgeBg: "bg-emerald-50 text-[#2e7d32] border-emerald-200/60",
+			accentColor: "text-primary",
+			badgeBg: "bg-emerald-50 text-primary border-emerald-200/60",
 		},
 		{
 			time: "11:00 PM",
@@ -40,8 +40,8 @@ export function JourneySection() {
 			title: "Multi-Point Freshness Audit",
 			description:
 				"Every batch passes rigorous brix sweetness indexing, surface integrity scans, and pesticide-free purity verification before departure clearance.",
-			accentColor: "text-[#2e7d32]",
-			badgeBg: "bg-emerald-50 text-[#2e7d32] border-emerald-200/60",
+			accentColor: "text-primary",
+			badgeBg: "bg-emerald-50 text-primary border-emerald-200/60",
 		},
 		{
 			time: "09:00 AM – 12:00 PM",
@@ -62,8 +62,8 @@ export function JourneySection() {
 
 			{/* Section Header */}
 			<div className="z-10 relative mx-auto mb-16 max-w-lg text-center">
-				<span className="inline-flex items-center gap-1.5 bg-emerald-100/70 mb-3 px-3.5 py-1 border border-emerald-200/80 rounded-full font-semibold text-[#2e7d32] text-xs uppercase tracking-wide">
-					<span className="bg-[#2e7d32] rounded-full w-1.5 h-1.5 animate-pulse" />
+				<span className="inline-flex items-center gap-1.5 bg-emerald-100/70 mb-3 px-3.5 py-1 border border-emerald-200/80 rounded-full font-semibold text-primary text-xs uppercase tracking-wide">
+					<span className="bg-primary rounded-full w-1.5 h-1.5 animate-pulse" />
 					Farm-to-Doorstep Logistics
 				</span>
 				<h2 className="font-heading font-extrabold text-gray-900 text-3xl sm:text-4xl tracking-tight">
@@ -130,7 +130,7 @@ export function JourneySection() {
 			{/* Bottom Transparency Summary Bar */}
 			<div className="flex sm:flex-row flex-col justify-between items-center gap-3 bg-white/80 backdrop-blur-md mx-auto mt-14 p-4 border border-emerald-100 rounded-2xl max-w-xl sm:text-left text-center">
 				<div className="flex items-center gap-3">
-					<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-[#2e7d32] shrink-0">
+					<div className="flex justify-center items-center bg-emerald-100 rounded-xl w-9 h-9 text-primary shrink-0">
 						<Zap className="w-5 h-5" />
 					</div>
 					<div>
@@ -143,7 +143,7 @@ export function JourneySection() {
 						</p>
 					</div>
 				</div>
-				<span className="bg-emerald-50 px-3 py-1 border border-emerald-200/60 rounded-full font-bold text-[#2e7d32] text-xs shrink-0">
+				<span className="bg-emerald-50 px-3 py-1 border border-emerald-200/60 rounded-full font-bold text-primary text-xs shrink-0">
 					Active Daily
 				</span>
 			</div>
