@@ -1,6 +1,6 @@
 import React from "react";
 
-export interface BannerCardProps {
+interface CardProps {
 	imageSrc: string;
 	alt: string;
 	action?: string;
@@ -8,13 +8,7 @@ export interface BannerCardProps {
 	className?: string;
 }
 
-export function BannerCard({
-	imageSrc,
-	alt,
-	action,
-	onClick,
-	className = "",
-}: BannerCardProps) {
+function Card({ imageSrc, alt, action, onClick, className = "" }: CardProps) {
 	return (
 		<button
 			type="button"
@@ -32,12 +26,12 @@ export function BannerCard({
 	);
 }
 
-export interface BannerGridProps {
+interface GridProps {
 	children: React.ReactNode;
 	className?: string;
 }
 
-export function BannerGrid({ children, className = "" }: BannerGridProps) {
+function Grid({ children, className = "" }: GridProps) {
 	return (
 		<div
 			className={`grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 lg:gap-6 ${className}`}
@@ -46,3 +40,8 @@ export function BannerGrid({ children, className = "" }: BannerGridProps) {
 		</div>
 	);
 }
+
+export const Banner = {
+	Grid,
+	Card,
+};

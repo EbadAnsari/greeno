@@ -1,7 +1,7 @@
 import { AppRoutes } from "@routes";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { Category } from "../types";
+import type { Category } from "../../types";
 
 const CATEGORIES: (Omit<Category, "icon"> & {
 	image: string;

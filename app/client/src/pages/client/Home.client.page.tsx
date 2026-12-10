@@ -1,6 +1,7 @@
-import { BannerCard, BannerGrid } from "@components/BannerCard";
-import { Categories } from "@components/Categories";
-import { SearchBar } from "@components/SearchBar";
+import { Banner } from "@components/home/BannerCard";
+import { BuildYourBasketBanner } from "@components/home/BuildYourBasketBanner";
+import { Categories } from "@components/home/Categories";
+import { SearchBar } from "@components/home/SearchBar";
 import { ProductSection } from "@components/shop/ProductSection";
 import { useProduct } from "@stores/client";
 
@@ -13,25 +14,20 @@ export function HomePage() {
 			<SearchBar />
 
 			{/* Banners */}
-			<BannerGrid className="mb-8">
-				<BannerCard
+			<Banner.Grid className="mb-8">
+				<Banner.Card
 					imageSrc="/banners/catering.png"
 					alt="Catering — Explore"
 					action="Catering"
 					onClick={() => {}}
 				/>
-				<BannerCard
+				<Banner.Card
 					imageSrc="/banners/family event.png"
 					alt="Catering — Explore"
 					action="Catering"
 					onClick={() => {}}
 				/>
-			</BannerGrid>
-
-			{/* Special Offers Carousel */}
-			{/* <div id="offers-section">
-				<Offers onClaimOffer={(offerName) => {}} />
-			</div> */}
+			</Banner.Grid>
 
 			{/* Product Discovery Strip */}
 			<ProductSection
@@ -43,6 +39,13 @@ export function HomePage() {
 
 			{/* Categories */}
 			<Categories />
+
+			<BuildYourBasketBanner />
+
+			{/* Special Offers Carousel */}
+			{/* <div id="offers-section">
+				<Offers onClaimOffer={(offerName) => {}} />
+			</div> */}
 
 			{/* Health Boxes Section */}
 			{/* TODO Handle this */}

@@ -1,7 +1,7 @@
 import { AppRoutes } from "@routes";
 import { KeyboardEvent, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Input } from "./ui/Input.ui";
+import { Input } from "../ui/Input.ui";
 
 export function SearchBar() {
 	const [query, setQuery] = useState("");
