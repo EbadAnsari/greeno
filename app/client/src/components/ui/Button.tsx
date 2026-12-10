@@ -13,15 +13,15 @@ import { twMerge } from "tailwind-merge";
  */
 export const VariantTokens = {
 	primary: {
-		subtle: "bg-[#2e7d32]/12 border border-[#2e7d32]/50 text-[#1b5e20] hover:bg-[#2e7d32]/18 hover:border-[#2e7d32]/75 hover:text-[#124116] active:bg-[#2e7d32]/25 active:border-[#2e7d32] shadow-2xs focus-visible:ring-[#2e7d32]/35",
-		solid: "bg-[#2e7d32] border border-[#1b5e20] text-white hover:bg-[#256528] hover:border-[#144718] active:bg-[#1e5220] shadow-xs focus-visible:ring-[#2e7d32]/35",
-		border: "border-[#2e7d32]/50",
-		text: "text-[#1b5e20]",
+		subtle: "bg-primary/12 border border-primary/50 text-primary-border hover:bg-primary/18 hover:border-primary/75 hover:text-primary-darker active:bg-primary/25 active:border-primary shadow-2xs focus-visible:ring-primary/35",
+		solid: "bg-primary border border-primary-border text-white hover:bg-primary-hover hover:border-primary-dark active:bg-primary-active shadow-xs focus-visible:ring-primary/35",
+		border: "border-primary/50",
+		text: "text-primary-border",
 	},
 	secondary: {
-		subtle: "bg-slate-50 border border-slate-300 text-slate-800 hover:bg-slate-100 hover:border-slate-400 hover:text-slate-950 active:bg-slate-200/70 active:border-slate-500 focus-visible:ring-slate-400/40",
-		solid: "bg-slate-800 border border-slate-950 text-white hover:bg-slate-900 active:bg-slate-950 shadow-xs focus-visible:ring-slate-600/35",
-		border: "border-slate-300",
+		subtle: "bg-secondary-subtle border border-secondary-border text-slate-800 hover:bg-slate-100 hover:border-slate-400 hover:text-slate-950 active:bg-slate-200/70 active:border-slate-500 focus-visible:ring-slate-400/40",
+		solid: "bg-secondary border border-slate-950 text-white hover:bg-slate-900 active:bg-slate-950 shadow-xs focus-visible:ring-slate-600/35",
+		border: "border-secondary-border",
 		text: "text-slate-800",
 	},
 	outline: {
@@ -37,28 +37,28 @@ export const VariantTokens = {
 		text: "text-slate-700",
 	},
 	success: {
-		subtle: "bg-emerald-50 border border-emerald-300 text-emerald-800 hover:bg-emerald-100 hover:border-emerald-400 hover:text-emerald-950 active:bg-emerald-200/70 active:border-emerald-500 focus-visible:ring-emerald-500/35",
-		solid: "bg-emerald-600 border border-emerald-700 text-white hover:bg-emerald-700 hover:border-emerald-800 active:bg-emerald-800 shadow-xs focus-visible:ring-emerald-500/35",
-		border: "border-emerald-300",
-		text: "text-emerald-800",
+		subtle: "bg-success-subtle border border-success-border text-success-text hover:bg-emerald-100 hover:border-emerald-400 hover:text-emerald-950 active:bg-emerald-200/70 active:border-emerald-500 focus-visible:ring-success/35",
+		solid: "bg-success border border-emerald-700 text-white hover:bg-emerald-700 hover:border-emerald-800 active:bg-emerald-800 shadow-xs focus-visible:ring-success/35",
+		border: "border-success-border",
+		text: "text-success-text",
 	},
 	danger: {
-		subtle: "bg-rose-50 border border-rose-300 text-rose-800 hover:bg-rose-100 hover:border-rose-400 hover:text-rose-950 active:bg-rose-200/70 active:border-rose-500 focus-visible:ring-rose-500/35",
-		solid: "bg-rose-600 border border-rose-700 text-white hover:bg-rose-700 hover:border-rose-800 active:bg-rose-800 shadow-xs focus-visible:ring-rose-500/35",
-		border: "border-rose-300",
-		text: "text-rose-800",
+		subtle: "bg-danger-subtle border border-danger-border text-danger-text hover:bg-rose-100 hover:border-rose-400 hover:text-rose-950 active:bg-rose-200/70 active:border-rose-500 focus-visible:ring-danger/35",
+		solid: "bg-danger border border-rose-700 text-white hover:bg-rose-700 hover:border-rose-800 active:bg-rose-800 shadow-xs focus-visible:ring-danger/35",
+		border: "border-danger-border",
+		text: "text-danger-text",
 	},
 	warning: {
-		subtle: "bg-amber-50 border border-amber-300 text-amber-800 hover:bg-amber-100 hover:border-amber-400 hover:text-amber-950 active:bg-amber-200/70 active:border-amber-500 focus-visible:ring-amber-500/35",
-		solid: "bg-amber-500 border border-amber-600 text-white hover:bg-amber-600 hover:border-amber-700 active:bg-amber-700 shadow-xs focus-visible:ring-amber-500/35",
-		border: "border-amber-300",
-		text: "text-amber-800",
+		subtle: "bg-warning-subtle border border-warning-border text-warning-text hover:bg-amber-100 hover:border-amber-400 hover:text-amber-950 active:bg-amber-200/70 active:border-amber-500 focus-visible:ring-warning/35",
+		solid: "bg-warning border border-amber-600 text-white hover:bg-amber-600 hover:border-amber-700 active:bg-amber-700 shadow-xs focus-visible:ring-warning/35",
+		border: "border-warning-border",
+		text: "text-warning-text",
 	},
 	info: {
-		subtle: "bg-sky-50 border border-sky-300 text-sky-800 hover:bg-sky-100 hover:border-sky-400 hover:text-sky-950 active:bg-sky-200/70 active:border-sky-500 focus-visible:ring-sky-500/35",
-		solid: "bg-sky-600 border border-sky-700 text-white hover:bg-sky-700 hover:border-sky-800 active:bg-sky-800 shadow-xs focus-visible:ring-sky-500/35",
-		border: "border-sky-300",
-		text: "text-sky-800",
+		subtle: "bg-info-subtle border border-info-border text-info-text hover:bg-sky-100 hover:border-sky-400 hover:text-sky-950 active:bg-sky-200/70 active:border-sky-500 focus-visible:ring-info/35",
+		solid: "bg-info border border-sky-700 text-white hover:bg-sky-700 hover:border-sky-800 active:bg-sky-800 shadow-xs focus-visible:ring-info/35",
+		border: "border-info-border",
+		text: "text-info-text",
 	},
 } as const;
 
