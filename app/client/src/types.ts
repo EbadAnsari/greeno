@@ -1,4 +1,3 @@
-import { IconName } from "@components/icons/DynamicIcon";
 import { ProductsType } from "@shared/types";
 
 export interface HealthBox {
@@ -17,16 +16,9 @@ export interface HealthBox {
 }
 
 export interface Category {
-	category:
-		| "all"
-		| "ready"
-		| "fresh"
-		| "premium"
-		| "boxes"
-		| "bouquets"
-		| "immunity";
+	category: "fruits" | "vegetables" | "flowers" | "cut-veg" | "all";
 	name: string;
-	icon: IconName;
+	icon: string;
 	colorClass?: string;
 }
 

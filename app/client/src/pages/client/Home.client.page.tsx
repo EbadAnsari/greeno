@@ -1,4 +1,5 @@
 import { BannerCard, BannerGrid } from "@components/BannerCard";
+import { Categories } from "@components/Categories";
 import { SearchBar } from "@components/SearchBar";
 import { ProductSection } from "@components/shop/ProductSection";
 import { useProduct } from "@stores/client";
@@ -27,9 +28,6 @@ export function HomePage() {
 				/>
 			</BannerGrid>
 
-			{/* Categories */}
-			{/* <Categories /> */}
-
 			{/* Special Offers Carousel */}
 			{/* <div id="offers-section">
 				<Offers onClaimOffer={(offerName) => {}} />
@@ -42,6 +40,9 @@ export function HomePage() {
 				title="Great Deals Today"
 				subtitle="Fresh choices, selected for your everyday."
 			/>
+
+			{/* Categories */}
+			<Categories />
 
 			{/* Health Boxes Section */}
 			{/* TODO Handle this */}

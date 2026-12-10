@@ -1,61 +1,86 @@
 import { AppRoutes } from "@routes";
-import {
-	ArrowRight,
-	Diamond,
-	Gift,
-	Package,
-	ShieldCheck,
-	Sprout,
-	UtensilsCrossed,
-} from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { CATEGORIES } from "../data/mockData";
+import type { Category } from "../types";
 
-const CATEGORY_ICON_MAP: Record<string, ReactNode> = {
-	fresh: <Sprout className="w-7 h-7 text-[#2e7d32]" />,
-	ready: <UtensilsCrossed className="w-7 h-7 text-[#ff9800]" />,
-	premium: <Diamond className="w-7 h-7 text-[#2e7d32]" />,
-	boxes: <Package className="w-7 h-7 text-gray-500" />,
-	bouquets: <Gift className="w-7 h-7 text-gray-500" />,
-	immunity: <ShieldCheck className="w-7 h-7 text-[#2e7d32]" />,
-};
+const CATEGORIES: (Omit<Category, "icon"> & {
+	image: string;
+	to: string;
+	bgClass: string;
+})[] = [
+	{
+		category: "fruits",
+		name: "Fruits",
+		to: AppRoutes.app.shop.category("fruits"),
+		bgClass: "bg-[#f2f7e5]",
+		image: "/categories/fruits.jpg",
+	},
+	{
+		category: "vegetables",
+		name: "Vegetables",
+		to: AppRoutes.app.shop.category("vegetables"),
+		bgClass: "bg-[#f2f7e5]",
+		image: "/categories/vegetables.jpg",
+	},
+	{
+		category: "flowers",
+		name: "Flowers",
+		to: AppRoutes.app.shop.category("flowers"),
+		bgClass: "bg-[#fdf0ec]",
+		image: "/categories/flowers.jpg",
+	},
+	{
+		category: "cut-veg",
+		name: "Cut Veg",
+		to: AppRoutes.app.shop.category("cut-veg"),
+		bgClass: "bg-[#fff4e6]",
+		image: "/categories/cut-veg.jpg",
+	},
+	{
+		category: "all",
+		name: "All",
+		to: AppRoutes.app.shop.index,
+		bgClass: "bg-[#f2f7e5]",
+		image: "/categories/all.jpg",
+	},
+];
 
 export function Categories() {
 	return (
-		<section className="pb-10">
-			<div className="flex justify-between items-center mb-6 px-6">
-				<h2 className="font-heading font-extrabold text-gray-900 text-2xl tracking-tight">
-					Categories
+		<section className="mb-8">
+			<div className="flex justify-between items-center mb-3.5 px-1">
+				<h2 className="flex items-center gap-2.5 before:bg-linear-to-b before:from-[#82d400] before:to-[#008600] before:rounded-[5px] before:w-1.25 before:h-[1em] font-bold text-[clamp(18px,3.7vw,32px)] text-gray-900 tracking-[-0.5px] before:shrink-0">
+					Shop by Category
 				</h2>
 				<Link
 					to={AppRoutes.app.shop.index}
-					className="flex items-center gap-1 font-bold text-[#2e7d32] text-sm hover:underline"
+					className="flex items-center gap-1 font-bold text-primary text-xs sm:text-sm hover:underline"
 				>
 					<span>View All</span>
 					<ArrowRight className="w-4 h-4" />
 				</Link>
 			</div>
 
-			<div className="flex gap-5 px-6 pb-4 overflow-x-auto scroll-smooth no-scrollbar">
-				{CATEGORIES.map((category) => {
-					return (
-						<Link
-							key={category.category}
-							to={AppRoutes.app.shop.category(category.category)}
-							className="group flex flex-col items-center gap-3 focus:outline-none min-w-19.5"
-						>
-							<div className="flex justify-center items-center bg-white premium-shadow border border-gray-100/80 hover:border-gray-200 rounded-4xl w-18 sm:w-20 h-18 sm:h-20 text-gray-700 transition-all card-interaction">
-								{CATEGORY_ICON_MAP[category.category] || (
-									<Sprout className="w-7 h-7 text-gray-500" />
-								)}
-							</div>
-							<span className="font-bold text-[13px] text-gray-600 transition-colors">
-								{category.name}
-							</span>
-						</Link>
-					);
-				})}
+			<div className="gap-2 grid grid-cols-5">
+				{CATEGORIES.map((category) => (
+					<Link
+						key={category.category}
+						to={category.to}
+						className={`group flex flex-col items-center justify-center gap-1.5 rounded-2xl px-0.75 pt-1.5 pb-2.5 min-w-0 text-center font-bold text-[clamp(10px,2.3vw,20px)] text-gray-900 transition-transform active:scale-95 hover:brightness-95 ${category.bgClass}`}
+					>
+						<div className="rounded-xl w-full aspect-[1.4] overflow-hidden">
+							<img
+								src={category.image}
+								alt={category.name}
+								className="w-full h-full object-contain"
+								loading="lazy"
+							/>
+						</div>
+						<span className="px-0.5 w-full truncate leading-tight">
+							{category.name}
+						</span>
+					</Link>
+				))}
 			</div>
 		</section>
 	);
