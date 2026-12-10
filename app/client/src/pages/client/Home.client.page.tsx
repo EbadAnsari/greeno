@@ -1,3 +1,4 @@
+import { BannerCard, BannerGrid } from "@components/BannerCard";
 import { Categories } from "@components/Categories";
 import { Offers } from "@components/Offers";
 import { SearchBar } from "@components/SearchBar";
@@ -14,6 +15,16 @@ export function HomePage() {
 
 			{/* Categories */}
 			<Categories />
+
+			{/* Banners */}
+			<BannerGrid className="mb-8">
+				<BannerCard
+					imageSrc="/banners/catering.png"
+					alt="Catering — Explore"
+					action="Catering"
+					onClick={() => {}}
+				/>
+			</BannerGrid>
 
 			{/* Special Offers Carousel */}
 			<div id="offers-section">

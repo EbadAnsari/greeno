@@ -167,7 +167,8 @@ export function Button({
 		(typeof loading === "boolean" && loading) ||
 		typeof loading === "number";
 
-	const resolvedTone: Tone = tone ?? (variant === "primary" ? "solid" : "subtle");
+	const resolvedTone: Tone =
+		tone ?? (variant === "primary" ? "solid" : "subtle");
 	const variantStyle =
 		VariantTokens[variant]?.[resolvedTone] ?? VariantColors[variant];
 	const sizeToken = SizeTokens[size] ?? SizeTokens.md;

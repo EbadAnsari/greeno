@@ -1,12 +1,14 @@
 import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
 import { CExtract, Vomit } from "@shared/types";
 import { Eye, EyeOff } from "lucide-react";
+import dynamicIconImports from "lucide-react/dynamicIconImports";
 import {
 	ForwardedRef,
 	forwardRef,
 	HTMLInputTypeAttribute,
 	InputHTMLAttributes,
 	KeyboardEvent,
+	ReactNode,
 	SelectHTMLAttributes,
 	TextareaHTMLAttributes,
 	useState,
@@ -23,8 +25,13 @@ export interface SelectOption {
 interface BaseInputProps {
 	label?: string;
 	error?: string;
-	prefix?: IconName;
-	suffix?: IconName;
+	prefix?: IconName | ReactNode;
+	suffix?: IconName | ReactNode;
+	containerClassName?: string;
+	inputClassName?: string;
+	prefixClassName?: string;
+	suffixClassName?: string;
+	labelClassName?: string;
 	onEnterKeyHit?: () => void;
 }
 
@@ -120,6 +127,32 @@ const TextAreaValue = forwardRef<
 	<textarea ref={ref} id={textAreaProps.name} {...textAreaProps} />
 ));
 
+function renderAffix(
+	affix: IconName | ReactNode,
+	defaultClassName: string,
+	customClassName?: string,
+) {
+	if (!affix) return null;
+	if (typeof affix === "string" && affix in dynamicIconImports) {
+		return (
+			<DynamicIcon
+				name={affix as IconName}
+				size={16}
+				className={twMerge(
+					defaultClassName,
+					"stroke-gray-400",
+					customClassName,
+				)}
+			/>
+		);
+	}
+	return (
+		<span className={twMerge(defaultClassName, "text-sm", customClassName)}>
+			{affix}
+		</span>
+	);
+}
+
 export const Input = forwardRef<
 	HTMLInputElement | HTMLSelectElement,
 	InputComponentProps
@@ -131,6 +164,11 @@ export const Input = forwardRef<
 			prefix,
 			error,
 			className,
+			containerClassName,
+			inputClassName,
+			prefixClassName,
+			suffixClassName,
+			labelClassName,
 			onEnterKeyHit,
 			onKeyDown,
 			...props
@@ -141,9 +179,10 @@ export const Input = forwardRef<
 
 		const disabledClassName = props.disabled ? "cursor-not-allowed" : "";
 
-		const inputClassName = twMerge(
+		const mergedInputClassName = twMerge(
 			"flex-1 bg-transparent py-3 outline-none w-full min-w-max font-display text-[length:inherit] text-text1 placeholder:text-text3 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none resize-none [appearance:textfield]",
 			disabledClassName,
+			inputClassName,
 		);
 
 		function handleKeyDown(
@@ -172,6 +211,7 @@ export const Input = forwardRef<
 							props.type !== "checkbox"
 								? "text-gray-400 uppercase"
 								: "text-slate-700 text-sm",
+							labelClassName,
 						)}
 					>
 						{`${label} ${props.required ? "*" : ""}`}
@@ -179,29 +219,22 @@ export const Input = forwardRef<
 				)}
 				<div
 					className={twMerge(
-						"flex items-center bg-surface px-3 focus-within:border-green rounded-xl text-[length:inherit] transition-colors",
+						"flex items-center bg-surface px-3 focus-within:border-green rounded-xl w-full text-[length:inherit] transition-colors",
 						error ? "border-red" : "border-border",
 						props.type !== "checkbox"
 							? "bg-gray-50 border border-gray-200"
 							: "",
+						containerClassName,
 					)}
 				>
-					{prefix && (
-						<span className="mr-2 text-sm shrink-0">
-							<DynamicIcon
-								name={prefix}
-								size={16}
-								className="stroke-gray-400"
-							/>
-						</span>
-					)}
+					{prefix && renderAffix(prefix, "mr-2 shrink-0", prefixClassName)}
 					{(() => {
 						switch (props.type) {
 							case "select":
 								return (
 									<SelectValue
 										{...(props as any)}
-										className={inputClassName}
+										className={mergedInputClassName}
 										ref={ref}
 										onKeyDown={handleKeyDown as any}
 									/>
@@ -210,7 +243,7 @@ export const Input = forwardRef<
 								return (
 									<TextAreaValue
 										{...(props as any)}
-										className={inputClassName}
+										className={mergedInputClassName}
 										ref={ref}
 										onKeyDown={handleKeyDown as any}
 									/>
@@ -219,7 +252,7 @@ export const Input = forwardRef<
 								return (
 									<InputValue
 										{...(props as any)}
-										className={inputClassName}
+										className={mergedInputClassName}
 										eyeToggle={eyeToggle}
 										ref={ref}
 										onKeyDown={handleKeyDown as any}
@@ -227,15 +260,7 @@ export const Input = forwardRef<
 								);
 						}
 					})()}
-					{suffix && (
-						<span className="ml-2 text-sm shrink-0">
-							<DynamicIcon
-								name={suffix}
-								size={16}
-								className="stroke-gray-400"
-							/>
-						</span>
-					)}
+					{suffix && renderAffix(suffix, "ml-2 shrink-0", suffixClassName)}
 					{props.type === "password" && (
 						<span
 							className="ml-2 text-sm cursor-pointer shrink-0"

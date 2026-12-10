@@ -1,5 +1,40 @@
 @import "tailwindcss";
 
+@theme {
+	/* Primary (Brand Green) */
+	--color-primary: #2e7d32;
+	--color-primary-hover: #256528;
+	--color-primary-active: #1e5220;
+	--color-primary-border: #1b5e20;
+	--color-primary-dark: #144718;
+	--color-primary-darker: #124116;
+
+	/* Semantic Variant Colors */
+	--color-secondary: var(--color-slate-800);
+	--color-secondary-subtle: var(--color-slate-50);
+	--color-secondary-border: var(--color-slate-300);
+
+	--color-success: var(--color-emerald-600);
+	--color-success-subtle: var(--color-emerald-50);
+	--color-success-border: var(--color-emerald-300);
+	--color-success-text: var(--color-emerald-800);
+
+	--color-danger: var(--color-rose-600);
+	--color-danger-subtle: var(--color-rose-50);
+	--color-danger-border: var(--color-rose-300);
+	--color-danger-text: var(--color-rose-800);
+
+	--color-warning: var(--color-amber-500);
+	--color-warning-subtle: var(--color-amber-50);
+	--color-warning-border: var(--color-amber-300);
+	--color-warning-text: var(--color-amber-800);
+
+	--color-info: var(--color-sky-600);
+	--color-info-subtle: var(--color-sky-50);
+	--color-info-border: var(--color-sky-300);
+	--color-info-text: var(--color-sky-800);
+}
+
 @layer base {
 	html,
 	body {
@@ -193,5 +228,5 @@
 
 html body p.firebase-emulator-warning {
 	/* position: relative !important; */
-	display: none !important;
+	/* display: none !important; */
 }

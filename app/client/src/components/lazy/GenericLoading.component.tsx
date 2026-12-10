@@ -1,6 +1,7 @@
 import { DynamicIcon } from "@components/icons/DynamicIcon";
 
 export function GenericLoading() {
+	return null;
 	return (
 		<div className="top-0 left-0 z-50 fixed flex flex-col justify-center items-center bg-white min-w-screen min-h-screen text-center animate-fade-in">
 			{/* Animated Spinner with pulse backdrop */}

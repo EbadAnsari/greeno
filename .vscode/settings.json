@@ -1,4 +1,10 @@
 {
-	"typescript.preferences.importModuleSpecifierEnding": "minimal",
-	"javascript.preferences.importModuleSpecifierEnding": "minimal"
+	"tailwindCSS.classAttributes": [
+		"class",
+		"className",
+		"ngClass",
+		"class:list",
+		".*ClassName"
+	],
+	"tailwindCSS.classFunctions": ["twMerge"]
 }
