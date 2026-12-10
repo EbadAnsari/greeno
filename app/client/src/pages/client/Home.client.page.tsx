@@ -1,6 +1,4 @@
 import { BannerCard, BannerGrid } from "@components/BannerCard";
-import { Categories } from "@components/Categories";
-import { Offers } from "@components/Offers";
 import { SearchBar } from "@components/SearchBar";
 import { ProductSection } from "@components/shop/ProductSection";
 import { useProduct } from "@stores/client";
@@ -30,17 +28,18 @@ export function HomePage() {
 			</BannerGrid>
 
 			{/* Categories */}
-			<Categories />
+			{/* <Categories /> */}
 
 			{/* Special Offers Carousel */}
-			<div id="offers-section">
+			{/* <div id="offers-section">
 				<Offers onClaimOffer={(offerName) => {}} />
-			</div>
+			</div> */}
 
 			{/* Product Discovery Strip */}
 			<ProductSection
+				icon="tag"
 				products={products.slice(0, 6)}
-				title="TODAY'S UPGRADE PICKS"
+				title="Great Deals Today"
 				subtitle="Fresh choices, selected for your everyday."
 			/>
 

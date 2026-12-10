@@ -17,7 +17,7 @@ export function SearchBar() {
 	}
 
 	return (
-		<section className="z-20 relative px-6 pb-6">
+		<section>
 			{/* <div className=""> */}
 			{/* <SearchIcon className="stroke-current shrink-0" size={20} /> */}
 			<Input

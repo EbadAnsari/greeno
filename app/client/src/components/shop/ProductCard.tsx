@@ -2,7 +2,6 @@ import { Button } from "@components/ui/Button";
 import { AppRoutes } from "@routes";
 import { Product } from "@shared/types";
 import { useCart, useWishlist } from "@stores/client";
-import { lifeToString } from "@utils/convertor.utils";
 import { memo } from "react";
 import { Link } from "react-router-dom";
 
@@ -28,132 +27,131 @@ export const ProductCard = memo(({ product }: ProductCardProps) => {
 	const quantityInCart = getItemQuantity(product.pid);
 
 	return (
-		<div className="group relative flex flex-col justify-between bg-white shadow-sm hover:shadow-md p-3 sm:p-4 border border-gray-100 rounded-2xl transition-all">
-			{/* Image Container & Badges */}
+		<article className="group relative flex flex-col bg-white shadow-[0_3px_6px_rgba(0,0,0,0.133)] p-2 sm:p-3 rounded-[clamp(12px,3vw,28px)] min-w-0">
+			{/* Discount Badge */}
+			{discountPercent > 0 ? (
+				<span className="self-start bg-[#e8f8b1] px-2 py-1 rounded-[20px] font-extrabold text-[clamp(9px,2.1vw,18px)] whitespace-nowrap">
+					{discountPercent}% OFF
+				</span>
+			) : product.tag ? (
+				<span className="self-start bg-[#e8f8b1] px-2 py-1 rounded-[20px] font-extrabold text-[clamp(9px,2.1vw,18px)] whitespace-nowrap">
+					{product.tag}
+				</span>
+			) : null}
+
+			{/* Wishlist Button */}
+			<Button
+				variant="secondary"
+				onClick={(e) => {
+					e.preventDefault();
+					toggleWishlist(product);
+				}}
+				aria-label={
+					isWishlisted
+						? `Remove ${product.name} from wishlist`
+						: `Add ${product.name} to wishlist`
+				}
+				prefix="heart"
+				prefixClassName={
+					isWishlisted
+						? "fill-red-500 stroke-red-500"
+						: "text-gray-400"
+				}
+				className="top-2.5 right-2.5 z-10 absolute p-0 rounded-full size-8"
+			/>
+
+			{/* Product Image */}
 			<Link
 				to={AppRoutes.app.product.pdp(product.pid)}
-				className="relative bg-gray-50 mb-3 rounded-xl w-full aspect-square overflow-hidden group-hover:scale-[1.01] transition-transform cursor-pointer"
+				className="block w-full cursor-pointer"
 			>
 				<img
 					src={product.media.image}
 					alt={product.name}
-					className="w-full h-full object-center object-cover"
+					className="w-full object-contain aspect-[1.65]"
 					loading="lazy"
 				/>
-
-				{/* Wishlist Button */}
-				<Button
-					variant="secondary"
-					onClick={(e) => {
-						e.preventDefault();
-						toggleWishlist(product);
-					}}
-					aria-label={
-						isWishlisted
-							? `Remove ${product.name} from wishlist`
-							: `Add ${product.name} to wishlist`
-					}
-					prefix="heart"
-					prefixClassName={
-						isWishlisted
-							? "fill-red-500 stroke-red-500"
-							: "text-gray-400"
-					}
-					className="top-2.5 right-2.5 absolute p-0 rounded-full size-8"
-				></Button>
-
-				{/* Freshness Score Badge */}
-				{product.freshness.score > 0 && (
-					<div className="top-2.5 left-2.5 absolute flex items-center gap-1 bg-gray-900/85 shadow-sm backdrop-blur-md px-2 py-0.5 rounded-full font-bold text-[10px] text-white">
-						<span className="bg-emerald-400 rounded-full w-1.5 h-1.5 animate-pulse" />
-						<span>{product.freshness.score}% Fresh</span>
-					</div>
-				)}
-
-				{/* Tag / Discount Badge */}
-				{discountPercent > 0 ? (
-					<div className="bottom-2.5 left-2.5 absolute bg-[#ff9800] shadow-sm px-2 py-0.5 rounded-md font-black text-[10px] text-white uppercase tracking-wider">
-						{discountPercent}% OFF
-					</div>
-				) : product.tag ? (
-					<div className="bottom-2.5 left-2.5 absolute bg-[#2e7d32] shadow-sm px-2 py-0.5 rounded-md font-bold text-[10px] text-white">
-						{product.tag}
-					</div>
-				) : null}
 			</Link>
 
-			{/* Product Content */}
-			<div className="flex flex-col justify-between grow">
-				<div>
-					<div className="mb-0.5 font-bold text-[11px] text-gray-400 uppercase tracking-wide">
-						{product.pricing.unit}
-					</div>
-					<h4 className="mb-1 font-bold text-gray-900 hover:text-[#2e7d32] text-sm line-clamp-2 leading-snug transition-colors cursor-pointer">
-						{product.name}
-					</h4>
+			{/* Product Name */}
+			<Link
+				to={AppRoutes.app.product.pdp(product.pid)}
+				className="font-bold text-[clamp(11px,2.35vw,20px)] hover:text-primary tracking-[-0.3px] transition-colors cursor-pointer"
+			>
+				{product.name}
+			</Link>
 
-					{/* Shelf life hint */}
-					<div className="bg-emerald-50 mb-2 px-1.5 py-0.5 rounded w-max font-semibold text-[10px] text-emerald-700">
-						Shelf Life: {lifeToString(product.freshness.shelfLife)}
-					</div>
-				</div>
-
-				{/* Price & Action Button */}
-				<div className="flex justify-between items-center mt-auto pt-2 border-gray-50 border-t">
-					<div>
-						<div className="flex items-baseline gap-1.5">
-							<span className="font-extrabold text-gray-900 text-base">
-								₹{product.pricing.price}
-							</span>
-							{product.pricing.originalPrice &&
-								product.pricing.originalPrice >
-									product.pricing.price && (
-									<span className="text-gray-400 text-xs line-through">
-										₹{product.pricing.originalPrice}
-									</span>
-								)}
-						</div>
-					</div>
-
-					{/* Add / Quantity Controller */}
-					{quantityInCart === 0 ? (
-						<button
-							onClick={() => addToCart(product, 1)}
-							disabled={!product.availability.inStock}
-							className={`px-3 py-1.5 rounded-full text-xs font-extrabold transition-all card-interaction flex items-center gap-1 ${
-								product.availability.inStock
-									? "bg-[#2e7d32] hover:bg-[#256828] text-white shadow-sm shadow-[#2e7d32]/20"
-									: "bg-gray-200 text-gray-400 cursor-not-allowed"
-							}`}
-						>
-							<span>+</span>
-							<span>
-								{product.availability.inStock ? "ADD" : "OUT"}
-							</span>
-						</button>
-					) : (
-						<div className="flex items-center bg-[#2e7d32] shadow-sm p-0.5 rounded-full text-white">
-							<button
-								onClick={() => addToCart(product, -1)}
-								className="flex justify-center items-center hover:bg-white/20 rounded-full w-6 h-6 font-black text-sm transition-colors"
-								aria-label={`Decrease quantity of ${product.name}`}
-							>
-								-
-							</button>
-							<span className="px-2 min-w-5 font-black text-xs text-center">
-								{quantityInCart}
-							</span>
-							<button
-								onClick={() => addToCart(product, 1)}
-								className="flex justify-center items-center hover:bg-white/20 rounded-full w-6 h-6 font-black text-sm transition-colors"
-								aria-label={`Increase quantity of ${product.name}`}
-							>
-								+
-							</button>
-						</div>
-					)}
-				</div>
+			{/* Weight / Unit */}
+			<div className="my-0.75 text-[#333] text-[clamp(10px,2vw,17px)]">
+				{product.pricing.unit}
 			</div>
-		</div>
+
+			{/* Price */}
+			<div className="font-extrabold text-[clamp(15px,3.2vw,28px)] whitespace-nowrap">
+				₹{product.pricing.price}
+				{product.pricing.originalPrice &&
+					product.pricing.originalPrice > product.pricing.price && (
+						<del className="ml-1 text-[#666] text-[0.65em]">
+							₹{product.pricing.originalPrice}
+						</del>
+					)}
+			</div>
+
+			{/* Add / Quantity Controller */}
+			{quantityInCart === 0 ? (
+				<Button
+					variant="primary"
+					tone="subtle"
+					onClick={() => addToCart(product, 1)}
+					disabled={!product.availability.inStock}
+					aria-label={`Add ${product.name}`}
+					className={`mt-auto w-full min-h-9 px-0.5 py-1 rounded-[30px] border font-bold text-[clamp(11px,2.4vw,20px)] gap-1.5 ${
+						product.availability.inStock
+							? "border-[#d7ebae] bg-linear-to-b from-[#f8fbea] to-[#e9f6ce] text-[green] hover:brightness-95 hover:border-[#d7ebae] hover:text-[green]"
+							: "border-gray-200 bg-gray-100 text-gray-400"
+					}`}
+				>
+					<svg
+						aria-hidden="true"
+						fill="none"
+						stroke="currentColor"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						strokeWidth="1.7"
+						viewBox="0 0 24 24"
+						className="w-[1.3em] h-[1.3em]"
+					>
+						<path d="M2 3h3l4 13h11l3-10H6" />
+						<circle cx="10" cy="21" r="1" />
+						<circle cx="19" cy="21" r="1" />
+					</svg>
+					<span>{product.availability.inStock ? "ADD" : "OUT"}</span>
+				</Button>
+			) : (
+				<div className="flex justify-between items-center mt-auto px-2 border border-[#d7ebae] rounded-[20px] min-h-9 font-bold text-[green]">
+					<Button
+						variant="ghost"
+						size="xs"
+						onClick={() => addToCart(product, -1)}
+						className="hover:bg-[#e9f6ce] p-0 rounded-full w-7 h-7 text-[green] hover:text-[green]"
+						aria-label={`Decrease quantity of ${product.name}`}
+					>
+						−
+					</Button>
+					<span className="px-2 min-w-5 text-center">
+						{quantityInCart}
+					</span>
+					<Button
+						variant="ghost"
+						size="xs"
+						onClick={() => addToCart(product, 1)}
+						className="hover:bg-[#e9f6ce] p-0 rounded-full w-7 h-7 text-[green] hover:text-[green]"
+						aria-label={`Increase quantity of ${product.name}`}
+					>
+						+
+					</Button>
+				</div>
+			)}
+		</article>
 	);
 });

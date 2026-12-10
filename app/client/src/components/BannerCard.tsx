@@ -20,7 +20,7 @@ export function BannerCard({
 			type="button"
 			data-action={action}
 			onClick={() => onClick?.(action)}
-			className={`group block w-full p-0 overflow-hidden active:scale-[0.98] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
+			className={`group block w-full p-0 active:scale-[0.98] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
 		>
 			<img
 				src={imageSrc}
@@ -40,7 +40,7 @@ export interface BannerGridProps {
 export function BannerGrid({ children, className = "" }: BannerGridProps) {
 	return (
 		<div
-			className={`grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 lg:gap-6 px-4 sm:px-6 ${className}`}
+			className={`grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 lg:gap-6 ${className}`}
 		>
 			{children}
 		</div>
