@@ -13,9 +13,6 @@ export function HomePage() {
 			{/* Search Bar */}
 			<SearchBar />
 
-			{/* Categories */}
-			<Categories />
-
 			{/* Banners */}
 			<BannerGrid className="mb-8">
 				<BannerCard
@@ -24,7 +21,16 @@ export function HomePage() {
 					action="Catering"
 					onClick={() => {}}
 				/>
+				<BannerCard
+					imageSrc="/banners/family event.png"
+					alt="Catering — Explore"
+					action="Catering"
+					onClick={() => {}}
+				/>
 			</BannerGrid>
+
+			{/* Categories */}
+			<Categories />
 
 			{/* Special Offers Carousel */}
 			<div id="offers-section">
