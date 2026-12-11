@@ -9,16 +9,13 @@ export function sanitizeAssign(
 
 	if (!result.success) {
 		// TODO should be removed after asignment automation
-		logger.error(
-			`Unable to assign vehicle for delivery: oid ${assign.order.map((order) => `#${order.oid}`).join(" ")}`,
-			{
-				issues: result.error.issues.map((issue) => ({
-					path: issue.path.join("."),
-					message: issue.message,
-					code: issue.code,
-				})),
-			},
-		);
+		logger.error("Unable to assign vehicle for delivery", {
+			issues: result.error.issues.map((issue) => ({
+				path: issue.path.join("."),
+				message: issue.message,
+				code: issue.code,
+			})),
+		});
 		throw ServerError.invalidArgument("Invalid admin profile data");
 	}
 	return result.data;

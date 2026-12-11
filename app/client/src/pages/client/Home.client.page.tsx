@@ -12,7 +12,7 @@ export function HomePage() {
 	const { products } = useProduct();
 
 	return (
-		<>
+		<div className="space-y-6">
 			{/* Search Bar */}
 			<SearchBar />
 
@@ -35,6 +35,7 @@ export function HomePage() {
 			{/* Product Discovery Strip */}
 			<ProductSection
 				icon="tag"
+				className="my-16"
 				products={products.slice(0, 6)}
 				title="Great Deals Today"
 				subtitle="Fresh choices, selected for your everyday."
@@ -47,6 +48,7 @@ export function HomePage() {
 
 			<ProductSection
 				icon="cooking-pot"
+				className="my-16"
 				products={products.slice(0, 6)}
 				title="Ready to Cook"
 				more={{ to: AppRoutes.app.product.index, label: "View All" }}
@@ -54,7 +56,6 @@ export function HomePage() {
 			/>
 
 			<BulkOrderBanner />
-
 
 			<SupportBanner />
 
@@ -68,6 +69,6 @@ export function HomePage() {
 			{/* <div className="mt-2">
 				<HealthBoxes boxes={products} />
 			</div> */}
-		</>
+		</div>
 	);
 }

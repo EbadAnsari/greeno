@@ -5,9 +5,11 @@ import {
 	PackageCheck,
 	Truck,
 } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 
 interface BulkOrderBannerProps {
 	onAction?: () => void;
+	className?: string;
 }
 
 const BULK_BENEFITS = [
@@ -16,9 +18,14 @@ const BULK_BENEFITS = [
 	{ icon: Truck, label: "Reliable Supply" },
 ];
 
-export function BulkOrderBanner({ onAction }: BulkOrderBannerProps) {
+export function BulkOrderBanner({ onAction, className }: BulkOrderBannerProps) {
 	return (
-		<section className="group relative bg-linear-to-r from-[#163b1b] via-[#1d4c23] to-[#26602d] shadow-md mb-8 border border-[#1d4d23] rounded-3xl overflow-hidden">
+		<section
+			className={twMerge(
+				"group relative bg-linear-to-r from-[#163b1b] via-[#1d4c23] to-[#26602d] shadow-md border border-[#1d4d23] rounded-3xl overflow-hidden",
+				className,
+			)}
+		>
 			{/* Subtle architectural diagonal grid across the dark green canvas */}
 			<div
 				aria-hidden="true"

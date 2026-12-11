@@ -10,14 +10,22 @@ interface ProductSectionProps {
 	subtitle?: string;
 	products: Product[];
 	more?: { to: string; label: string };
+	className?: string;
 }
 
 export const ProductSection = memo(
-	({ icon, title, subtitle, products, more }: ProductSectionProps) => {
+	({
+		icon,
+		title,
+		subtitle,
+		products,
+		className,
+		more,
+	}: ProductSectionProps) => {
 		if (products.length === 0) return null;
 
 		return (
-			<section className="mb-8">
+			<section className={className}>
 				{/* Section Header */}
 				<div className="flex justify-between items-center mb-3.5 px-1">
 					<div className="items-center gap-x-2.5 grid grid-cols-[auto_1fr]">

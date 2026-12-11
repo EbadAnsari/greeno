@@ -1,24 +1,35 @@
 import { Headset, MessageCircle, PhoneCall } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 
 interface SupportBannerProps {
 	onWhatsApp?: () => void;
 	onCall?: () => void;
+	className?: string;
 }
 
-export function SupportBanner({ onWhatsApp, onCall }: SupportBannerProps) {
+export function SupportBanner({
+	onWhatsApp,
+	onCall,
+	className,
+}: SupportBannerProps) {
 	return (
-		<section className="relative mb-8 overflow-hidden rounded-3xl border border-neutral-200/90 bg-linear-to-r from-white via-[#fafcf6] to-[#f1f6e8] px-5 py-5 shadow-sm sm:px-8 sm:py-6">
+		<section
+			className={twMerge(
+				"relative bg-linear-to-r from-white via-[#fafcf6] to-[#f1f6e8] shadow-sm px-5 sm:px-8 py-5 sm:py-6 border border-neutral-200/90 rounded-3xl overflow-hidden",
+				className,
+			)}
+		>
 			{/* Subtle soft ambient glow & gentle acoustic/connection arcs */}
 			<div
 				aria-hidden="true"
-				className="pointer-events-none -right-12 -top-12 absolute h-52 w-52 rounded-full bg-primary/8 blur-3xl"
+				className="-top-12 -right-12 absolute bg-primary/8 blur-3xl rounded-full w-52 h-52 pointer-events-none"
 			/>
 			<svg
 				aria-hidden="true"
 				viewBox="0 0 1200 180"
 				fill="none"
 				preserveAspectRatio="none"
-				className="pointer-events-none absolute inset-0 h-full w-full"
+				className="absolute inset-0 w-full h-full pointer-events-none"
 			>
 				<circle
 					cx="740"
@@ -45,41 +56,41 @@ export function SupportBanner({ onWhatsApp, onCall }: SupportBannerProps) {
 				/>
 			</svg>
 
-			<div className="relative z-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
+			<div className="z-10 relative flex md:flex-row flex-col md:justify-between md:items-center gap-5 md:gap-8">
 				{/* Left: Concierge medallion + copy */}
-				<div className="flex items-start gap-4 sm:items-center">
-					<div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#eaf4e4] text-primary ring-1 ring-[#cde2c1] sm:h-14 sm:w-14">
-						<Headset className="h-6 w-6 sm:h-7 sm:w-7" />
+				<div className="flex items-start sm:items-center gap-4">
+					<div className="relative flex justify-center items-center bg-[#eaf4e4] rounded-2xl ring-[#cde2c1] ring-1 w-12 sm:w-14 h-12 sm:h-14 text-primary shrink-0">
+						<Headset className="w-6 sm:w-7 h-6 sm:h-7" />
 						<span
 							aria-hidden="true"
-							className="absolute -right-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white shadow-xs"
+							className="-top-1 -right-1 absolute flex justify-center items-center bg-white shadow-xs rounded-full w-3.5 h-3.5"
 						>
-							<span className="h-2 w-2 rounded-full bg-emerald-500" />
+							<span className="bg-emerald-500 rounded-full w-2 h-2" />
 						</span>
 					</div>
 
 					<div className="min-w-0">
-						<span className="mb-1 inline-block text-[11px] font-bold uppercase tracking-wider text-primary">
+						<span className="inline-block mb-1 font-bold text-[11px] text-primary uppercase tracking-wider">
 							Direct Customer Support
 						</span>
-						<h2 className="font-heading text-xl font-extrabold tracking-tight text-neutral-900 sm:text-2xl">
+						<h2 className="font-heading font-extrabold text-neutral-900 text-xl sm:text-2xl tracking-tight">
 							We’re Here to Help
 						</h2>
-						<p className="mt-0.5 text-sm text-neutral-600 sm:text-base">
+						<p className="mt-0.5 text-neutral-600 text-sm sm:text-base">
 							Have a question? Connect with our team.
 						</p>
 					</div>
 				</div>
 
 				{/* Right: Paired contact pills */}
-				<div className="grid grid-cols-2 gap-3 sm:flex sm:shrink-0 sm:items-center">
+				<div className="sm:flex sm:items-center gap-3 grid grid-cols-2 sm:shrink-0">
 					<button
 						type="button"
 						data-action="WhatsApp Us"
 						onClick={onWhatsApp}
-						className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#16a34a] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#15803d] hover:shadow-md active:scale-[0.98]"
+						className="inline-flex justify-center items-center gap-2 bg-[#16a34a] hover:bg-[#15803d] shadow-sm hover:shadow-md px-5 py-2.5 rounded-full font-bold text-white text-sm active:scale-[0.98] transition-all duration-200 cursor-pointer"
 					>
-						<MessageCircle className="h-4 w-4 shrink-0" />
+						<MessageCircle className="w-4 h-4 shrink-0" />
 						<span>WhatsApp Us</span>
 					</button>
 
@@ -87,9 +98,9 @@ export function SupportBanner({ onWhatsApp, onCall }: SupportBannerProps) {
 						type="button"
 						data-action="Call Us"
 						onClick={onCall}
-						className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-5 py-2.5 text-sm font-bold text-neutral-900 shadow-xs transition-all duration-200 hover:border-primary/40 hover:bg-[#f4f8ee] active:scale-[0.98]"
+						className="inline-flex justify-center items-center gap-2 bg-white hover:bg-[#f4f8ee] shadow-xs px-5 py-2.5 border border-neutral-300 hover:border-primary/40 rounded-full font-bold text-neutral-900 text-sm active:scale-[0.98] transition-all duration-200 cursor-pointer"
 					>
-						<PhoneCall className="h-4 w-4 shrink-0 text-primary" />
+						<PhoneCall className="w-4 h-4 text-primary shrink-0" />
 						<span>Call Us</span>
 					</button>
 				</div>

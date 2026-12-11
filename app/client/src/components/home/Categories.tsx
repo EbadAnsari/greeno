@@ -45,9 +45,9 @@ const CATEGORIES: (Omit<Category, "icon"> & {
 	},
 ];
 
-export function Categories() {
+export function Categories({ className }: { className?: string }) {
 	return (
-		<section className="mb-8">
+		<section className={className}>
 			<div className="flex justify-between items-center mb-3.5 px-1">
 				<h2 className="flex items-center gap-2.5 before:bg-linear-to-b before:from-[#82d400] before:to-[#008600] before:rounded-[5px] before:w-1.25 before:h-[1em] font-bold text-[clamp(18px,3.7vw,32px)] text-gray-900 tracking-[-0.5px] before:shrink-0">
 					Shop by Category

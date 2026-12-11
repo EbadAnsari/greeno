@@ -1,16 +1,26 @@
 import { ArrowRight, Leaf } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 
 interface BuildYourBasketBannerProps {
 	onAction?: () => void;
+	className?: string;
 }
 
-export function BuildYourBasketBanner({ onAction }: BuildYourBasketBannerProps) {
+export function BuildYourBasketBanner({
+	onAction,
+	className,
+}: BuildYourBasketBannerProps) {
 	return (
-		<section className="group relative bg-gradient-to-br from-[#f3f8ea] via-[#eaf3d8] to-[#dfecc7] shadow-sm mb-8 px-6 sm:px-10 py-6 sm:py-8 border border-[#d6e5be] rounded-3xl overflow-hidden">
+		<section
+			className={twMerge(
+				"group relative bg-linear-to-br from-[#f3f8ea] via-[#eaf3d8] to-[#dfecc7] shadow-sm px-6 sm:px-10 py-6 sm:py-8 border border-[#d6e5be] rounded-3xl overflow-hidden",
+				className,
+			)}
+		>
 			{/* Subtle organic dot matrix across the background */}
 			<div
 				aria-hidden="true"
-				className="absolute inset-0 opacity-35 pointer-events-none [background-image:radial-gradient(#7cb342_1px,transparent_1px)] [background-size:20px_20px] [mask-image:linear-gradient(to_right,transparent_5%,black_45%,black_80%,transparent_100%)]"
+				className="absolute inset-0 bg-[radial-gradient(#7cb342_1px,transparent_1px)] opacity-35 bg-size-[20px_20px] pointer-events-none mask-[linear-gradient(to_right,transparent_5%,black_45%,black_80%,transparent_100%)]"
 			/>
 
 			{/* Soft ambient glows */}
@@ -110,7 +120,7 @@ export function BuildYourBasketBanner({ onAction }: BuildYourBasketBannerProps) 
 					<img
 						src="/banners/build-your-basket.png"
 						alt="Fresh fruit and vegetable basket"
-						className="relative w-36 sm:w-52 md:w-60 lg:w-72 object-contain group-hover:scale-105 transition-transform duration-500 [mask-image:radial-gradient(closest-side,black_68%,transparent_100%)]"
+						className="relative w-36 sm:w-52 md:w-60 lg:w-72 object-contain group-hover:scale-105 transition-transform duration-500 mask-[radial-gradient(closest-side,black_68%,transparent_100%)]"
 					/>
 				</div>
 			</div>
