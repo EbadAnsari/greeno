@@ -1,11 +1,9 @@
 import { useProductListing } from "@/src/hook";
-import { HealthBoxes } from "@components/HealthBoxes";
-import { CategoryScroller } from "@components/shop/CategoryScroller.component";
+import { SearchBar } from "@components/home/SearchBar";
+import { PLPBanner } from "@components/shop/PLPBanner";
+import { PLPHeaderBar } from "@components/shop/PLPHeaderBar";
 import { ProductGrid } from "@components/shop/ProductGrid";
-import { ProductSection } from "@components/shop/ProductSection";
-import { ShopFilterBar } from "@components/shop/ShopFilterBar";
 import { ShopFilterModal } from "@components/shop/ShopFilterModal";
-import { ShopSearch } from "@components/shop/ShopSearch.component";
 
 export default function ProductListingPage() {
 	const {
@@ -41,24 +39,36 @@ export default function ProductListingPage() {
 		setSelectedHealthGoal,
 
 		handleResetFilters,
-		isDefaultView,
-		isBoxView,
 	} = useProductListing();
 
 	return (
-		<div className="bg-[#fcfcfc] pb-12 min-h-screen">
+		<div className="bg-[#fcfcfc] min-h-screen">
 			{/* Header Search Component */}
-			<ShopSearch query={searchQuery} onQueryChange={setSearchQuery} />
+			<SearchBar query={searchQuery} onQueryChange={setSearchQuery} />
 
-			{/* Category Horizontal Pill Selector */}
-			<CategoryScroller
+			<PLPBanner />
+
+			<PLPHeaderBar
+				itemCount={filteredProducts.length}
 				selectedCategory={selectedCategory}
 				onSelectCategory={handleCategoryChange}
+				onSortClick={() =>
+					setSortBy(
+						sortBy === "price-low" ? "price-high" : "price-low",
+					)
+				}
+				onFilterClick={() => setIsFilterModalOpen(true)}
 			/>
+
+			{/* Category Horizontal Pill Selector */}
+			{/* <CategoryScroller
+				selectedCategory={selectedCategory}
+				onSelectCategory={handleCategoryChange}
+			/> */}
 
 			{/* Main Content Area */}
 			{/* Filter Bar (Sort + Filter Modal Trigger) */}
-			{!isBoxView && (
+			{/* {!isBoxView && (
 				<ShopFilterBar
 					totalResults={filteredProducts.length}
 					sortBy={sortBy}
@@ -67,42 +77,14 @@ export default function ProductListingPage() {
 					activeFilterCount={activeFilterCount}
 					onOpenFilterModal={() => setIsFilterModalOpen(true)}
 				/>
-			)}
+			)} */}
 
 			{/* Dynamic Display */}
-			{isBoxView ? (
-				<div className="py-2">
-					<HealthBoxes boxes={products} />
-				</div>
-			) : isDefaultView ? (
-				<div className="space-y-12">
-					{/* Section 1: Popular Choices */}
-					<ProductSection
-						title="🔥 Popular & Recommended"
-						subtitle="Daily staples loved by Nagpur families"
-						products={popularProduce}
-					/>
 
-					{/* Section 2: Fresh Farm Vegetables */}
-					<ProductSection
-						title="🥬 Fresh Farm Vegetables"
-						subtitle="Harvested overnight from local farms"
-						products={freshVegetables}
-					/>
-
-					{/* Section 3: Seasonal & Fresh Fruits */}
-					<ProductSection
-						title="🍎 Seasonal & Fresh Fruits"
-						subtitle="Naturally ripened, sweet & nutrient-dense"
-						products={freshFruits}
-					/>
-				</div>
-			) : (
-				<ProductGrid
-					products={filteredProducts}
-					onResetFilters={handleResetFilters}
-				/>
-			)}
+			<ProductGrid
+				products={filteredProducts}
+				onResetFilters={handleResetFilters}
+			/>
 
 			{/* Filter Modal */}
 			<ShopFilterModal

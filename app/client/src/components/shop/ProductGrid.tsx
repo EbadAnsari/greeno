@@ -41,9 +41,9 @@ export const ProductGrid = memo(
 		}
 
 		return (
-			<div className="gap-3 sm:gap-4 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+			<div className="gap-3 sm:gap-4 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3">
 				{products.map((p) => (
-					<ProductCard key={p.pid} product={p} />
+					<ProductCard key={p.pid} product={p} variant="compact" />
 				))}
 			</div>
 		);

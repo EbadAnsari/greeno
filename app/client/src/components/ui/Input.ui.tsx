@@ -25,8 +25,8 @@ export interface SelectOption {
 interface BaseInputProps {
 	label?: string;
 	error?: string;
-	prefix?: IconName | ReactNode;
-	suffix?: IconName | ReactNode;
+	prefix?: IconName;
+	suffix?: IconName;
 	containerClassName?: string;
 	inputClassName?: string;
 	prefixClassName?: string;
@@ -135,15 +135,17 @@ function renderAffix(
 	if (!affix) return null;
 	if (typeof affix === "string" && affix in dynamicIconImports) {
 		return (
-			<DynamicIcon
-				name={affix as IconName}
-				size={16}
-				className={twMerge(
-					defaultClassName,
-					"stroke-gray-400",
-					customClassName,
-				)}
-			/>
+			<div>
+				<DynamicIcon
+					name={affix as IconName}
+					size={16}
+					className={twMerge(
+						defaultClassName,
+						"stroke-gray-400",
+						customClassName,
+					)}
+				/>
+			</div>
 		);
 	}
 	return (
@@ -227,7 +229,8 @@ export const Input = forwardRef<
 						containerClassName,
 					)}
 				>
-					{prefix && renderAffix(prefix, "mr-2 shrink-0", prefixClassName)}
+					{prefix &&
+						renderAffix(prefix, "mr-2 shrink-0", prefixClassName)}
 					{(() => {
 						switch (props.type) {
 							case "select":
@@ -260,7 +263,8 @@ export const Input = forwardRef<
 								);
 						}
 					})()}
-					{suffix && renderAffix(suffix, "ml-2 shrink-0", suffixClassName)}
+					{suffix &&
+						renderAffix(suffix, "ml-2 shrink-0", suffixClassName)}
 					{props.type === "password" && (
 						<span
 							className="ml-2 text-sm cursor-pointer shrink-0"

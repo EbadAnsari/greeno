@@ -3,11 +3,18 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Category } from "../../types";
 
-const CATEGORIES: (Omit<Category, "icon"> & {
+export const CATEGORIES: (Omit<Category, "icon"> & {
 	image: string;
 	to: string;
 	bgClass: string;
 })[] = [
+	{
+		category: "all",
+		name: "All",
+		to: AppRoutes.app.shop.index,
+		bgClass: "bg-[#f2f7e5]",
+		image: "/categories/all.jpg",
+	},
 	{
 		category: "fruits",
 		name: "Fruits",
@@ -36,16 +43,9 @@ const CATEGORIES: (Omit<Category, "icon"> & {
 		bgClass: "bg-[#fff4e6]",
 		image: "/categories/cut-veg.jpg",
 	},
-	{
-		category: "all",
-		name: "All",
-		to: AppRoutes.app.shop.index,
-		bgClass: "bg-[#f2f7e5]",
-		image: "/categories/all.jpg",
-	},
 ];
 
-export function Categories({ className }: { className?: string }) {
+export function CategoryBanner({ className }: { className?: string }) {
 	return (
 		<section className={className}>
 			<div className="flex justify-between items-center mb-3.5 px-1">

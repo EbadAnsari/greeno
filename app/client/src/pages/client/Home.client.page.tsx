@@ -1,20 +1,34 @@
 import { Banner } from "@components/home/BannerCard";
 import { BuildYourBasketBanner } from "@components/home/BuildYourBasketBanner";
 import { BulkOrderBanner } from "@components/home/BulkOrderBanner";
-import { Categories } from "@components/home/Categories";
+import { CategoryBanner } from "@components/home/CategoryBanner";
 import { SearchBar } from "@components/home/SearchBar";
 import { SupportBanner } from "@components/home/SupportBanner";
 import { ProductSection } from "@components/shop/ProductSection";
 import { AppRoutes } from "@routes";
 import { useProduct } from "@stores/client";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export function HomePage() {
 	const { products } = useProduct();
+	const [query, setQuery] = useState("");
+	const navigate = useNavigate();
 
 	return (
 		<div className="space-y-6">
 			{/* Search Bar */}
-			<SearchBar />
+			<SearchBar
+				query={query}
+				onQueryChange={setQuery}
+				onSubmit={() => {
+					navigate(
+						AppRoutes.app.shop.search(
+							encodeURIComponent(query.trim()),
+						),
+					);
+				}}
+			/>
 
 			{/* Banners */}
 			<Banner.Grid className="mb-8">
@@ -42,7 +56,7 @@ export function HomePage() {
 			/>
 
 			{/* Categories */}
-			<Categories />
+			<CategoryBanner />
 
 			<BuildYourBasketBanner />
 

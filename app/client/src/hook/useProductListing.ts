@@ -137,14 +137,6 @@ export function useProductListing() {
 		[products],
 	);
 
-	const isDefaultView =
-		selectedCategory === "all" &&
-		selectedProductType === "all" &&
-		!searchQuery &&
-		activeFilterCount === 0;
-
-	const isBoxView = selectedCategory === "boxes";
-
 	return {
 		products,
 		filteredProducts,
@@ -180,9 +172,5 @@ export function useProductListing() {
 		handleResetFilters,
 		isFilterModalOpen,
 		setIsFilterModalOpen,
-
-		// Layout view states
-		isDefaultView,
-		isBoxView,
 	};
 }
