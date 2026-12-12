@@ -44,6 +44,9 @@ export const AppRoutes = {
 				return `${this.index}/${pid}`;
 			},
 		},
+		basket: {
+			index: "/app/basket",
+		},
 		cart: {
 			index: "/app/cart",
 		},

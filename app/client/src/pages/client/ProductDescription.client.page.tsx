@@ -1,4 +1,4 @@
-import { ProductGallery } from "@components/shop/ProductGallery";
+import { ProductGallery } from "@components/shop/product/ProductGallery";
 import { useToast } from "@components/toast/Toast.toast";
 import Accordion from "@components/ui/Accordion.ui";
 import { LocationModal, ModalType, useModal } from "@modal";

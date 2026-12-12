@@ -4,7 +4,7 @@ import { BulkOrderBanner } from "@components/home/BulkOrderBanner";
 import { CategoryBanner } from "@components/home/CategoryBanner";
 import { SearchBar } from "@components/home/SearchBar";
 import { SupportBanner } from "@components/home/SupportBanner";
-import { ProductSection } from "@components/shop/ProductSection";
+import { ProductComponent } from "@components/shop/product";
 import { AppRoutes } from "@routes";
 import { useProduct } from "@stores/client";
 import { useState } from "react";
@@ -47,7 +47,7 @@ export function HomePage() {
 			</Banner.Grid>
 
 			{/* Product Discovery Strip */}
-			<ProductSection
+			<ProductComponent.Section
 				icon="tag"
 				className="my-16"
 				products={products.slice(0, 6)}
@@ -60,7 +60,7 @@ export function HomePage() {
 
 			<BuildYourBasketBanner />
 
-			<ProductSection
+			<ProductComponent.Section
 				icon="cooking-pot"
 				className="my-16"
 				products={products.slice(0, 6)}

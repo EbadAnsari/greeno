@@ -26,15 +26,6 @@ jobs:
             - name: Create Firebase credentials
               run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT_GREENO_538B5 }}' > ${{ runner.temp }}/firebase-key.json
 
-            - name: Check Cloud dependency versions
-              working-directory: app/cloud
-              run: |
-                  npm ls typescript
-                  npm ls firebase-admin
-                  npm ls firebase-functions
-                  npm ls @google-cloud/firestore
-                  npx tsc --version
-
             - name: Deploy Cloud Functions
               run: npm run deploy:cloud
               env:

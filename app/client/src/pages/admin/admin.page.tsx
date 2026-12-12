@@ -8,7 +8,7 @@ export namespace Admin {
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
 			path="Dashboard.admin.page.tsx"
-			fallback={<Skeleton.Admin.Dashboard />}
+			skeleton={<Skeleton.Admin.Dashboard />}
 		/>
 	);
 
@@ -16,7 +16,7 @@ export namespace Admin {
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
 			path="Products.admin.page.tsx"
-			fallback={<Skeleton.Admin.Products />}
+			skeleton={<Skeleton.Admin.Products />}
 		/>
 	);
 
@@ -24,7 +24,7 @@ export namespace Admin {
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
 			path="Orders.admin.page.tsx"
-			fallback={<Skeleton.Admin.Orders />}
+			skeleton={<Skeleton.Admin.Orders />}
 		/>
 	);
 
@@ -32,7 +32,7 @@ export namespace Admin {
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
 			path="OrderDetail.admin.page.tsx"
-			fallback={<Skeleton.Admin.OrderDetail />}
+			skeleton={<Skeleton.Admin.OrderDetail />}
 		/>
 	);
 
@@ -40,7 +40,7 @@ export namespace Admin {
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
 			path="Users.admin.page.tsx"
-			fallback={<Skeleton.Admin.Users />}
+			skeleton={<Skeleton.Admin.Users />}
 		/>
 	);
 
@@ -48,7 +48,7 @@ export namespace Admin {
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
 			path="Profile.admin.page.tsx"
-			fallback={<Skeleton.Admin.Profile />}
+			skeleton={<Skeleton.Admin.Profile />}
 		/>
 	);
 

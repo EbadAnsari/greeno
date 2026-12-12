@@ -10,35 +10,35 @@ export const CATEGORIES: (Omit<Category, "icon"> & {
 })[] = [
 	{
 		category: "all",
-		name: "All",
+		label: "All",
 		to: AppRoutes.app.shop.index,
 		bgClass: "bg-[#f2f7e5]",
 		image: "/categories/all.jpg",
 	},
 	{
 		category: "fruits",
-		name: "Fruits",
+		label: "Fruits",
 		to: AppRoutes.app.shop.category("fruits"),
 		bgClass: "bg-[#f2f7e5]",
 		image: "/categories/fruits.jpg",
 	},
 	{
 		category: "vegetables",
-		name: "Vegetables",
+		label: "Vegetables",
 		to: AppRoutes.app.shop.category("vegetables"),
 		bgClass: "bg-[#f2f7e5]",
 		image: "/categories/vegetables.jpg",
 	},
 	{
 		category: "flowers",
-		name: "Flowers",
+		label: "Flowers",
 		to: AppRoutes.app.shop.category("flowers"),
 		bgClass: "bg-[#fdf0ec]",
 		image: "/categories/flowers.jpg",
 	},
 	{
 		category: "cut-veg",
-		name: "Cut Veg",
+		label: "Cut Veg",
 		to: AppRoutes.app.shop.category("cut-veg"),
 		bgClass: "bg-[#fff4e6]",
 		image: "/categories/cut-veg.jpg",
@@ -71,13 +71,13 @@ export function CategoryBanner({ className }: { className?: string }) {
 						<div className="rounded-xl w-full aspect-[1.4] overflow-hidden">
 							<img
 								src={category.image}
-								alt={category.name}
+								alt={category.label}
 								className="w-full h-full object-contain"
 								loading="lazy"
 							/>
 						</div>
 						<span className="px-0.5 w-full truncate leading-tight">
-							{category.name}
+							{category.label}
 						</span>
 					</Link>
 				))}

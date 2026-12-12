@@ -43,10 +43,6 @@ export function Routing() {
 						element={<Client.ProductListingPage />}
 					/>
 					<Route
-						path="boxes"
-						element={<Client.ProductListingPage />}
-					/>
-					<Route
 						path="product"
 						element={<Client.ProductDescriptionPageLayout />}
 					>
@@ -54,6 +50,9 @@ export function Routing() {
 							path=":pid"
 							element={<Client.ProductDescriptionPage />}
 						/>
+					</Route>
+					<Route path="basket" element={<Client.BasketLayout />}>
+						<Route index element={<Client.BasketBuilderPage />} />
 					</Route>
 					<Route path="cart" element={<Client.CartPage />} />
 					<Route path="checkout" element={<Client.CheckoutPage />} />
@@ -79,7 +78,7 @@ export function Routing() {
 									<LazyLoadingWrapper
 										{...{ path }}
 										callerUrl={callerURL}
-										fallback={<Skeleton.Client.Profile />}
+										skeleton={<Skeleton.Client.Profile />}
 									/>
 								}
 							/>

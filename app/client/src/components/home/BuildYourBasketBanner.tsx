@@ -1,14 +1,20 @@
+import { AppRoutes } from "@routes";
 import { ArrowRight, Leaf } from "lucide-react";
+import { Link } from "react-router-dom";
 import { twMerge } from "tailwind-merge";
 
 interface BuildYourBasketBannerProps {
 	onAction?: () => void;
 	className?: string;
+	subtitle?: string;
+	showAction?: boolean;
 }
 
 export function BuildYourBasketBanner({
 	onAction,
 	className,
+	subtitle = "Your favorites. Your budget. Handpicked fresh to order.",
+	showAction = true,
 }: BuildYourBasketBannerProps) {
 	return (
 		<section
@@ -99,17 +105,20 @@ export function BuildYourBasketBanner({
 						Build Your Basket
 					</h2>
 					<p className="mb-5 text-neutral-700 text-sm sm:text-base">
-						Your favorites. Your budget. Handpicked fresh to order.
+						{subtitle}
 					</p>
 
-					<button
-						type="button"
-						onClick={onAction}
-						className="inline-flex items-center gap-2 bg-primary hover:bg-[#256628] shadow-sm hover:shadow-md px-6 py-2.5 rounded-full font-bold text-white text-sm active:scale-[0.98] transition-all duration-200 cursor-pointer"
-					>
-						<span>Build My Basket</span>
-						<ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 duration-200" />
-					</button>
+					{showAction && (
+						<Link
+							to={AppRoutes.app.basket.index}
+							type="button"
+							onClick={onAction}
+							className="inline-flex items-center gap-2 bg-primary hover:bg-[#256628] shadow-sm hover:shadow-md px-6 py-2.5 rounded-full font-bold text-white text-sm active:scale-[0.98] transition-all duration-200 cursor-pointer"
+						>
+							<span>Build My Basket</span>
+							<ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 duration-200" />
+						</Link>
+					)}
 				</div>
 
 				<div className="relative shrink-0">

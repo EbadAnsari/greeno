@@ -10,37 +10,37 @@ export const HERO_IMAGE =
 export const CATEGORIES: Category[] = [
 	{
 		category: "fresh",
-		name: "Fresh",
+		label: "Fresh",
 		icon: "leaf",
 		colorClass: "text-primary",
 	},
 	{
 		category: "ready",
-		name: "Ready",
+		label: "Ready",
 		icon: "utensils",
 		colorClass: "text-secondary",
 	},
 	{
 		category: "premium",
-		name: "Premium",
+		label: "Premium",
 		icon: "gem",
 		colorClass: "text-primary",
 	},
 	{
 		category: "boxes",
-		name: "Boxes",
+		label: "Boxes",
 		icon: "package-2",
 		colorClass: "text-gray-500",
 	},
 	{
 		category: "bouquets",
-		name: "Bouquets",
+		label: "Bouquets",
 		icon: "ticket-check",
 		colorClass: "text-gray-500",
 	},
 	{
 		category: "immunity",
-		name: "Immunity",
+		label: "Immunity",
 		icon: "hand-heart",
 		colorClass: "text-primary",
 	},

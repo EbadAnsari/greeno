@@ -2,7 +2,8 @@ import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
 import { Product } from "@shared/types";
 import { memo } from "react";
 import { Link } from "react-router-dom";
-import { ProductCard, ProductCardVariant } from "./ProductCard";
+import { ProductCard } from "./Card";
+import { ProductCardVariant } from "./ProductCard.types";
 
 interface ProductSectionProps {
 	icon?: IconName;

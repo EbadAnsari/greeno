@@ -5,20 +5,21 @@ import { lazyLoading } from "./lazyLoading.utils";
 interface LazyLoadingWrapperProps {
 	callerUrl: string;
 	path: string;
-	fallback?: ReactNode;
-	[key: string]: any;
+	skeleton?: ReactNode;
+	onError?: ReactNode;
 }
 
 export function LazyLoadingWrapper({
 	callerUrl,
 	path,
-	fallback = <GenericLoading />,
+	skeleton = <GenericLoading />,
+	onError,
 	...lazyComponentProps
 }: LazyLoadingWrapperProps) {
-	const LazyComponent = lazyLoading(callerUrl, path);
+	const LazyComponent = lazyLoading(callerUrl, path, onError);
 
 	return (
-		<Suspense fallback={fallback}>
+		<Suspense fallback={skeleton}>
 			<LazyComponent.Component {...lazyComponentProps} />
 		</Suspense>
 	);

@@ -3,16 +3,15 @@ import { CATEGORIES } from "@components/home/CategoryBanner";
 interface CategoriesProps {
 	selectedCategory: string;
 	onSelectCategory: (category: string) => void;
-	categories?: string[];
 }
 
 export function Categories({
 	selectedCategory,
 	onSelectCategory,
-	categories = CATEGORIES.map(({ category }) =>
-		category.replaceAll("-", " ").toUpperCase(),
-	),
 }: CategoriesProps) {
+	const categories = CATEGORIES.map(({ category }) =>
+		category.replaceAll("-", " ").toUpperCase(),
+	);
 	return (
 		<div
 			className="flex flex-wrap gap-1.5 pt-1.25 pb-2.5"

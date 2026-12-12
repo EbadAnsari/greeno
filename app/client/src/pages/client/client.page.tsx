@@ -21,49 +21,61 @@ export namespace Client {
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="Home.client.page.tsx"
-			fallback={<Skeleton.Client.Home />}
+			skeleton={<Skeleton.Client.Home />}
 		/>
 	);
 	export const ProductListingPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="ProductListing.client.page.tsx"
-			fallback={<Skeleton.Client.ProductListing />}
+			skeleton={<Skeleton.Client.ProductListing />}
 		/>
 	);
 	export const ProductDescriptionPageLayout = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="ProductDescriptionLayout.client.page.tsx"
-			fallback={<Skeleton.Client.ProductDescriptionLayout />}
+			skeleton={<Skeleton.Client.ProductDescriptionLayout />}
 		/>
 	);
 	export const ProductDescriptionPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="ProductDescription.client.page.tsx"
-			fallback={<Skeleton.Client.ProductDescription />}
+			skeleton={<Skeleton.Client.ProductDescription />}
+		/>
+	);
+	export const BasketLayout = () => (
+		<LazyLoadingWrapper
+			callerUrl={callerURL}
+			path="BasketLayout.client.page.tsx"
+		/>
+	);
+	export const BasketBuilderPage = () => (
+		<LazyLoadingWrapper
+			callerUrl={callerURL}
+			path="BasketBuilderPage.client.page.tsx"
 		/>
 	);
 	export const CartPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="Cart.client.page.tsx"
-			fallback={<Skeleton.Client.Cart />}
+			skeleton={<Skeleton.Client.Cart />}
 		/>
 	);
 	export const CheckoutPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="Checkout.client.page.tsx"
-			fallback={<Skeleton.Client.Checkout />}
+			skeleton={<Skeleton.Client.Checkout />}
 		/>
 	);
 	export const ProfilePage = (props: any) => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="Profile.client.page.tsx"
-			fallback={<Skeleton.Client.Profile />}
+			skeleton={<Skeleton.Client.Profile />}
 			{...props}
 		/>
 	);

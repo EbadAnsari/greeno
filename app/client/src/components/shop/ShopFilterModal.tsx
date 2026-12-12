@@ -1,5 +1,5 @@
 import { Sliders, X } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 export type PriceRangeOption = "all" | "under100" | "100to250" | "above250";
 
@@ -22,7 +22,7 @@ export interface ShopFilterModalProps {
 	totalResults?: number;
 }
 
-export const ShopFilterModal: React.FC<ShopFilterModalProps> = ({
+export function ShopFilterModal({
 	isOpen,
 	onClose,
 	priceRange,
@@ -39,7 +39,7 @@ export const ShopFilterModal: React.FC<ShopFilterModalProps> = ({
 	onResetFilters,
 	onReset,
 	totalResults,
-}) => {
+}: ShopFilterModalProps) {
 	// Temporary controlled state inside modal
 	const [tempPriceRange, setTempPriceRange] =
 		useState<PriceRangeOption>(priceRange);
@@ -263,4 +263,4 @@ export const ShopFilterModal: React.FC<ShopFilterModalProps> = ({
 			</div>
 		</div>
 	);
-};
+}

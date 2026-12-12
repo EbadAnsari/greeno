@@ -14,7 +14,7 @@ export function CategoryScroller({
 	const categoriesList: Category[] = [
 		{
 			category: "all",
-			name: "All Produce",
+			label: "All Produce",
 			icon: "layout-grid",
 			colorClass: "text-primary",
 		},
@@ -59,7 +59,7 @@ export function CategoryScroller({
 							>
 								<DynamicIcon name={cat.icon} />
 							</span>
-							<span>{cat.name}</span>
+							<span>{cat.label}</span>
 						</button>
 					);
 				})}

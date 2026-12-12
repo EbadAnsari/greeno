@@ -1,4 +1,5 @@
-import { ComponentType, JSX, lazy, LazyExoticComponent } from "react";
+import { ComponentType, lazy, LazyExoticComponent, ReactNode } from "react";
+import { ErrorBoundary } from "./ErrorBoundary.component";
 
 const modules = import.meta.glob([
 	"/src/**/*.router.tsx",
@@ -6,25 +7,23 @@ const modules = import.meta.glob([
 	"/src/**/*.component.tsx",
 
 	"!/src/**/index.router.tsx",
-
 	"!/src/**/admin.page.tsx",
 	"!/src/**/auth.page.tsx",
 	"!/src/**/client.page.tsx",
 	"!/src/**/public.page.tsx",
-
 	"!/src/**/LazyLoading.component.tsx",
 ]);
 
 const cache = new Map<string, LazyExoticComponent<ComponentType<any>>>();
 
 export interface LazyComponent {
-	Component: LazyExoticComponent<ComponentType<any>>;
+	Component: ComponentType<any>;
 }
 
 export function lazyLoading(
 	callerUrl: string,
 	path: string,
-	onError: () => JSX.Element = () => <div>Failed to load module</div>,
+	onError: ReactNode = <div>Failed to load module</div>,
 ): LazyComponent {
 	const resolvedPath = new URL(path, new URL(callerUrl, "https://vite.local"))
 		.pathname;
@@ -33,20 +32,20 @@ export function lazyLoading(
 		(key) => new URL(key, window.location.origin).pathname === resolvedPath,
 	);
 
-	const moduleNotFoundString = `Module not found: ${resolvedPath}\nAvailable paths: ${Object.keys(modules).join(", ")}`;
+	if (!modulePath) {
+		return { Component: () => <>{onError}</> };
+	}
 
-	if (!modulePath) throw new Error(moduleNotFoundString);
+	let LazyComponent = cache.get(modulePath);
 
-	const cached = cache.get(modulePath);
+	if (!LazyComponent) {
+		const loader = modules[modulePath];
 
-	if (cached) return { Component: cached };
+		if (!loader) {
+			return { Component: () => <>{onError}</> };
+		}
 
-	const loader = modules[modulePath];
-
-	if (!loader) throw new Error(`Module loader not found: ${modulePath}`);
-
-	const LazyComponent = lazy(async () => {
-		try {
+		LazyComponent = lazy(async () => {
 			const mod = (await loader()) as Record<string, any>;
 
 			if (typeof mod.default === "function")
@@ -58,15 +57,26 @@ export function lazyLoading(
 
 			if (componentName) return { default: mod[componentName] };
 
-			console.error(moduleNotFoundString);
-			return { default: onError };
-		} catch (e: any) {
-			console.error(e);
-			return { default: onError };
-		}
-	});
+			throw new Error(`No component exported from: ${modulePath}`);
+		});
 
-	cache.set(modulePath, LazyComponent);
+		cache.set(modulePath, LazyComponent);
+	}
 
-	return { Component: LazyComponent };
+	const Component = LazyComponent;
+
+	return {
+		Component: (props) => (
+			<ErrorBoundary
+				fallbackRender={({ resetErrorBoundary }) => (
+					<>
+						{onError}
+						<button onClick={resetErrorBoundary}>Retry</button>
+					</>
+				)}
+			>
+				<Component {...props} />
+			</ErrorBoundary>
+		),
+	};
 }

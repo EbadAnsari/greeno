@@ -1,5 +1,5 @@
 import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
-import { ProductSection } from "@components/shop/ProductSection";
+import { ProductComponent } from "@components/shop/product";
 import { useProduct } from "@stores/client";
 import { Verified } from "lucide-react";
 import { Outlet, useParams } from "react-router-dom";
@@ -91,7 +91,7 @@ export function ProductDescriptionPageLayout() {
 					</div>
 				</div>
 			</div>
-			<ProductSection
+			<ProductComponent.Section
 				title="You May Also Like"
 				subtitle={`Pairs perfectly with ${product.name}`}
 				products={related}

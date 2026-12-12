@@ -1,18 +1,23 @@
 import { Product } from "@shared/types";
 import { SearchX } from "lucide-react";
 import { memo } from "react";
-import { ProductCard } from "./ProductCard";
+import { ProductCard } from "./Card";
+import { ProductCardVariant } from "./ProductCard.types";
 
 interface ProductGridProps {
 	products: Product[];
-
+	variant?: ProductCardVariant;
+	getQuantity?: (product: Product) => number;
+	onQuantityChange?: (product: Product, delta: number) => void;
 	onResetFilters?: () => void;
 }
 
 export const ProductGrid = memo(
 	({
 		products,
-
+		variant = "compact",
+		getQuantity,
+		onQuantityChange,
 		onResetFilters,
 	}: ProductGridProps) => {
 		if (products.length === 0) {
@@ -41,13 +46,23 @@ export const ProductGrid = memo(
 		}
 
 		return (
-			<div className="gap-3 sm:gap-4 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3">
+			<div
+				className={
+					variant === "basket"
+						? "gap-3 sm:gap-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+						: "gap-3 sm:gap-4 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3"
+				}
+			>
 				{products.map((p) => (
-					<ProductCard key={p.pid} product={p} variant="compact" />
+					<ProductCard
+						key={p.pid}
+						product={p}
+						variant={variant}
+						quantity={getQuantity?.(p)}
+						onQuantityChange={onQuantityChange}
+					/>
 				))}
 			</div>
 		);
 	},
 );
-
-export default ProductGrid;

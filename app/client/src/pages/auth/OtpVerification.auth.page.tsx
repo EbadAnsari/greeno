@@ -102,7 +102,7 @@ export function OtpVerificationPage() {
 						</svg>
 					</Link>
 					<img
-						src="/public/company-logo.webp"
+						src="company-logo.webp"
 						alt="greenO"
 						className="w-24 h-auto mix-blend-multiply"
 					/>
@@ -110,7 +110,7 @@ export function OtpVerificationPage() {
 				</header>
 
 				<img
-					src="/public/otp-page-banner.webp"
+					src="otp-page-banner.webp"
 					alt=""
 					className="self-center w-[clamp(140px,45vw,175px)] min-[600px]:w-43.75 h-auto mix-blend-multiply"
 				/>

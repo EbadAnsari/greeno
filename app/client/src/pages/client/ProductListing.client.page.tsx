@@ -2,7 +2,7 @@ import { useProductListing } from "@/src/hook";
 import { SearchBar } from "@components/home/SearchBar";
 import { PLPBanner } from "@components/shop/PLPBanner";
 import { PLPHeaderBar } from "@components/shop/PLPHeaderBar";
-import { ProductGrid } from "@components/shop/ProductGrid";
+import { ProductComponent } from "@components/shop/product";
 import { ShopFilterModal } from "@components/shop/ShopFilterModal";
 
 export default function ProductListingPage() {
@@ -81,7 +81,7 @@ export default function ProductListingPage() {
 
 			{/* Dynamic Display */}
 
-			<ProductGrid
+			<ProductComponent.Grid
 				products={filteredProducts}
 				onResetFilters={handleResetFilters}
 			/>

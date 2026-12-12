@@ -74,7 +74,7 @@ export function LoginPage() {
 			<main className="flex flex-col bg-[#f1f7df] min-[600px]:shadow-[0_0_30px_#243a1710] w-full max-w-120 min-h-dvh">
 				<header className="flex-none bg-[#edf5e2] w-full h-[clamp(245px,44.5dvh,420px)] overflow-hidden">
 					<img
-						src="/public/login-page-banner.webp"
+						src="/login-page-banner.webp"
 						alt="greenO — Freshness for Every Need. Fresh vegetable basket in a farm landscape."
 						className="block w-full h-full object-bottom object-cover"
 					/>
@@ -151,7 +151,7 @@ export function LoginPage() {
 					</Link>
 				</section>
 				<img
-					src="/public/login-page-banner-2.webp"
+					src="/login-page-banner-2.webp"
 					alt=""
 					aria-hidden="true"
 					className="block mt-auto w-full h-auto"

@@ -18,7 +18,7 @@ export interface HealthBox {
 
 export interface Category {
 	category: "fruits" | "vegetables" | "flowers" | "cut-veg" | "all";
-	name: string;
+	label: string;
 	icon: IconName;
 	colorClass?: string;
 }
