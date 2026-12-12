@@ -95,6 +95,7 @@ export function ProductDescriptionPageLayout() {
 				title="You May Also Like"
 				subtitle={`Pairs perfectly with ${product.name}`}
 				products={related}
+				productCardVariant="mini"
 			/>
 		</div>
 	);

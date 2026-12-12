@@ -1,42 +1,70 @@
 import { ProductGallery } from "@components/shop/ProductGallery";
+import { useToast } from "@components/toast/Toast.toast";
 import Accordion from "@components/ui/Accordion.ui";
+import { LocationModal, ModalType, useModal } from "@modal";
 import { AppRoutes } from "@routes";
 import { Skeleton } from "@skeleton";
-import { useCart, useProduct } from "@stores/client";
-import { Clock, Leaf, SearchX, ShoppingCart, Truck } from "lucide-react";
-import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useAddress, useCart, useProduct, useWishlist } from "@stores/client";
+import {
+	Check,
+	ChevronRight,
+	Info,
+	Leaf,
+	Minus,
+	Plus,
+	SearchX,
+	ShoppingCart,
+	Sparkles,
+	Truck,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+
+type AccordionSection = "details" | "storage" | "nutrition";
+
+const QUICK_QTY_OPTIONS = [1, 2, 3, 5] as const;
 
 export function ProductDescriptionPage() {
 	const { pid } = useParams<{ pid: string }>();
 	const { loading, getProductById } = useProduct();
-	const { addToCart, getCartQuantity } = useCart();
+	const { addToCart, getItemQuantity } = useCart();
+	const { isInWishlist, toggleWishItem } = useWishlist();
+	const { defaultAddress } = useAddress();
+	const { modal } = useModal();
+	const toast = useToast();
 	const navigate = useNavigate();
+
 	const [selectedQty, setSelectedQty] = useState<number>(1);
+	const [openSection, setOpenSection] = useState<AccordionSection | null>(
+		null,
+	);
+
+	useEffect(() => {
+		setSelectedQty(1);
+		setOpenSection(null);
+	}, [pid]);
 
 	if (!pid) return "Not Found";
 	const product = getProductById(pid);
-	const cartCount = getCartQuantity();
 
 	if (loading) return <Skeleton.Client.ProductDescription />;
-	else if (!product) {
+	if (!product) {
 		return (
 			<div className="flex flex-col justify-center items-center p-6 min-h-[60vh] text-center">
-				<div className="flex justify-center items-center bg-emerald-50 mb-4 rounded-full w-16 h-16 text-emerald-700">
+				<div className="flex justify-center items-center bg-[#edf8e5] mb-4 rounded-full w-16 h-16 text-[#185b12]">
 					<SearchX />
 				</div>
-				<h2 className="mb-2 font-black text-gray-900 text-xl">
+				<h2 className="mb-2 font-black text-[#174c16] text-xl">
 					Product Unavailable
 				</h2>
-				<p className="mb-6 max-w-xs font-medium text-gray-500 text-sm">
+				<p className="mb-6 max-w-xs font-medium text-[#59616a] text-sm">
 					Sorry, we couldn't find this fresh pick in our current
 					inventory.
 				</p>
 				<button
-					onClick={() => {
-						navigate(-1);
-					}}
-					className="bg-primary hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-extrabold text-white text-sm transition-all"
+					type="button"
+					onClick={() => navigate(-1)}
+					className="bg-linear-to-b from-[#438e0a] to-[#205c0c] shadow-md hover:brightness-105 px-6 py-3 rounded-full font-bold text-white text-sm transition-all cursor-pointer"
 				>
 					Back to Produce
 				</button>
@@ -44,282 +72,499 @@ export function ProductDescriptionPage() {
 		);
 	}
 
-	async function handleAddAction() {
-		if (!product) return;
+	const isWishlisted = isInWishlist(product.pid);
+	const inCartQty = getItemQuantity(product.pid);
+	const hasDiscount = Boolean(
+		product.pricing.originalPrice &&
+		product.pricing.originalPrice > product.pricing.price,
+	);
+	const discountPercent = hasDiscount
+		? Math.round(
+				((product.pricing.originalPrice - product.pricing.price) /
+					product.pricing.originalPrice) *
+					100,
+			)
+		: 0;
 
+	const totalPrice = product.pricing.price * selectedQty;
+	const totalOriginalPrice = hasDiscount
+		? product.pricing.originalPrice * selectedQty
+		: 0;
+
+	const shelfLifeText =
+		"count" in product.freshness.shelfLife
+			? `${product.freshness.shelfLife.count} ${product.freshness.shelfLife.unit}${product.freshness.shelfLife.count === 1 ? "" : "s"}`
+			: `${product.freshness.shelfLife.min} – ${product.freshness.shelfLife.max} ${product.freshness.shelfLife.unit}s`;
+
+	const deliveryArea =
+		defaultAddress?.location?.streetArea ||
+		defaultAddress?.location?.city ||
+		"Nagpur";
+
+	const subtitleText = [
+		product.tag || product.category?.name,
+		product.source?.farm,
+	]
+		.filter(Boolean)
+		.join(" · ");
+
+	async function handleAddAction() {
+		if (!product || !product.availability.inStock) return;
 		try {
 			await addToCart(product, selectedQty);
+			toast.success(`Added ${selectedQty} × ${product.name} to cart`);
+			setSelectedQty(1);
 		} catch (e: any) {
-			console.log(e.msg);
+			toast.error(e?.message || "Failed to add item to cart");
 		}
+	}
 
-		setSelectedQty(1);
+	async function handleBuyNow() {
+		if (!product || !product.availability.inStock) return;
+		try {
+			if (inCartQty === 0) {
+				await addToCart(product, selectedQty);
+			}
+			navigate(AppRoutes.app.checkout.index);
+		} catch (e: any) {
+			toast.error(e?.message || "Unable to proceed to checkout");
+		}
+	}
+
+	async function handleToggleWishlist() {
+		if (!product) return;
+		const nextState = !isWishlisted;
+		await toggleWishItem(product);
+		toast.info(
+			nextState
+				? `${product.name} saved to wishlist`
+				: `${product.name} removed from wishlist`,
+		);
+	}
+
+	async function handleShare() {
+		if (!product) return;
+		try {
+			if (navigator.share) {
+				await navigator.share({
+					title: `greenO · ${product.name}`,
+					text: `${product.name} on greenO`,
+					url: window.location.href,
+				});
+			} else if (navigator.clipboard) {
+				await navigator.clipboard.writeText(window.location.href);
+				toast.success("Product link copied to clipboard");
+			} else {
+				toast.info("Copy the page URL from your browser");
+			}
+		} catch (err: any) {
+			if (err?.name !== "AbortError") {
+				toast.warn("Sharing unavailable right now");
+			}
+		}
+	}
+
+	function handleOpenDeliveryModal() {
+		modal({
+			type: ModalType.Modal,
+			name: <LocationModal />,
+		});
+	}
+
+	function toggleAccordion(section: AccordionSection, isOpen: boolean) {
+		setOpenSection(isOpen ? section : null);
 	}
 
 	return (
 		<>
-			<div className="mx-auto px-4 pt-4 sm:pt-6 max-w-6xl">
-				<div className="gap-8 md:gap-14 grid grid-cols-1 md:grid-cols-12 mb-12">
+			<div className="mx-auto px-2 sm:px-4 pt-2 sm:pt-4 max-w-6xl">
+				{/* Main 2-Column Responsive PDP Layout */}
+				<div className="gap-6 md:gap-12 grid grid-cols-1 md:grid-cols-12">
 					{/* Left Column: Product Image Gallery */}
-					<div className="md:col-span-6 xl:col-span-6">
-						<ProductGallery product={product} />
+					<div className="md:col-span-6">
+						<ProductGallery
+							key={product.pid}
+							product={product}
+							isWishlisted={isWishlisted}
+							onToggleWishlist={handleToggleWishlist}
+							onShare={handleShare}
+						/>
 					</div>
 
-					{/* Right Column: Clean Produce Details using true Product Schema */}
-					<div className="flex flex-col md:col-span-6 xl:col-span-6 md:pl-6">
-						{/* Category & Farm Tag */}
-						<div className="flex flex-wrap items-center gap-2 mb-2">
-							<span className="bg-emerald-50 px-2 py-0.5 rounded font-bold text-[11px] text-emerald-800 uppercase tracking-widest">
-								{product.category?.name || "FRESH PRODUCE"}
-							</span>
-							{product.source?.farm && (
-								<span className="font-semibold text-[11px] text-gray-400">
-									• {product.source.farm}
-								</span>
-							)}
-						</div>
-
-						{/* Product Title */}
-						<h1 className="mb-2 font-heading font-black text-gray-900 text-2xl sm:text-3xl tracking-tight">
+					{/* Right Column: Product Info, Delivery, Item Quantity, Accordions */}
+					<div className="flex flex-col md:col-span-6">
+						{/* Title & Subtitle */}
+						<h1 className="font-heading font-extrabold text-[#174c16] text-[25px] sm:text-3xl leading-tight tracking-tight">
 							{product.name}
 						</h1>
+						{subtitleText && (
+							<p className="mt-1 font-medium text-[#59616a] sm:text-[15px] text-sm">
+								{subtitleText}
+							</p>
+						)}
 
-						{/* Ratings & Freshness Score */}
-						<div className="flex flex-wrap items-center gap-3 mb-4">
-							{product.freshness?.score > 0 && (
-								<div className="flex items-center gap-1.5 bg-emerald-500 shadow-xs px-2.5 py-0.5 rounded-full font-black text-white text-xs">
-									<span className="bg-white rounded-full w-1.5 h-1.5 animate-pulse" />
-									<span>
-										{product.freshness.score}% FRESH
-									</span>
-								</div>
+						{/* Price Row */}
+						<div className="flex flex-wrap items-center gap-2.5 mt-3 mb-4">
+							<strong className="font-extrabold text-[#196313] text-[29px] sm:text-[32px] leading-none">
+								₹{product.pricing.price}
+							</strong>
+							{hasDiscount && (
+								<del className="text-[#737782] text-base sm:text-lg">
+									₹{product.pricing.originalPrice}
+								</del>
 							)}
-							{product.reviews?.rating ? (
-								<div className="flex items-center gap-1 font-semibold text-gray-600 text-xs">
-									<span className="text-amber-400">★</span>
-									<span>
-										{product.reviews.rating.toFixed(1)}
-									</span>
-									{product.reviews.count && (
-										<span className="text-gray-400">
-											({product.reviews.count} reviews)
+							{discountPercent > 0 && (
+								<span className="bg-[#fde6e3] px-2.5 py-1 rounded-full font-bold text-[#b71919] text-xs leading-none">
+									{discountPercent}% Off
+								</span>
+							)}
+							<span className="font-semibold text-[#59616a] text-xs sm:text-sm">
+								· {product.pricing.unit}
+							</span>
+						</div>
+
+						{/* Delivery Banner */}
+						<button
+							type="button"
+							onClick={handleOpenDeliveryModal}
+							className="flex items-center gap-3 bg-[#edf8e5] hover:bg-[#e4f4d8] px-3.5 py-3 rounded-[14px] w-full text-left transition-colors cursor-pointer"
+						>
+							<span className="pr-3 border-[#cde4be] border-r text-[#174c16] shrink-0">
+								<Truck className="w-6 h-6" strokeWidth={1.8} />
+							</span>
+							<span className="min-w-0">
+								<span className="block font-bold text-[#174c16] text-sm truncate leading-snug">
+									Delivering to {deliveryArea}
+								</span>
+								<small className="block mt-0.5 text-[#344333] text-xs">
+									Check available delivery slots
+								</small>
+							</span>
+							<ChevronRight className="ml-auto w-5 h-5 text-[#174c16] shrink-0" />
+						</button>
+
+						{/* Item Quantity Selector (User selects number of items rather than kg packs) */}
+						<div className="mt-5 mb-5">
+							<div className="flex flex-wrap justify-between items-baseline gap-2 mb-2.5">
+								<h2 className="font-bold text-[#185b12] text-[17px]">
+									Select Quantity
+								</h2>
+								<span className="font-medium text-[#59616a] text-xs">
+									{product.pricing.unit} per item
+									{inCartQty > 0 && (
+										<span className="ml-1.5 font-bold text-[#185b12]">
+											· {inCartQty} in cart
 										</span>
 									)}
-								</div>
-							) : null}
-						</div>
-
-						{/* Price & Unit */}
-						<div className="flex items-baseline gap-2.5 mb-5">
-							<span className="font-extrabold text-gray-900 text-3xl">
-								₹{product.pricing.price}
-							</span>
-							{product.pricing.originalPrice &&
-								product.pricing.originalPrice >
-									product.pricing.price && (
-									<span className="text-gray-400 text-base line-through">
-										₹{product.pricing.originalPrice}
-									</span>
-								)}
-							<span className="font-bold text-gray-500 text-xs">
-								per {product.pricing.unit}
-							</span>
-						</div>
-
-						{/* Shelf Life & Storage Preview Card */}
-						<div className="flex justify-between items-center bg-gray-50 mb-6 p-3 border border-gray-100 rounded-xl text-xs">
-							<div className="flex items-center gap-2">
-								<Clock className="stroke-emerald-600" />
-								<div>
-									<div className="font-bold text-[10px] text-gray-400 uppercase">
-										Expected Shelf Life
-									</div>
-									<div className="font-bold text-gray-800">
-										{"count" in product.freshness.shelfLife
-											? `${product.freshness.shelfLife.count} ${product.freshness.shelfLife.unit}s`
-											: `${product.freshness.shelfLife.min} - ${product.freshness.shelfLife.max} ${product.freshness.shelfLife.unit}s`}
-									</div>
-								</div>
-							</div>
-							{product.freshness.score && (
-								<div className="text-right">
-									<div className="font-bold text-[10px] text-gray-400 uppercase">
-										Quality Tested
-									</div>
-									<span className="font-bold text-emerald-700">
-										Grade A Harvest
-									</span>
-								</div>
-							)}
-						</div>
-
-						{/* Quantity Stepper & Add to Cart Action */}
-						<div className="flex flex-wrap items-center gap-3 mb-6">
-							{/* Minimal Quantity Stepper */}
-							<div className="flex items-center bg-white shadow-xs px-2 border border-gray-300 rounded-lg h-12">
-								<button
-									onClick={() =>
-										setSelectedQty((q) =>
-											Math.max(1, q - 1),
-										)
-									}
-									className="flex justify-center items-center w-8 h-8 font-bold text-gray-600 hover:text-gray-900 text-sm transition-colors"
-									aria-label="Decrease quantity"
-								>
-									−
-								</button>
-								<span className="w-10 font-bold text-gray-900 text-xs text-center">
-									{selectedQty}
 								</span>
-								<button
-									onClick={() => setSelectedQty((q) => q + 1)}
-									className="flex justify-center items-center w-8 h-8 font-bold text-gray-600 hover:text-gray-900 text-sm transition-colors"
-									aria-label="Increase quantity"
-								>
-									+
-								</button>
 							</div>
 
-							{/* Add to Basket Button */}
+							<div className="flex flex-wrap items-center gap-2.5">
+								{/* Number of Items Stepper */}
+								<div className="flex items-center bg-[#eff9e6] shadow-[0_2px_4px_rgba(0,0,0,0.04)] px-1.5 border-[#39851e] border-2 rounded-[14px] h-12">
+									<button
+										type="button"
+										onClick={() =>
+											setSelectedQty((q) =>
+												Math.max(1, q - 1),
+											)
+										}
+										disabled={
+											!product.availability.inStock ||
+											selectedQty <= 1
+										}
+										aria-label="Decrease quantity"
+										className="flex justify-center items-center hover:bg-white/75 disabled:opacity-40 rounded-lg w-9 h-9 font-bold text-[#185b12] transition-colors cursor-pointer disabled:cursor-not-allowed"
+									>
+										<Minus
+											className="w-4 h-4"
+											strokeWidth={2.4}
+										/>
+									</button>
+									<span className="px-3 min-w-18 font-extrabold text-[#185b12] text-sm text-center">
+										{selectedQty}{" "}
+										{selectedQty === 1 ? "item" : "items"}
+									</span>
+									<button
+										type="button"
+										onClick={() =>
+											setSelectedQty((q) => q + 1)
+										}
+										disabled={!product.availability.inStock}
+										aria-label="Increase quantity"
+										className="flex justify-center items-center hover:bg-white/75 disabled:opacity-40 rounded-lg w-9 h-9 font-bold text-[#185b12] transition-colors cursor-pointer disabled:cursor-not-allowed"
+									>
+										<Plus
+											className="w-4 h-4"
+											strokeWidth={2.4}
+										/>
+									</button>
+								</div>
+
+								{/* Quick Item Count Presets */}
+								<div className="flex flex-wrap items-center gap-2">
+									{QUICK_QTY_OPTIONS.map((qty) => {
+										const isSelected = selectedQty === qty;
+										return (
+											<button
+												key={qty}
+												type="button"
+												disabled={
+													!product.availability
+														.inStock
+												}
+												onClick={() =>
+													setSelectedQty(qty)
+												}
+												aria-pressed={isSelected}
+												className={`relative h-12 min-w-12 px-3 rounded-[14px] font-bold text-xs transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+													isSelected
+														? "border-2 border-[#39851e] bg-[#eff9e6] text-[#185b12] shadow-[0_2px_4px_rgba(0,0,0,0.05)]"
+														: "border border-[#dce4d8] bg-white text-[#18231b] hover:border-[#39851e]/50 shadow-[0_2px_4px_rgba(0,0,0,0.03)]"
+												}`}
+											>
+												{isSelected && (
+													<span className="-top-1.5 -right-1.5 absolute flex justify-center items-center bg-[#39851e] rounded-full w-4 h-4 text-white">
+														<Check
+															className="w-2.5 h-2.5"
+															strokeWidth={3}
+														/>
+													</span>
+												)}
+												<span>×{qty}</span>
+											</button>
+										);
+									})}
+								</div>
+							</div>
+						</div>
+
+						{/* Inline Action Buttons */}
+						<div className="flex flex-wrap items-center gap-3 mb-6">
 							<button
+								type="button"
 								onClick={handleAddAction}
 								disabled={!product.availability.inStock}
-								className={`flex-1 h-12 px-6 min-w-fit rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-[0.99] shadow-sm ${
+								className={`flex-1 min-w-44 h-12 px-5 rounded-[14px] font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.99] shadow-sm ${
 									product.availability.inStock
-										? "bg-primary hover:bg-[#256828] text-white"
+										? "bg-linear-to-b from-[#438e0a] to-[#205c0c] hover:brightness-105 text-white cursor-pointer"
 										: "bg-gray-200 text-gray-400 cursor-not-allowed"
 								}`}
 							>
-								<ShoppingCart />
+								<ShoppingCart className="w-4.5 h-4.5" />
 								<span>
 									{product.availability.inStock
-										? `ADD TO BASKET`
-										: "OUT OF STOCK"}
+										? `Add to Cart · ₹${totalPrice}`
+										: "Out of Stock"}
 								</span>
 							</button>
 
-							{/* Buy Now Button */}
-							<Link
-								to={AppRoutes.app.checkout.index}
-								className="flex justify-center items-center hover:bg-gray-50 px-5 border border-gray-300 hover:border-gray-900 rounded-lg min-w-full h-12 font-bold text-gray-900 text-xs uppercase tracking-wider transition-all"
+							<button
+								type="button"
+								onClick={handleBuyNow}
+								disabled={!product.availability.inStock}
+								className="flex justify-center items-center bg-white hover:bg-[#eff9e6] disabled:opacity-50 px-5 border border-[#dce4d8] hover:border-[#39851e] rounded-[14px] min-w-36 h-12 font-bold text-[#174c16] text-sm transition-all cursor-pointer disabled:cursor-not-allowed"
 							>
-								{`BUY NOW ₹${product.pricing.price * (cartCount || 1)}`}
-							</Link>
+								Buy Now · ₹{totalPrice}
+							</button>
 						</div>
 
-						{/* Delivery Promise */}
-						<div className="space-y-2 mb-8 pb-5 border-gray-100 border-b text-gray-600 text-xs">
-							<div className="flex items-center gap-2">
-								<Truck className="stroke-emerald-700" />
-								<span>
-									Harvested fresh • Delivered to your doorstep
-									in &lt;15 hrs.
-								</span>
-							</div>
-							<div className="flex items-center gap-2">
-								<Leaf className="stroke-emerald-700" />
-								<span>
-									Zero chemical ripening • Quality inspected
-									produce.
-								</span>
-							</div>
-						</div>
-
-						{/* Produce Accordions: Description, Storage & Shelf Life, Health & Nutrition */}
-						<div className="border-gray-100 border-t border-b divide-y divide-gray-100">
-							{/* Accordion 1: Description */}
-							<Accordion variant="flat">
-								<Accordion.Title>
-									About This Fresh Produce
+						{/* Single-Open Collapsible Sections */}
+						<div className="space-y-2.5">
+							<Accordion
+								variant="bordered"
+								open={openSection === "details"}
+								onOpenChange={(isOpen) =>
+									toggleAccordion("details", isOpen)
+								}
+								className="shadow-[0_2px_4px_rgba(0,0,0,0.04)] border-[#dce4d8] rounded-xl"
+								contentClassName="bg-[#f3f8ee] border-t border-[#dce4d8]/70"
+							>
+								<Accordion.Title className="flex items-center gap-2.5 font-bold text-[#174c16] sm:text-[15px] text-sm">
+									<Info
+										className="w-4.5 h-4.5 text-[#185b12] shrink-0"
+										strokeWidth={1.9}
+									/>
+									<span>Product Details</span>
 								</Accordion.Title>
 								<Accordion.Content>
-									<div className="pt-3 pb-1 text-gray-600 text-xs leading-relaxed animate-fade-in">
-										<p>{product.description}</p>
-										{product.source?.farm && (
-											<p className="mt-2 font-semibold text-[11px] text-gray-400">
-												Sourced from:{" "}
-												{product.source.farm}
-											</p>
-										)}
+									<div className="flex sm:flex-row flex-col items-start sm:items-center gap-3.5 text-[#18231b] text-[13px] leading-relaxed">
+										<img
+											src={product.media.image}
+											alt={product.name}
+											className="bg-white p-1.5 border border-[#dce4d8] rounded-xl w-20 sm:w-24 h-20 sm:h-24 object-contain shrink-0"
+										/>
+										<ul className="space-y-1 pl-4 marker:text-[#39851e] list-disc">
+											<li>{product.description}</li>
+											<li>
+												<b>Product:</b> {product.name}
+											</li>
+											<li>
+												<b>Selected quantity:</b>{" "}
+												{selectedQty} ×{" "}
+												{product.pricing.unit}
+											</li>
+											<li>
+												<b>Origin:</b>{" "}
+												{product.source?.farm ||
+													"Local Partner Farms"}
+											</li>
+											<li>
+												<b>Quality:</b>{" "}
+												{product.freshness?.score
+													? `Grade A Harvest (${product.freshness.score}% Fresh)`
+													: "Grade A Harvest"}
+											</li>
+											<li>
+												<b>Best before:</b>{" "}
+												{shelfLifeText} from delivery
+											</li>
+										</ul>
 									</div>
 								</Accordion.Content>
 							</Accordion>
-							<Accordion variant="flat">
-								<Accordion.Title>
-									Storage & Shelf Life
+
+							<Accordion
+								variant="bordered"
+								open={openSection === "storage"}
+								onOpenChange={(isOpen) =>
+									toggleAccordion("storage", isOpen)
+								}
+								className="shadow-[0_2px_4px_rgba(0,0,0,0.04)] border-[#dce4d8] rounded-xl"
+								contentClassName="bg-[#f3f8ee] border-t border-[#dce4d8]/70"
+							>
+								<Accordion.Title className="flex items-center gap-2.5 font-bold text-[#174c16] sm:text-[15px] text-sm">
+									<Leaf
+										className="w-4.5 h-4.5 text-[#185b12] shrink-0"
+										strokeWidth={1.9}
+									/>
+									<span>Storage &amp; Care</span>
 								</Accordion.Title>
 								<Accordion.Content>
-									<div className="space-y-2 pt-3 pb-1 text-gray-600 text-xs leading-relaxed animate-fade-in">
-										<p>
-											<strong>
-												Expected Shelf Life:
-											</strong>{" "}
-											{"count" in
-											product.freshness.shelfLife
-												? `${product.freshness.shelfLife.count} ${product.freshness.shelfLife.unit}s`
-												: `${product.freshness.shelfLife.min} - ${product.freshness.shelfLife.max} ${product.freshness.shelfLife.unit}s`}
-										</p>
+									<ul className="space-y-1.5 pl-4 text-[#18231b] text-[13px] marker:text-[#39851e] leading-relaxed list-disc">
 										{product.nutrition
 											?.storageInstructions && (
-											<p>
-												<strong>
-													Storage Instructions:
-												</strong>{" "}
+											<li>
 												{
 													product.nutrition
 														.storageInstructions
 												}
-											</p>
+											</li>
 										)}
-									</div>
+										<li>
+											Consume within {shelfLifeText} of
+											delivery for peak freshness.
+										</li>
+										<li>
+											Wash thoroughly under running water
+											before consumption.
+										</li>
+										<li>
+											Do not wash before storage to retain
+											natural shelf life.
+										</li>
+										<li>
+											Keep away from strong-smelling foods
+											and check freshness before use.
+										</li>
+									</ul>
 								</Accordion.Content>
 							</Accordion>
 
-							<Accordion variant="flat">
-								<Accordion.Title>
-									Nutrition & Health Highlights
+							<Accordion
+								variant="bordered"
+								open={openSection === "nutrition"}
+								onOpenChange={(isOpen) =>
+									toggleAccordion("nutrition", isOpen)
+								}
+								className="shadow-[0_2px_4px_rgba(0,0,0,0.04)] border-[#dce4d8] rounded-xl"
+								contentClassName="bg-[#f3f8ee] border-t border-[#dce4d8]/70"
+							>
+								<Accordion.Title className="flex items-center gap-2.5 font-bold text-[#174c16] sm:text-[15px] text-sm">
+									<Sparkles
+										className="w-4.5 h-4.5 text-[#185b12] shrink-0"
+										strokeWidth={1.9}
+									/>
+									<span>Nutrition &amp; Health</span>
 								</Accordion.Title>
 								<Accordion.Content>
-									<div className="pt-3 pb-1 text-gray-600 text-xs leading-relaxed animate-fade-in">
+									<div className="space-y-2.5 text-[#18231b] text-[13px] leading-relaxed">
 										{product.nutrition?.highlights &&
 										product.nutrition.highlights.length >
 											0 ? (
-											<ul className="space-y-1 mb-2 pl-4 list-disc">
+											<ul className="space-y-1 pl-4 marker:text-[#39851e] list-disc">
 												{product.nutrition.highlights.map(
 													(h, i) => (
 														<li key={i}>{h}</li>
 													),
 												)}
 											</ul>
-										) : null}
-										{product.category?.healthTags &&
-										product.category.healthTags.length >
-											0 ? (
-											<div className="flex flex-wrap gap-1 mt-2">
-												{product.category.healthTags.map(
-													(tag, i) => (
-														<span
-															key={i}
-															className="bg-emerald-50 px-2 py-0.5 rounded-full font-bold text-[10px] text-emerald-800"
-														>
-															#{tag}
-														</span>
-													),
-												)}
-											</div>
 										) : (
-											<p>
+											<p className="m-0">
 												Natural, fresh farm produce
 												loaded with essential minerals
 												and vitamins.
 											</p>
 										)}
+										{product.category?.healthTags &&
+											product.category.healthTags.length >
+												0 && (
+												<div className="flex flex-wrap gap-1.5 pt-1">
+													{product.category.healthTags.map(
+														(tag, i) => (
+															<span
+																key={i}
+																className="bg-white px-2.5 py-0.5 border border-[#cde4be] rounded-full font-bold text-[#174c16] text-[11px]"
+															>
+																#{tag}
+															</span>
+														),
+													)}
+												</div>
+											)}
 									</div>
 								</Accordion.Content>
 							</Accordion>
 						</div>
 					</div>
 				</div>
+			</div>
+
+			{/* Mobile Sticky Bottom Bar */}
+			<div className="md:hidden right-0 bottom-0 left-0 z-30 fixed pb-[max(12px,env(safe-area-inset-bottom))] flex items-center gap-3 bg-white/95 shadow-[0_-3px_12px_rgba(0,0,0,0.08)] backdrop-blur-md px-4 py-3 border-[#edf0ea] border-t">
+				<div className="min-w-0">
+					<div className="flex items-baseline gap-1.5">
+						<strong className="font-extrabold text-[#185b12] text-[22px] leading-none">
+							₹{totalPrice}
+						</strong>
+						{totalOriginalPrice > 0 && (
+							<del className="text-[#737782] text-xs">
+								₹{totalOriginalPrice}
+							</del>
+						)}
+					</div>
+					<small className="block mt-0.5 text-[#59616a] text-xs truncate">
+						{product.name} · {selectedQty} × {product.pricing.unit}
+					</small>
+				</div>
+
+				<button
+					type="button"
+					onClick={handleAddAction}
+					disabled={!product.availability.inStock}
+					className={`ml-auto flex-1 max-w-56 h-11 px-4 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.99] ${
+						product.availability.inStock
+							? "bg-linear-to-b from-[#438e0a] to-[#205c0c] text-white cursor-pointer"
+							: "bg-gray-200 text-gray-400 cursor-not-allowed"
+					}`}
+				>
+					<ShoppingCart className="w-4 h-4" />
+					<span>
+						{product.availability.inStock
+							? "Add to Cart"
+							: "Out of Stock"}
+					</span>
+				</button>
 			</div>
 		</>
 	);

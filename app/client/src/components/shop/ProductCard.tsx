@@ -2,11 +2,11 @@ import { Button } from "@components/ui/Button";
 import { AppRoutes } from "@routes";
 import { Product } from "@shared/types";
 import { useCart, useWishlist } from "@stores/client";
-import { Heart } from "lucide-react";
+import { Heart, Minus, Plus } from "lucide-react";
 import { memo, useState } from "react";
 import { Link } from "react-router-dom";
 
-export type ProductCardVariant = "default" | "compact";
+export type ProductCardVariant = "default" | "compact" | "mini";
 
 interface ProductCardProps {
 	product: Product;
@@ -46,7 +46,7 @@ export const ProductCard = memo(
 
 		if (variant === "compact") {
 			return (
-				<article className="relative flex flex-col justify-between bg-white rounded-[13px] shadow-[0_2px_5px_#0002] p-[10px] min-w-0 overflow-hidden">
+				<article className="relative flex flex-col justify-between bg-white shadow-[0_2px_5px_#0002] p-2.5 rounded-[13px] min-w-0 overflow-hidden">
 					{/* Wishlist Button */}
 					<button
 						type="button"
@@ -59,10 +59,10 @@ export const ProductCard = memo(
 								? `Remove ${product.name} from wishlist`
 								: `Add ${product.name} to wishlist`
 						}
-						className="absolute top-[6px] right-[7px] z-10 flex items-center justify-center rounded-full bg-[#fff9] p-1 cursor-pointer border-0 transition-transform active:scale-95"
+						className="top-1.5 right-1.75 z-10 absolute flex justify-center items-center bg-[#fff9] p-1 border-0 rounded-full active:scale-95 transition-transform cursor-pointer"
 					>
 						<Heart
-							className={`w-[18px] h-[18px] ${
+							className={`w-4.5 h-4.5 ${
 								isWishlisted
 									? "fill-red-500 stroke-red-500"
 									: "stroke-[#101510]"
@@ -72,23 +72,23 @@ export const ProductCard = memo(
 					</button>
 
 					{/* Top Section: Details + Product Image */}
-					<div className="flex items-center justify-between gap-2 min-w-0">
-						<div className="flex-1 min-w-0 flex flex-col items-start gap-[3px]">
+					<div className="flex justify-between items-center gap-2 min-w-0">
+						<div className="flex flex-col flex-1 items-start gap-0.75 min-w-0">
 							{badgeText && (
-								<span className="inline-block bg-[#ffece4] text-[#d20b00] text-[10px] font-bold rounded-[20px] px-[6px] py-[4px] leading-none whitespace-nowrap mb-[2px]">
+								<span className="inline-block bg-[#ffece4] mb-0.5 px-1.5 py-1 rounded-[20px] font-bold text-[#d20b00] text-[10px] leading-none whitespace-nowrap">
 									{badgeText}
 								</span>
 							)}
 
 							<Link
 								to={AppRoutes.app.product.pdp(product.pid)}
-								className="font-bold text-[14px] leading-tight text-[#101510] hover:text-primary transition-colors truncate max-w-full cursor-pointer"
+								className="max-w-full font-bold text-[#101510] text-[14px] hover:text-primary truncate leading-tight transition-colors cursor-pointer"
 							>
 								{product.name}
 							</Link>
 
 							{product.description && (
-								<p className="text-[12px] text-[#30384a] leading-snug truncate max-w-full m-0">
+								<p className="m-0 max-w-full text-[#30384a] text-[12px] truncate leading-snug">
 									{product.description}
 								</p>
 							)}
@@ -99,7 +99,7 @@ export const ProductCard = memo(
 								onChange={(e) =>
 									setSelectedUnit(e.target.value)
 								}
-								className="mt-[2px] bg-[#fff0b7] border-0 rounded-[15px] px-[7px] py-[3px] font-bold text-[12px] text-[#101510] cursor-pointer max-w-full focus:outline-none"
+								className="bg-[#fff0b7] mt-0.5 px-1.75 py-0.75 border-0 rounded-[15px] focus:outline-none max-w-full font-bold text-[#101510] text-[12px] cursor-pointer"
 							>
 								{availableUnits.map((unit) => (
 									<option key={unit} value={unit}>
@@ -111,27 +111,27 @@ export const ProductCard = memo(
 
 						<Link
 							to={AppRoutes.app.product.pdp(product.pid)}
-							className="shrink-0 w-[90px] sm:w-[110px] h-[84px] pr-4 flex items-center justify-center cursor-pointer"
+							className="flex justify-center items-center pr-4 w-22.5 sm:w-27.5 h-21 cursor-pointer shrink-0"
 						>
 							<img
 								src={product.media.image}
 								alt={product.name}
-								className="w-full h-full object-contain block"
+								className="block w-full h-full object-contain"
 								loading="lazy"
 							/>
 						</Link>
 					</div>
 
 					{/* Bottom Row: Price & Add Button */}
-					<div className="flex items-center gap-[5px] mt-[8px] flex-wrap">
-						<b className="text-[19px] font-bold text-[#101510] leading-none">
+					<div className="flex flex-wrap items-center gap-1.25 mt-2">
+						<b className="font-bold text-[#101510] text-[19px] leading-none">
 							₹{product.pricing.price}
 						</b>
 
 						{product.pricing.originalPrice &&
 							product.pricing.originalPrice >
 								product.pricing.price && (
-								<del className="text-[12px] text-[#666] leading-none">
+								<del className="text-[#666] text-[12px] leading-none">
 									₹{product.pricing.originalPrice}
 								</del>
 							)}
@@ -142,17 +142,17 @@ export const ProductCard = memo(
 								onClick={() => addToCart(product, 1)}
 								disabled={!product.availability.inStock}
 								aria-label={`Add ${product.name}`}
-								className="ml-auto rounded-[20px] px-[10px] py-[7px] text-[12px] font-bold leading-none text-white bg-gradient-to-b from-[#70b800] to-[#205900] border-0 cursor-pointer hover:brightness-95 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+								className="bg-linear-to-b from-[#70b800] to-[#205900] disabled:opacity-50 hover:brightness-95 ml-auto px-2.5 py-1.75 border-0 rounded-[20px] font-bold text-[12px] text-white leading-none whitespace-nowrap cursor-pointer disabled:cursor-not-allowed"
 							>
 								{product.availability.inStock ? "ADD +" : "OUT"}
 							</button>
 						) : (
-							<div className="ml-auto flex items-center gap-1.5 rounded-[20px] px-[6px] py-[4px] text-[12px] font-bold leading-none text-white bg-gradient-to-b from-[#70b800] to-[#205900]">
+							<div className="flex items-center gap-1.5 bg-linear-to-b from-[#70b800] to-[#205900] ml-auto px-1.5 py-1 rounded-[20px] font-bold text-[12px] text-white leading-none">
 								<button
 									type="button"
 									onClick={() => addToCart(product, -1)}
 									aria-label={`Decrease quantity of ${product.name}`}
-									className="w-5 h-5 flex items-center justify-center rounded-full bg-transparent border-0 text-white cursor-pointer hover:bg-white/20"
+									className="flex justify-center items-center bg-transparent hover:bg-white/20 border-0 rounded-full w-5 h-5 text-white cursor-pointer"
 								>
 									−
 								</button>
@@ -163,9 +163,93 @@ export const ProductCard = memo(
 									type="button"
 									onClick={() => addToCart(product, 1)}
 									aria-label={`Increase quantity of ${product.name}`}
-									className="w-5 h-5 flex items-center justify-center rounded-full bg-transparent border-0 text-white cursor-pointer hover:bg-white/20"
+									className="flex justify-center items-center bg-transparent hover:bg-white/20 border-0 rounded-full w-5 h-5 text-white cursor-pointer"
 								>
 									+
+								</button>
+							</div>
+						)}
+					</div>
+				</article>
+			);
+		}
+
+		if (variant === "mini") {
+			return (
+				<article className="relative flex flex-col justify-between bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] p-2.5 border border-[#edf0ea] rounded-[14px] min-w-0 overflow-hidden">
+					<Link
+						to={AppRoutes.app.product.pdp(product.pid)}
+						className="block mb-1.5 w-full cursor-pointer"
+					>
+						<img
+							src={product.media.image}
+							alt={product.name}
+							className="w-full h-18 sm:h-20 object-contain"
+							loading="lazy"
+						/>
+					</Link>
+
+					<div className="flex flex-col min-w-0">
+						<Link
+							to={AppRoutes.app.product.pdp(product.pid)}
+							className="max-w-full font-bold text-[#101510] text-[13px] sm:text-[14px] hover:text-primary truncate leading-tight transition-colors cursor-pointer"
+						>
+							{product.name}
+						</Link>
+
+						<span className="mt-0.5 text-[#59616a] text-[11px] sm:text-[12px] truncate leading-snug">
+							{product.pricing.unit}
+						</span>
+					</div>
+
+					<div className="flex justify-between items-center gap-1.5 mt-1.5">
+						<div className="flex items-baseline gap-1 min-w-0">
+							<b className="font-bold text-[#101510] text-[14px] sm:text-[15px] leading-none whitespace-nowrap">
+								₹{product.pricing.price}
+							</b>
+							{product.pricing.originalPrice &&
+								product.pricing.originalPrice >
+									product.pricing.price && (
+									<del className="text-[#666] text-[10px] leading-none whitespace-nowrap">
+										₹{product.pricing.originalPrice}
+									</del>
+								)}
+						</div>
+
+						{quantityInCart === 0 ? (
+							<button
+								type="button"
+								onClick={() => addToCart(product, 1)}
+								disabled={!product.availability.inStock}
+								aria-label={`Add ${product.name}`}
+								className={`flex justify-center items-center border-0 rounded-full size-7.5 transition-all shrink-0 ${
+									product.availability.inStock
+										? "bg-[#e9f8dc] text-[#185b12] hover:brightness-95 active:scale-95 cursor-pointer"
+										: "bg-gray-100 text-gray-400 cursor-not-allowed"
+								}`}
+							>
+								<Plus className="size-4" strokeWidth={2.2} />
+							</button>
+						) : (
+							<div className="flex items-center gap-1 bg-[#e9f8dc] px-1 py-0.5 rounded-full font-bold text-[#185b12] text-[12px] leading-none shrink-0">
+								<button
+									type="button"
+									onClick={() => addToCart(product, -1)}
+									aria-label={`Decrease quantity of ${product.name}`}
+									className="flex justify-center items-center bg-transparent hover:bg-[#185b12]/10 border-0 rounded-full size-5.5 text-[#185b12] cursor-pointer"
+								>
+									<Minus className="size-3" strokeWidth={2.4} />
+								</button>
+								<span className="min-w-3 text-center">
+									{quantityInCart}
+								</span>
+								<button
+									type="button"
+									onClick={() => addToCart(product, 1)}
+									aria-label={`Increase quantity of ${product.name}`}
+									className="flex justify-center items-center bg-transparent hover:bg-[#185b12]/10 border-0 rounded-full size-5.5 text-[#185b12] cursor-pointer"
+								>
+									<Plus className="size-3" strokeWidth={2.4} />
 								</button>
 							</div>
 						)}

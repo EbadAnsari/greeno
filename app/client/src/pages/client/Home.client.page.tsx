@@ -65,7 +65,7 @@ export function HomePage() {
 				className="my-16"
 				products={products.slice(0, 6)}
 				title="Ready to Cook"
-				more={{ to: AppRoutes.app.product.index, label: "View All" }}
+				more={{ to: AppRoutes.app.shop.index, label: "View All" }}
 				// subtitle="Fresh choices, selected for your everyday."
 			/>
 

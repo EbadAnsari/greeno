@@ -2,7 +2,7 @@ import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
 import { Product } from "@shared/types";
 import { memo } from "react";
 import { Link } from "react-router-dom";
-import { ProductCard } from "./ProductCard";
+import { ProductCard, ProductCardVariant } from "./ProductCard";
 
 interface ProductSectionProps {
 	icon?: IconName;
@@ -11,6 +11,7 @@ interface ProductSectionProps {
 	products: Product[];
 	more?: { to: string; label: string };
 	className?: string;
+	productCardVariant?: ProductCardVariant;
 }
 
 export const ProductSection = memo(
@@ -21,6 +22,7 @@ export const ProductSection = memo(
 		products,
 		className,
 		more,
+		productCardVariant = "default",
 	}: ProductSectionProps) => {
 		if (products.length === 0) return null;
 
@@ -59,7 +61,11 @@ export const ProductSection = memo(
 				{/* Grid */}
 				<div className="gap-3 sm:gap-4 grid grid-flow-col auto-cols-[calc((100%-0.75rem)/2)] md:auto-cols-[calc((100%-3rem)/4)] pb-2 overflow-x-auto snap-mandatory snap-x">
 					{products.map((p) => (
-						<ProductCard key={p.pid} product={p} />
+						<ProductCard
+							key={p.pid}
+							product={p}
+							variant={productCardVariant}
+						/>
 					))}
 				</div>
 			</section>

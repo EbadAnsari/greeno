@@ -37,6 +37,7 @@ export interface AccordionProps extends PropsWithChildren {
 	onOpenChange?: (open: boolean) => void;
 	disabled?: boolean;
 	className?: string;
+	contentClassName?: string;
 }
 
 const SIZE_STYLES: Record<
@@ -109,6 +110,7 @@ function Accordion({
 	onOpenChange,
 	disabled = false,
 	className,
+	contentClassName,
 }: Readonly<AccordionProps>) {
 	const [internalOpen, setInternalOpen] = useState(defaultOpen);
 	const baseId = useId();
@@ -177,6 +179,7 @@ function Accordion({
 		"font-medium text-gray-600 leading-relaxed",
 		variant === "bordered" && "bg-emerald-50/20 border-t border-gray-100",
 		sizeConfig.content[variant],
+		contentClassName,
 	);
 
 	return (
