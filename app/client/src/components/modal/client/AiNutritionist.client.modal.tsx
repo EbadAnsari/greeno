@@ -13,7 +13,9 @@ interface ChatMessage {
 }
 
 export function AiNutritionistModal() {
-	const { products } = useProduct();
+	const { getAllProducts } = useProduct();
+
+	const products = getAllProducts();
 
 	const { profile } = useProfile();
 

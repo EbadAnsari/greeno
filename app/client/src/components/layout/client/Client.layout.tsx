@@ -1,7 +1,7 @@
 import { wishlistCollection } from "@/src/services/Wishlist.service";
+import { CATEGORIES } from "@components/home/CategoryBanner";
 import { addressCollection, cartCollection, orderCollection } from "@services";
 import {
-	productCollection,
 	useAddress,
 	useCart,
 	useClientProfile,
@@ -9,6 +9,7 @@ import {
 	useProduct,
 	useWishlist,
 } from "@stores/client";
+import { fetchProducts } from "@utils/fetchProducts";
 import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import { Footer } from "./Footer.layout";
@@ -21,10 +22,11 @@ export function ClientLayout() {
 	const { initializeCart } = useCart();
 	const { initializeOrder } = useOrder();
 	const { initializeWishlist } = useWishlist();
-	const { initializeProducts } = useProduct();
+	const { products, initializeProducts, categoryMeta } = useProduct();
 
 	useEffect(() => {
 		if (profile) {
+			const categories = CATEGORIES.map(({ category }) => category);
 			const unSubAddress = addressCollection.onSnapshot(
 				(snapshot) =>
 					initializeAddress(snapshot.docs.map((doc) => doc.data())),
@@ -53,8 +55,9 @@ export function ClientLayout() {
 					wishlistCollection.orderBy("createdAt", "desc"),
 				),
 			);
-			const unSubProducts = productCollection.onSnapshot((snapshot) =>
-				initializeProducts(snapshot.docs.map((doc) => doc.data())),
+
+			fetchProducts(categoryMeta).then((result) =>
+				initializeProducts(result),
 			);
 
 			return () => {
@@ -62,7 +65,6 @@ export function ClientLayout() {
 				unSubCart();
 				unSubOrder();
 				unSubWishlist();
-				unSubProducts();
 				orderCollection.constraint = null;
 			};
 		}

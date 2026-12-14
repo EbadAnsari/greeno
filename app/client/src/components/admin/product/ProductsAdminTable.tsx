@@ -57,9 +57,7 @@ export function ProductsAdminTable({
 				),
 				({ item }) => (
 					<div className="font-medium text-slate-600 capitalize">
-						{item.category?.name ||
-							item.category?.type ||
-							"General"}
+						{item.category.label || item.category.type || "General"}
 					</div>
 				),
 				({ item }) => (

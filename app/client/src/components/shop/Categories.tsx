@@ -9,18 +9,20 @@ export function Categories({
 	selectedCategory,
 	onSelectCategory,
 }: CategoriesProps) {
-	const categories = CATEGORIES.map(({ category }) =>
-		category.replaceAll("-", " ").toUpperCase(),
-	);
+	const normalizedSelected = selectedCategory
+		.toLowerCase()
+		.trim()
+		.replaceAll(" ", "-");
+
 	return (
 		<div
 			className="flex flex-wrap gap-1.5 pt-1.25 pb-2.5"
 			role="tablist"
 			aria-label="Product categories"
 		>
-			{categories.map((category) => {
-				const isActive =
-					selectedCategory.toLowerCase() === category.toLowerCase();
+			{CATEGORIES.map(({ category }) => {
+				const label = category.replaceAll("-", " ").toUpperCase();
+				const isActive = normalizedSelected === category;
 
 				return (
 					<button
@@ -35,7 +37,7 @@ export function Categories({
 								: "bg-white text-[#101510] hover:opacity-90"
 						}`}
 					>
-						{category}
+						{label}
 					</button>
 				);
 			})}

@@ -7,11 +7,7 @@ import { ShopFilterModal } from "@components/shop/ShopFilterModal";
 
 export default function ProductListingPage() {
 	const {
-		products,
 		filteredProducts,
-		popularProduce,
-		freshVegetables,
-		freshFruits,
 
 		searchQuery,
 		setSearchQuery,
@@ -25,7 +21,6 @@ export default function ProductListingPage() {
 		inStockOnly,
 		setInStockOnly,
 
-		activeFilterCount,
 		isFilterModalOpen,
 		setIsFilterModalOpen,
 
@@ -60,33 +55,11 @@ export default function ProductListingPage() {
 				onFilterClick={() => setIsFilterModalOpen(true)}
 			/>
 
-			{/* Category Horizontal Pill Selector */}
-			{/* <CategoryScroller
-				selectedCategory={selectedCategory}
-				onSelectCategory={handleCategoryChange}
-			/> */}
-
-			{/* Main Content Area */}
-			{/* Filter Bar (Sort + Filter Modal Trigger) */}
-			{/* {!isBoxView && (
-				<ShopFilterBar
-					totalResults={filteredProducts.length}
-					sortBy={sortBy}
-					onSortChange={setSortBy}
-					inStockOnly={inStockOnly}
-					activeFilterCount={activeFilterCount}
-					onOpenFilterModal={() => setIsFilterModalOpen(true)}
-				/>
-			)} */}
-
-			{/* Dynamic Display */}
-
 			<ProductComponent.Grid
 				products={filteredProducts}
 				onResetFilters={handleResetFilters}
 			/>
 
-			{/* Filter Modal */}
 			<ShopFilterModal
 				isOpen={isFilterModalOpen}
 				onClose={() => setIsFilterModalOpen(false)}

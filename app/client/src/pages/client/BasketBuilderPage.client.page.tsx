@@ -45,7 +45,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 export default function BasketBuilderPage() {
-	const { products, loading } = useProduct();
+	const { allProducts: products, loading } = useProduct();
 	const { addToCart } = useCart();
 	const { modal } = useModal();
 	const toast = useToast();

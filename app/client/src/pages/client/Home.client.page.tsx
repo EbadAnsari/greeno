@@ -50,7 +50,7 @@ export function HomePage() {
 			<ProductComponent.Section
 				icon="tag"
 				className="my-16"
-				products={products.slice(0, 6)}
+				products={products.flowers.slice(0, 6)}
 				title="Great Deals Today"
 				subtitle="Fresh choices, selected for your everyday."
 			/>
@@ -63,7 +63,7 @@ export function HomePage() {
 			<ProductComponent.Section
 				icon="cooking-pot"
 				className="my-16"
-				products={products.slice(0, 6)}
+				products={products.fruits.slice(0, 6)}
 				title="Ready to Cook"
 				more={{ to: AppRoutes.app.shop.index, label: "View All" }}
 				// subtitle="Fresh choices, selected for your everyday."

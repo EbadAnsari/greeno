@@ -22,10 +22,12 @@ import {
 	FieldValue,
 	collection as firestoreCollection,
 	endAt as firestoreEndAt,
+	FieldPath as FirestoreFieldPath,
 	limit as firestoreLimit,
 	onSnapshot as firestoreOnSnapshot,
 	orderBy as firestoreOrderBy,
 	query as firestoreQuery,
+	startAfter as firestoreStartAfter,
 	startAt as firestoreStartAt,
 	UpdateData as FirestoreUpdateData,
 	updateDoc as firestoreUpdateDoc,
@@ -174,7 +176,10 @@ export class FirestoreWrapper<
 		return firestoreWhere(fieldPath as string, opStr, value);
 	}
 
-	orderBy(fieldPath: Key, directionStr?: OrderByDirection) {
+	orderBy(
+		fieldPath: FirestoreFieldPath | Key | "__name__",
+		directionStr?: OrderByDirection,
+	) {
 		return firestoreOrderBy(fieldPath as string, directionStr);
 	}
 
@@ -184,6 +189,10 @@ export class FirestoreWrapper<
 
 	startAt(...fieldValues: unknown[]) {
 		return firestoreStartAt(...fieldValues);
+	}
+
+	startAfter(snapshot: DocumentSnapshot<Collection>) {
+		return firestoreStartAfter(snapshot);
 	}
 
 	endAt(...fieldValues: unknown[]) {

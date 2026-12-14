@@ -57,15 +57,10 @@ export namespace ProductSchema {
 		.optional();
 
 	export const Category = z.object({
-		name: z.string().default("Vegetables"),
-		type: z.enum([
-			"vegetable",
-			"fruit",
-			"ready",
-			"premium",
-			"bouquet",
-			"immunity",
-		]),
+		type: z.literal(["fruits", "vegetables", "flowers", "cut-veg"]),
+		label: z.string().nonempty(),
+		icon: z.string().nonempty(),
+		colorClass: z.string().optional(),
 		healthTags: z.array(z.string()).optional(),
 	});
 

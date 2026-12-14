@@ -1,5 +1,9 @@
 import { AdminService } from "@services";
-import { CreateProductPayload, Product } from "@shared/types";
+import {
+	CreateProductPayload,
+	Product,
+	UpdateProductPayload,
+} from "@shared/types";
 import { create } from "zustand";
 
 export interface AdminProductStoreState {
@@ -10,7 +14,10 @@ export interface AdminProductStoreState {
 	initProduct(products: Product[]): void;
 
 	createProduct(product: CreateProductPayload["product"]): Promise<string>;
-	updateProduct(pid: string, product: Partial<Product>): Promise<void>;
+	updateProduct(
+		pid: string,
+		product: UpdateProductPayload["product"],
+	): Promise<void>;
 	toggleStock(pid: string, inStock: boolean): Promise<void>;
 	toggleDeactivated(pid: string, isDeactivated: boolean): Promise<void>;
 	deleteProduct(pid: string): Promise<void>;

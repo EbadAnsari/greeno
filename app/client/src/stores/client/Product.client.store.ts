@@ -1,30 +1,90 @@
 import { FirestoreWrapper } from "@services";
-import { Collections, Product } from "@shared/types";
+import { Collections, Product, ProductsType } from "@shared/types";
+import { fetchProducts } from "@utils/fetchProducts";
+import { DocumentSnapshot } from "firebase/firestore";
 import { create } from "zustand";
 
 export const productCollection = new FirestoreWrapper(Collections.Product);
 
+export interface CategoryMeta {
+	limit: number;
+	lastDocument?: DocumentSnapshot<Product>;
+}
+
 export interface ProductStoreState {
 	loading: boolean;
-	products: Product[];
-	productMap: Map<string, Product>;
+	products: Record<ProductsType.Category["type"], Product[]>;
 
-	initializeProducts(products: Product[]): void;
+	categoryMeta: Record<ProductsType.Category["type"], CategoryMeta>;
+
+	next(category: ProductsType.Category["type"], n: number): Promise<void>;
+
+	initializeProducts(products: ProductStoreState["products"]): void;
+	getAllProducts(): Product[];
 	getProductById(pid: Product["pid"]): Product | null;
 }
 
-export const useProduct = create<ProductStoreState>((set, get) => ({
-	loading: true,
-	products: [],
-	productMap: new Map(),
-
-	initializeProducts(products) {
+export const useProduct = create<ProductStoreState>((set, get) => {
+	function updateCategoryMeta(
+		category: ProductsType.Category["type"],
+		meta: Partial<CategoryMeta>,
+		products: Product[],
+	) {
+		const currentMeta = get().categoryMeta[category];
+		const categoryProducts = { ...get().products[category], products };
 		set({
-			products: products,
-			productMap: new Map(products.map((doc) => [doc.pid, doc])),
-			loading: false,
+			categoryMeta: {
+				...get().categoryMeta,
+				[category]: { ...currentMeta, ...meta },
+			},
+			products: { ...get().products, [category]: categoryProducts },
 		});
-	},
+	}
 
-	getProductById: (pid) => get().productMap.get(pid) ?? null,
-}));
+	return {
+		loading: true,
+		products: {
+			"cut-veg": [],
+			flowers: [],
+			fruits: [],
+			vegetables: [],
+		},
+
+		categoryMeta: {
+			"cut-veg": { limit: 10 },
+			flowers: { limit: 10 },
+			fruits: { limit: 10 },
+			vegetables: { limit: 10 },
+		},
+
+		initializeProducts(products) {
+			set({
+				products,
+				loading: false,
+			});
+		},
+
+		async next(category, n) {
+			const meta = get().categoryMeta[category];
+
+			const result = await fetchProducts({ [category]: meta });
+
+			updateCategoryMeta(
+				category,
+				{
+					limit: meta.limit + n,
+				},
+				result[category],
+			);
+		},
+
+		getAllProducts() {
+			return Object.values(get().products).flat();
+		},
+
+		getProductById: (pid) =>
+			get()
+				.getAllProducts()
+				.find((product) => pid === product.pid) ?? null,
+	};
+});

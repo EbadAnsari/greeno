@@ -16,13 +16,10 @@ export function Footer() {
 	const { modal } = useModal();
 	const exploreProduce: { label: string; category: Category["category"] }[] =
 		[
-			{ label: "Shop Fresh Produce", category: "all" },
-			{ label: "Fresh Vegetables", category: "fresh" },
-			{ label: "Fresh Fruits", category: "fresh" },
-			{ label: "Health Boxes", category: "boxes" },
-			{ label: "Premium Produce", category: "premium" },
-			{ label: "Ready to Eat", category: "ready" },
-			{ label: "Immunity Picks", category: "immunity" },
+			{ label: "Flowers", category: "flowers" },
+			{ label: "Fresh Vegetables", category: "vegetables" },
+			{ label: "Fresh Fruits", category: "fruits" },
+			{ label: "Cut Veg", category: "cut-veg" },
 		];
 
 	return (
@@ -286,7 +283,7 @@ export function Footer() {
 				</div>
 
 				{/* FOOTER HERO CARD */}
-				<div className="flex md:flex-row flex-col justify-between items-center gap-4 bg-linear-to-br from-primary to-[#1b5e20] shadow-lg p-6 rounded-3xl text-white">
+				<div className="flex md:flex-row flex-col justify-between items-center gap-4 bg-linear-to-br from-primary shadow-lg p-6 to-primary-border rounded-3xl text-white">
 					<div className="space-y-1 md:text-left text-center">
 						<h4 className="font-heading font-black text-lg tracking-tight">
 							"Freshness isn't a promise. It's our process."

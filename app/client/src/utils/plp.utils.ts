@@ -30,19 +30,6 @@ export function getRecommendationScore(p: Product): number {
 /**
  * TanStack Table Filter Functions
  */
-export const categoryFilterFn: FilterFn<Product> = (
-	row: Row<Product>,
-	_columnId: string,
-	filterVal: any,
-) => {
-	if (!filterVal || filterVal === "all" || filterVal === "boxes") return true;
-	const catLower = String(filterVal).toLowerCase().trim();
-	const prod = row.original;
-	const prodCatLower = (prod.category?.name || "").toLowerCase().trim();
-	const prodTypeLower = (prod.category?.type || "").toLowerCase().trim();
-	return catLower === prodCatLower || catLower === prodTypeLower;
-};
-
 export const productTypeFilterFn: FilterFn<Product> = (
 	row: Row<Product>,
 	_columnId: string,
@@ -94,7 +81,7 @@ export const healthGoalFilterFn: FilterFn<Product> = (
 		return tLower.includes(goalLower) || goalLower.includes(tLower);
 	});
 	const nameDescLower =
-		`${prod.name} ${prod.description} ${prod.category?.name}`.toLowerCase();
+		`${prod.name} ${prod.description} ${prod.category.type}`.toLowerCase();
 	return Boolean(hasTagMatch || nameDescLower.includes(goalLower));
 };
 
@@ -109,8 +96,8 @@ export const plpGlobalFilterFn: FilterFn<Product> = (
 	const product = row.original;
 	const matchesName = (product.name || "").toLowerCase().includes(q);
 	const matchesDesc = (product.description || "").toLowerCase().includes(q);
-	const matchesCat = (product.category?.name || "").toLowerCase().includes(q);
-	const matchesTag = product.category?.healthTags?.some((t) =>
+	const matchesCat = (product.category.type || "").toLowerCase().includes(q);
+	const matchesTag = product.category.healthTags?.some((t) =>
 		t.toLowerCase().includes(q),
 	);
 	return Boolean(matchesName || matchesDesc || matchesCat || matchesTag);
@@ -164,11 +151,6 @@ export function getProductListingColumns(): ColumnDef<Product, any>[] {
 		columnHelper.accessor("name", {
 			id: "name",
 			header: "Product",
-		}),
-		columnHelper.accessor((row) => row.category?.name ?? "", {
-			id: "category",
-			header: "Category",
-			filterFn: categoryFilterFn,
 		}),
 		columnHelper.accessor((row) => row.category?.type ?? "", {
 			id: "productType",
@@ -236,7 +218,6 @@ export function mapSortOptionToSorting(sortBy: SortOption): SortingState {
 }
 
 export interface PlpFilterParams {
-	selectedCategory: string;
 	selectedProductType: "vegetable" | "fruit" | "all";
 	priceRange: "all" | "under100" | "100to250" | "above250";
 	minFreshness: number;
@@ -252,8 +233,6 @@ export function buildColumnFilters(
 ): ColumnFiltersState {
 	const filters: ColumnFiltersState = [];
 
-	if (params.selectedCategory !== "all")
-		filters.push({ id: "category", value: params.selectedCategory });
 	if (params.selectedProductType !== "all")
 		filters.push({ id: "productType", value: params.selectedProductType });
 	if (params.priceRange !== "all")
