@@ -11,6 +11,14 @@ import { HomeSkeleton } from "./client/Home.skeleton";
 import { ProductDescriptionSkeleton } from "./client/ProductDescription.skeleton";
 import { ProductDescriptionLayoutSkeleton } from "./client/ProductDescriptionLayout.skeleton";
 import { ProductListingSkeleton } from "./client/ProductListing.skeleton";
+import {
+	ProfileAddressesSkeleton,
+	ProfileEditSkeleton,
+	ProfileNotificationsSkeleton,
+	ProfileOffersSkeleton,
+	ProfileOrdersSkeleton,
+	ProfileWishlistSkeleton,
+} from "./client/profile";
 import { ProfileSkeleton } from "./client/Profile.skeleton";
 
 export function scrollToTop() {
@@ -22,13 +30,22 @@ export function scrollToTop() {
 export namespace Skeleton {
 	export namespace Client {
 		export const Home = HomeSkeleton;
-		export const Profile = ProfileSkeleton;
 		export const ProductListing = ProductListingSkeleton;
 		export const ProductDescription = ProductDescriptionSkeleton;
 		export const ProductDescriptionLayout =
 			ProductDescriptionLayoutSkeleton;
 		export const Cart = CartSkeleton;
 		export const Checkout = CheckoutSkeleton;
+
+		export namespace Profile {
+			export const Index = ProfileSkeleton;
+			export const Edit = ProfileEditSkeleton;
+			export const Orders = ProfileOrdersSkeleton;
+			export const Addresses = ProfileAddressesSkeleton;
+			export const Wishlist = ProfileWishlistSkeleton;
+			export const Offers = ProfileOffersSkeleton;
+			export const Notifications = ProfileNotificationsSkeleton;
+		}
 	}
 
 	export namespace Admin {

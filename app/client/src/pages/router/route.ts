@@ -7,7 +7,6 @@ export type ProfileTabs =
 	| "offer"
 	| "orders"
 	| "wishlist"
-	| "overview"
 	| "edit";
 
 export const AppRoutes = {
@@ -52,7 +51,7 @@ export const AppRoutes = {
 		},
 		profile: {
 			index: "/app/profile",
-			tab(tab: ProfileTabs) {
+			page(tab: ProfileTabs) {
 				return `${this.index}/${tab}`;
 			},
 		},

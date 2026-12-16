@@ -41,7 +41,7 @@ function StatCard({
 }: StatCardProps) {
 	return (
 		<Link
-			to={AppRoutes.app.profile.tab(tab)}
+			to={AppRoutes.app.profile.page(tab)}
 			className={`group relative overflow-hidden rounded-2xl p-4 transition-all duration-300 backdrop-blur-md border cursor-pointer flex flex-col justify-between ${
 				highlight
 					? "bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-400/30 hover:border-emerald-300/50 shadow-lg shadow-emerald-950/20"
@@ -233,7 +233,7 @@ export function ProfileHeroBanner() {
 				{/* Quick Actions */}
 				<div className="flex items-center self-start sm:self-auto gap-3 pt-2 lg:pt-0 shrink-0">
 					<Link
-						to={AppRoutes.app.profile.tab("edit")}
+						to={AppRoutes.app.profile.page("edit")}
 						className="inline-flex items-center gap-2 bg-white hover:bg-emerald-50 shadow-md hover:shadow-lg px-4 py-2.5 border border-transparent rounded-xl font-bold text-emerald-900 text-xs transition-all hover:-translate-y-0.5 active:translate-y-0 duration-200 cursor-pointer"
 					>
 						<Pencil size={14} className="text-emerald-700" />

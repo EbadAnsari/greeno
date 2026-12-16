@@ -130,14 +130,6 @@ const profile = create<ProfileStoreState<ProfileType>>((set, get) => {
 			const targetUid = get().user?.uid;
 			if (!targetUid) return;
 			await collection.updateDoc(targetUid, profile);
-			const current = get().profile;
-			if (current)
-				set({
-					profile: {
-						...current,
-						...profile,
-					} as CollectionType[ProfileType],
-				});
 		},
 
 		async createProfile(collection, profile) {

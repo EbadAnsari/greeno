@@ -1,4 +1,4 @@
-import { Address, AddressSchema } from "@shared/types";
+import { Address } from "@shared/types";
 import { z } from "zod";
 
 export const SUPPORTED_NAGPUR_AREAS = [
@@ -15,21 +15,6 @@ export const SUPPORTED_NAGPUR_AREAS = [
 	"Manewada",
 	"Laxmi Nagar",
 ];
-
-export const INITIAL_ADDRESS_FORM: AddressSchema.Types.Create = {
-	details: { fullName: "", mobileNumber: "", type: "Home", isDefault: false },
-	location: {
-		houseBuilding: "",
-		streetArea: "",
-		landmark: "",
-		city: "Nagpur",
-		pincode: "440010",
-	},
-	coordinates: {
-		lat: 0,
-		lng: 0,
-	},
-};
 
 export const addressFormSchema = z.object({
 	details: z.object({
@@ -68,8 +53,6 @@ export type AddressFormErrors = {
 	details?: Partial<Record<keyof Address["details"], string>>;
 	location?: Partial<Record<keyof Address["location"], string>>;
 };
-
-
 
 export const createAddressFromForm = (formData: Address): Address => ({
 	...formData,

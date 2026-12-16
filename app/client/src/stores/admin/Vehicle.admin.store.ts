@@ -1,5 +1,11 @@
 import { AdminService } from "@services";
-import { Collections, DocID, Vehicle, VehicleSchema } from "@shared/types";
+import {
+	Collections,
+	DocID,
+	Vehicle,
+	VehicleSchema,
+	VehicleType,
+} from "@shared/types";
 import { create } from "zustand";
 import { FirestoreWrapper } from "../../services/firebase/firestore.utils";
 
@@ -11,18 +17,28 @@ export interface AdminVehicleStoreState {
 	error: string | null;
 
 	initVehicle(vehicles: Vehicle[]): void;
+
+	getAvailableVehicle(): Vehicle[];
+
 	createVehicle(vehicle: VehicleSchema.Types.Create): Promise<string>;
 	updateVehicle(vehicle: VehicleSchema.Types.Update): Promise<void>;
 	deleteVehicle(vid: string): Promise<void>;
 }
 
-export const useAdminVehicle = create<AdminVehicleStoreState>((set) => ({
+export const useAdminVehicle = create<AdminVehicleStoreState>((set, get) => ({
 	vehicles: [],
 	loading: true,
 	error: null,
 
 	initVehicle(vehicles) {
 		set({ vehicles, loading: false, error: null });
+	},
+
+	getAvailableVehicle() {
+		return get().vehicles.filter(
+			({ availability }) =>
+				availability === VehicleType.Availability.Available,
+		);
 	},
 
 	async createVehicle(vehicle) {

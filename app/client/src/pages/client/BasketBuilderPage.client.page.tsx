@@ -1,6 +1,5 @@
-import { Category } from "@/src/types";
 import { BuildYourBasketBanner } from "@components/home/BuildYourBasketBanner";
-import { CATEGORIES } from "@components/home/CategoryBanner";
+import { CATEGORIES_LIST } from "@components/home/CategoryBanner";
 import { SearchBar } from "@components/home/SearchBar";
 import { ProductComponent } from "@components/shop/product";
 import {
@@ -44,8 +43,13 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+// TODO reduce the code
 export default function BasketBuilderPage() {
-	const { allProducts: products, loading } = useProduct();
+	const { productsByCategory, getAllProducts, loading } = useProduct();
+	const products = useMemo(
+		() => getAllProducts(),
+		[productsByCategory, getAllProducts],
+	);
 	const { addToCart } = useCart();
 	const { modal } = useModal();
 	const toast = useToast();
@@ -56,7 +60,7 @@ export default function BasketBuilderPage() {
 
 	// Persisted & builder basket state
 	const [basketState, setBasketState] = useState<{
-		basketType: Category["category"];
+		basketType: (typeof CATEGORIES_LIST)[number]["category"];
 		budget: number | null;
 		basket: Record<string, number>;
 		mode: BasketMode;
@@ -76,7 +80,7 @@ export default function BasketBuilderPage() {
 	const [sortBy, setSortBy] = useState<BasketSort>("default");
 	const [filterCategory, setFilterCategory] = useState<string>(
 		() =>
-			CATEGORIES.find((c) => c.category === initialState.basketType)
+			CATEGORIES_LIST.find((c) => c.category === initialState.basketType)
 				?.label ?? "All",
 	);
 	const [selectedOnly, setSelectedOnly] = useState(false);
@@ -145,7 +149,7 @@ export default function BasketBuilderPage() {
 		],
 	);
 
-	function handleSelectBasketType(option: (typeof CATEGORIES)[number]) {
+	function handleSelectBasketType(option: (typeof CATEGORIES_LIST)[number]) {
 		setBasketState((prev) => ({ ...prev, basketType: option.category }));
 		setFilterCategory(option.label);
 	}
@@ -225,7 +229,7 @@ export default function BasketBuilderPage() {
 	function handleOpenReviewModal() {
 		if (selectedEntries.length === 0) return;
 		const activeTypeLabel =
-			CATEGORIES.find((c) => c.category === basketType)?.label ??
+			CATEGORIES_LIST.find((c) => c.category === basketType)?.label ??
 			basketType;
 		modal({
 			type: ModalType.Modal,
@@ -268,7 +272,7 @@ export default function BasketBuilderPage() {
 			{/* 5 Basket Type Cards */}
 			<section aria-label="Choose Basket Type">
 				<div className="gap-2 sm:gap-3 grid grid-cols-5">
-					{CATEGORIES.map((option) => {
+					{CATEGORIES_LIST.map((option) => {
 						const isActive = basketType === option.category;
 						return (
 							<button

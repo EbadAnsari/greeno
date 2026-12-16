@@ -37,13 +37,13 @@ const columns: ColumnDef<Product>[] = [
 	},
 	{
 		id: "category",
-		accessorFn: (row) => row.category?.type || row.category?.name || "",
-		filterFn: (row, columnId, filterValue) => {
+		accessorFn: (row) => row.category.type || row.category.type || "",
+		filterFn: (row, _, filterValue) => {
 			if (!filterValue) return true;
 			const p = row.original;
 			return (
-				p.category?.type === filterValue ||
-				p.category?.name?.toLowerCase() ===
+				p.category.type === filterValue ||
+				p.category.type.toLowerCase() ===
 					String(filterValue).toLowerCase()
 			);
 		},

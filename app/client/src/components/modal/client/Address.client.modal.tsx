@@ -12,7 +12,7 @@ import { AddressSelect } from "./address-modal/AddressSelect.component";
 type AddressModalTab = "select" | "form";
 
 interface AddressModalProps {
-	onSelectAddress(address: Address): void;
+	onSelectAddress?: (address: Address) => void;
 }
 
 export function AddressModal({ onSelectAddress }: AddressModalProps) {

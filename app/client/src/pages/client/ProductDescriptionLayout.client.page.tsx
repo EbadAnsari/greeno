@@ -7,7 +7,9 @@ import { Outlet, useParams } from "react-router-dom";
 export function ProductDescriptionPageLayout() {
 	const { pid } = useParams<{ pid: string }>();
 
-	const { allProducts: products, getProductById } = useProduct();
+	const { getAllProducts, getProductById } = useProduct();
+
+	const products = getAllProducts();
 
 	if (!pid) return "404";
 

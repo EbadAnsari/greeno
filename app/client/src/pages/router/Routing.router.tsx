@@ -8,10 +8,20 @@ import {
 	Public,
 	tabComponentPathMap,
 } from "@pages";
-import { AppRoutes, Router } from "@routes";
+import { AppRoutes, ProfileTabs, Router } from "@routes";
 import { Skeleton } from "@skeleton";
+import { ReactNode } from "react";
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { RoutedOrderConfirmationPage } from "../RoutedOrderConfirmationPage";
+
+const profileTabSkeletonMap: Partial<Record<ProfileTabs, ReactNode>> = {
+	edit: <Skeleton.Client.Profile.Edit />,
+	orders: <Skeleton.Client.Profile.Orders />,
+	address: <Skeleton.Client.Profile.Addresses />,
+	wishlist: <Skeleton.Client.Profile.Wishlist />,
+	offer: <Skeleton.Client.Profile.Offers />,
+	notifications: <Skeleton.Client.Profile.Notifications />,
+};
 
 export function Routing() {
 	return (
@@ -61,15 +71,6 @@ export function Routing() {
 						element={<RoutedOrderConfirmationPage />}
 					/>
 					<Route path="profile" element={<Client.ProfilePage />}>
-						<Route
-							index
-							element={
-								<Navigate
-									to={AppRoutes.app.profile.tab("edit")}
-									replace
-								/>
-							}
-						/>
 						{tabComponentPathMap.map(([tab, path]) => (
 							<Route
 								key={tab}
@@ -78,7 +79,11 @@ export function Routing() {
 									<LazyLoadingWrapper
 										{...{ path }}
 										callerUrl={callerURL}
-										skeleton={<Skeleton.Client.Profile />}
+										skeleton={
+											profileTabSkeletonMap[tab] ?? (
+												<Skeleton.Client.Profile.Index />
+											)
+										}
 									/>
 								}
 							/>

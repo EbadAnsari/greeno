@@ -75,7 +75,7 @@ export namespace Client {
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			path="Profile.client.page.tsx"
-			skeleton={<Skeleton.Client.Profile />}
+			skeleton={<Skeleton.Client.Profile.Index />}
 			{...props}
 		/>
 	);

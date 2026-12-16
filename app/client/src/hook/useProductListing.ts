@@ -24,13 +24,13 @@ function normalizeCategory(category: string | null | undefined): string {
 
 function isProductCategory(
 	category: string,
-	products: ProductStoreState["products"],
+	products: ProductStoreState["productsByCategory"],
 ): category is ProductsType.Category["type"] {
 	return Object.prototype.hasOwnProperty.call(products, category);
 }
 
 export function useProductListing() {
-	const { getAllProducts, products } = useProduct();
+	const { getAllProducts, productsByCategory: products } = useProduct();
 
 	const allProducts = useMemo(
 		() => getAllProducts(),

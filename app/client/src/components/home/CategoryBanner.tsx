@@ -1,18 +1,21 @@
+import { Category } from "@/src/types";
 import { AppRoutes } from "@routes";
+import { Vomit } from "@shared/types";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { Category } from "../../types";
 
-export const CATEGORIES: (Omit<Category, "icon"> & {
+export const CATEGORIES_LIST: (Vomit<Category, "category"> & {
 	image: string;
 	to: string;
 	bgClass: string;
+	category: Category["category"] | "all";
 })[] = [
 	{
 		category: "all",
 		label: "All",
 		to: AppRoutes.app.shop.index,
 		bgClass: "bg-[#f2f7e5]",
+		icon: "layout-grid",
 		image: "/categories/all.jpg",
 	},
 	{
@@ -20,6 +23,7 @@ export const CATEGORIES: (Omit<Category, "icon"> & {
 		label: "Fruits",
 		to: AppRoutes.app.shop.category("fruits"),
 		bgClass: "bg-[#f2f7e5]",
+		icon: "citrus",
 		image: "/categories/fruits.jpg",
 	},
 	{
@@ -27,6 +31,7 @@ export const CATEGORIES: (Omit<Category, "icon"> & {
 		label: "Vegetables",
 		to: AppRoutes.app.shop.category("vegetables"),
 		bgClass: "bg-[#f2f7e5]",
+		icon: "leafy-green",
 		image: "/categories/vegetables.jpg",
 	},
 	{
@@ -34,6 +39,7 @@ export const CATEGORIES: (Omit<Category, "icon"> & {
 		label: "Flowers",
 		to: AppRoutes.app.shop.category("flowers"),
 		bgClass: "bg-[#fdf0ec]",
+		icon: "flower-2",
 		image: "/categories/flowers.jpg",
 	},
 	{
@@ -41,9 +47,10 @@ export const CATEGORIES: (Omit<Category, "icon"> & {
 		label: "Cut Veg",
 		to: AppRoutes.app.shop.category("cut-veg"),
 		bgClass: "bg-[#fff4e6]",
+		icon: "salad",
 		image: "/categories/cut-veg.jpg",
 	},
-];
+] as const;
 
 export function CategoryBanner({ className }: { className?: string }) {
 	return (
@@ -62,7 +69,7 @@ export function CategoryBanner({ className }: { className?: string }) {
 			</div>
 
 			<div className="gap-2 grid grid-cols-5">
-				{CATEGORIES.map((category) => (
+				{CATEGORIES_LIST.map((category) => (
 					<Link
 						key={category.category}
 						to={category.to}

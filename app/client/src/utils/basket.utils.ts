@@ -1,7 +1,7 @@
 import { Category } from "@/src/types";
-import { CATEGORIES } from "@components/home/CategoryBanner";
-import { ReviewBasketEntry } from "@modal";
+import { CATEGORIES_LIST } from "@components/home/CategoryBanner";
 import { PriceRangeOption } from "@components/shop/ShopFilterModal";
+import { ReviewBasketEntry } from "@modal";
 import { Product } from "@shared/types";
 import { getRecommendationScore } from "@utils/plp.utils";
 
@@ -9,7 +9,7 @@ export type BasketMode = "smart" | "custom";
 export type BasketSort = "default" | "price-low" | "price-high" | "freshest";
 
 export interface SavedBasketState {
-	basketType: Category["category"];
+	basketType: (typeof CATEGORIES_LIST)[number]["category"];
 	budget: number | null;
 	basket: Record<string, number>;
 }
@@ -29,9 +29,7 @@ export interface BasketFilterCriteria {
 export const BASKET_STORAGE_KEY = "greeno-basket-builder-v1";
 export const BASKET_BUDGET_PRESETS = [100, 200, 300, 500, 1000] as const;
 
-const VALID_BASKET_CATEGORIES = new Set<Category["category"]>(
-	CATEGORIES.map((c) => c.category),
-);
+const VALID_BASKET_CATEGORIES = new Set(CATEGORIES_LIST.map((c) => c.category));
 
 /**
  * Checks whether a product matches the selected basket category chip.
@@ -43,8 +41,8 @@ export function matchesCategoryFilter(
 	const normalized = filter.toLowerCase().trim();
 	if (!normalized || normalized === "all") return true;
 
-	const type = (product.category?.type || "").toLowerCase();
-	const name = (product.category?.name || "").toLowerCase();
+	const type = product.category.type.toLowerCase();
+	const name = product.category.label.toLowerCase();
 
 	switch (normalized) {
 		case "fruits":
@@ -92,7 +90,7 @@ export function matchesPriceRange(
  */
 export function buildSmartBasket(
 	products: Product[],
-	basketCategoryType: Category["category"],
+	basketCategoryType: (typeof CATEGORIES_LIST)[number]["category"],
 	budget: number | null,
 	variantSeed = 0,
 ): Record<string, number> {
@@ -195,7 +193,7 @@ export function filterAndSortBasketProducts(
 			const matchesText =
 				p.name.toLowerCase().includes(q) ||
 				p.description.toLowerCase().includes(q) ||
-				(p.category?.name || "").toLowerCase().includes(q);
+				p.category.label.toLowerCase().includes(q);
 			if (!matchesText) return false;
 		}
 		return true;

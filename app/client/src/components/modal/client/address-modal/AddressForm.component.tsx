@@ -1,13 +1,23 @@
 import { useToast } from "@components/toast/Toast.toast";
-import { Button } from "@components/ui/Button";
 import { Input } from "@components/ui/Input.ui";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useModal } from "@modal";
-import { AddressSchema, CreateAddressPayload, DocID } from "@shared/types";
+import {
+	AddressSchema,
+	Collections,
+	CreateAddressPayload,
+	DocID,
+} from "@shared/types";
+import { useProfile } from "@stores";
 import { useAddress } from "@stores/client";
-import { INITIAL_ADDRESS_FORM } from "@utils/address.utils";
-import { Milestone } from "lucide-react";
-import { useState } from "react";
+import {
+	ADDRESS_TYPES,
+	buildFormDefaults,
+	formatProfileMobile,
+	INITIAL_ADDRESS_FORM,
+} from "@utils/addressForm.utils";
+import { ArrowRight, Info, Loader2, MapPin } from "lucide-react";
+import { ComponentProps, ReactNode, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 interface AddressFormProps {
@@ -15,8 +25,22 @@ interface AddressFormProps {
 	onSubmit(): void;
 }
 
+const FULL_COL_SPAN = "min-[420px]:col-span-12";
+const FIELD_CONTAINER_CLASS =
+	"bg-white shadow-[0_1px_3px_#0000000a] border-[#d2d6d0] focus-within:border-[#48951b] focus-within:ring-2 focus-within:ring-[#48951b]/15 rounded-[10px] min-h-10.75";
+const FIELD_INPUT_CLASS =
+	"py-2.5 text-[13px] sm:text-sm text-[#202420] placeholder:text-gray-400";
+const FIELD_PREFIX_CLASS = "stroke-[#48951b]";
+
+function SectionHeading({ children }: { children: ReactNode }) {
+	return (
+		<h3 className="pl-2.5 border-[#42960d] border-l-[5px] font-bold text-[#154e16] text-[15px] sm:text-base leading-tight">
+			{children}
+		</h3>
+	);
+}
+
 export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
-	const [areaUnserviceable, setAreaUnserviceable] = useState(false);
 	const {
 		address,
 		addressesLoading: loading,
@@ -24,14 +48,27 @@ export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
 		addAddress,
 		updateAddress,
 	} = useAddress();
+	const { user, profile } = useProfile<Collections.UserProfile>();
 	const { success, error } = useToast();
 	const { event } = useModal();
 
 	const editAddressId: DocID | null = event.state?.aid ?? null;
+	const existingAddress = editAddressId
+		? getAddressById(editAddressId)
+		: null;
 
-	const initialAddress = editAddressId
-		? (getAddressById(editAddressId) ?? INITIAL_ADDRESS_FORM)
-		: INITIAL_ADDRESS_FORM;
+	const profileFullName = profile?.details?.fullName?.trim() ?? "";
+	const profileMobile = formatProfileMobile(
+		profile?.details?.mobileNumber || user?.phoneNumber,
+	);
+	const hasProfileDetails = Boolean(profileFullName || profileMobile);
+
+	const initialAddress = useMemo(
+		() =>
+			buildFormDefaults(existingAddress, profileFullName, profileMobile),
+		[existingAddress, profileFullName, profileMobile],
+	);
+
 	const {
 		register,
 		setValue,
@@ -46,16 +83,42 @@ export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
 		defaultValues: initialAddress,
 	});
 
-	const addressType = watch("details.type");
-	const streetArea = watch("location.streetArea");
+	const [useProfileDetails, setUseProfileDetails] = useState<boolean>(() =>
+		existingAddress
+			? Boolean(
+					hasProfileDetails &&
+					existingAddress.details?.fullName?.trim() ===
+						profileFullName &&
+					existingAddress.details?.mobileNumber === profileMobile,
+				)
+			: hasProfileDetails,
+	);
+
+	const addressType = watch("details.type") || "Home";
+	const streetArea = watch("location.streetArea") || "";
+	const cityValue = watch("location.city") || "";
+
+	function handleToggleProfileDetails(checked: boolean) {
+		if (checked && !hasProfileDetails) {
+			error("No connected profile details found.");
+			return;
+		}
+		setUseProfileDetails(checked);
+		setValue("details.fullName", checked ? profileFullName : "", {
+			shouldValidate: checked && Boolean(errors.details?.fullName),
+		});
+		setValue("details.mobileNumber", checked ? profileMobile : "", {
+			shouldValidate: checked && Boolean(errors.details?.mobileNumber),
+		});
+	}
 
 	async function submit(
-		address: AddressSchema.Types.Create | AddressSchema.Types.Update,
+		formData: AddressSchema.Types.Create | AddressSchema.Types.Update,
 	) {
 		try {
 			const result =
-				(editAddressId && AddressSchema.Update.parse(address)) ||
-				AddressSchema.Create.parse(address);
+				(editAddressId && AddressSchema.Update.parse(formData)) ||
+				AddressSchema.Create.parse(formData);
 
 			if (editAddressId) {
 				await updateAddress({
@@ -63,7 +126,7 @@ export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
 					addressUpdates: result,
 				});
 				success("Address updated successfully!");
-			} else if (!editAddressId) {
+			} else {
 				await addAddress({
 					address: result,
 				} as CreateAddressPayload);
@@ -77,168 +140,237 @@ export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
 		}
 	}
 
+	const streetAreaError = errors.location?.streetArea
+		? !streetArea
+			? "Please select an area / locality"
+			: errors.location.streetArea.message
+		: undefined;
+
+	const addressInputs: ComponentProps<typeof Input>[] = [
+		{
+			type: "text",
+			prefix: "home",
+			className: FULL_COL_SPAN,
+			...register("location.houseBuilding"),
+			"aria-label": "House / Flat / Building *",
+			placeholder: "House / Flat / Building *",
+			error: errors.location?.houseBuilding?.message,
+			containerClassName: FIELD_CONTAINER_CLASS,
+			inputClassName: FIELD_INPUT_CLASS,
+			prefixClassName: FIELD_PREFIX_CLASS,
+		},
+		{
+			type: "select",
+			prefix: "map-pin",
+			className: "min-[420px]:col-span-7",
+			...register("location.streetArea"),
+			"aria-label": "Area / Locality *",
+			options: [
+				{ label: "Area / Locality *", value: "", disabled: true },
+				...AddressSchema.SUPPORTED_NAGPUR_AREAS.map((area) => ({
+					label: area,
+					value: area,
+				})),
+			],
+			error: streetAreaError,
+			containerClassName: FIELD_CONTAINER_CLASS,
+			inputClassName: `${FIELD_INPUT_CLASS} cursor-pointer ${
+				streetArea ? "text-[#202420]" : "text-gray-400"
+			}`,
+			prefixClassName: FIELD_PREFIX_CLASS,
+		},
+		{
+			type: "text",
+			inputMode: "numeric",
+			maxLength: 6,
+			prefix: "scan",
+			className: "min-[420px]:col-span-5",
+			...register("location.pincode"),
+			"aria-label": "PIN Code *",
+			placeholder: "PIN Code *",
+			error: errors.location?.pincode?.message,
+			containerClassName: FIELD_CONTAINER_CLASS,
+			inputClassName: FIELD_INPUT_CLASS,
+			prefixClassName: FIELD_PREFIX_CLASS,
+		},
+		{
+			type: "text",
+			prefix: "signpost",
+			className: FULL_COL_SPAN,
+			...register("location.landmark"),
+			"aria-label": "Nearby Landmark (Optional)",
+			placeholder: "Nearby Landmark (Optional)",
+			error: errors.location?.landmark?.message,
+			containerClassName: FIELD_CONTAINER_CLASS,
+			inputClassName: FIELD_INPUT_CLASS,
+			prefixClassName: FIELD_PREFIX_CLASS,
+		},
+	];
+
 	return (
-		<form onSubmit={handleSubmit(submit)} className="space-y-3.5">
-			{/* Type Pills */}
-			<div>
-				<label className="block mb-1 font-extrabold text-[11px] text-gray-400 uppercase tracking-widest">
-					Address Type
-				</label>
-				<div className="flex gap-2">
-					{(["Home", "Work", "Other"] as const).map((type) => (
-						<button
-							type="button"
-							key={type}
-							onClick={() =>
-								setValue("details.type", type, {
-									shouldValidate: true,
-								})
-							}
-							className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-								addressType === type
-									? "bg-primary text-white shadow-xs"
-									: "bg-gray-100 text-gray-600 hover:bg-gray-200"
-							}`}
-						>
-							{type}
-						</button>
+		<form onSubmit={handleSubmit(submit)} className="space-y-4 px-0.5">
+			{/* Address Type */}
+			<div className="space-y-2">
+				<SectionHeading>Address Type</SectionHeading>
+				<div className="gap-2.5 grid grid-cols-3">
+					{ADDRESS_TYPES.map(({ value, label, Icon }) => {
+						const isActive = addressType === value;
+						return (
+							<button
+								type="button"
+								key={value}
+								onClick={() =>
+									setValue("details.type", value, {
+										shouldValidate: true,
+									})
+								}
+								aria-pressed={isActive}
+								className={`relative flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2.5 border rounded-xl text-[13px] font-bold transition-all cursor-pointer ${
+									isActive
+										? "bg-[#effbe4] border-[#438c24] text-[#173d16] shadow-2xs"
+										: "bg-white border-[#d7ddd3] text-[#173d16] hover:border-[#79a966] hover:bg-[#f7fbf3]"
+								}`}
+							>
+								<Icon
+									className="w-4 h-4 text-[#48951b] shrink-0"
+									aria-hidden="true"
+								/>
+								{label}
+							</button>
+						);
+					})}
+				</div>
+			</div>
+
+			{/* Address Details */}
+			<div className="space-y-2.5">
+				<SectionHeading>{addressType} Address Details</SectionHeading>
+
+				{editAddressId && <input type="hidden" {...register("aid")} />}
+				<input type="hidden" {...register("location.city")} />
+
+				<div className="items-start gap-2.5 grid grid-cols-1 min-[420px]:grid-cols-12">
+					{addressInputs.map((inputProps, index) => (
+						<Input
+							key={inputProps["aria-label"] ?? index}
+							{...inputProps}
+						/>
 					))}
 				</div>
+
+				<div className="flex items-center gap-2.5 bg-[#edf6e5] px-3 py-2.5 rounded-xl text-[#173d16] text-[13px]">
+					<MapPin
+						className="w-4 h-4 text-[#48951b] shrink-0"
+						aria-hidden="true"
+					/>
+					<span className="font-medium">
+						{cityValue.trim() || "Nagpur"}, Maharashtra
+					</span>
+				</div>
 			</div>
 
-			{/* Full Name & Mobile */}
-			<div className="gap-3 grid grid-cols-1 sm:grid-cols-2">
-				<div>
+			{/* Receiver Details */}
+			<div className="space-y-2.5">
+				<SectionHeading>Receiver Details</SectionHeading>
+
+				<label className="flex items-center gap-2 text-[#202420] text-[13.5px] cursor-pointer select-none">
+					<input
+						type="checkbox"
+						checked={useProfileDetails}
+						onChange={(e) =>
+							handleToggleProfileDetails(e.target.checked)
+						}
+						className="rounded w-4.5 h-4.5 accent-[#48951b] cursor-pointer shrink-0"
+					/>
+					<span className="font-medium">Use my profile details</span>
+				</label>
+
+				<div className="items-start gap-2.5 grid grid-cols-1 sm:grid-cols-2">
 					<Input
 						type="text"
+						prefix="user"
 						{...register("details.fullName")}
-						label="Full Name *"
-						placeholder="e.g. Priya Sharma"
+						aria-label="Receiver's Name *"
+						placeholder="Receiver's Name *"
 						error={errors.details?.fullName?.message}
+						containerClassName={FIELD_CONTAINER_CLASS}
+						inputClassName={FIELD_INPUT_CLASS}
+						prefixClassName={FIELD_PREFIX_CLASS}
 					/>
-				</div>
 
-				<div>
 					<Input
 						type="tel"
+						inputMode="numeric"
 						maxLength={10}
+						prefix="phone"
 						{...register("details.mobileNumber")}
-						placeholder="10-digit mobile"
-						label="Mobile Number *"
+						aria-label="Mobile Number *"
+						placeholder="Mobile Number *"
 						error={errors.details?.mobileNumber?.message}
+						containerClassName={FIELD_CONTAINER_CLASS}
+						inputClassName={FIELD_INPUT_CLASS}
+						prefixClassName={FIELD_PREFIX_CLASS}
 					/>
 				</div>
+
+				<p className="flex items-center gap-1.5 text-[#555] text-[11.5px]">
+					<Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+					<span>
+						Delivery partner will contact this number if required.
+					</span>
+				</p>
 			</div>
 
-			{/* House / Building */}
-			<div>
-				<Input
-					type="text"
-					{...register("location.houseBuilding")}
-					label="House / Flat / Building *"
-					placeholder="e.g. Flat 302, Royal Residency"
-					error={errors.location?.houseBuilding?.message}
+			{/* Default Address */}
+			<label className="flex items-start gap-2.5 pt-0.5 cursor-pointer select-none">
+				<input
+					type="checkbox"
+					{...register("details.isDefault")}
+					className="mt-0.5 rounded w-4.5 h-4.5 accent-[#48951b] cursor-pointer shrink-0"
 				/>
-			</div>
+				<span>
+					<span className="block font-medium text-[#202420] text-[13.5px] leading-snug">
+						Set as default delivery address
+					</span>
+					<small className="block text-[#555] text-xs">
+						Use this address for your future orders.
+					</small>
+				</span>
+			</label>
 
-			{/* Street / Area & Landmark */}
-			<div className="gap-3 grid grid-cols-1 sm:grid-cols-2">
-				<div>
-					<Input
-						type="select"
-						options={AddressSchema.SUPPORTED_NAGPUR_AREAS.map(
-							(location) => ({
-								label: location,
-								value: location,
-							}),
-						)}
-						{...register("location.streetArea")}
-						label="Street / Area in Nagpur *"
-						error={errors.location?.streetArea?.message}
-					/>
-				</div>
+			{/* Actions */}
+			<div className="space-y-2 pt-1">
+				<button
+					type="submit"
+					disabled={isSubmitting}
+					className="flex justify-center items-center gap-2 bg-[linear-gradient(180deg,#489600,#075a0b)] disabled:opacity-55 shadow-sm hover:brightness-105 px-5 py-3.5 rounded-full w-full font-bold text-[15px] text-white sm:text-base active:scale-[0.99] transition-all cursor-pointer disabled:cursor-not-allowed"
+				>
+					{isSubmitting ? (
+						<>
+							<Loader2 className="w-4 h-4 animate-spin" />
+							<span>Saving...</span>
+						</>
+					) : (
+						<>
+							<span>Save Address & Continue</span>
+							<ArrowRight
+								className="w-4.5 h-4.5"
+								aria-hidden="true"
+							/>
+						</>
+					)}
+				</button>
 
-				<div>
-					<Input
-						type="text"
-						{...register("location.landmark")}
-						label="Landmark (Optional)"
-						placeholder="e.g. Near Shankar Nagar Square"
-						error={errors.location?.landmark?.message}
-					/>
-				</div>
-			</div>
-
-			{/* City & Pincode */}
-			<div className="gap-3 grid grid-cols-2">
-				<div>
-					<Input
-						type="text"
-						{...register("location.city")}
-						label="City"
-						placeholder="Nagpur"
-						error={errors.location?.city?.message}
-					/>
-				</div>
-
-				<div>
-					<Input
-						type="text"
-						maxLength={6}
-						{...register("location.pincode")}
-						label="Pincode *"
-						placeholder="440010"
-						error={errors.location?.pincode?.message}
-					/>
-				</div>
-			</div>
-
-			{/* Area Unserviceable Alert */}
-			{areaUnserviceable && (
-				<div className="space-y-2 bg-amber-50 p-3 border border-amber-200 rounded-2xl text-xs animate-fade-in">
-					<div className="flex items-center gap-2 font-bold text-amber-800">
-						<Milestone className="w-4 h-4 text-amber-800 shrink-0" />
-						<span>We're expanding to your area soon!</span>
-					</div>
-					<p className="text-[11px] text-gray-600">
-						Upgrade Mandi currently delivers to Dharampeth, Khamla,
-						Civil Lines, Gokulpeth, Ramdas Peth, Sadar, Wardha Road,
-						and Mihan in Nagpur.
-					</p>
+				{address.length > 0 && (
 					<button
 						type="button"
-						onClick={() => {
-							success(
-								`Request noted for ${streetArea || "your area"}! Expanding soon.`,
-							);
-							setAreaUnserviceable(false);
-						}}
-						className="bg-[#ff9800] shadow-xs px-3 py-1.5 rounded-xl font-extrabold text-[11px] text-white cursor-pointer"
-					>
-						Request Delivery in {streetArea || "this Area"}
-					</button>
-				</div>
-			)}
-
-			{/* Form Action Buttons */}
-			<div className="flex items-center gap-2 pt-2 border-gray-100 border-t">
-				{address.length > 0 && (
-					<Button
-						variant="secondary"
-						disabled={loading}
+						disabled={loading || isSubmitting}
 						onClick={onCancel}
-						className="w-full"
+						className="hover:bg-gray-100 disabled:opacity-50 py-2 rounded-full w-full font-semibold text-gray-500 hover:text-gray-800 text-xs transition-colors cursor-pointer disabled:cursor-not-allowed"
 					>
 						Cancel
-					</Button>
+					</button>
 				)}
-				<Button
-					variant="primary"
-					disabled={isSubmitting}
-					className="w-full"
-				>
-					{isSubmitting ? "Saving..." : "Save Address"}
-				</Button>
 			</div>
 		</form>
 	);

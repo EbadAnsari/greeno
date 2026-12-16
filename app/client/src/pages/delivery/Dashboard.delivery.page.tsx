@@ -1,7 +1,11 @@
 import { ModalType, OTPModal, useModal } from "@modal";
 import { AppRoutes } from "@routes";
-import { DeliveryService } from "@services";
-import { AssignmentType, DeliveryBoyType, Order } from "@shared/types";
+import {
+	Address,
+	AssignmentType,
+	DeliveryBoyType,
+	OrderType,
+} from "@shared/types";
 import { useDeliveryAssignment, useDeliveryProfile } from "@stores/delivery";
 import {
 	ArrowRight,
@@ -12,29 +16,28 @@ import {
 	PackageCheck,
 	PhoneCall,
 } from "lucide-react";
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
+function formatDeliveryLocation(location?: Address["location"]): string {
+	if (!location) return "Customer delivery address in city";
+	return (
+		[
+			location.houseBuilding,
+			location.streetArea,
+			location.landmark ? `Near ${location.landmark}` : null,
+			location.city,
+			location.pincode,
+		]
+			.filter(Boolean)
+			.join(", ") || "Customer delivery address in city"
+	);
+}
 
 export default function DashboardPage() {
 	const { profile } = useDeliveryProfile();
 	const { assignments, activeAssignment, pickupAssignment } =
 		useDeliveryAssignment();
 	const { modal } = useModal();
-
-	const [activeOrder, setActiveOrder] = useState<Order | null>(null);
-	const [loadingOrder, setLoadingOrder] = useState(false);
-
-	useEffect(() => {
-		if (!activeAssignment) {
-			setActiveOrder(null);
-			return;
-		}
-
-		setLoadingOrder(true);
-		DeliveryService.getOrder(activeAssignment.oid)
-			.then((ord) => setActiveOrder(ord))
-			.finally(() => setLoadingOrder(false));
-	}, [activeAssignment]);
 
 	const completedCount = assignments.filter(
 		(a) => a.status === AssignmentType.Status.Delivered,
@@ -43,13 +46,7 @@ export default function DashboardPage() {
 		profile.presense === DeliveryBoyType.Presence.Online ||
 		profile.availability === DeliveryBoyType.Availability.OnDelivery;
 
-	const customerName =
-		activeOrder?.delivery?.address?.details?.fullName || "Customer";
-	const addressLocation = activeOrder?.delivery?.address?.location;
-	const addressText = addressLocation
-		? `${addressLocation.houseBuilding || ""}, ${addressLocation.streetArea || ""}, ${addressLocation.city || ""}`
-		: "Customer delivery address in city";
-	const customerPhone = activeOrder?.delivery?.address?.details?.mobileNumber;
+	const activeOrders = activeAssignment?.orders ?? [];
 
 	return (
 		<div className="space-y-4 p-4">
@@ -66,9 +63,14 @@ export default function DashboardPage() {
 						</h2>
 						<p className="flex items-center gap-1.5 mt-1 text-slate-300 text-xs">
 							<Bike className="w-3.5 h-3.5 text-emerald-400" />
-							profile.vehicleDetails?.vehicleNumber •{" "}
+							{activeAssignment?.deliveryVehicle?.vehicleDetails
+								?.numberPlate ||
+								profile.drivingLicense?.number ||
+								"No Vehicle Assigned"}{" "}
+							•{" "}
 							<span className="capitalize">
-								profile.vehicleDetails?.vehicleType
+								{activeAssignment?.deliveryVehicle?.category ||
+									profile.drivingLicense?.wheeler}
 							</span>
 						</p>
 					</div>
@@ -98,7 +100,7 @@ export default function DashboardPage() {
 				</div>
 			</div>
 
-			{/* Active Assigned Order Card */}
+			{/* Active Assignment Orders List */}
 			{activeAssignment ? (
 				<div className="space-y-4 bg-white shadow-sm p-5 border border-slate-100 rounded-3xl">
 					<div className="flex justify-between items-center">
@@ -110,108 +112,135 @@ export default function DashboardPage() {
 								: "Assigned by Admin"}
 						</span>
 						<span className="font-mono text-slate-400 text-xs">
-							#{activeAssignment.oid.slice(-6).toUpperCase()}
+							#{activeAssignment.aid.slice(-6).toUpperCase()} ·{" "}
+							{activeOrders.length}{" "}
+							{activeOrders.length === 1 ? "order" : "orders"}
 						</span>
 					</div>
 
-					{loadingOrder ? (
-						<div className="py-6 text-slate-400 text-xs text-center">
-							Loading order info...
-						</div>
+					{activeOrders.length === 0 ? (
+						<p className="py-4 text-slate-400 text-xs text-center">
+							No orders in this assignment.
+						</p>
 					) : (
-						<>
-							<div>
-								<h3 className="font-bold text-slate-800 text-base">
-									Deliver to: {customerName}
-								</h3>
-								<div className="flex items-start gap-1.5 mt-1 text-slate-600 text-xs">
-									<MapPin className="mt-0.5 w-3.5 h-3.5 text-rose-500 shrink-0" />
-									<span>{addressText}</span>
-								</div>
-							</div>
+						<div className="space-y-3">
+							{activeOrders.map((order) => {
+								const customerName =
+									order.delivery?.address?.details
+										?.fullName || "Customer";
+								const customerPhone =
+									order.delivery?.address?.details
+										?.mobileNumber;
+								const addressText = formatDeliveryLocation(
+									order.delivery?.address?.location,
+								);
 
-							<div className="flex justify-between items-center bg-slate-50 p-3 rounded-2xl text-xs">
-								<span className="text-slate-500">
-									Items:{" "}
-									<strong>
-										{activeOrder?.items?.length || 1} items
-									</strong>
-								</span>
-								<span className="font-bold text-slate-800">
-									₹{activeOrder?.price?.totalAmount || 0} (
-									{activeOrder?.paymentDetails.method ||
-										"COD"}
-									)
-								</span>
-							</div>
-
-							{/* Actions: Navigation & Contact */}
-							<div className="gap-2 grid grid-cols-2">
-								{customerPhone && (
-									<a
-										href={`tel:${customerPhone}`}
-										className="flex justify-center items-center gap-1.5 bg-slate-100 hover:bg-slate-200 py-2.5 rounded-xl font-bold text-slate-700 text-xs transition"
+								return (
+									<div
+										key={order.oid}
+										className="space-y-2.5 bg-slate-50 p-3.5 border border-slate-100 rounded-2xl"
 									>
-										<PhoneCall className="w-3.5 h-3.5 text-emerald-600" />
-										Call Customer
-									</a>
-								)}
-								<a
-									href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-										addressText,
-									)}`}
-									target="_blank"
-									rel="noreferrer"
-									className="flex justify-center items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 py-2.5 border border-emerald-200 rounded-xl font-bold text-emerald-700 text-xs transition"
-								>
-									<MapPin className="w-3.5 h-3.5 text-emerald-600" />
-									Google Maps
-								</a>
-							</div>
+										<div className="flex justify-between items-start gap-2">
+											<div className="min-w-0">
+												<h3 className="font-bold text-slate-800 text-sm truncate">
+													{customerName}
+												</h3>
+												<div className="flex items-start gap-1.5 mt-1 text-slate-600 text-xs">
+													<MapPin className="mt-0.5 w-3.5 h-3.5 text-rose-500 shrink-0" />
+													<span>{addressText}</span>
+												</div>
+											</div>
+											<span className="font-mono font-bold text-[11px] text-slate-500 shrink-0">
+												#
+												{order.oid
+													.slice(-6)
+													.toUpperCase()}
+											</span>
+										</div>
 
-							{/* Main Workflow Action */}
-							{activeAssignment.status !==
-							AssignmentType.Status.PickedUp ? (
-								<button
-									onClick={() =>
-										pickupAssignment(
-											activeAssignment.aid,
-											activeAssignment.oid,
-											profile.uid,
-										)
-									}
-									className="flex justify-center items-center gap-2 bg-slate-900 shadow-md py-3.5 rounded-2xl w-full font-bold text-white text-sm active:scale-98 transition"
-								>
-									<PackageCheck className="w-4 h-4 text-emerald-400" />
-									Confirm Pickup at Mandi / Hub
-								</button>
-							) : (
-								<button
-									onClick={() =>
-										modal(
-											{
-												type: ModalType.Modal,
-												name: <OTPModal />,
-											},
-											{
-												state: {
-													aid: activeAssignment.aid,
-													oid: activeAssignment.oid,
-												},
-												onClose: () => {
-													setActiveOrder(null);
-												},
-											},
-										)
-									}
-									className="flex justify-center items-center gap-2 bg-emerald-600 shadow-emerald-600/25 shadow-lg py-3.5 rounded-2xl w-full font-bold text-white text-sm active:scale-98 transition"
-								>
-									<CheckCircle className="w-4 h-4" />
-									Verify OTP & Complete Delivery
-								</button>
-							)}
-						</>
+										<div className="flex flex-wrap justify-between items-center gap-2 pt-1 border-slate-200/70 border-t text-xs">
+											<span className="font-bold text-slate-800">
+												₹{order.price?.totalAmount || 0}
+											</span>
+
+											<div className="flex items-center gap-2">
+												{customerPhone && (
+													<a
+														href={`tel:${customerPhone}`}
+														className="inline-flex items-center gap-1 bg-white hover:bg-slate-100 px-2.5 py-1.5 border border-slate-200 rounded-lg font-semibold text-slate-700 text-[11px] transition"
+													>
+														<PhoneCall className="w-3 h-3 text-emerald-600" />
+														Call
+													</a>
+												)}
+												<a
+													href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+														addressText,
+													)}`}
+													target="_blank"
+													rel="noreferrer"
+													className="inline-flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 border border-emerald-200 rounded-lg font-semibold text-emerald-700 text-[11px] transition"
+												>
+													<MapPin className="w-3 h-3 text-emerald-600" />
+													Map
+												</a>
+												{activeAssignment.status ===
+													AssignmentType.Status
+														.PickedUp &&
+													order.status !==
+														OrderType.Status
+															.Delivered && (
+														<button
+															type="button"
+															onClick={() =>
+																modal(
+																	{
+																		type: ModalType.Modal,
+																		name: (
+																			<OTPModal />
+																		),
+																	},
+																	{
+																		state: {
+																			aid: activeAssignment.aid,
+																			oid: order.oid,
+																		},
+																	},
+																)
+															}
+															className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg font-semibold text-white text-[11px] transition cursor-pointer"
+														>
+															<CheckCircle className="w-3 h-3" />
+															Verify OTP
+														</button>
+													)}
+											</div>
+										</div>
+									</div>
+								);
+							})}
+						</div>
 					)}
+
+					{/* Pickup Action */}
+					{activeAssignment.status !==
+						AssignmentType.Status.PickedUp &&
+						activeOrders[0] && (
+							<button
+								type="button"
+								onClick={() =>
+									pickupAssignment(
+										activeAssignment.aid,
+										activeOrders[0].oid,
+										profile.uid,
+									)
+								}
+								className="flex justify-center items-center gap-2 bg-slate-900 shadow-md py-3.5 rounded-2xl w-full font-bold text-white text-sm active:scale-98 transition cursor-pointer"
+							>
+								<PackageCheck className="w-4 h-4 text-emerald-400" />
+								Confirm Pickup at Mandi / Hub
+							</button>
+						)}
 				</div>
 			) : (
 				<div className="bg-white shadow-xs p-8 border border-slate-100 rounded-3xl text-center">
@@ -229,7 +258,7 @@ export default function DashboardPage() {
 				</div>
 			)}
 
-			{/* Recent Completed Deliveries */}
+			{/* Recent Assignments */}
 			<div className="bg-white shadow-xs p-5 border border-slate-100 rounded-3xl">
 				<div className="flex justify-between items-center pb-3 border-slate-100 border-b">
 					<h3 className="font-bold text-slate-800 text-sm">
@@ -256,10 +285,13 @@ export default function DashboardPage() {
 							>
 								<div>
 									<p className="font-mono font-bold text-slate-800">
-										#{a.oid.slice(-6).toUpperCase()}
+										#{a.aid.slice(-6).toUpperCase()}
 									</p>
 									<p className="text-[10px] text-slate-400">
-										Status: {a.status}
+										{a.orders.length}{" "}
+										{a.orders.length === 1
+											? "order"
+											: "orders"}
 									</p>
 								</div>
 								<span

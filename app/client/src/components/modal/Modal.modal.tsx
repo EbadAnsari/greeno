@@ -16,9 +16,5 @@ export function ModalComponent() {
 	const Component =
 		config.type === ModalType.Modal ? config.name : <GenericModal />;
 
-	return (
-		<div className="z-40 fixed inset-0 flex justify-center items-center bg-black/60 backdrop-blur-xs p-4 w-screen h-screen animate-fade-in">
-			{Component}
-		</div>
-	);
+	return Component;
 }

@@ -1,9 +1,5 @@
 import { Megaphone } from "lucide-react";
 
-interface AppCTAProps {
-	onOpenAppStoreModal?: (platform: "android" | "ios") => void;
-}
-
 interface SocialPost {
 	id: string;
 	type: "reel" | "post" | "story";

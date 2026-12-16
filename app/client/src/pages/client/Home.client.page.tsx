@@ -11,7 +11,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 export function HomePage() {
-	const { products } = useProduct();
+	const { productsByCategory: products } = useProduct();
 	const [query, setQuery] = useState("");
 	const navigate = useNavigate();
 

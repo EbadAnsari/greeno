@@ -9,7 +9,7 @@ export * from "./product/ProductsAdminTable";
 export * from "./order/OrderItemsEditor";
 export * from "./order/OrderPricingSummary";
 export * from "./order/OrderStatusSelect.ui";
-export * from "./order/OrderTable";
+export * from "./order/OrderTable.admin.component";
 
 // Users
 export * from "./user/UserRole.modal";

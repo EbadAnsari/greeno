@@ -1,4 +1,4 @@
-import { CATEGORIES } from "@components/home/CategoryBanner";
+import { CATEGORIES_LIST } from "@components/home/CategoryBanner";
 
 interface CategoriesProps {
 	selectedCategory: string;
@@ -20,7 +20,7 @@ export function Categories({
 			role="tablist"
 			aria-label="Product categories"
 		>
-			{CATEGORIES.map(({ category }) => {
+			{CATEGORIES_LIST.map(({ category }) => {
 				const label = category.replaceAll("-", " ").toUpperCase();
 				const isActive = normalizedSelected === category;
 

@@ -1,5 +1,5 @@
 import { wishlistCollection } from "@/src/services/Wishlist.service";
-import { CATEGORIES } from "@components/home/CategoryBanner";
+import { CATEGORIES_LIST } from "@components/home/CategoryBanner";
 import { addressCollection, cartCollection, orderCollection } from "@services";
 import {
 	useAddress,
@@ -22,11 +22,15 @@ export function ClientLayout() {
 	const { initializeCart } = useCart();
 	const { initializeOrder } = useOrder();
 	const { initializeWishlist } = useWishlist();
-	const { products, initializeProducts, categoryMeta } = useProduct();
+	const {
+		productsByCategory: products,
+		initializeProducts,
+		categoryMeta,
+	} = useProduct();
 
 	useEffect(() => {
 		if (profile) {
-			const categories = CATEGORIES.map(({ category }) => category);
+			const categories = CATEGORIES_LIST.map(({ category }) => category);
 			const unSubAddress = addressCollection.onSnapshot(
 				(snapshot) =>
 					initializeAddress(snapshot.docs.map((doc) => doc.data())),

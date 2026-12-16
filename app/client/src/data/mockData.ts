@@ -1,5 +1,5 @@
 import { Product } from "@shared/types";
-import { Category, HealthBox } from "../types";
+import { HealthBox } from "../types";
 
 export const LOGO_URL =
 	"https://lh3.googleusercontent.com/aida-public/AB6AXuDWoDIBSz8IUH5Y5d8jYWRS0cDCSlq1UfMDgDGGs-aojQMRc7TeUjOLozDdWHaDhzrluy8C-0L0ttAwEoaFghFj7zeRylIb35BV9kPQEiaRcvomJwvPm1MZtQJVhD07EUXWFrFfX3oIDRllyac7sV8W95PtcVq_q9EJjN2ChFgaNqjevl68kTMjycUHwcv83EaM01EI3P_wC8hvQJptn_Dg1YxQ0u5EysTO0ysqL3xjFV_2TkIXapTe";
@@ -7,44 +7,44 @@ export const LOGO_URL =
 export const HERO_IMAGE =
 	"https://lh3.googleusercontent.com/aida/AP1WRLuE5KzDs7TgDxF2OcOwQbLUN98t2S8gcJn0Ed8HZQL611-sOMO6WaDdsT1Iz5qnU0WpDfE_EN_bc0yFt0xRJsDu-Xzo_Q0Y0w76zkTfSP68XZHTTZKeyg4UcxkBwjN6uXPLte2gzBFHsK81uXNKQQ5r_Ho5bNI19a_sRTHJ8SpNddiIMnSZBXzWQj-YU4utuUCct6VfxX6ooj7z8OhRFhY3EFHiGLMUpUE1C_sSSC2r1nYtP17X5CyhpZM";
 
-export const CATEGORIES: Category[] = [
-	{
-		category: "fresh",
-		label: "Fresh",
-		icon: "leaf",
-		colorClass: "text-primary",
-	},
-	{
-		category: "ready",
-		label: "Ready",
-		icon: "utensils",
-		colorClass: "text-secondary",
-	},
-	{
-		category: "premium",
-		label: "Premium",
-		icon: "gem",
-		colorClass: "text-primary",
-	},
-	{
-		category: "boxes",
-		label: "Boxes",
-		icon: "package-2",
-		colorClass: "text-gray-500",
-	},
-	{
-		category: "bouquets",
-		label: "Bouquets",
-		icon: "ticket-check",
-		colorClass: "text-gray-500",
-	},
-	{
-		category: "immunity",
-		label: "Immunity",
-		icon: "hand-heart",
-		colorClass: "text-primary",
-	},
-] as const;
+// export const CATEGORIES: Category[] = [
+// 	{
+// 		category: "fruits",
+// 		label: "Fresh",
+// 		icon: "citrus",
+// 		colorClass: "text-primary",
+// 	},
+// 	{
+// 		category: "ready",
+// 		label: "Ready",
+// 		icon: "utensils",
+// 		colorClass: "text-secondary",
+// 	},
+// 	{
+// 		category: "premium",
+// 		label: "Premium",
+// 		icon: "gem",
+// 		colorClass: "text-primary",
+// 	},
+// 	{
+// 		category: "boxes",
+// 		label: "Boxes",
+// 		icon: "package-2",
+// 		colorClass: "text-gray-500",
+// 	},
+// 	{
+// 		category: "bouquets",
+// 		label: "Bouquets",
+// 		icon: "ticket-check",
+// 		colorClass: "text-gray-500",
+// 	},
+// 	{
+// 		category: "immunity",
+// 		label: "Immunity",
+// 		icon: "hand-heart",
+// 		colorClass: "text-primary",
+// 	},
+// ] as const;
 
 export const HEALTH_BOXES: HealthBox[] = [
 	{
@@ -173,8 +173,8 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "fresh",
-			type: "fruit",
+			label: "fresh",
+			type: "fruits",
 			healthTags: ["vitamin c", "glowing skin", "energy"],
 		},
 

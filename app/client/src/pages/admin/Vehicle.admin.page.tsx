@@ -22,6 +22,7 @@ const AVAILABILITY_LABELS: Record<VehicleType.Availability, string> = {
 	[VehicleType.Availability.Available]: "Available",
 	[VehicleType.Availability.Unavailable]: "Unavailable",
 	[VehicleType.Availability.OnDelivery]: "On Delivery",
+	[VehicleType.Availability.Assigned]: "Assigned",
 };
 
 const AVAILABILITY_STYLES: Record<VehicleType.Availability, string> = {
@@ -31,6 +32,8 @@ const AVAILABILITY_STYLES: Record<VehicleType.Availability, string> = {
 		"bg-rose-50 text-rose-700 ring-rose-600/20",
 	[VehicleType.Availability.OnDelivery]:
 		"bg-amber-50 text-amber-700 ring-amber-600/20",
+	[VehicleType.Availability.Assigned]:
+		"bg-blue-50 text-blue-700 ring-blue-600/20",
 };
 
 export default function VehiclePage() {

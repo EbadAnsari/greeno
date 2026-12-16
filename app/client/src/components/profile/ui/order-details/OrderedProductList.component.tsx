@@ -47,9 +47,9 @@ export function OrderedProductList({
 											{prod.tag}
 										</span>
 									)}
-									{prod?.category?.name && (
+									{prod?.category.type && (
 										<span className="bg-gray-100 px-2 py-0.5 rounded-md font-bold text-[10px] text-gray-600 uppercase tracking-wider">
-											{prod.category.name}
+											{prod.category.type}
 										</span>
 									)}
 									{prod?.freshness?.score && (

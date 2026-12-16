@@ -1,6 +1,5 @@
-import { Category } from "@/src/types";
+import { CATEGORIES_LIST } from "@components/home/CategoryBanner";
 import { DynamicIcon } from "@components/icons/DynamicIcon";
-import { CATEGORIES } from "../../data/mockData";
 
 interface CategoryScrollerProps {
 	selectedCategory: string;
@@ -11,16 +10,6 @@ export function CategoryScroller({
 	selectedCategory,
 	onSelectCategory,
 }: CategoryScrollerProps) {
-	const categoriesList: Category[] = [
-		{
-			category: "all",
-			label: "All Produce",
-			icon: "layout-grid",
-			colorClass: "text-primary",
-		},
-		...CATEGORIES,
-	];
-
 	return (
 		<div className="mb-6">
 			<div className="flex justify-between items-center mb-3">
@@ -38,7 +27,7 @@ export function CategoryScroller({
 			</div>
 
 			<div className="flex items-center gap-2.5 -mx-4 sm:mx-0 px-4 sm:px-0 pt-1 pb-2 scroll-smooth no-scrollbar">
-				{categoriesList.map((cat) => {
+				{CATEGORIES_LIST.map((cat) => {
 					const isSelected = selectedCategory === cat.category;
 					return (
 						<button

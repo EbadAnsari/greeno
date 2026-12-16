@@ -128,7 +128,7 @@ export function Footer() {
 								},
 								{
 									label: "Order Tracking",
-									route: AppRoutes.app.profile.tab("orders"),
+									route: AppRoutes.app.profile.page("orders"),
 								},
 								{
 									label: "My Account",

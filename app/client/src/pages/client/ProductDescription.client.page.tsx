@@ -102,7 +102,7 @@ export function ProductDescriptionPage() {
 		"Nagpur";
 
 	const subtitleText = [
-		product.tag || product.category?.name,
+		product.tag || product.category.type,
 		product.source?.farm,
 	]
 		.filter(Boolean)

@@ -13,13 +13,13 @@ export interface CategoryMeta {
 
 export interface ProductStoreState {
 	loading: boolean;
-	products: Record<ProductsType.Category["type"], Product[]>;
+	productsByCategory: Record<ProductsType.Category["type"], Product[]>;
 
 	categoryMeta: Record<ProductsType.Category["type"], CategoryMeta>;
 
 	next(category: ProductsType.Category["type"], n: number): Promise<void>;
 
-	initializeProducts(products: ProductStoreState["products"]): void;
+	initializeProducts(products: ProductStoreState["productsByCategory"]): void;
 	getAllProducts(): Product[];
 	getProductById(pid: Product["pid"]): Product | null;
 }
@@ -31,19 +31,19 @@ export const useProduct = create<ProductStoreState>((set, get) => {
 		products: Product[],
 	) {
 		const currentMeta = get().categoryMeta[category];
-		const categoryProducts = { ...get().products[category], products };
+		const categoryProducts = { ...get().productsByCategory[category], products };
 		set({
 			categoryMeta: {
 				...get().categoryMeta,
 				[category]: { ...currentMeta, ...meta },
 			},
-			products: { ...get().products, [category]: categoryProducts },
+			productsByCategory: { ...get().productsByCategory, [category]: categoryProducts },
 		});
 	}
 
 	return {
 		loading: true,
-		products: {
+		productsByCategory: {
 			"cut-veg": [],
 			flowers: [],
 			fruits: [],
@@ -59,7 +59,7 @@ export const useProduct = create<ProductStoreState>((set, get) => {
 
 		initializeProducts(products) {
 			set({
-				products,
+				productsByCategory: products,
 				loading: false,
 			});
 		},
@@ -79,7 +79,7 @@ export const useProduct = create<ProductStoreState>((set, get) => {
 		},
 
 		getAllProducts() {
-			return Object.values(get().products).flat();
+			return Object.values(get().productsByCategory).flat();
 		},
 
 		getProductById: (pid) =>

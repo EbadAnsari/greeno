@@ -58,6 +58,7 @@ export namespace ProductSchema {
 
 	export const Category = z.object({
 		type: z.literal(["fruits", "vegetables", "flowers", "cut-veg"]),
+		image: z.string().nonempty(),
 		label: z.string().nonempty(),
 		icon: z.string().nonempty(),
 		colorClass: z.string().optional(),
