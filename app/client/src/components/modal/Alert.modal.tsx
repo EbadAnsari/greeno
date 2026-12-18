@@ -1,5 +1,5 @@
 import { DynamicIcon } from "@components/icons/DynamicIcon";
-import { ModalType, useModal } from "@modal";
+import { ModalLayout, ModalType, useModal } from "@modal";
 import { X } from "lucide-react";
 import { Button, VariantColors } from "../ui/Button";
 
@@ -9,12 +9,12 @@ export function AlertModal() {
 	const { title, variant, description, icon, successButtonLabel } = config;
 
 	return (
-		<div className="relative bg-white shadow-2xl p-6 sm:p-8 border border-gray-100 rounded-[2.5rem] w-full max-w-md animate-scale-up">
+		<ModalLayout>
 			<div className="flex justify-between items-start mb-4">
 				<div className="flex items-center gap-3">
 					{icon && (
 						<div
-							className={`p-2.5 rounded-2xl ring-1 shrink-0 ${
+							className={`p-2.5 rounded-2xl shrink-0 ${
 								VariantColors[variant]
 							}`}
 						>
@@ -47,6 +47,6 @@ export function AlertModal() {
 					{successButtonLabel}
 				</Button>
 			</div>
-		</div>
+		</ModalLayout>
 	);
 }

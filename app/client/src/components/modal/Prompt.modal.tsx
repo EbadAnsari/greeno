@@ -1,6 +1,6 @@
 import { DynamicIcon } from "@components/icons/DynamicIcon";
 import { Button, VariantTokens } from "@components/ui/Button";
-import { ModalType, useModal } from "@modal";
+import { ModalLayout, ModalType, useModal } from "@modal";
 
 export default function PromptModal() {
 	const { event, config, loading } = useModal();
@@ -8,7 +8,7 @@ export default function PromptModal() {
 	const { title, description, icon, variant, successButtonLabel } = config;
 
 	return (
-		<div className="relative bg-white shadow-2xl p-6 rounded-2xl ring-1 ring-slate-100 w-full max-w-md overflow-hidden">
+		<ModalLayout>
 			<div className="flex items-start gap-4">
 				<div
 					className={`p-3 rounded-xl shrink-0 ${
@@ -49,6 +49,6 @@ export default function PromptModal() {
 					<span>{successButtonLabel}</span>
 				</Button>
 			</div>
-		</div>
+		</ModalLayout>
 	);
 }
