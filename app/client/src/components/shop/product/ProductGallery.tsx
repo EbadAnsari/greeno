@@ -44,11 +44,11 @@ export function ProductGallery({
 	return (
 		<div className="flex flex-col gap-3">
 			{/* Main Image Stage */}
-			<div className="group relative bg-white shadow-[0_2px_10px_rgba(0,0,0,0.04)] p-4 sm:p-6 border border-[#edf0ea] rounded-3xl w-full aspect-4/3 sm:aspect-square overflow-hidden">
+			<div className="group relative bg-white shadow-[0_2px_10px_rgba(0,0,0,0.04)] p-1 border border-[#edf0ea] rounded-4xl w-full aspect-4/3 sm:aspect-square overflow-hidden">
 				<img
 					src={images[selectedImageIndex]}
 					alt={product.name}
-					className="w-full h-full object-center object-contain transition-all duration-300"
+					className="rounded-3xl w-full h-full object-center object-cover transition-all duration-300"
 				/>
 
 				{/* Previous Arrow Button */}
@@ -120,14 +120,14 @@ export function ProductGallery({
 				{/* Top Left Badges */}
 				<div className="top-3 left-3 z-10 absolute flex flex-col items-start gap-1.5">
 					{product.freshness?.score > 0 && (
-						<div className="flex items-center gap-1.5 bg-[#edf8e5]/95 shadow-2xs backdrop-blur-sm px-2.5 py-1 border border-[#cde4be] rounded-full font-extrabold text-[10px] text-[#174c16]">
+						<div className="flex items-center gap-1.5 bg-[#edf8e5]/95 shadow-2xs backdrop-blur-sm px-2.5 py-1 border border-[#cde4be] rounded-full font-extrabold text-[#174c16] text-[10px]">
 							<span className="bg-[#398c19] rounded-full w-1.5 h-1.5 animate-pulse" />
 							<span>{product.freshness.score}% FRESH</span>
 						</div>
 					)}
 
 					{discountPercent > 0 && (
-						<div className="bg-[#fde6e3] shadow-2xs px-2.5 py-0.5 border border-[#f8ccc6] rounded-full font-bold text-[10px] text-[#b71919] uppercase tracking-wide">
+						<div className="bg-[#fde6e3] shadow-2xs px-2.5 py-0.5 border border-[#f8ccc6] rounded-full font-bold text-[#b71919] text-[10px] uppercase tracking-wide">
 							{discountPercent}% Off
 						</div>
 					)}

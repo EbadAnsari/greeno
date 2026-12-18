@@ -1,7 +1,6 @@
 import { NAGPUR_AREAS } from "@/src/data/mockData";
-import { Button } from "@components/ui/Button";
-import { useModal } from "@modal";
-import { CircleCheckBig, MapPin, X } from "lucide-react";
+import { ModalLayout, useModal } from "@modal";
+import { CircleCheckBig } from "lucide-react";
 import { FormEvent, useState } from "react";
 
 export function LocationModal() {
@@ -24,30 +23,11 @@ export function LocationModal() {
 	};
 
 	return (
-		<div className="relative bg-white shadow-2xl p-6 sm:p-8 border border-gray-100 rounded-[2.5rem] w-full max-w-md animate-scale-up">
-			<div className="flex justify-between items-center mb-6">
-				<div className="flex items-center gap-3">
-					<div className="flex justify-center items-center bg-green-100 rounded-full w-10 h-10 text-primary">
-						<MapPin />
-					</div>
-					<div>
-						<h3 className="font-heading font-extrabold text-gray-900 text-xl">
-							Select Nagpur Area
-						</h3>
-						<p className="font-medium text-gray-500 text-xs">
-							Fresh 15-hour harvest delivery slots
-						</p>
-					</div>
-				</div>
-				<Button
-					onClick={event.onClose}
-					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-9 h-9 text-gray-500 transition-colors"
-				>
-					<X />
-				</Button>
-			</div>
-
-			{/* Available Areas List */}
+		<ModalLayout
+			icon="map-pin"
+			title="Select Nagpur Area"
+			subtitle="Fresh 15-hour harvest delivery slots"
+		>
 			<div className="space-y-2 mb-6 pr-1 max-h-60 overflow-y-auto">
 				{NAGPUR_AREAS.map((area) => {
 					const isSelected = currentArea === area.name;
@@ -125,6 +105,6 @@ export function LocationModal() {
 					</p>
 				)}
 			</div>
-		</div>
+		</ModalLayout>
 	);
 }

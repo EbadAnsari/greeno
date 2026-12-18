@@ -1,8 +1,7 @@
 import { ProductGallery } from "@components/shop/product/ProductGallery";
 import { useToast } from "@components/toast/Toast.toast";
 import Accordion from "@components/ui/Accordion.ui";
-import { LocationModal, ModalType, useModal } from "@modal";
-import { AppRoutes } from "@routes";
+import { AddressModal, ModalType, useModal } from "@modal";
 import { Skeleton } from "@skeleton";
 import { useAddress, useCart, useProduct, useWishlist } from "@stores/client";
 import {
@@ -119,18 +118,6 @@ export function ProductDescriptionPage() {
 		}
 	}
 
-	async function handleBuyNow() {
-		if (!product || !product.availability.inStock) return;
-		try {
-			if (inCartQty === 0) {
-				await addToCart(product, selectedQty);
-			}
-			navigate(AppRoutes.app.checkout.index);
-		} catch (e: any) {
-			toast.error(e?.message || "Unable to proceed to checkout");
-		}
-	}
-
 	async function handleToggleWishlist() {
 		if (!product) return;
 		const nextState = !isWishlisted;
@@ -167,7 +154,7 @@ export function ProductDescriptionPage() {
 	function handleOpenDeliveryModal() {
 		modal({
 			type: ModalType.Modal,
-			name: <LocationModal />,
+			name: <AddressModal />,
 		});
 	}
 
@@ -357,15 +344,6 @@ export function ProductDescriptionPage() {
 										? `Add to Cart · ₹${totalPrice}`
 										: "Out of Stock"}
 								</span>
-							</button>
-
-							<button
-								type="button"
-								onClick={handleBuyNow}
-								disabled={!product.availability.inStock}
-								className="flex justify-center items-center bg-white hover:bg-[#eff9e6] disabled:opacity-50 px-5 border border-[#dce4d8] hover:border-[#39851e] rounded-[14px] min-w-36 h-12 font-bold text-[#174c16] text-sm transition-all cursor-pointer disabled:cursor-not-allowed"
-							>
-								Buy Now · ₹{totalPrice}
 							</button>
 						</div>
 
