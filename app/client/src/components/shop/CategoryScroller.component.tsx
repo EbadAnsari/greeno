@@ -28,11 +28,11 @@ export function CategoryScroller({
 
 			<div className="flex items-center gap-2.5 -mx-4 sm:mx-0 px-4 sm:px-0 pt-1 pb-2 scroll-smooth no-scrollbar">
 				{CATEGORIES_LIST.map((cat) => {
-					const isSelected = selectedCategory === cat.category;
+					const isSelected = selectedCategory === cat.type;
 					return (
 						<button
-							key={cat.category}
-							onClick={() => onSelectCategory(cat.category)}
+							key={cat.type}
+							onClick={() => onSelectCategory(cat.type)}
 							className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-all whitespace-nowrap shrink-0 card-interaction ${
 								isSelected
 									? "bg-primary text-white shadow-md shadow-primary/25 scale-[1.02]"
@@ -43,7 +43,7 @@ export function CategoryScroller({
 								className={`text-[18px] ${
 									isSelected
 										? "stroke-white"
-										: cat.colorClass || "stroke-gray-500"
+										: "stroke-gray-500"
 								}`}
 							>
 								<DynamicIcon name={cat.icon} />

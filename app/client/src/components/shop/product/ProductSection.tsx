@@ -60,7 +60,7 @@ export const ProductSection = memo(
 				</div>
 
 				{/* Grid */}
-				<div className="gap-3 sm:gap-4 grid grid-flow-col auto-cols-[calc((100%-0.75rem)/2)] md:auto-cols-[calc((100%-3rem)/4)] pb-2 overflow-x-auto snap-mandatory snap-x">
+				<div className="gap-3 sm:gap-4 grid grid-flow-col auto-cols-[calc((100%-0.75rem)/4)] md:auto-cols-[calc((100%-3rem)/4)] pb-2 overflow-x-auto snap-mandatory snap-x">
 					{products.map((p) => (
 						<ProductCard
 							key={p.pid}

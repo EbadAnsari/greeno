@@ -1,5 +1,5 @@
 import { wishlistCollection } from "@/src/services/Wishlist.service";
-import { CATEGORIES_LIST } from "@components/home/CategoryBanner";
+import { BottomNav } from "@components/BottomNav";
 import { addressCollection, cartCollection, orderCollection } from "@services";
 import {
 	useAddress,
@@ -22,15 +22,10 @@ export function ClientLayout() {
 	const { initializeCart } = useCart();
 	const { initializeOrder } = useOrder();
 	const { initializeWishlist } = useWishlist();
-	const {
-		productsByCategory: products,
-		initializeProducts,
-		categoryMeta,
-	} = useProduct();
+	const { initializeProducts, categoryMeta } = useProduct();
 
 	useEffect(() => {
 		if (profile) {
-			const categories = CATEGORIES_LIST.map(({ category }) => category);
 			const unSubAddress = addressCollection.onSnapshot(
 				(snapshot) =>
 					initializeAddress(snapshot.docs.map((doc) => doc.data())),
@@ -75,18 +70,18 @@ export function ClientLayout() {
 	}, [profile]);
 
 	return (
-		<div className="bg-[#fcfcfc] min-h-screen font-sans text-[#1d1d1f] antialiased">
+		<div className="bg-[#fcfcfc] pb-24 md:pb-0 min-h-screen font-sans text-[#1d1d1f] antialiased">
 			<Header />
 
 			{/* Main Routed Page Content with UI/UX Standard Responsive Margins */}
-			<main className="mx-auto mt-24 mb-4 px-4 sm:px-6 md:px-8 lg:px-12 w-full max-w-7xl transition-all">
+			<main className="mx-auto px-4 sm:px-6 md:px-8 pt-20 md:pt-24 pb-6 w-full max-w-7xl transition-all">
 				<Outlet />
 			</main>
 
 			<Footer />
 
 			{/* Floating Bottom Navigation */}
-			{/* <BottomNav onOpenAiExpert={onOpenAiExpert} /> */}
+			<BottomNav />
 		</div>
 	);
 }

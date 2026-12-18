@@ -101,7 +101,7 @@ export const CompactProductCard = memo(
 
 				{/* Bottom Row: Price & Add Button */}
 				<div className="flex flex-wrap items-center gap-1.25 mt-2">
-					<b className="font-bold text-[#101510] text-[19px] leading-none">
+					<b className="font-bold text-[#101510] text-sm leading-none">
 						₹{product.pricing.price}
 					</b>
 

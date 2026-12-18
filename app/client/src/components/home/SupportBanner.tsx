@@ -19,7 +19,6 @@ export function SupportBanner({
 				className,
 			)}
 		>
-			{/* Subtle soft ambient glow & gentle acoustic/connection arcs */}
 			<div
 				aria-hidden="true"
 				className="-top-12 -right-12 absolute bg-primary/8 blur-3xl rounded-full w-52 h-52 pointer-events-none"
@@ -88,7 +87,7 @@ export function SupportBanner({
 						type="button"
 						data-action="WhatsApp Us"
 						onClick={onWhatsApp}
-						className="inline-flex justify-center items-center gap-2 bg-[#16a34a] hover:bg-[#15803d] shadow-sm hover:shadow-md px-5 py-2.5 rounded-full font-bold text-white text-sm active:scale-[0.98] transition-all duration-200 cursor-pointer"
+						className="inline-flex justify-center items-center gap-2 bg-[#16a34a] hover:bg-[#15803d] shadow-sm hover:shadow-md sm:px-5 py-2.5 rounded-full font-bold text-white text-sm active:scale-[0.98] transition-all duration-200 cursor-pointer"
 					>
 						<MessageCircle className="w-4 h-4 shrink-0" />
 						<span>WhatsApp Us</span>
@@ -98,7 +97,7 @@ export function SupportBanner({
 						type="button"
 						data-action="Call Us"
 						onClick={onCall}
-						className="inline-flex justify-center items-center gap-2 bg-white hover:bg-[#f4f8ee] shadow-xs px-5 py-2.5 border border-neutral-300 hover:border-primary/40 rounded-full font-bold text-neutral-900 text-sm active:scale-[0.98] transition-all duration-200 cursor-pointer"
+						className="inline-flex justify-center items-center gap-2 bg-white hover:bg-[#f4f8ee] shadow-xs sm:px-5 py-2.5 border border-neutral-300 hover:border-primary/40 rounded-full font-bold text-neutral-900 text-sm active:scale-[0.98] transition-all duration-200 cursor-pointer"
 					>
 						<PhoneCall className="w-4 h-4 text-primary shrink-0" />
 						<span>Call Us</span>

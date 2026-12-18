@@ -1,15 +1,14 @@
-import { Category } from "@/src/types";
 import { CATEGORIES_LIST } from "@components/home/CategoryBanner";
 import { PriceRangeOption } from "@components/shop/ShopFilterModal";
 import { ReviewBasketEntry } from "@modal";
-import { Product } from "@shared/types";
+import { Product, ProductsType } from "@shared/types";
 import { getRecommendationScore } from "@utils/plp.utils";
 
 export type BasketMode = "smart" | "custom";
 export type BasketSort = "default" | "price-low" | "price-high" | "freshest";
 
 export interface SavedBasketState {
-	basketType: (typeof CATEGORIES_LIST)[number]["category"];
+	basketType: (typeof CATEGORIES_LIST)[number]["type"];
 	budget: number | null;
 	basket: Record<string, number>;
 }
@@ -29,7 +28,7 @@ export interface BasketFilterCriteria {
 export const BASKET_STORAGE_KEY = "greeno-basket-builder-v1";
 export const BASKET_BUDGET_PRESETS = [100, 200, 300, 500, 1000] as const;
 
-const VALID_BASKET_CATEGORIES = new Set(CATEGORIES_LIST.map((c) => c.category));
+const VALID_BASKET_CATEGORIES = new Set(CATEGORIES_LIST.map((c) => c.type));
 
 /**
  * Checks whether a product matches the selected basket category chip.
@@ -90,7 +89,7 @@ export function matchesPriceRange(
  */
 export function buildSmartBasket(
 	products: Product[],
-	basketCategoryType: (typeof CATEGORIES_LIST)[number]["category"],
+	basketCategoryType: (typeof CATEGORIES_LIST)[number]["type"],
 	budget: number | null,
 	variantSeed = 0,
 ): Record<string, number> {
@@ -295,11 +294,10 @@ export function loadSavedBasketState(): SavedBasketState {
 		const saved = JSON.parse(
 			localStorage.getItem(BASKET_STORAGE_KEY) || "{}",
 		);
-		const basketType: Category["category"] = VALID_BASKET_CATEGORIES.has(
-			saved.basketType,
-		)
-			? saved.basketType
-			: "all";
+		const basketType: ProductsType.Category["type"] =
+			VALID_BASKET_CATEGORIES.has(saved.basketType)
+				? saved.basketType
+				: "all";
 		const budget: number | null =
 			saved.budget === null ||
 			(typeof saved.budget === "number" && saved.budget > 0)

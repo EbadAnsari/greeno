@@ -63,7 +63,7 @@ export function OrderHistoryModal({
 								My Orders & Live Tracking
 							</h3>
 							<p className="font-medium text-gray-500 text-xs">
-								Upgrade Mandi Farm-to-Door Logistics
+								GREENO Farm-to-Door Logistics
 							</p>
 						</div>
 					</div>

@@ -29,7 +29,7 @@ service cloud.firestore {
 
 		// 1. PUBLIC CATALOG READ-ONLY (Products, Health Boxes, Categories, Offers, Serviceable Areas)
 		match /products/{productId} {
-			allow read: if isAuthenticated();
+			allow read, create: if isAuthenticated();
 		}
 
 

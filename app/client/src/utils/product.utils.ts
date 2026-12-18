@@ -1,3 +1,4 @@
+import { CATEGORIES_LIST } from "@components/home/CategoryBanner";
 import { IconName } from "@components/icons/DynamicIcon";
 import { InputComponentProps, SelectOption } from "@components/ui/Input.ui";
 import { Product, ProductSchema, ProductsType, Vomit } from "@shared/types";
@@ -99,24 +100,13 @@ export const PRODUCT_FORM_CHECKBOX_CONFIG: ProductFormCheckBoxConfig[] = [
  * mapping any legacy category types and falling back to sensible presets.
  */
 export function resolveCategoryDefaults(
-	category?: Partial<ProductsType.Category> & { name?: string },
+	category: Partial<ProductsType.Category>,
 ): ProductsType.Category {
-	const rawType = category?.type as string | undefined;
-	const mappedType =
-		rawType && rawType in CATEGORY_PRESETS
-			? (rawType as ProductCategoryType)
-			: rawType && rawType in LEGACY_CATEGORY_MAP
-				? LEGACY_CATEGORY_MAP[rawType]
-				: "vegetables";
-	const preset = CATEGORY_PRESETS[mappedType];
+	const { bgClass, to, ...defaultCategoryValues } = CATEGORIES_LIST.filter(
+		(category) => category.type !== "all",
+	).find((cat) => cat.type === category.type)!;
 
-	return {
-		type: mappedType,
-		label: category?.label?.trim() || category?.name?.trim() || preset.label,
-		icon: category?.icon?.trim() || preset.icon,
-		...(category?.colorClass ? { colorClass: category.colorClass } : {}),
-		...(category?.healthTags ? { healthTags: category.healthTags } : {}),
-	};
+	return defaultCategoryValues;
 }
 
 /**

@@ -22,8 +22,10 @@ export const adminProfileCollection = new FirestoreWrapper(
 );
 
 async function collectionFromRole(user: FirebaseUser) {
-	const { claims } = await user.getIdTokenResult(true);
+	const { claims } = await user.getIdTokenResult();
 	const { role } = claims as { role: Profile.Role };
+	return clientProfileCollection;
+
 	switch (role) {
 		case Profile.Role.Admin:
 			return adminProfileCollection;

@@ -1,5 +1,5 @@
 /**
- * Delivery timing utility for Upgrade Mandi
+ * Delivery timing utility for GREENO
  * Core Business Rule: Next-Morning Delivery with 6:00 PM daily cutoff.
  */
 

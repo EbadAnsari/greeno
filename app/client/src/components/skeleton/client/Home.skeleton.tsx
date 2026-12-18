@@ -26,7 +26,7 @@ export function HomeSkeleton() {
 					{[1, 2, 3, 4, 5, 6, 7].map((item) => (
 						<div
 							key={item}
-							className="flex flex-col items-center gap-3 min-w-[4.875rem] shrink-0"
+							className="flex flex-col items-center gap-3 min-w-19.5 shrink-0"
 						>
 							<div className="bg-gray-100 border border-gray-100 rounded-4xl w-18 sm:w-20 h-18 sm:h-20" />
 							<div className="bg-gray-100 rounded-md w-12 h-3.5" />
@@ -46,7 +46,7 @@ export function HomeSkeleton() {
 					{[1, 2, 3].map((item) => (
 						<div
 							key={item}
-							className="flex flex-col justify-end space-y-3 bg-gray-200 p-7 rounded-[2.2rem] min-w-[300px] sm:min-w-[330px] aspect-[16/10] shrink-0"
+							className="flex flex-col justify-end space-y-3 bg-gray-200 p-7 rounded-[2.2rem] min-w-75 sm:min-w-82.5 aspect-16/10 shrink-0"
 						>
 							<div className="bg-white/40 rounded-sm w-20 h-3" />
 							<div className="bg-white/50 rounded-md w-44 h-6" />
@@ -56,7 +56,6 @@ export function HomeSkeleton() {
 				</div>
 			</section>
 
-			{/* Today's Upgrade Picks Strip Skeleton */}
 			<section className="px-4 py-3">
 				<div className="flex justify-between items-center mb-2 px-2">
 					<div className="space-y-1.5">

@@ -1,14 +1,16 @@
+import { useProductListing } from "@/src/hook";
+import { ModalType, useModal } from "@modal";
 import { ArrowUpDown, SlidersHorizontal } from "lucide-react";
 import { Categories } from "./Categories";
+import { ShopFilterModal } from "./ShopFilterModal";
 
 interface ProductHeaderBarProps {
 	title?: string;
 	itemCount: number;
 	selectedCategory: string;
-	
+
 	onSelectCategory: (category: string) => void;
 	onSortClick?: () => void;
-	onFilterClick?: () => void;
 }
 
 export function PLPHeaderBar({
@@ -17,8 +19,18 @@ export function PLPHeaderBar({
 	selectedCategory,
 	onSelectCategory,
 	onSortClick,
-	onFilterClick,
 }: ProductHeaderBarProps) {
+	const {
+		priceRange,
+		inStockOnly,
+		filteredProducts,
+
+		setPriceRange,
+		setInStockOnly,
+		handleResetFilters,
+	} = useProductListing();
+
+	const { modal } = useModal();
 	return (
 		<section className="my-2">
 			<div className="flex flex-wrap justify-between items-center gap-2 my-2">
@@ -42,7 +54,25 @@ export function PLPHeaderBar({
 					</button>
 					<button
 						type="button"
-						onClick={onFilterClick}
+						onClick={() => {
+							modal({
+								type: ModalType.Modal,
+								name: (
+									<ShopFilterModal
+										priceRange={priceRange}
+										inStockOnly={inStockOnly}
+										totalResults={filteredProducts.length}
+										onReset={handleResetFilters}
+										onInStockChange={setInStockOnly}
+										onPriceRangeChange={setPriceRange}
+										onResetFilters={handleResetFilters}
+										onToggleInStockOnly={() =>
+											setInStockOnly((prev) => !prev)
+										}
+									/>
+								),
+							});
+						}}
 						className="flex items-center gap-1 bg-transparent hover:opacity-75 p-1 border-0 font-bold text-[#101510] text-[14px] cursor-pointer"
 					>
 						<SlidersHorizontal className="w-4 h-4" />

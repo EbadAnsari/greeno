@@ -1,6 +1,6 @@
-import { Category } from "@/src/types";
 import { ModalType, useModal } from "@modal";
 import { AppRoutes } from "@routes";
+import { ProductsType } from "@shared/types";
 import {
 	Apple,
 	CheckCircle,
@@ -14,18 +14,19 @@ import { Link } from "react-router-dom";
 
 export function Footer() {
 	const { modal } = useModal();
-	const exploreProduce: { label: string; category: Category["category"] }[] =
-		[
-			{ label: "Flowers", category: "flowers" },
-			{ label: "Fresh Vegetables", category: "vegetables" },
-			{ label: "Fresh Fruits", category: "fruits" },
-			{ label: "Cut Veg", category: "cut-veg" },
-		];
+	const exploreProduce: {
+		label: string;
+		category: ProductsType.Category["type"];
+	}[] = [
+		{ label: "Flowers", category: "flowers" },
+		{ label: "Fresh Vegetables", category: "vegetables" },
+		{ label: "Fresh Fruits", category: "fruits" },
+		{ label: "Cut Veg", category: "cut-veg" },
+	];
 
 	return (
-		<footer className="bg-white px-4 sm:px-6 md:px-8 pt-10 pb-8 border-gray-200/80 border-t w-full text-gray-800">
-			<div className="space-y-8 mx-auto w-full max-w-7xl">
-				{/* A. BRAND BLOCK & UPGRADE STANDARD GRID */}
+		<footer className="bg-white border-gray-200/80 border-t w-full text-gray-800">
+			<div className="space-y-8 mx-auto px-4 sm:px-6 md:px-8 pt-10 pb-6 max-w-7xl">
 				<div className="gap-6 grid grid-cols-1 md:grid-cols-12 pb-6 border-gray-100 border-b">
 					{/* Brand Info */}
 					<div className="space-y-3 md:col-span-6">
@@ -35,7 +36,7 @@ export function Footer() {
 							</div>
 							<div>
 								<h3 className="font-heading font-black text-gray-900 text-xl tracking-tight">
-									UPGRADE MANDI
+									GREENO
 								</h3>
 								<p className="font-extrabold text-[11px] text-primary uppercase tracking-wide">
 									Fresh today. Healthy tomorrow.
@@ -49,12 +50,11 @@ export function Footer() {
 						</p>
 					</div>
 
-					{/* Upgrade Standard Checklist */}
 					<div className="space-y-3 md:col-span-6 bg-emerald-50/80 p-4 border border-emerald-100/80 rounded-2xl">
 						<div className="flex justify-between items-center">
 							<h4 className="flex items-center gap-1.5 font-extrabold text-gray-900 text-xs uppercase tracking-wider">
 								<Verified className="w-4 h-4 text-primary" />
-								THE UPGRADE STANDARD
+								THE GREENO STANDARD
 							</h4>
 							<span className="bg-primary px-2 py-0.5 rounded-full font-black text-[10px] text-white">
 								Zero-Pesticide
@@ -119,7 +119,7 @@ export function Footer() {
 						<ul className="space-y-2 font-medium text-gray-700">
 							{[
 								{
-									label: "About UPGRADE MANDI",
+									label: "About GREENO",
 									route: AppRoutes.public.about,
 								},
 								{
@@ -152,7 +152,7 @@ export function Footer() {
 											type: ModalType.Alert,
 											title: "Delivery Information",
 											description:
-												"Upgrade Mandi operates on a Next-Morning Harvest Delivery model in Nagpur.\n\nCutoff Time: 6:00 PM Daily\nDelivery Window: 9:00 AM – 12:00 PM Next Morning\nService Areas: Dharampeth, Gokulpeth, Khamla, Civil Lines, Ramdaspeth, and surrounding areas.",
+												"GREENO operates on a Next-Morning Harvest Delivery model in Nagpur.\n\nCutoff Time: 6:00 PM Daily\nDelivery Window: 9:00 AM – 12:00 PM Next Morning\nService Areas: Dharampeth, Gokulpeth, Khamla, Civil Lines, Ramdaspeth, and surrounding areas.",
 											icon: "a-arrow-down",
 											successButtonLabel: "Got It",
 											variant: "primary",
@@ -172,8 +172,8 @@ export function Footer() {
 							STAY CONNECTED
 						</h4>
 						<p className="font-medium text-[11px] text-gray-500 leading-relaxed">
-							Follow Upgrade Mandi for fresh harvest picks, health
-							tips & daily offers in Nagpur.
+							Follow GREENO for fresh harvest picks, health tips &
+							daily offers in Nagpur.
 						</p>
 						<div className="flex items-center gap-3">
 							<button
@@ -182,7 +182,7 @@ export function Footer() {
 										type: ModalType.Alert,
 										title: "Scan QR Code",
 										description:
-											"Scan this QR code with your mobile camera to instantly open Upgrade Mandi or share with family across Nagpur.",
+											"Scan this QR code with your mobile camera to instantly open GREENO or share with family across Nagpur.",
 										icon: "a-arrow-down",
 										successButtonLabel: "Hiii",
 										variant: "primary",
@@ -200,7 +200,7 @@ export function Footer() {
 									if (navigator.share) {
 										navigator
 											.share({
-												title: "Upgrade Mandi Nagpur",
+												title: "GREENO Nagpur",
 												text: "Fresh today, healthy tomorrow. AI-curated groceries delivered to your doorstep in Nagpur!",
 												url: window.location.href,
 											})
@@ -211,8 +211,8 @@ export function Footer() {
 									}
 								}}
 								className="flex justify-center items-center bg-gray-100 hover:bg-primary shadow-xs rounded-xl w-10 h-10 text-gray-700 hover:text-white transition-colors"
-								title="Share Upgrade Mandi App"
-								aria-label="Share Upgrade Mandi App"
+								title="Share GREENO App"
+								aria-label="Share GREENO App"
 							>
 								<Share2 className="w-5 h-5" />
 							</button>
@@ -235,7 +235,7 @@ export function Footer() {
 										type: ModalType.Alert,
 										title: "Google Play Store",
 										description:
-											"Upgrade Mandi Android App coming soon to Nagpur! Join our early access list for ₹200 off vouchers.",
+											"GREENO Android App coming soon to Nagpur! Join our early access list for ₹200 off vouchers.",
 										icon: "a-arrow-down",
 										successButtonLabel: "Hiii",
 										variant: "primary",
@@ -260,7 +260,7 @@ export function Footer() {
 										type: ModalType.Alert,
 										title: "Apple App Store",
 										description:
-											"Upgrade Mandi iOS App coming soon to Nagpur! Join our early access list for ₹200 off vouchers.",
+											"GREENO iOS App coming soon to Nagpur! Join our early access list for ₹200 off vouchers.",
 										icon: "a-arrow-down",
 										successButtonLabel: "Hiii",
 										variant: "primary",
@@ -320,7 +320,7 @@ export function Footer() {
 					</div>
 
 					<p className="font-bold text-[11px] text-gray-400">
-						© 2026 UPGRADE MANDI. All rights reserved.
+						© 2026 GREENO. All rights reserved.
 					</p>
 				</div>
 			</div>

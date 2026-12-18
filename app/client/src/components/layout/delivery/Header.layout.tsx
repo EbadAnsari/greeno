@@ -19,7 +19,7 @@ export function Header() {
 					</div>
 					<div>
 						<h1 className="font-bold text-slate-800 text-sm leading-tight">
-							Upgrade Mandi
+							GREENO
 						</h1>
 						<p className="font-medium text-[10px] text-slate-400">
 							Delivery Partner

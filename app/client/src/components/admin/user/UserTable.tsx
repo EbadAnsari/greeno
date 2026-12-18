@@ -13,7 +13,7 @@ import {
 	User,
 	UserCog,
 } from "lucide-react";
-import { UserRoleModal } from "./UserRole.modal";
+import { UserRoleModal } from "../../modal/admin/UserRole.admin.modal";
 
 interface UserTableProps {
 	filteredUsers: Profile.Profile[];

@@ -60,7 +60,7 @@ export default function BasketBuilderPage() {
 
 	// Persisted & builder basket state
 	const [basketState, setBasketState] = useState<{
-		basketType: (typeof CATEGORIES_LIST)[number]["category"];
+		basketType: (typeof CATEGORIES_LIST)[number]["type"];
 		budget: number | null;
 		basket: Record<string, number>;
 		mode: BasketMode;
@@ -80,7 +80,7 @@ export default function BasketBuilderPage() {
 	const [sortBy, setSortBy] = useState<BasketSort>("default");
 	const [filterCategory, setFilterCategory] = useState<string>(
 		() =>
-			CATEGORIES_LIST.find((c) => c.category === initialState.basketType)
+			CATEGORIES_LIST.find((c) => c.type === initialState.basketType)
 				?.label ?? "All",
 	);
 	const [selectedOnly, setSelectedOnly] = useState(false);
@@ -150,7 +150,7 @@ export default function BasketBuilderPage() {
 	);
 
 	function handleSelectBasketType(option: (typeof CATEGORIES_LIST)[number]) {
-		setBasketState((prev) => ({ ...prev, basketType: option.category }));
+		setBasketState((prev) => ({ ...prev, basketType: option.type }));
 		setFilterCategory(option.label);
 	}
 
@@ -229,7 +229,7 @@ export default function BasketBuilderPage() {
 	function handleOpenReviewModal() {
 		if (selectedEntries.length === 0) return;
 		const activeTypeLabel =
-			CATEGORIES_LIST.find((c) => c.category === basketType)?.label ??
+			CATEGORIES_LIST.find((c) => c.type === basketType)?.label ??
 			basketType;
 		modal({
 			type: ModalType.Modal,
@@ -273,10 +273,10 @@ export default function BasketBuilderPage() {
 			<section aria-label="Choose Basket Type">
 				<div className="gap-2 sm:gap-3 grid grid-cols-5">
 					{CATEGORIES_LIST.map((option) => {
-						const isActive = basketType === option.category;
+						const isActive = basketType === option.type;
 						return (
 							<button
-								key={option.category}
+								key={option.type}
 								type="button"
 								onClick={() => handleSelectBasketType(option)}
 								aria-pressed={isActive}
@@ -287,7 +287,7 @@ export default function BasketBuilderPage() {
 								}`}
 							>
 								<div className="flex justify-center items-center rounded-xl w-full h-9 sm:h-11 overflow-hidden">
-									{option.category !== "all" ? (
+									{option.type !== "all" ? (
 										<img
 											src={option.image}
 											alt={option.label}

@@ -1,4 +1,3 @@
-import { IconName } from "@components/icons/DynamicIcon";
 import { ProductsType } from "@shared/types";
 
 export interface HealthBox {
@@ -16,10 +15,7 @@ export interface HealthBox {
 	goal: string;
 }
 
-export interface Category {
-	category: "fruits" | "vegetables" | "flowers" | "cut-veg";
-	label: string;
-	icon: IconName;
+export interface Category extends ProductsType.Category {
 	colorClass?: string;
 }
 

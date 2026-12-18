@@ -75,7 +75,11 @@ export const useModal = create<ModalStoreState>((set, get) => {
 			config: {
 				type: ModalType.None,
 			},
-			event: { onClose: () => {}, onConfirm: () => {}, state: {} },
+			event: {
+				onClose: () => {},
+				onConfirm: () => {},
+				state: {},
+			},
 			loading: false,
 		});
 	}
@@ -85,7 +89,13 @@ export const useModal = create<ModalStoreState>((set, get) => {
 		config: {
 			type: ModalType.None,
 		},
-		event: { onClose: () => {}, onConfirm: () => {}, state: {} },
+		event: {
+			onClose() {
+				afterClose();
+			},
+			onConfirm() {},
+			state: {},
+		},
 		loading: false,
 
 		setState(state) {

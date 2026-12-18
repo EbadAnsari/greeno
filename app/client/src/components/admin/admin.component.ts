@@ -12,7 +12,6 @@ export * from "./order/OrderStatusSelect.ui";
 export * from "./order/OrderTable.admin.component";
 
 // Users
-export * from "./user/UserRole.modal";
 export * from "./user/UserTable";
 
 // Assignment

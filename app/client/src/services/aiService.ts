@@ -53,10 +53,10 @@ export async function askAiNutritionist(
 				)
 				.join("\n");
 
-			const systemInstruction = `You are the AI Nutritionist expert at "Upgrade Mandi", a fresh produce and healthy food shopping app in Nagpur.
+			const systemInstruction = `You are the AI Nutritionist expert at "GREENO", a fresh produce and healthy food shopping app in Nagpur.
 Provide warm, scientific, practical dietary advice.
 
-CURRENT UPGRADE MANDI LIVE CATALOG:
+CURRENT GREENO LIVE CATALOG:
 HEALTH BOXES:
 
 FRESH PRODUCE:

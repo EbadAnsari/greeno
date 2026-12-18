@@ -280,7 +280,7 @@ export function Hero({}: HeroProps) {
 				<div className="flex items-center gap-3">
 					<div className="flex items-center gap-1 bg-primary shadow-xs px-3 py-1 rounded-full font-black text-[10px] text-white uppercase tracking-widest shrink-0">
 						<span className="bg-white rounded-full w-1.5 h-1.5 animate-pulse" />
-						<span>TODAY AT UPGRADE MANDI</span>
+						<span>TODAY AT GREENO</span>
 					</div>
 
 					<div className="relative w-full overflow-hidden">

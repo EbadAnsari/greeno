@@ -43,8 +43,8 @@ const FAQS: FAQItem[] = [
 	{
 		id: "qual-1",
 		category: "Quality",
-		question: "What is the Upgrade Standard Guarantee?",
-		answer: "The Upgrade Standard means: 0% toxic chemical spray residues, verified overnight harvest, hygienic ozonated surface cleaning, and hand-sorted quality. Every single crate undergoes batch quality checks before dispatch.",
+		question: "What is the Greeno Standard Guarantee?",
+		answer: "The Greeno Standard means: 0% toxic chemical spray residues, verified overnight harvest, hygienic ozonated surface cleaning, and hand-sorted quality. Every single crate undergoes batch quality checks before dispatch.",
 	},
 	{
 		id: "qual-2",
@@ -91,13 +91,13 @@ const FAQS: FAQItem[] = [
 	{
 		id: "farm-1",
 		category: "Farmers & Sourcing",
-		question: "Where are Upgrade Mandi farms located?",
+		question: "Where are GREENO farms located?",
 		answer: "Our partner orchards and farms are situated in the fertile belts around Nagpur, including Kalmeshwar, Katol, Saoner, Wardha borders, and Ramtek. Most farms are within a 40–80 km radius of our central Dharampeth sorting hub.",
 	},
 	{
 		id: "farm-2",
 		category: "Farmers & Sourcing",
-		question: "How does Upgrade Mandi support local farmers?",
+		question: "How does GREENO support local farmers?",
 		answer: "By removing tier-1, tier-2, and mandi middle brokers, we pay farmers 30–35% above wholesale market rates directly upon daily harvest collection. Farmers enjoy guaranteed off-take and zero transit spoilage risk.",
 	},
 ];
@@ -254,10 +254,10 @@ export function HelpFaqPage() {
 							Fast response within 2 hours
 						</div>
 						<a
-							href="mailto:support@upgrademandi.com"
+							href="mailto:support@greenomandi.com"
 							className="block pt-1 font-bold text-primary hover:underline"
 						>
-							support@upgrademandi.com
+							support@greenomandi.com
 						</a>
 					</div>
 

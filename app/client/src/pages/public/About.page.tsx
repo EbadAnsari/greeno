@@ -32,11 +32,11 @@ export function AboutPage() {
 						</span>
 					</h1>
 					<p className="font-medium text-emerald-100/90 text-sm sm:text-base leading-relaxed">
-						Upgrade Mandi was built with a singular mission:
-						eliminating multi-day middleman cold storage, chemical
-						preservation sprays, and market markups. We connect
-						Nagpur households straight to verified local farmer
-						orchards within hours of harvest.
+						GREENO was built with a singular mission: eliminating
+						multi-day middleman cold storage, chemical preservation
+						sprays, and market markups. We connect Nagpur households
+						straight to verified local farmer orchards within hours
+						of harvest.
 					</p>
 					<div className="flex flex-wrap items-center gap-4 pt-2">
 						<Link
@@ -136,8 +136,8 @@ export function AboutPage() {
 					<p className="max-w-2xl font-medium text-gray-600 text-xs sm:text-sm leading-relaxed">
 						Traditional retail vegetables sit in trucks, mandis, and
 						storefront displays for 48 to 72 hours, losing over 40%
-						of vital nutrients. Here is how Upgrade Mandi eliminates
-						every delay:
+						of vital nutrients. Here is how GREENO eliminates every
+						delay:
 					</p>
 				</div>
 
@@ -176,7 +176,7 @@ export function AboutPage() {
 								<span className="font-heading font-black text-emerald-600 text-2xl">
 									{item.step}
 								</span>
-								<span className="bg-emerald-100 px-2 py-0.5 rounded-md font-black text-[#1b5e20] text-[10px] uppercase tracking-wider">
+								<span className="bg-emerald-100 px-2 py-0.5 text-primary-border rounded-md font-black text-[10px] uppercase tracking-wider">
 									{item.time}
 								</span>
 							</div>
@@ -191,11 +191,10 @@ export function AboutPage() {
 				</div>
 			</div>
 
-			{/* The Upgrade Standard Guarantees */}
 			<div className="space-y-4">
 				<div className="space-y-1 mx-auto max-w-xl text-center">
 					<h2 className="font-heading font-black text-gray-900 text-2xl">
-						The Upgrade Standard
+						The Greeno Standard
 					</h2>
 					<p className="font-medium text-gray-500 text-xs">
 						We hold our produce to four unbreakable commitments.

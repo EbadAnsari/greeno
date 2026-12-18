@@ -1,5 +1,4 @@
-import { Category } from "@/src/types";
-import { Order } from "@shared/types";
+import { Order, ProductsType } from "@shared/types";
 
 export type ProfileTabs =
 	| "address"
@@ -30,7 +29,7 @@ export const AppRoutes = {
 		home: "/app/home",
 		shop: {
 			index: "/app/shop",
-			category(category: Category["category"]) {
+			category(category: ProductsType.Category["type"]) {
 				return `${this.index}?category=${category}`;
 			},
 			search(query: string) {

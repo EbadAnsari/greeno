@@ -31,7 +31,7 @@ export function HomePage() {
 			/>
 
 			{/* Banners */}
-			<Banner.Grid className="mb-8">
+			<Banner.Grid className="mb-4 md:mb-6">
 				<Banner.Card
 					imageSrc="/banners/catering.png"
 					alt="Catering — Explore"
@@ -49,8 +49,8 @@ export function HomePage() {
 			{/* Product Discovery Strip */}
 			<ProductComponent.Section
 				icon="tag"
-				className="my-16"
-				products={products.flowers.slice(0, 6)}
+				className="md:my-16"
+				products={products.fruits.slice(0, 6)}
 				title="Great Deals Today"
 				subtitle="Fresh choices, selected for your everyday."
 			/>
@@ -62,7 +62,7 @@ export function HomePage() {
 
 			<ProductComponent.Section
 				icon="cooking-pot"
-				className="my-16"
+				className="md:my-16"
 				products={products.fruits.slice(0, 6)}
 				title="Ready to Cook"
 				more={{ to: AppRoutes.app.shop.index, label: "View All" }}
@@ -72,17 +72,6 @@ export function HomePage() {
 			<BulkOrderBanner />
 
 			<SupportBanner />
-
-			{/* Special Offers Carousel */}
-			{/* <div id="offers-section">
-				<Offers onClaimOffer={(offerName) => {}} />
-			</div> */}
-
-			{/* Health Boxes Section */}
-			{/* TODO Handle this */}
-			{/* <div className="mt-2">
-				<HealthBoxes boxes={products} />
-			</div> */}
 		</div>
 	);
 }

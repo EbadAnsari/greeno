@@ -23,13 +23,13 @@ export const generateInvoicePDF = (
 	doc.setFont("helvetica", "bold");
 	doc.setFontSize(22);
 	doc.setTextColor(46, 125, 50);
-	doc.text("UPGRADE MANDI", 14, 18);
+	doc.text("GREENO", 14, 18);
 
 	doc.setFont("helvetica", "normal");
 	doc.setFontSize(9);
 	doc.setTextColor(100, 116, 139);
 	doc.text("Fresh Produce · Next-Morning Harvest Delivery", 14, 23);
-	doc.text("Nagpur, Maharashtra, India · support@upgrademandi.com", 14, 27);
+	doc.text("Nagpur, Maharashtra, India · support@greenomandi.com", 14, 27);
 
 	// Invoice Badge & Metadata (Top Right)
 	doc.setFont("helvetica", "bold");
@@ -345,7 +345,7 @@ export const generateInvoicePDF = (
 	doc.setFont("helvetica", "normal");
 	doc.setFontSize(8);
 	doc.setTextColor(107, 114, 128);
-	doc.text("Thank you for choosing Upgrade Mandi.", 14, finalY + 14);
+	doc.text("Thank you for choosing GREENO.", 14, finalY + 14);
 	doc.text("Your daily fresh harvest is packed with care.", 14, finalY + 19);
 
 	// --- FOOTER SECTION ---
@@ -357,7 +357,7 @@ export const generateInvoicePDF = (
 	doc.setFontSize(8);
 	doc.setTextColor(46, 125, 50);
 	doc.text(
-		"UPGRADE MANDI · Zero-Pesticide Fresh Produce · Direct Farm-to-Door",
+		"GREENO · Zero-Pesticide Fresh Produce · Direct Farm-to-Door",
 		105,
 		pageHeight - 10,
 		{ align: "center" },
@@ -374,7 +374,7 @@ export const generateInvoicePDF = (
 	);
 
 	// Download PDF
-	const filename = `UPGRADE-MANDI-Invoice-${rawId}.pdf`;
+	const filename = `GREENO-MANDI-Invoice-${rawId}.pdf`;
 	doc.save(filename);
 
 	return filename;

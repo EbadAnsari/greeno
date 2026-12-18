@@ -7,7 +7,7 @@ import { Outlet, useParams } from "react-router-dom";
 export function ProductDescriptionPageLayout() {
 	const { pid } = useParams<{ pid: string }>();
 
-	const { getAllProducts, getProductById } = useProduct();
+	const { getAllProducts, productsByCategory, getProductById } = useProduct();
 
 	const products = getAllProducts();
 
@@ -15,6 +15,7 @@ export function ProductDescriptionPageLayout() {
 
 	// FIXME the issue 404 page when you hit not found page in the application
 	const product = getProductById(pid);
+
 	if (!product) return "Product Not found.";
 
 	const related = products

@@ -15,7 +15,7 @@ export const HERO_IMAGE =
 // 		colorClass: "text-primary",
 // 	},
 // 	{
-// 		category: "ready",
+// 		category: "cut-veg",
 // 		label: "Ready",
 // 		icon: "utensils",
 // 		colorClass: "text-secondary",
@@ -173,8 +173,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			label: "fresh",
 			type: "fruits",
+			label: "Fruits",
+			icon: "citrus",
+			image: "/categories/fruits.jpg",
 			healthTags: ["vitamin c", "glowing skin", "energy"],
 		},
 
@@ -228,8 +230,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "fresh",
-			type: "fruit",
+			label: "Fruits",
+			type: "fruits",
+			icon: "citrus",
+			image: "/categories/fruits.jpg",
 			healthTags: ["iron", "hemoglobin", "blood", "antioxidants"],
 		},
 
@@ -275,8 +279,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "immunity",
-			type: "fruit",
+			label: "Fruits",
+			type: "fruits",
+			icon: "citrus",
+			image: "/categories/fruits.jpg",
 			healthTags: ["immunity", "vitamin c", "skin"],
 		},
 
@@ -320,8 +326,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "fresh",
-			type: "fruit",
+			label: "Fruits",
+			type: "fruits",
+			icon: "citrus",
+			image: "/categories/fruits.jpg",
 			healthTags: ["weight loss", "diabetes", "low gi", "fiber"],
 		},
 
@@ -375,8 +383,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "fresh",
-			type: "vegetable",
+			type: "vegetables",
+			label: "Vegetables",
+			icon: "leafy-green",
+			image: "/categories/vegetables.jpg",
 			healthTags: ["iron", "hemoglobin", "greens"],
 		},
 
@@ -413,8 +423,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "fresh",
-			type: "vegetable",
+			type: "vegetables",
+			label: "Vegetables",
+			icon: "leafy-green",
+			image: "/categories/vegetables.jpg",
 			healthTags: ["glowing skin", "heart health"],
 		},
 
@@ -460,8 +472,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "fresh",
-			type: "vegetable",
+			type: "vegetables",
+			label: "Vegetables",
+			icon: "leafy-green",
+			image: "/categories/vegetables.jpg",
 			healthTags: ["glowing skin", "vision", "juicing"],
 		},
 
@@ -502,8 +516,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "fresh",
-			type: "vegetable",
+			type: "vegetables",
+			label: "Vegetables",
+			icon: "leafy-green",
+			image: "/categories/vegetables.jpg",
 			healthTags: ["diabetes", "low gi", "blood sugar"],
 		},
 
@@ -554,8 +570,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "ready",
-			type: "ready",
+			type: "fruits",
+			label: "Fruits",
+			icon: "citrus",
+			image: "/categories/fruits.jpg",
 			healthTags: ["hydration", "recovery", "energy"],
 		},
 
@@ -596,8 +614,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "ready",
-			type: "ready",
+			type: "fruits",
+			label: "Fruits",
+			icon: "citrus",
+			image: "/categories/fruits.jpg",
 			healthTags: ["weight loss", "protein", "digestion"],
 		},
 
@@ -608,7 +628,7 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 			recommended: true,
 		},
 
-		source: { farm: "Upgrade Central Kitchen, Nagpur" },
+		source: { farm: "Greeno Central Kitchen, Nagpur" },
 
 		reviews: { rating: 4.8, count: 119 },
 	},
@@ -643,8 +663,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "premium",
-			type: "premium",
+			type: "fruits",
+			label: "Fruits",
+			icon: "citrus",
+			image: "/categories/fruits.jpg",
 			healthTags: ["glowing skin", "heart health", "keto"],
 		},
 
@@ -685,8 +707,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "premium",
-			type: "premium",
+			type: "fruits",
+			label: "Fruits",
+			icon: "citrus",
+			image: "/categories/fruits.jpg",
 			healthTags: ["antioxidants", "brain health", "glowing skin"],
 		},
 
@@ -729,8 +753,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "bouquets",
-			type: "bouquet",
+			type: "flowers",
+			label: "Flowers",
+			icon: "flower-2",
+			image: "/categories/flowers.jpg",
 			healthTags: ["wellness", "culinary", "aromatherapy"],
 		},
 
@@ -773,8 +799,10 @@ export const INDIVIDUAL_PRODUCTS: Product[] = [
 		},
 
 		category: {
-			name: "immunity",
-			type: "immunity",
+			type: "vegetables",
+			label: "Vegetables",
+			icon: "leafy-green",
+			image: "/categories/vegetables.jpg",
 			healthTags: ["immunity", "anti-inflammatory", "wellness"],
 		},
 

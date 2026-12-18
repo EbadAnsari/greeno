@@ -24,7 +24,7 @@ export function AiNutritionistModal() {
 	const [messages, setMessages] = useState<ChatMessage[]>([
 		{
 			sender: "ai",
-			text: "Hello! I am your Upgrade Mandi AI Nutritionist. Tell me about your health goals, dietary needs, or medical conditions (e.g., diabetes, weight loss, low hemoglobin) and I will recommend personalized fresh produce & health boxes!",
+			text: "Hello! I am your GREENO AI Nutritionist. Tell me about your health goals, dietary needs, or medical conditions (e.g., diabetes, weight loss, low hemoglobin) and I will recommend personalized fresh produce & health boxes!",
 		},
 	]);
 	const [inputQuery, setInputQuery] = useState("");
@@ -95,7 +95,7 @@ export function AiNutritionistModal() {
 							AI Nutritionist Expert
 						</h3>
 						<p className="font-medium text-gray-400 text-xs">
-							Science-backed advice for Upgrade Mandi
+							Science-backed advice for GREENO
 						</p>
 					</div>
 				</div>

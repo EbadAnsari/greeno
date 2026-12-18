@@ -8,7 +8,7 @@
 		"dev:client": "npm run dev --prefix app/client",
 		"dev:clean:client": "npm run dev:clean --prefix app/client",
 		"dev:cloud": "set \"FUNCTION_DISCOVERY_TIMEOUT=30\" && firebase emulators:start --import=./firebase-backup --export-on-exit=./firebase-backup",
-		"adb:run": "adb start-server && adb reverse tcp:5173 tcp:5173 && adb reverse tcp:9099 tcp:9099 && adb reverse tcp:8080 tcp:8080 && adb reverse tcp:5001 tcp:5001 && adb reverse tcp:9199 tcp:9199 && pause && adb kill-server",
+		"adb:run": "adb start-server && adb devices && adb reverse tcp:5173 tcp:5173 && adb reverse tcp:9099 tcp:9099 && adb reverse tcp:8080 tcp:8080 && adb reverse tcp:5001 tcp:5001 && adb reverse tcp:9199 tcp:9199 && pause && adb kill-server",
 		"lint:client": "npm run lint --prefix app/client",
 		"lint:cloud": "npm run lint --prefix app/cloud",
 		"lint": "npm run lint:client && npm run lint:cloud",
@@ -16,7 +16,9 @@
 		"build:cloud": "npm run build --prefix app/cloud",
 		"build:watch:cloud": "npm run build:watch --prefix app/cloud",
 		"build": "npm run build:client && npm run build:cloud",
-		"deploy:cloud": "npx firebase deploy --only functions"
+		"deploy:cloud": "npx firebase deploy --only functions",
+		"deploy:rules": "npx firebase deploy --only firestore:rules",
+		"deploy:indexes": "npx firebase deploy --only firestore:indexes"
 	},
 	"workspaces": [
 		"package/*"

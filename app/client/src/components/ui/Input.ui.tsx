@@ -89,7 +89,7 @@ const SelectValue = forwardRef<
 >(({ options, className, ...selectProps }, ref) => (
 	<select
 		id={selectProps.name}
-		className={twMerge(className, "text-[length:inherit]")}
+		className={twMerge(className, "text-[length:inherit] w-fit")}
 		{...selectProps}
 		ref={ref}
 	>
@@ -182,7 +182,7 @@ export const Input = forwardRef<
 		const disabledClassName = props.disabled ? "cursor-not-allowed" : "";
 
 		const mergedInputClassName = twMerge(
-			"flex-1 bg-transparent py-3 outline-none w-fit font-display text-[length:inherit] text-text1 placeholder:text-text3 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none resize-none [appearance:textfield]",
+			"flex-1 bg-transparent py-3 outline-none w-full font-display text-[length:inherit] text-text1 placeholder:text-text3 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none resize-none [appearance:textfield]",
 			disabledClassName,
 			inputClassName,
 		);

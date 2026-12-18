@@ -1,102 +1,66 @@
-import { useCart } from "@stores/client";
-import { Bot, Home, Package, ShoppingBasket, User } from "lucide-react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { AppRoutes } from "@routes";
+import { Home, LayoutGrid, Package, User } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
-interface BottomNavProps {
-	onOpenAiExpert?: () => void;
-	onOpenProfile?: () => void;
-}
+export function BottomNav() {
+	const { pathname } = useLocation();
+	const ordersRoute = AppRoutes.app.profile.page("orders");
 
-export function BottomNav({ onOpenAiExpert, onOpenProfile }: BottomNavProps) {
-	const location = useLocation();
-	const navigate = useNavigate();
-	const { getCartQuantity } = useCart();
-
-	const totalCartQuantity = getCartQuantity();
-	const currentPath = location.pathname;
-	const isHome = currentPath === "/";
-	const isShop = currentPath === "/shop";
-	const isBoxes = currentPath === "/boxes";
+	const navItems = [
+		{
+			label: "Home",
+			to: AppRoutes.app.home,
+			icon: Home,
+			isActive: pathname === AppRoutes.app.home,
+		},
+		{
+			label: "Categories",
+			to: AppRoutes.app.shop.index,
+			icon: LayoutGrid,
+			isActive:
+				pathname.startsWith(AppRoutes.app.shop.index) ||
+				pathname.startsWith(AppRoutes.app.product.index),
+		},
+		{
+			label: "Orders",
+			to: ordersRoute,
+			icon: Package,
+			isActive: pathname === ordersRoute,
+		},
+		{
+			label: "Account",
+			to: AppRoutes.app.profile.index,
+			icon: User,
+			isActive:
+				pathname.startsWith(AppRoutes.app.profile.index) &&
+				pathname !== ordersRoute,
+		},
+	];
 
 	return (
-		<nav className="bottom-5 z-30 fixed inset-x-0 mx-auto px-6 max-w-md pointer-events-none">
-			<div className="flex justify-around items-center bg-white/90 premium-shadow px-4 border-white/60 rounded-full h-20 pointer-events-auto glass">
-				{/* Home */}
-				<button
-					onClick={() => {
-						navigate("/");
-					}}
-					className={`flex items-center justify-center w-13 h-13 rounded-full transition-all card-interaction ${
-						isHome
-							? "bg-primary text-white scale-110 shadow-lg shadow-primary/30"
-							: "text-gray-400 hover:text-gray-600"
+		<nav
+			aria-label="Mobile navigation"
+			className="md:hidden bottom-[max(10px,env(safe-area-inset-bottom))] z-30 fixed inset-x-3 flex bg-white/95 shadow-[0_2px_10px_rgba(0,0,0,0.12)] backdrop-blur-md mx-auto p-1.5 border border-black/5 rounded-[22px] max-w-lg"
+		>
+			{navItems.map(({ label, to, icon: Icon, isActive }) => (
+				<Link
+					key={label}
+					to={to}
+					aria-current={isActive ? "page" : undefined}
+					className={`flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] px-0.5 py-1.75 text-[12px] leading-tight transition-colors ${
+						isActive
+							? "bg-[#e5f6c6] font-bold text-[#103d18]"
+							: "font-medium text-[#101510] hover:bg-[#f4faed]"
 					}`}
-					aria-label="Home"
 				>
-					<Home className="w-5.5 h-5.5" />
-				</button>
-
-				{/* Shop / Basket */}
-				<button
-					onClick={() => {
-						navigate("/shop");
-					}}
-					className={`relative flex items-center justify-center w-13 h-13 rounded-full transition-all card-interaction ${
-						isShop
-							? "bg-primary text-white scale-110 shadow-lg shadow-primary/30"
-							: "text-gray-400 hover:text-gray-600"
-					}`}
-					aria-label="Shopping Basket"
-				>
-					<ShoppingBasket className="w-5.5 h-5.5" />
-					{totalCartQuantity > 0 && !isShop && (
-						<span className="top-2 right-2 absolute flex justify-center items-center bg-primary rounded-full w-4 h-4 font-bold text-[10px] text-white">
-							{totalCartQuantity}
-						</span>
-					)}
-				</button>
-
-				{/* Boxes */}
-				<button
-					onClick={() => {
-						navigate("/boxes");
-					}}
-					className={`flex items-center justify-center w-13 h-13 rounded-full transition-all card-interaction ${
-						isBoxes
-							? "bg-primary text-white scale-110 shadow-lg shadow-primary/30"
-							: "text-gray-400 hover:text-gray-600"
-					}`}
-					aria-label="Health Boxes"
-				>
-					<Package className="w-5.5 h-5.5" />
-				</button>
-
-				{/* AI Expert */}
-				<button
-					onClick={() => {
-						if (onOpenAiExpert) {
-							onOpenAiExpert();
-						}
-					}}
-					className="flex justify-center items-center hover:opacity-80 rounded-full w-13 h-13 text-[#ff9800] active:scale-95 transition-all card-interaction"
-					aria-label="AI Nutritionist Expert"
-				>
-					<Bot className="w-5.5 h-5.5" />
-				</button>
-
-				{/* Profile */}
-				<button
-					onClick={() => {
-						if (onOpenProfile) {
-							onOpenProfile();
-						}
-					}}
-					className="flex justify-center items-center rounded-full w-13 h-13 text-gray-400 hover:text-gray-600 active:scale-95 transition-all card-interaction"
-					aria-label="User Profile"
-				>
-					<User className="w-5.5 h-5.5" />
-				</button>
-			</div>
+					<Icon
+						className="w-5.5 h-5.5 text-[#408600] shrink-0"
+						strokeWidth={isActive ? 2.2 : 1.9}
+						aria-hidden="true"
+					/>
+					<span className="truncate">{label}</span>
+				</Link>
+			))}
 		</nav>
 	);
 }

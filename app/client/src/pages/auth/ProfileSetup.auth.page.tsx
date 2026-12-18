@@ -62,7 +62,7 @@ export function ProfileSetupPage() {
 						Complete Your Profile
 					</h1>
 					<p className="mt-1.5 font-medium text-slate-500 text-xs">
-						Welcome to Upgrade Mandi! What should we call you?
+						Welcome to GREENO! What should we call you?
 					</p>
 				</div>
 

@@ -61,7 +61,6 @@ export namespace ProductSchema {
 		image: z.string().nonempty(),
 		label: z.string().nonempty(),
 		icon: z.string().nonempty(),
-		colorClass: z.string().optional(),
 		healthTags: z.array(z.string()).optional(),
 	});
 

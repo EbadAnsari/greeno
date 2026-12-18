@@ -13,7 +13,7 @@ interface CouponOffer {
 
 export const COUPON_LIST: CouponOffer[] = [
 	{
-		code: "UPGRADE20",
+		code: "GREENO20",
 		discountTitle: "20% OFF ON HEALTH BOXES",
 		description:
 			"Get 20% discount on all zero-pesticide daily health boxes.",

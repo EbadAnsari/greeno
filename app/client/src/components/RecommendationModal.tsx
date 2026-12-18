@@ -1,4 +1,3 @@
-import { Sparkles, X } from "lucide-react";
 import React from "react";
 
 interface GoalOption {
@@ -95,12 +94,11 @@ export const RecommendationModal: React.FC<RecommendationModalProps> = ({
 					What are you shopping for today?
 				</h3>
 				<p className="mb-6 font-medium text-gray-500 text-xs sm:text-sm">
-					Select your primary goal to explore tailored Upgrade Mandi
-					picks.
+					Select your primary goal to explore tailored GREENO picks.
 				</p>
 
 				{/* Goal Choices Grid */}
-				<div className="gap-3 grid grid-cols-2 mb-6 pr-1 max-h-[340px] overflow-y-auto no-scrollbar">
+				<div className="gap-3 grid grid-cols-2 mb-6 pr-1 max-h-85 overflow-y-auto no-scrollbar">
 					{GOAL_OPTIONS.map((goal) => (
 						<button
 							key={goal.id}
@@ -126,7 +124,7 @@ export const RecommendationModal: React.FC<RecommendationModalProps> = ({
 				<div className="flex justify-between items-center pt-4 border-gray-100 border-t font-medium text-gray-400 text-xs">
 					<span>No login required</span>
 					<span className="font-bold text-primary">
-						Upgrade Standard Certified
+						GREENO Standard Certified
 					</span>
 				</div>
 			</div>

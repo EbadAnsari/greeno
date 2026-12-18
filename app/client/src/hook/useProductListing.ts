@@ -63,34 +63,21 @@ export function useProductListing() {
 		useState<PlpFilterParams["selectedProductType"]>("all");
 	const [sortBy, setSortBy] = useState<SortOption>("recommended");
 	const [inStockOnly, setInStockOnly] = useState(false);
-	const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
 
 	// Filters
 	const [priceRange, setPriceRange] =
 		useState<PlpFilterParams["priceRange"]>("all");
-	const [minFreshness, setMinFreshness] = useState(0);
-	const [selectedHealthGoal, setSelectedHealthGoal] = useState("all");
 
 	const activeFilterCount = useMemo(() => {
 		let count = 0;
 		if (priceRange !== "all") count++;
-		if (minFreshness > 0) count++;
-		if (selectedHealthGoal !== "all") count++;
 		if (inStockOnly) count++;
 		if (selectedProductType !== "all") count++;
 		return count;
-	}, [
-		priceRange,
-		minFreshness,
-		selectedHealthGoal,
-		inStockOnly,
-		selectedProductType,
-	]);
+	}, [priceRange, inStockOnly, selectedProductType]);
 
 	const handleResetFilters = () => {
 		setPriceRange("all");
-		setMinFreshness(0);
-		setSelectedHealthGoal("all");
 		setInStockOnly(false);
 		setSelectedCategory("all");
 		setSelectedProductType("all");
@@ -124,17 +111,9 @@ export function useProductListing() {
 			buildColumnFilters({
 				selectedProductType,
 				priceRange,
-				minFreshness,
-				selectedHealthGoal,
 				inStockOnly,
 			}),
-		[
-			selectedProductType,
-			priceRange,
-			minFreshness,
-			selectedHealthGoal,
-			inStockOnly,
-		],
+		[selectedProductType, priceRange, inStockOnly],
 	);
 
 	// TanStack Table Instance
@@ -195,13 +174,7 @@ export function useProductListing() {
 		// Filters & Modal
 		priceRange,
 		setPriceRange,
-		minFreshness,
-		setMinFreshness,
-		selectedHealthGoal,
-		setSelectedHealthGoal,
 		activeFilterCount,
 		handleResetFilters,
-		isFilterModalOpen,
-		setIsFilterModalOpen,
 	};
 }

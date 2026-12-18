@@ -1,7 +1,7 @@
 import { Button } from "@components/ui/Button";
-import { useModal } from "@modal";
+import { ModalLayout, useModal } from "@modal";
 import { Product } from "@shared/types";
-import { Minus, Plus, Trash2, X } from "lucide-react";
+import { Minus, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 export interface ReviewBasketEntry {
@@ -67,28 +67,11 @@ export function ReviewBasketModal({
 	}
 
 	return (
-		<div className="relative flex flex-col bg-white shadow-2xl p-5 sm:p-6 border border-[#e6ebe2] rounded-3xl w-full max-w-lg max-h-[88vh] animate-scale-up">
-			<div className="flex justify-between items-start gap-3 pb-3 border-[#e6ebe2] border-b">
-				<div>
-					<h3 className="font-heading font-extrabold text-[#174c16] text-xl">
-						Review Your Basket
-					</h3>
-					<p className="mt-0.5 text-[#52604f] text-xs">
-						{basketType} Basket ·{" "}
-						{budget !== null ? `Budget ₹${budget}` : "No limit"}
-					</p>
-				</div>
-				<button
-					type="button"
-					onClick={event.onClose}
-					aria-label="Close review modal"
-					className="flex justify-center items-center bg-gray-100 hover:bg-gray-200 rounded-full w-8 h-8 text-gray-500 cursor-pointer shrink-0"
-				>
-					<X className="w-4 h-4" />
-				</button>
-			</div>
-
-			<div className="flex-1 space-y-2.5 my-4 pr-1 overflow-y-auto">
+		<ModalLayout
+			title="Review Your Basket"
+			subtitle={`${basketType} Basket · ${budget !== null ? `Budget ₹${budget}` : "No limit"}`}
+		>
+			<div className="flex-1 space-y-2.5 pr-1 overflow-y-auto">
 				{items.length === 0 ? (
 					<div className="bg-[#f8fbf5] p-6 border border-[#e6ebe2] rounded-2xl text-center">
 						<p className="font-semibold text-[#52604f] text-sm">
@@ -199,6 +182,6 @@ export function ReviewBasketModal({
 					Add Basket to Cart · ₹{totalAmount}
 				</Button>
 			</div>
-		</div>
+		</ModalLayout>
 	);
 }

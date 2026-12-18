@@ -1,6 +1,6 @@
 import { DynamicIcon, IconName } from "./icons/DynamicIcon";
 
-export function UpgradeStandard() {
+export function GreenoStandard() {
 	const list: { icon: IconName; title: string; description: string }[] = [
 		{
 			icon: "gauge",
@@ -27,7 +27,7 @@ export function UpgradeStandard() {
 	return (
 		<section className="px-6 pb-14">
 			<h2 className="mb-8 font-heading font-extrabold text-gray-900 text-2xl tracking-tight">
-				The Upgrade Standard
+				The Greeno Standard
 			</h2>
 
 			<div className="gap-4 sm:gap-6 grid grid-cols-2">

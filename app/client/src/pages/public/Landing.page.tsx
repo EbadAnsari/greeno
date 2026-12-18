@@ -1,35 +1,13 @@
-import { AiNutritionistBanner } from "@components/AiNutritionistBanner";
-import { AppCTA } from "@components/AppCTA";
-import { DeliveryAreas } from "@components/DeliveryAreas";
-import { Hero } from "@components/Hero";
-import { JourneySection } from "@components/JourneySection";
-import { UpgradeStandard } from "@components/UpgradeStandard";
+import { AppRoutes } from "@routes";
+import { Link } from "react-router-dom";
 
 export function LandingPage() {
 	return (
-		<>
-			{/* Hero Section */}
-			<Hero />
-
-			{/* AI Nutritionist Banner */}
-			<AiNutritionistBanner
-				onOpenModalWithPrompt={(prompt) => {
-					// setAiInitialPrompt(prompt || "");
-					// setIsAiModalOpen(true);
-				}}
+		<Link to={AppRoutes.app.shop.index}>
+			<img
+				src="Landing Page.jpeg"
+				className="top-0 left-0 z-50 fixed w-dvw h-dvh"
 			/>
-
-			{/* Delivery Areas */}
-			<DeliveryAreas />
-
-			{/* The Upgrade Standard */}
-			<UpgradeStandard />
-
-			{/* 15-Hour Journey */}
-			<JourneySection />
-
-			{/* App CTA Download */}
-			<AppCTA />
-		</>
+		</Link>
 	);
 }

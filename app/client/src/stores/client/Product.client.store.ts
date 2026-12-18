@@ -31,13 +31,19 @@ export const useProduct = create<ProductStoreState>((set, get) => {
 		products: Product[],
 	) {
 		const currentMeta = get().categoryMeta[category];
-		const categoryProducts = { ...get().productsByCategory[category], products };
+		const categoryProducts = {
+			...get().productsByCategory[category],
+			products,
+		};
 		set({
 			categoryMeta: {
 				...get().categoryMeta,
 				[category]: { ...currentMeta, ...meta },
 			},
-			productsByCategory: { ...get().productsByCategory, [category]: categoryProducts },
+			productsByCategory: {
+				...get().productsByCategory,
+				[category]: categoryProducts,
+			},
 		});
 	}
 

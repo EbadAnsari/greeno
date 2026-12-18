@@ -15,7 +15,6 @@ export async function fetchProducts(
 	categoryMeta: Partial<ProductStoreState["categoryMeta"]>,
 ) {
 	const categories = Object.entries(categoryMeta);
-
 	return (
 		await Promise.all(
 			categories.map(([category, meta]) =>

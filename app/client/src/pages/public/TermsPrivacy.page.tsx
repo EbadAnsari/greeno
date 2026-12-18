@@ -15,7 +15,7 @@ const TERMS_SECTIONS: PolicySectionItem[] = [
 		id: 1,
 		title: "Service Scope & Nagpur Operating Area",
 		description:
-			'Upgrade Mandi ("we", "our", or "us") provides overnight harvest compilation, quality sorting, and morning doorstep delivery of fruits, vegetables, and wellness health boxes exclusively within serviceable municipal limits and pincodes across Nagpur, Maharashtra.',
+			'GREENO ("we", "our", or "us") provides overnight harvest compilation, quality sorting, and morning doorstep delivery of fruits, vegetables, and wellness health boxes exclusively within serviceable municipal limits and pincodes across Nagpur, Maharashtra.',
 	},
 	{
 		id: 2,
@@ -29,7 +29,7 @@ const TERMS_SECTIONS: PolicySectionItem[] = [
 	},
 	{
 		id: 3,
-		title: "The Upgrade Standard & Freshness Guarantee",
+		title: "The Greeno Standard & Freshness Guarantee",
 		description:
 			"All produce is pesticide-screened and ozonated. In the unlikely scenario that any produce item arrives bruised, spoiled, or unsatisfactory, you are entitled to a 100% refund credit or replacement upon notifying us through the app or support within 24 hours of delivery.",
 	},
@@ -68,13 +68,13 @@ const PRIVACY_SECTIONS: PolicySectionItem[] = [
 		id: 3,
 		title: "Financial Security & Payment Gateways",
 		description:
-			"All online transactions are processed through RBI-authorized, PCI-DSS compliant secure payment gateways. Upgrade Mandi never stores your sensitive CVV numbers or banking passwords on its servers.",
+			"All online transactions are processed through RBI-authorized, PCI-DSS compliant secure payment gateways. GREENO never stores your sensitive CVV numbers or banking passwords on its servers.",
 	},
 	{
 		id: 4,
 		title: "Your Data Rights & Deletion",
 		description:
-			"You have full control over your saved addresses and notifications. You can request account data export or permanent deletion at any time by contacting privacy@upgrademandi.com.",
+			"You have full control over your saved addresses and notifications. You can request account data export or permanent deletion at any time by contacting privacy@greenomandi.com.",
 	},
 ];
 
@@ -93,7 +93,7 @@ export function TermsPrivacyPage() {
 					<span>Legal, Compliance & User Trust</span>
 				</div>
 				<h1 className="font-heading font-black text-2xl sm:text-4xl tracking-tight">
-					Transparency and Trust at Upgrade Mandi
+					Transparency and Trust at GREENO
 				</h1>
 				<p className="max-w-2xl font-medium text-emerald-100/90 text-xs sm:text-sm leading-relaxed">
 					Clear terms, fair farmer practices, guaranteed product
@@ -135,7 +135,7 @@ export function TermsPrivacyPage() {
 								Effective Date: October 2026
 							</span>
 							<h2 className="pt-1 font-heading font-black text-gray-900 text-xl sm:text-2xl">
-								Upgrade Mandi Terms of Service
+								GREENO Terms of Service
 							</h2>
 							<p className="pt-1 text-gray-500 text-xs">
 								Please review these terms governing your
@@ -175,7 +175,7 @@ export function TermsPrivacyPage() {
 								Effective Date: October 2026
 							</span>
 							<h2 className="pt-1 font-heading font-black text-gray-900 text-xl sm:text-2xl">
-								Upgrade Mandi Privacy Policy
+								GREENO Privacy Policy
 							</h2>
 							<p className="pt-1 text-gray-500 text-xs">
 								Learn how we protect and honor your personal
@@ -219,10 +219,10 @@ export function TermsPrivacyPage() {
 				<p className="text-gray-500">
 					Write to our legal & compliance desk at{" "}
 					<a
-						href="mailto:legal@upgrademandi.com"
+						href="mailto:legal@greenomandi.com"
 						className="font-bold text-primary hover:underline"
 					>
-						legal@upgrademandi.com
+						legal@greenomandi.com
 					</a>
 				</p>
 			</div>

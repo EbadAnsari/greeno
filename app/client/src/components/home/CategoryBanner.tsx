@@ -1,17 +1,10 @@
-import { Category } from "@/src/types";
 import { AppRoutes } from "@routes";
-import { Vomit } from "@shared/types";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export const CATEGORIES_LIST: (Vomit<Category, "category"> & {
-	image: string;
-	to: string;
-	bgClass: string;
-	category: Category["category"] | "all";
-})[] = [
+export const CATEGORIES_LIST = [
 	{
-		category: "all",
+		type: "all",
 		label: "All",
 		to: AppRoutes.app.shop.index,
 		bgClass: "bg-[#f2f7e5]",
@@ -19,7 +12,7 @@ export const CATEGORIES_LIST: (Vomit<Category, "category"> & {
 		image: "/categories/all.jpg",
 	},
 	{
-		category: "fruits",
+		type: "fruits",
 		label: "Fruits",
 		to: AppRoutes.app.shop.category("fruits"),
 		bgClass: "bg-[#f2f7e5]",
@@ -27,7 +20,7 @@ export const CATEGORIES_LIST: (Vomit<Category, "category"> & {
 		image: "/categories/fruits.jpg",
 	},
 	{
-		category: "vegetables",
+		type: "vegetables",
 		label: "Vegetables",
 		to: AppRoutes.app.shop.category("vegetables"),
 		bgClass: "bg-[#f2f7e5]",
@@ -35,7 +28,7 @@ export const CATEGORIES_LIST: (Vomit<Category, "category"> & {
 		image: "/categories/vegetables.jpg",
 	},
 	{
-		category: "flowers",
+		type: "flowers",
 		label: "Flowers",
 		to: AppRoutes.app.shop.category("flowers"),
 		bgClass: "bg-[#fdf0ec]",
@@ -43,7 +36,7 @@ export const CATEGORIES_LIST: (Vomit<Category, "category"> & {
 		image: "/categories/flowers.jpg",
 	},
 	{
-		category: "cut-veg",
+		type: "cut-veg",
 		label: "Cut Veg",
 		to: AppRoutes.app.shop.category("cut-veg"),
 		bgClass: "bg-[#fff4e6]",
@@ -71,7 +64,7 @@ export function CategoryBanner({ className }: { className?: string }) {
 			<div className="gap-2 grid grid-cols-5">
 				{CATEGORIES_LIST.map((category) => (
 					<Link
-						key={category.category}
+						key={category.type}
 						to={category.to}
 						className={`group flex flex-col items-center justify-center gap-1.5 rounded-2xl px-0.75 pt-1.5 pb-2.5 min-w-0 text-center font-bold text-[clamp(10px,2.3vw,20px)] text-gray-900 transition-transform active:scale-95 hover:brightness-95 ${category.bgClass}`}
 					>

@@ -1,3 +1,4 @@
+import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
 import { useModal } from "@modal";
 import { X } from "lucide-react";
 import { PropsWithChildren, ReactNode } from "react";
@@ -6,7 +7,7 @@ import { twMerge } from "tailwind-merge";
 export interface ModalLayoutProps extends PropsWithChildren {
 	title: string;
 	subtitle?: string;
-	icon?: ReactNode;
+	icon?: IconName;
 	footer?: ReactNode;
 	onClose?: () => void;
 	closeDisabled?: boolean;
@@ -30,7 +31,7 @@ export function ModalLayout({
 	children,
 }: Readonly<ModalLayoutProps>) {
 	const { event } = useModal();
-	const handleClose = onClose ?? event.onClose;
+	const handleClose = onClose ?? (() => event.onClose());
 
 	return (
 		<div
@@ -48,7 +49,11 @@ export function ModalLayout({
 				{/* Header */}
 				<div className="flex justify-between items-center gap-3 pb-4 border-gray-100 border-b shrink-0">
 					<div className="flex items-center gap-3 min-w-0">
-						{icon && <div className="shrink-0">{icon}</div>}
+						{icon && (
+							<div className="flex justify-center items-center bg-emerald-50 rounded-full w-10 h-10 text-primary">
+								<DynamicIcon name={icon} />
+							</div>
+						)}
 						<div className="min-w-0">
 							<h3 className="font-extrabold text-gray-900 text-lg truncate">
 								{title}
