@@ -29,14 +29,6 @@ jobs:
             - name: Install dependencies (root)
               run: npm ci
 
-            - name: Create Firebase credentials
-              run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT_GREENO_538B5 }}' > ${{ runner.temp }}/firebase-key.json
-
-            - name: Firebase rules & indexes
-              run: npm run deploy:rules && npm run deploy:indexes
-              env:
-                  GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-key.json
-
             # Frontend dependencies
             - name: Install frontend dependencies
               working-directory: app/client
