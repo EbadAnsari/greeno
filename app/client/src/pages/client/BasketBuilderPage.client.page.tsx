@@ -86,7 +86,6 @@ export default function BasketBuilderPage() {
 	const [selectedOnly, setSelectedOnly] = useState(false);
 
 	// ShopFilterModal state
-	const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
 	const [priceRange, setPriceRange] = useState<PriceRangeOption>("all");
 	const [minFreshness, setMinFreshness] = useState(0);
 	const [selectedHealthGoal, setSelectedHealthGoal] = useState("all");
@@ -569,7 +568,21 @@ export default function BasketBuilderPage() {
 						tone={activeFilterCount > 0 ? "solid" : "subtle"}
 						size="sm"
 						prefix="sliders-horizontal"
-						onClick={() => setIsFilterModalOpen(true)}
+						onClick={() => {
+							modal({
+								type: ModalType.Modal,
+								name: (
+									<ShopFilterModal
+										priceRange={priceRange}
+										onPriceRangeChange={setPriceRange}
+										inStockOnly={inStockOnly}
+										onInStockChange={setInStockOnly}
+										onResetFilters={handleResetAllFilters}
+										totalResults={filteredProducts.length}
+									/>
+								),
+							});
+						}}
 						className="rounded-full h-10"
 					>
 						<span>Filter</span>
@@ -611,22 +624,6 @@ export default function BasketBuilderPage() {
 				getQuantity={(p) => basket[p.pid] ?? 0}
 				onQuantityChange={handleBasketQuantityChange}
 				onResetFilters={handleResetAllFilters}
-			/>
-
-			{/* Predefined ShopFilterModal */}
-			<ShopFilterModal
-				isOpen={isFilterModalOpen}
-				onClose={() => setIsFilterModalOpen(false)}
-				priceRange={priceRange}
-				onPriceRangeChange={setPriceRange}
-				minFreshness={minFreshness}
-				onMinFreshnessChange={setMinFreshness}
-				selectedHealthGoal={selectedHealthGoal}
-				onSelectHealthGoal={setSelectedHealthGoal}
-				inStockOnly={inStockOnly}
-				onInStockChange={setInStockOnly}
-				onResetFilters={handleResetAllFilters}
-				totalResults={filteredProducts.length}
 			/>
 
 			{/* Sticky Bottom Review Basket Bar */}
