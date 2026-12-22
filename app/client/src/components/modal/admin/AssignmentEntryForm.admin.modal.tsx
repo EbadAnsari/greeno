@@ -118,7 +118,7 @@ export function AssignmentEntryFormModal() {
 			) : (
 				<form
 					onSubmit={handleSubmit(onSubmit)}
-					className="flex flex-col flex-1 gap-4 pt-4 overflow-y-auto"
+					className="flex flex-col flex-1 gap-4 overflow-y-auto"
 				>
 					<Input
 						type="select"

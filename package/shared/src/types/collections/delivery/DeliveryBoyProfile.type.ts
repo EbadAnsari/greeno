@@ -1,4 +1,5 @@
 import z from "zod";
+import { DocIDSchema } from "../../../utils/firestore.utils";
 import { AddressSchema, Profile, ProfileSchema } from "../index.type";
 import { VehicleType } from "./Vehicle.type";
 
@@ -54,6 +55,7 @@ export namespace DeliveryBoyProfileSchema {
 
 	export const Create = ProfileSchema.BaseProfile.extend({
 		role: z.literal(Profile.Role.DeliveryBoy),
+		aid: DocIDSchema.optional(),
 
 		drivingLicense: DrivingLicense,
 

@@ -2,7 +2,7 @@
 
 @theme {
 	/* Primary (Brand Green) */
-	--color-primary: #2e7d32;
+	--color-primary: #2f7514;
 	--color-primary-hover: #256528;
 	--color-primary-active: #1e5220;
 	--color-primary-border: #1b5e20;
@@ -10,9 +10,9 @@
 	--color-primary-darker: #124116;
 
 	/* Semantic Variant Colors */
-	--color-secondary: var(--color-slate-800);
-	--color-secondary-subtle: var(--color-slate-50);
-	--color-secondary-border: var(--color-slate-300);
+	--color-secondary: #22580e;
+	--color-secondary-subtle: #edf6e2;
+	--color-secondary-border: #d4e6bf;
 
 	--color-success: var(--color-emerald-600);
 	--color-success-subtle: var(--color-emerald-50);
@@ -45,7 +45,6 @@
 			"Segoe UI",
 			Roboto,
 			sans-serif;
-		background-color: #fcfcfc;
 		color: #1d1d1f;
 	}
 
@@ -55,6 +54,10 @@
 	.font-heading {
 		font-family: "Poppins", "Inter", sans-serif;
 	}
+}
+
+:root {
+	--font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 .glass {

@@ -17,6 +17,7 @@ import {
 } from "@utils/firestore.utils";
 import { runTransaction } from "@utils/transaction";
 import { verifyAdmin } from "@utils/verifyAdmin.utils";
+import { logger } from "firebase-functions";
 import { onCall } from "firebase-functions/https";
 
 export const removeAssignment = onCall<
@@ -47,6 +48,8 @@ export const removeAssignment = onCall<
 				"Delivery Boy is out for the delivery.",
 			);
 
+		logger.debug(assignmentToDeleteData);
+
 		assignmentToDeleteData.orders.forEach(({ oid }) =>
 			orderCollection.update(oid, {
 				status: OrderType.Status.Preparing,
@@ -64,6 +67,8 @@ export const removeAssignment = onCall<
 					availability: DeliveryBoyType.Availability.Assigned,
 				},
 			);
+
+		assignmentToDeleteDocRef.delete();
 	});
 	return { success: true };
 });

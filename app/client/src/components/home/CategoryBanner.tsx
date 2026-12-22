@@ -1,23 +1,15 @@
 import { AppRoutes } from "@routes";
-import { ArrowRight } from "lucide-react";
+import { LayoutGrid } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export const CATEGORIES_LIST = [
-	{
-		type: "all",
-		label: "All",
-		to: AppRoutes.app.shop.index,
-		bgClass: "bg-[#f2f7e5]",
-		icon: "layout-grid",
-		image: "/categories/all.jpg",
-	},
 	{
 		type: "fruits",
 		label: "Fruits",
 		to: AppRoutes.app.shop.category("fruits"),
 		bgClass: "bg-[#f2f7e5]",
 		icon: "citrus",
-		image: "/categories/fruits.jpg",
+		image: "/categories/fruits.webp",
 	},
 	{
 		type: "vegetables",
@@ -25,7 +17,7 @@ export const CATEGORIES_LIST = [
 		to: AppRoutes.app.shop.category("vegetables"),
 		bgClass: "bg-[#f2f7e5]",
 		icon: "leafy-green",
-		image: "/categories/vegetables.jpg",
+		image: "/categories/vegetables.webp",
 	},
 	{
 		type: "flowers",
@@ -33,7 +25,7 @@ export const CATEGORIES_LIST = [
 		to: AppRoutes.app.shop.category("flowers"),
 		bgClass: "bg-[#fdf0ec]",
 		icon: "flower-2",
-		image: "/categories/flowers.jpg",
+		image: "/categories/flowers.webp",
 	},
 	{
 		type: "cut-veg",
@@ -41,43 +33,56 @@ export const CATEGORIES_LIST = [
 		to: AppRoutes.app.shop.category("cut-veg"),
 		bgClass: "bg-[#fff4e6]",
 		icon: "salad",
-		image: "/categories/cut-veg.jpg",
+		image: "/categories/cut-veg.webp",
 	},
-] as const;
+	{
+		type: "all",
+		label: "All",
+		to: AppRoutes.app.shop.index,
+		bgClass: "bg-[#f2f7e5]",
+		icon: "layout-grid",
+	},
+];
 
-export function CategoryBanner({ className }: { className?: string }) {
+export function CategoryBanner({}: { className?: string }) {
 	return (
-		<section className={className}>
-			<div className="flex justify-between items-center mb-3.5 px-1">
-				<h2 className="flex items-center gap-2.5 before:bg-linear-to-b before:from-[#82d400] before:to-[#008600] before:rounded-[5px] before:w-1.25 before:h-[1em] font-bold text-[clamp(18px,3.7vw,32px)] text-gray-900 tracking-[-0.5px] before:shrink-0">
+		<section id="shop-by-category-section" aria-label="Shop by Category">
+			<div className="flex items-center gap-2 mb-1.5">
+				<span
+					className="bg-[#4B8B20] rounded-full w-0.75 h-3.75"
+					aria-hidden="true"
+				/>
+				<h2 className="font-sans font-bold text-[#111D07] text-[16px] tracking-tight">
 					Shop by Category
 				</h2>
-				<Link
-					to={AppRoutes.app.shop.index}
-					className="flex items-center gap-1 font-bold text-primary text-xs sm:text-sm hover:underline"
-				>
-					<span>View All</span>
-					<ArrowRight className="w-4 h-4" />
-				</Link>
 			</div>
 
-			<div className="gap-2 grid grid-cols-5">
-				{CATEGORIES_LIST.map((category) => (
+			<div className="gap-1.5 grid grid-cols-5">
+				{CATEGORIES_LIST.map((cat) => (
 					<Link
-						key={category.type}
-						to={category.to}
-						className={`group flex flex-col items-center justify-center gap-1.5 rounded-2xl px-0.75 pt-1.5 pb-2.5 min-w-0 text-center font-bold text-[clamp(10px,2.3vw,20px)] text-gray-900 transition-transform active:scale-95 hover:brightness-95 ${category.bgClass}`}
+						to={cat.to}
+						key={cat.type}
+						className="flex flex-col justify-between items-center bg-[#FAFDF8] hover:bg-[#EFF7E4] px-1 py-1.5 border border-[#EDF2E7] rounded-xl min-h-17 active:scale-[0.97] transition-all cursor-pointer"
 					>
-						<div className="rounded-xl w-full aspect-[1.4] overflow-hidden">
-							<img
-								src={category.image}
-								alt={category.label}
-								className="w-full h-full object-contain"
-								loading="lazy"
-							/>
+						<div className="flex justify-center items-center w-full max-h-11 aspect-4/3 overflow-hidden">
+							{cat.image ? (
+								<img
+									src={cat.image}
+									alt={cat.label}
+									loading="lazy"
+									decoding="async"
+									referrerPolicy="no-referrer"
+									className="w-full h-full object-contain"
+								/>
+							) : (
+								<LayoutGrid
+									className="w-6 h-6 text-[#498B1E]"
+									aria-hidden="true"
+								/>
+							)}
 						</div>
-						<span className="px-0.5 w-full truncate leading-tight">
-							{category.label}
+						<span className="mt-1 font-bold text-[#162409] text-[9.5px] min-[380px]:text-[10.5px] leading-tight whitespace-nowrap">
+							{cat.label}
 						</span>
 					</Link>
 				))}

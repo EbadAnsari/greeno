@@ -16,3 +16,4 @@ export * from "./user/UserTable";
 
 // Assignment
 export * from "./assignment/AssignmentCard.component";
+export * from "./assignment/AssignmentOrderTable.component";

@@ -3,7 +3,7 @@ import { scrollToTop } from "@skeleton";
 export function ProductDescriptionLayoutSkeleton() {
 	scrollToTop();
 	return (
-		<div className="bg-[#fcfcfc] min-h-screen animate-pulse">
+		<div className="min-h-screen animate-pulse">
 			{/* Product Detail content placeholder */}
 			<div className="mx-auto px-4 pt-4 sm:pt-6 max-w-6xl">
 				<div className="gap-8 md:gap-14 grid grid-cols-1 md:grid-cols-12 mb-12">

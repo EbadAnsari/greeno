@@ -58,7 +58,7 @@ export function ProductDescriptionPageLayout() {
 	];
 
 	return (
-		<div className="bg-[#fcfcfc] min-h-screen animate-fade-in">
+		<div className="min-h-screen animate-fade-in">
 			<Outlet />
 			{/* Freshness & Produce Quality Standards Section */}
 			<div className="mt-14 pt-8 border-gray-100 border-t">

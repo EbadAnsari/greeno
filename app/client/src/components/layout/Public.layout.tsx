@@ -1,10 +1,10 @@
 import { Outlet } from "react-router-dom";
 import { Footer } from "./client/Footer.layout";
-import { Header } from "./client/Header.layout";
+import { Header } from "./client/Header.client.layout";
 
 export function PublicLayout() {
 	return (
-		<div className="bg-[#fcfcfc] min-h-screen font-sans text-[#1d1d1f] antialiased">
+		<div className="min-h-screen font-sans text-[#1d1d1f] antialiased">
 			<Header />
 
 			{/* Main Routed Page Content with UI/UX Standard Responsive Margins */}

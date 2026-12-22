@@ -1,3 +1,4 @@
+import { SearchBar } from "@components/home/SearchBar";
 import { Button } from "@components/ui/Button";
 import { AddressModal, LocationModal, ModalType, useModal } from "@modal";
 import { AppRoutes } from "@routes";
@@ -5,7 +6,7 @@ import { useProfile } from "@stores";
 import { useAddress, useCart } from "@stores/client";
 import { Bell, Menu, ShoppingCart } from "lucide-react";
 import { useCallback, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { HeaderMenuDrawer } from "./HeaderMenuDrawer";
 
 function LocationModalBackdrop() {
@@ -29,6 +30,9 @@ export function Header() {
 	const cartQuantity = useCart((state) => state.getCartQuantity());
 	const { modal } = useModal();
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+	const [query, setQuery] = useState("");
+	const navigate = useNavigate();
 
 	const deliveryArea =
 		defaultAddress?.location?.streetArea ||
@@ -64,11 +68,8 @@ export function Header() {
 
 	return (
 		<>
-			<header className="top-0 z-30 fixed inset-x-0 bg-[#fcfcfc]/95 shadow-xs backdrop-blur-xl border-gray-100 border-b transition-all">
-				{/* Signature Detail: Subtle Emerald Accent Line */}
-				<div className="bottom-0 absolute inset-x-0 bg-linear-to-r from-transparent via-primary/50 to-transparent h-0.5 pointer-events-none" />
-
-				<div className="flex justify-between items-center gap-2 sm:gap-4 mx-auto px-3 sm:px-6 md:px-8 lg:px-12 w-full max-w-7xl h-18 sm:h-20">
+			<header className="top-0 z-30 sticky inset-x-0 space-y-3 bg-white mb-3 px-3 py-2 border-[#E2E9DA] border-b transition-all">
+				<div className="flex justify-between items-center gap-2 sm:gap-4 mx-auto py-px w-full max-w-7xl">
 					{/* Left: Menu Trigger & Brand Logo */}
 					<div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
 						<button
@@ -79,7 +80,7 @@ export function Header() {
 							aria-controls="header-nav-drawer"
 							className="flex justify-center items-center bg-transparent hover:bg-primary/10 rounded-full w-9 sm:w-10 h-9 sm:h-10 text-[#124b19] active:scale-95 transition-all cursor-pointer"
 						>
-							<Menu className="w-6 h-6" strokeWidth={2} />
+							<Menu className="w-5 h-5" aria-hidden="true" />
 						</button>
 
 						<Link
@@ -92,24 +93,23 @@ export function Header() {
 							className="flex items-center shrink-0"
 						>
 							<img
-								src="/images/plp-logo.webp"
+								src="/greeno-logo.png"
 								alt="greenO"
-								className="w-auto max-w-25 sm:max-w-31.25 h-7 sm:h-9 object-contain hover:scale-[1.02] active:scale-95 transition-transform mix-blend-multiply"
+								className="w-auto h-7.75 object-contain select-none"
 							/>
 						</Link>
 					</div>
 
-					{/* Center: Delivery Location Pill */}
-
 					{/* Right: Notifications & Cart */}
 					<div className="flex items-center gap-1 sm:gap-2 shrink-0">
 						<Button
-							variant="outline"
+							variant="secondary"
 							onClick={handleOpenLocation}
 							aria-label={`Delivery location: ${deliveryArea}`}
 							prefix="map-pin"
-							className="font-medium"
+							className="gap-1 p-2 pl-3 w-min font-medium"
 							prefixClassName="stroke-primary"
+							suffix="chevron-down"
 						>
 							{deliveryArea}
 						</Button>
@@ -146,13 +146,26 @@ export function Header() {
 								strokeWidth={1.9}
 							/>
 							{cartQuantity > 0 && (
-								<span className="-top-0.5 -right-0.5 absolute flex justify-center items-center bg-[#dc2626] px-1 border-[#fcfcfc] border-2 rounded-full min-w-4.5 h-4.5 font-black text-[10px] text-white leading-none">
+								<span className="-top-0.5 -right-0.5 absolute flex justify-center items-center bg-[#dc2626] px-1 rounded-full min-w-4.5 h-4.5 font-black text-[10px] text-white leading-none">
 									{cartQuantity > 99 ? "99+" : cartQuantity}
 								</span>
 							)}
 						</Link>
 					</div>
 				</div>
+
+				<SearchBar
+					query={query}
+					placeholder="Search fruits, veggies & more"
+					onQueryChange={setQuery}
+					onSubmit={() => {
+						navigate(
+							AppRoutes.app.shop.search(
+								encodeURIComponent(query.trim()),
+							),
+						);
+					}}
+				/>
 			</header>
 
 			<HeaderMenuDrawer

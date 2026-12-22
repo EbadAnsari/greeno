@@ -10,7 +10,6 @@ export const ProductCard = memo(
 	({
 		product,
 		variant = "default",
-		unitOptions,
 		quantity,
 		onQuantityChange,
 	}: ProductCardProps) => {
@@ -46,7 +45,6 @@ export const ProductCard = memo(
 					quantityInCart={quantityInCart}
 					onToggleWishlist={toggleWishlist}
 					onQuantityChange={handleQuantityChange}
-					unitOptions={unitOptions}
 				/>
 			);
 

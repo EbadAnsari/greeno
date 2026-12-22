@@ -1,16 +1,15 @@
 import { DeliveryService } from "@services";
-import { Assignment, AssignmentType, Order } from "@shared/types";
+import { Assignment, Order } from "@shared/types";
 import { create } from "zustand";
 
 interface AssignmentStoreState {
-	assignments: Assignment[];
-	activeAssignment: Assignment | null;
+	assignments: Assignment | null;
 	activeOrder: Order | null;
 	isLoading: boolean;
 	error: string | null;
 
 	// Actions
-	setAssignments: (assignments: Assignment[]) => void;
+	setAssignments: (assignments: Assignment | null) => void;
 	setActiveOrder: (order: Order | null) => void;
 	updateLocation: (
 		uid: string,
@@ -33,23 +32,18 @@ interface AssignmentStoreState {
 }
 
 export const useDeliveryAssignment = create<AssignmentStoreState>((set) => ({
-	assignments: [],
-	activeAssignment: null,
+	assignments: null,
 	activeOrder: null,
 	isLoading: true,
 	error: null,
 
-	setAssignments: (assignments) => {
-		const active =
-			assignments.find(
-				(a) =>
-					a.status !== AssignmentType.Status.Delivered &&
-					a.status !== AssignmentType.Status.Failed,
-			) || null;
-		set({ assignments, activeAssignment: active, isLoading: false });
+	setAssignments(assignments) {
+		set({ assignments, isLoading: false });
 	},
 
-	setActiveOrder: (activeOrder) => set({ activeOrder }),
+	setActiveOrder(activeOrder) {
+		set({ activeOrder });
+	},
 
 	async updateLocation(
 		uid: string,

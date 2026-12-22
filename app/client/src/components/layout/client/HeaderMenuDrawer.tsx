@@ -143,7 +143,7 @@ export function HeaderMenuDrawer({
 				role="dialog"
 				aria-modal="true"
 				aria-label="Navigation menu"
-				className="z-10 relative flex flex-col bg-[#fcfcfc] shadow-2xl border-gray-100 border-r w-76 max-w-[85vw] h-full"
+				className="z-10 relative flex flex-col bg-white shadow-2xl border-gray-100 border-r w-76 max-w-[85vw] h-full"
 			>
 				{/* Drawer Header */}
 				<div className="flex justify-between items-center px-5 border-gray-100 border-b h-18 shrink-0">
@@ -213,7 +213,7 @@ export function HeaderMenuDrawer({
 
 					{/* Shop Section */}
 					<div className="space-y-1">
-						<p className="px-2 pb-1 font-extrabold text-[11px] text-[#515669] uppercase tracking-wider">
+						<p className="px-2 pb-1 font-extrabold text-[#515669] text-[11px] uppercase tracking-wider">
 							Shop
 						</p>
 						{shopLinks.map(({ label, to, icon: Icon }) => {
@@ -238,7 +238,7 @@ export function HeaderMenuDrawer({
 
 					{/* Categories Quick Links */}
 					<div className="space-y-2">
-						<p className="px-2 font-extrabold text-[11px] text-[#515669] uppercase tracking-wider">
+						<p className="px-2 font-extrabold text-[#515669] text-[11px] uppercase tracking-wider">
 							Categories
 						</p>
 						<div className="gap-2 grid grid-cols-2 px-1">
@@ -265,7 +265,7 @@ export function HeaderMenuDrawer({
 					{/* Account Shortcuts */}
 					{profile && (
 						<div className="space-y-1">
-							<p className="px-2 pb-1 font-extrabold text-[11px] text-[#515669] uppercase tracking-wider">
+							<p className="px-2 pb-1 font-extrabold text-[#515669] text-[11px] uppercase tracking-wider">
 								Your Account
 							</p>
 							{accountLinks.map(({ label, to, icon: Icon }) => {
@@ -291,7 +291,7 @@ export function HeaderMenuDrawer({
 
 					{/* Support & Info */}
 					<div className="space-y-1 pt-2 border-gray-100 border-t">
-						<p className="px-2 pb-1 font-extrabold text-[11px] text-[#515669] uppercase tracking-wider">
+						<p className="px-2 pb-1 font-extrabold text-[#515669] text-[11px] uppercase tracking-wider">
 							Info & Support
 						</p>
 						{supportLinks.map(({ label, to, icon: Icon }) => {

@@ -34,16 +34,18 @@ export default function ProfilePage() {
 				<div className="flex justify-between items-center text-sm">
 					<span className="flex items-center gap-2 text-slate-500">
 						<Bike className="w-4 h-4 text-emerald-600" />
-						Vehicle Number
+						Vehicle Type
 					</span>
 					<span className="font-mono font-bold text-slate-800">
-						profile.vehicleDetails?.vehicleNumber
+						{profile.drivingLicense.wheeler
+							.replaceAll("-", " ")
+							.toUpperCase()}
 					</span>
 				</div>
 				<div className="flex justify-between items-center pt-2 border-slate-100 border-t text-sm">
 					<span className="text-slate-500">Driving License</span>
 					<span className="font-mono font-bold text-slate-800">
-						profile.vehicleDetails?.drivingLicenseNumber
+						{profile.drivingLicense.number}
 					</span>
 				</div>
 			</div>

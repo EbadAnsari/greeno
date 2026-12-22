@@ -18,7 +18,16 @@ service cloud.firestore {
 		}
 
 		function getAdminProfile(uid) {
-			return get(/databases/$(database)/documents/admin-profiles/$(uid)).data
+			return get(/databases/$(database)/documents/admin-profiles/$(uid)).data;
+		}
+
+		function getDeliveryBoy(uid) {
+			return get(/databases/$(database)/documents/delivery-boy-profiles/$(uid));
+		}
+
+		function isDeliveryBoyAssigned(aid) {
+			let deliveryBoy = getDeliveryBoy(request.auth.uid);
+			return isAuthenticated() && deliveryBoy.data.role == "delivery-boy" && deliveryBoy.data.aid == aid;
 		}
 
 		// Helper: Check for trusted Firebase Auth Custom Claim 'admin'
@@ -76,6 +85,8 @@ service cloud.firestore {
 
 		match /delivery-assignments/{aid} {
 			allow read, write, create, delete: if isAdmin();
+
+			allow read: if isDeliveryBoyAssigned(aid);
 		}
 
 	}

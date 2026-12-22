@@ -3,7 +3,7 @@ import { scrollToTop } from "@skeleton";
 export function CheckoutSkeleton() {
 	scrollToTop();
 	return (
-		<div className="bg-[#fcfcfc] mx-auto px-4 py-6 max-w-5xl min-h-screen animate-pulse">
+		<div className="mx-auto px-4 py-6 max-w-5xl min-h-screen animate-pulse">
 			{/* Breadcrumb / Page Title Skeleton */}
 			<div className="flex items-center gap-3 mb-6 pb-4 border-gray-100 border-b">
 				<div className="bg-gray-200 rounded-full w-9 h-9 shrink-0" />

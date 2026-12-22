@@ -1,7 +1,7 @@
 import { Button } from "@components/ui/Button";
 import { PaginationConfig, Table } from "@components/ui/Table";
 import { ModalType, useModal } from "@modal";
-import { Profile } from "@shared/types";
+import { Profile, VehicleType } from "@shared/types";
 import { useAdminUser } from "@stores/admin";
 import {
 	Bike,
@@ -16,16 +16,16 @@ import {
 import { UserRoleModal } from "../../modal/admin/UserRole.admin.modal";
 
 interface UserTableProps {
-	filteredUsers: Profile.Profile[];
+	users: Profile.Profile[];
 	pagination?: PaginationConfig;
 }
 
-export function UserTable({ filteredUsers, pagination }: UserTableProps) {
+export function UserTable({ users, pagination }: UserTableProps) {
 	const { toggleUserBlock } = useAdminUser();
 
 	const { modal } = useModal();
 
-	if (filteredUsers.length === 0)
+	if (users.length === 0)
 		return (
 			<div className="bg-white shadow-xs p-12 rounded-2xl ring-1 ring-slate-100 text-center">
 				<User className="mx-auto mb-3 w-12 h-12 text-slate-300" />
@@ -48,7 +48,7 @@ export function UserTable({ filteredUsers, pagination }: UserTableProps) {
 				"Status",
 				"Actions",
 			]}
-			items={filteredUsers}
+			items={users}
 			rowStructure={[
 				({ item }) => (
 					<div className="flex items-center gap-3">
@@ -62,7 +62,7 @@ export function UserTable({ filteredUsers, pagination }: UserTableProps) {
 								{item.details?.fullName || "Unnamed User"}
 							</div>
 							<div className="font-mono text-slate-400 text-xs">
-								UID: {item.uid.slice(-6)}
+								#{item.uid}
 							</div>
 						</div>
 					</div>
@@ -109,15 +109,24 @@ export function UserTable({ filteredUsers, pagination }: UserTableProps) {
 						{item.role === Profile.Role.DeliveryBoy ? (
 							<div className="space-y-0.5">
 								<div className="flex items-center gap-1 font-medium text-slate-800">
-									<Bike className="w-3.5 h-3.5 text-slate-400" />
-									item.vehicleDetails?.vehicleNumber
-									<span className="text-[10px] text-slate-400 uppercase">
-										item.vehicleDetails?.vehicleType
-									</span>
+									{
+										{
+											[VehicleType.Category.TwoWheeler]: (
+												<Bike className="w-3.5 h-3.5 text-slate-400" />
+											),
+											[VehicleType.Category.FourWheeler]:
+												(
+													<Truck className="w-3.5 h-3.5 text-slate-400" />
+												),
+										}[item.drivingLicense.wheeler]
+									}
+									{item.drivingLicense.number}
 								</div>
-								<div className="text-[11px] text-slate-400">
-									DL:{" "}
-									item.vehicleDetails?.drivingLicenseNumber
+								<div className="text-slate-400 text-xs">
+									Type:{" "}
+									{item.drivingLicense.wheeler
+										.replaceAll("-", " ")
+										.toUpperCase()}
 								</div>
 							</div>
 						) : item.role === Profile.Role.Admin ? (

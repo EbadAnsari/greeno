@@ -1,134 +1,80 @@
 import { AdminService } from "@services";
-import { ChangeUserRolePayload, FieldPath, Profile } from "@shared/types";
-import { adminProfileCollection } from "@stores";
+import {
+	AdminProfile,
+	ChangeUserRolePayload,
+	DeliveryBoyProfile,
+	Profile,
+	UserProfile,
+} from "@shared/types";
+import { fetchUsers } from "@utils/admin/fetchUsers.admin";
 import { debounce } from "@utils/debounce.utils";
-import { Unsubscribe } from "firebase/firestore";
 import { create } from "zustand";
 
 export interface AdminUserStoreState {
-	users: Profile.Profile[];
-	error: string | null;
+	users: {
+		[Profile.Role.Admin]: AdminProfile[];
+		[Profile.Role.DeliveryBoy]: DeliveryBoyProfile[];
+		[Profile.Role.User]: UserProfile[];
+	};
+
 	loading: boolean;
 
-	searchQuery: string | null;
-	setSearchQuery(searchQuery: string | null): void;
+	filter:
+		| { userType: Profile.Role; query: string }
+		| { userType?: undefined; query?: undefined };
+	setFilter(filter: AdminUserStoreState["filter"]): void;
 
-	initProfile(searchQuery: string | null): Unsubscribe;
+	initProfile(filter: AdminUserStoreState["filter"]): void;
 	toggleUserBlock(uid: string, isBlocked: boolean): Promise<void>;
 	changeUserRole(payload: ChangeUserRolePayload): Promise<void>;
-	getUserByUid(uid: string): Profile.Profile | undefined;
 }
 
 export const useAdminUser = create<AdminUserStoreState>((set, get) => {
-	function getProfileQuery(
-		limit: number,
-		search?: string | null,
-		field?: Exclude<FieldPath<Profile.Profile>, "uid">,
-	) {
-		if (search && field)
-			return adminProfileCollection.query(
-				adminProfileCollection.orderBy(field),
-				adminProfileCollection.startAt(search),
-				adminProfileCollection.endAt(search + "\uf8ff"),
-				adminProfileCollection.limit(limit),
-			);
+	const subscribe = Object.values(Profile.Role).map(
+		(role) => (search: string, limit: number) =>
+			debounce(async (search: string, limit: number) => {
+				set({ loading: true });
 
-		return adminProfileCollection.query(
-			adminProfileCollection.orderBy("createdAt", "desc"),
-			adminProfileCollection.limit(limit),
-		);
-	}
+				const users = await fetchUsers(role, search, limit);
 
-	const subscribe = debounce(async (search: string | null, limit: number) => {
-		set({ loading: true });
-		const srch = search?.trim();
-
-		if (!srch)
-			return adminProfileCollection.onSnapshot((snapshot) => {
 				set({
-					users: snapshot.docs.map((doc) => doc.data()),
+					users: {
+						...get().users,
+						[role]: users,
+					},
 					loading: false,
-					error: null,
 				});
-			}, getProfileQuery(limit));
-
-		const snapshots = await Promise.all(
-			(
-				["details.fullName", "details.mobileNumber"] as Exclude<
-					FieldPath<Profile.Profile>,
-					"uid"
-				>[]
-			).map((field) =>
-				adminProfileCollection.getDocs(
-					getProfileQuery(limit, srch, field),
-				),
-			),
-		);
-		const result = snapshots.reduce(
-			(prev, curr) => [
-				...prev,
-				...curr.docs.map(
-					(doc) => [doc.id, doc.data()] as [string, Profile.Profile],
-				),
-			],
-			[] as [string, Profile.Profile][],
-		);
-
-		set({
-			users: [...new Map(result).values()],
-			loading: false,
-			error: null,
-		});
-	}, 500);
+			}, 500)(search, limit),
+	);
 
 	return {
-		users: [],
+		users: {
+			admin: [],
+			"delivery-boy": [],
+			user: [],
+		},
 		loading: true,
-		error: null,
 
-		searchQuery: null,
-		setSearchQuery(searchQuery) {
-			set({ searchQuery });
+		filter: {},
+
+		setFilter(filter) {
+			set({ filter });
 		},
 
-		initProfile(searchQuery) {
-			return subscribe(searchQuery, 30);
+		initProfile(filter) {
+			subscribe.map((subscribe) => subscribe(filter.query ?? "", 30));
 		},
 
 		async changeUserRole(payload) {
-			set({ loading: true, error: null });
-			try {
-				await AdminService.Profile.chanegUserRole(payload);
-			} catch (err: any) {
-				const msg = err.message || "Failed to update user role";
-				set({ error: msg });
-				throw err;
-			} finally {
-				set({ loading: false });
-			}
+			set({ loading: true });
+			await AdminService.Profile.chanegUserRole(payload);
+			set({ loading: false });
 		},
 
 		async toggleUserBlock(uid: string, isBlocked: boolean) {
-			set({ loading: true, error: null });
-			try {
-				await AdminService.User.toggleBlock({ uid, isBlocked });
-				// Optimistically or reactively update local user state if needed
-				set((state) => ({
-					users: state.users.map((u) =>
-						u.uid === uid ? { ...u, isBlocked } : u,
-					),
-				}));
-			} catch (err: any) {
-				const msg = err.message || "Failed to toggle user block status";
-				set({ error: msg });
-				throw err;
-			} finally {
-				set({ loading: false });
-			}
-		},
-
-		getUserByUid(uid: string) {
-			return get().users.find((u) => u.uid === uid);
+			set({ loading: true });
+			await AdminService.User.toggleBlock({ uid, isBlocked });
+			set({ loading: false });
 		},
 	};
 });

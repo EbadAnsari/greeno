@@ -3,7 +3,7 @@ import { scrollToTop } from "@skeleton";
 export function ProductListingSkeleton() {
 	scrollToTop();
 	return (
-		<div className="bg-[#fcfcfc] pb-12 min-h-screen animate-pulse">
+		<div className="pb-12 min-h-screen animate-pulse">
 			{/* Search Header Skeleton */}
 			<div className="top-0 z-20 sticky bg-white/95 backdrop-blur-md px-4 sm:px-6 py-3 border-gray-100 border-b">
 				<div className="flex items-center gap-3 mx-auto max-w-7xl">

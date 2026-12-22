@@ -66,13 +66,13 @@ function TableComponent<T>({
 	const showPagination = Boolean(pagination && pagination.totalPages > 0);
 
 	return (
-		<div className="bg-white shadow-sm rounded-2xl ring-1 ring-slate-100 overflow-hidden">
+		<div className="bg-white shadow-sm border border-gray-200 rounded-xl overflow-hidden">
 			<div className="overflow-x-auto">
-				<table className="w-full text-left border-collapse">
-					<thead>
-						<tr className="bg-slate-50/80 border-slate-100 border-b font-semibold text-slate-500 text-xs uppercase tracking-wider">
+				<table className="divide-y divide-gray-200 min-w-full text-sm text-left">
+					<thead className="bg-gray-50 font-semibold text-gray-500 text-xs uppercase tracking-wider">
+						<tr>
 							{heading.map((title, index) => (
-								<th key={index} className="px-4 py-3.5">
+								<th key={index} className="px-4 py-3">
 									{title}
 								</th>
 							))}
@@ -82,7 +82,7 @@ function TableComponent<T>({
 						{items.map((item, index) => (
 							<tr
 								key={index}
-								className="hover:bg-slate-50/50 transition-colors"
+								className="hover:bg-slate-50/75 transition-colors"
 							>
 								{rowStructure.map((Element, cellIndex) => (
 									<td

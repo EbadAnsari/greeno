@@ -13,16 +13,16 @@ import { twMerge } from "tailwind-merge";
  */
 export const VariantTokens = {
 	primary: {
-		subtle: "bg-primary/12 border border-primary/50 text-primary-border hover:bg-primary/18 hover:border-primary/75 hover:text-primary-darker active:bg-primary/25 active:border-primary shadow-2xs focus-visible:ring-primary/35",
-		solid: "bg-primary border border-primary-border text-white hover:bg-primary-hover hover:border-primary-dark active:bg-primary-active shadow-xs focus-visible:ring-primary/35",
+		subtle: "bg-primary/12 text-primary-border hover:bg-primary/18 hover:text-primary-darker active:bg-primary/25 active:border-primary shadow-2xs focus-visible:ring-primary/35",
+		solid: "bg-primary text-white hover:bg-primary-hover active:bg-primary-active shadow-xs focus-visible:ring-primary/35",
 		border: "border-primary/50",
 		text: "text-primary-border",
 	},
 	secondary: {
-		subtle: "bg-secondary-subtle border border-secondary-border text-slate-800 hover:bg-slate-100 hover:border-slate-400 hover:text-slate-950 active:bg-slate-200/70 active:border-slate-500 focus-visible:ring-slate-400/40",
-		solid: "bg-secondary border border-slate-950 text-white hover:bg-slate-900 active:bg-slate-950 shadow-xs focus-visible:ring-slate-600/35",
+		subtle: "bg-secondary-subtle border border-secondary-border text-secondary hover:bg-[#DFEFCE] hover:border-secondary-border hover:text-secondary active:scale-[0.97] focus-visible:ring-secondary/35",
+		solid: "bg-secondary border border-secondary text-white hover:bg-[#1a440b] active:bg-[#143608] shadow-xs focus-visible:ring-secondary/35",
 		border: "border-secondary-border",
-		text: "text-slate-800",
+		text: "text-secondary",
 	},
 	outline: {
 		subtle: "bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 hover:border-slate-400 hover:text-slate-950 active:bg-slate-100 active:border-slate-500 shadow-2xs focus-visible:ring-slate-400/40",
@@ -139,6 +139,8 @@ export interface ButtonProps extends Vomit<
 	suffix?: IconName;
 	prefixClassName?: string;
 	suffixClassName?: string;
+	prefixOnClick?: () => void;
+	suffixOnClick?: () => void;
 	to?: string;
 	ref?: Ref<HTMLButtonElement>;
 }
@@ -148,7 +150,7 @@ export function Button({
 	variant = "primary",
 	tone,
 	size = "md",
-	fullWidth = false,
+	fullWidth = true,
 	iconOnly,
 	className = "",
 	disabled,
@@ -158,6 +160,8 @@ export function Button({
 	suffix,
 	prefixClassName,
 	suffixClassName,
+	prefixOnClick,
+	suffixOnClick,
 	to,
 	onClick,
 	ref,
@@ -223,6 +227,7 @@ export function Button({
 						<DynamicIcon
 							name={prefix}
 							size={sizeToken.iconSize}
+							onClick={prefixOnClick}
 							className={twMerge("shrink-0", prefixClassName)}
 						/>
 					)}
@@ -230,6 +235,7 @@ export function Button({
 					{suffix && (
 						<DynamicIcon
 							name={suffix}
+							onClick={suffixOnClick}
 							size={sizeToken.iconSize}
 							className={twMerge("shrink-0", suffixClassName)}
 						/>

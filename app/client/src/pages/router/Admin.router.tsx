@@ -2,14 +2,9 @@ import { Layout } from "@components/layout";
 import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
 import { orderCollection } from "@services";
-import { Profile, VehicleType } from "@shared/types";
+import { Profile } from "@shared/types";
 import { useProfile } from "@stores";
-import {
-	useAdminOrder,
-	useAdminProduct,
-	useAdminUser,
-	vehicleCollection,
-} from "@stores/admin";
+import { useAdminOrder, useAdminProduct, useAdminUser } from "@stores/admin";
 import { productCollection } from "@stores/client";
 import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
@@ -18,12 +13,12 @@ export default function AdminRouter() {
 	const { user, profile, loading } = useProfile();
 
 	const { initProduct } = useAdminProduct();
-	const { initProfile, searchQuery } = useAdminUser();
+	const { initProfile, filter } = useAdminUser();
 	const { initOrder } = useAdminOrder();
 
 	useEffect(() => {
-		return initProfile(searchQuery);
-	}, [searchQuery]);
+		initProfile(filter);
+	}, [filter]);
 
 	useEffect(() => {
 		if (!user?.uid) return;

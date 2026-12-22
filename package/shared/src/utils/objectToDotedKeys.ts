@@ -24,6 +24,5 @@ export function objectToDottedKeys<T extends object>(
 ): UpdateData<T> {
 	const result = {} as UpdateData<T>;
 	flatten(object, "", result);
-	console.log(result);
 	return result;
 }

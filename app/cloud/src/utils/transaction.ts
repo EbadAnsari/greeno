@@ -10,6 +10,7 @@ import {
 	DocumentData,
 	DocumentReference,
 	DocumentSnapshot,
+	FieldValue,
 	UpdateData as FirestoreUpdateData,
 	Transaction as FirestroreTransaction,
 	Query,
@@ -83,12 +84,13 @@ export class Transaction {
 	 * @throws Error If the provided input is not valid Firestore data.
 	 * @returns This `Transaction` instance. Used for chaining method calls.
 	 */
+	// TODO resolve FieldValue
 	update<Collection = CollectionType[keyof CollectionType]>(
 		ref: DocumentReference<Collection>,
 		data:
 			| Partial<Collection>
 			| DeepPartial<Collection>
-			| UpdateData<Collection>,
+			| UpdateData<Collection | FieldValue>,
 	): FirestroreTransaction;
 	/**
 	 * Updates fields in the document referred to by the provided

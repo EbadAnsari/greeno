@@ -5,24 +5,11 @@ import {
 	Profile,
 	UpdateData,
 } from "@shared/types";
-import { useEffect } from "react";
 import { deliveryBoyProfileCollection, useProfile } from "../Profile.store";
 
 export function useDeliveryProfile() {
 	const { user, profile, loading, logOut, setProfile } =
 		useProfile<Collections.DeliveryBoyProfile>();
-
-	useEffect(() => {
-		if (profile)
-			return deliveryBoyProfileCollection.onSnapshot((snapshot) => {
-				const profile = snapshot.data();
-				setProfile(
-					profile && profile?.role === Profile.Role.DeliveryBoy
-						? profile
-						: null,
-				);
-			}, deliveryBoyProfileCollection.doc(profile.uid));
-	}, [profile]);
 
 	if (!user || !profile) throw new Error("Hook used after authentication");
 	else if (profile.role !== Profile.Role.DeliveryBoy)
@@ -30,12 +17,28 @@ export function useDeliveryProfile() {
 
 	function toggleDutyStatus() {
 		if (!profile) return;
-		const nextStatus =
-			profile.presense === DeliveryBoyType.Presence.Online
-				? DeliveryBoyType.Presence.Offline
-				: DeliveryBoyType.Presence.Online;
+		const isGoingOnline =
+			profile.presense !== DeliveryBoyType.Presence.Online;
 
-		return updateDeliveryBoyProfile({ presense: nextStatus });
+		const update: UpdateData<DeliveryBoyProfile> = {
+			presense: isGoingOnline
+				? DeliveryBoyType.Presence.Online
+				: DeliveryBoyType.Presence.Offline,
+		};
+
+		if (
+			isGoingOnline &&
+			profile.availability === DeliveryBoyType.Availability.Unavailable
+		) {
+			update.availability = DeliveryBoyType.Availability.Available;
+		} else if (
+			!isGoingOnline &&
+			profile.availability === DeliveryBoyType.Availability.Available
+		) {
+			update.availability = DeliveryBoyType.Availability.Unavailable;
+		}
+
+		return updateDeliveryBoyProfile(update);
 	}
 
 	async function updateDeliveryBoyProfile(
@@ -54,6 +57,7 @@ export function useDeliveryProfile() {
 		profile,
 		loading,
 
+		setProfile,
 		logOut,
 		toggleDutyStatus,
 		updateDeliveryBoyProfile,

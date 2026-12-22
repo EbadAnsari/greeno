@@ -4,7 +4,6 @@ import { usePage } from "@stores";
 import { useAdminUser } from "@stores/admin";
 import {
 	ColumnDef,
-	ColumnFiltersState,
 	getCoreRowModel,
 	getPaginationRowModel,
 	PaginationState,
@@ -20,7 +19,7 @@ const columns: ColumnDef<Profile.Profile>[] = [
 	{
 		id: "role",
 		accessorKey: "role",
-		filterFn: (row, columnId, filterValue) => {
+		filterFn: (row, _, filterValue) => {
 			if (!filterValue) return true;
 			const role = row.original.role;
 			if (filterValue === "all-staff") {
@@ -35,7 +34,7 @@ const columns: ColumnDef<Profile.Profile>[] = [
 	{
 		id: "status",
 		accessorFn: (row) => (row.details?.isBlocked ? "blocked" : "active"),
-		filterFn: (row, columnId, filterValue) => {
+		filterFn: (row, _, filterValue) => {
 			if (!filterValue) return true;
 			if (filterValue === "blocked") {
 				return !!row.original.details?.isBlocked;
@@ -49,10 +48,12 @@ const columns: ColumnDef<Profile.Profile>[] = [
 ];
 
 export default function UsersAdminPage() {
-	const { users, searchQuery, setSearchQuery } = useAdminUser();
+	const { users, filter, setFilter } = useAdminUser();
 
 	// const [search, setSearch] = useState("");
-	const [roleFilter, setRoleFilter] = useState<string>("");
+	const [roleFilter, setRoleFilter] = useState<Profile.Role>(
+		Profile.Role.User,
+	);
 	const [statusFilter, setStatusFilter] = useState<string>("");
 
 	const [pagination, setPagination] = useState<PaginationState>({
@@ -62,64 +63,13 @@ export default function UsersAdminPage() {
 
 	const { setTitle } = usePage();
 
-	useEffect(() => {
-		setTitle("User & Staff");
-	}, []);
-
-	const totalCount = users.length;
-	const staffCount = useMemo(
-		() =>
-			users.filter(
-				(u) =>
-					u.role === Profile.Role.Admin ||
-					u.role === Profile.Role.DeliveryBoy,
-			).length,
-		[users],
-	);
-	const adminCount = useMemo(
-		() => users.filter((u) => u.role === Profile.Role.Admin).length,
-		[users],
-	);
-	const deliveryCount = useMemo(
-		() => users.filter((u) => u.role === Profile.Role.DeliveryBoy).length,
-		[users],
-	);
-	const clientCount = useMemo(
-		() => users.filter((u) => u.role === Profile.Role.User).length,
-		[users],
-	);
-
-	const columnFilters = useMemo<ColumnFiltersState>(() => {
-		const filters: ColumnFiltersState = [];
-		if (roleFilter) {
-			filters.push({ id: "role", value: roleFilter });
-		}
-		if (statusFilter) {
-			filters.push({ id: "status", value: statusFilter });
-		}
-		return filters;
-	}, [roleFilter, statusFilter]);
-
-	// TanStack Table Instance
 	const table = useReactTable({
-		data: users,
+		data: users[roleFilter],
 		columns,
 		state: {
-			// globalFilter: search,
-			columnFilters,
 			pagination,
 		},
 		onPaginationChange: setPagination,
-		// globalFilterFn: (row, _, filterValue) => {
-		// 	if (!filterValue) return true;
-		// 	const q = String(filterValue).toLowerCase();
-		// 	const u = row.original;
-		// 	const matchName = u.details?.fullName?.toLowerCase().includes(q);
-		// 	const matchEmail = u.details?.email?.toLowerCase().includes(q);
-		// 	const matchPhone = u.details?.mobileNumber?.includes(q);
-		// 	const matchUid = u.uid?.toLowerCase().includes(q);
-		// 	return !!(matchName || matchEmail || matchPhone || matchUid);
-		// },
 		getCoreRowModel: getCoreRowModel(),
 		getPaginationRowModel: getPaginationRowModel(),
 		autoResetPageIndex: true,
@@ -129,6 +79,10 @@ export default function UsersAdminPage() {
 		() => table.getRowModel().rows.map((row) => row.original),
 		[table.getRowModel().rows],
 	);
+
+	useEffect(() => {
+		setTitle("User & Staff");
+	}, []);
 
 	return (
 		<div className="space-y-6">
@@ -148,26 +102,6 @@ export default function UsersAdminPage() {
 			{/* Filter Tabs */}
 			<div className="flex items-center gap-2 py-1 overflow-x-auto no-scrollbar">
 				<button
-					onClick={() => setRoleFilter("")}
-					className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
-						!roleFilter
-							? "bg-slate-900 text-white shadow-xs"
-							: "bg-white text-slate-600 hover:bg-slate-50 ring-1 ring-slate-100"
-					}`}
-				>
-					All Users ({totalCount})
-				</button>
-				<button
-					onClick={() => setRoleFilter("all-staff")}
-					className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
-						roleFilter === "all-staff"
-							? "bg-slate-900 text-white shadow-xs"
-							: "bg-white text-slate-600 hover:bg-slate-50 ring-1 ring-slate-100"
-					}`}
-				>
-					Staff ({staffCount})
-				</button>
-				<button
 					onClick={() => setRoleFilter(Profile.Role.User)}
 					className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
 						roleFilter === Profile.Role.User
@@ -175,7 +109,7 @@ export default function UsersAdminPage() {
 							: "bg-emerald-50 text-emerald-700 hover:bg-emerald-100/80 ring-1 ring-emerald-600/15"
 					}`}
 				>
-					Customers ({clientCount})
+					Customers ({users.user.length})
 				</button>
 				<button
 					onClick={() => setRoleFilter(Profile.Role.DeliveryBoy)}
@@ -185,7 +119,7 @@ export default function UsersAdminPage() {
 							: "bg-blue-50 text-blue-700 hover:bg-blue-100/80 ring-1 ring-blue-600/15"
 					}`}
 				>
-					Delivery Boys ({deliveryCount})
+					Delivery Boys ({users["delivery-boy"].length})
 				</button>
 				<button
 					onClick={() => setRoleFilter(Profile.Role.Admin)}
@@ -195,15 +129,20 @@ export default function UsersAdminPage() {
 							: "bg-purple-50 text-purple-700 hover:bg-purple-100/80 ring-1 ring-purple-600/15"
 					}`}
 				>
-					Admins ({adminCount})
+					Admins ({users.admin.length})
 				</button>
 			</div>
 
 			{/* Filter & Search Bar */}
 			<AdminFilterBar
 				searchPlaceholder="Search users by name, phone, email, or UID..."
-				searchValue={searchQuery}
-				onSearchChange={setSearchQuery}
+				searchValue={filter.query}
+				onSearchChange={(query) =>
+					setFilter({
+						query,
+						userType: roleFilter,
+					})
+				}
 				statusFilter={statusFilter}
 				onStatusChange={setStatusFilter}
 				statuses={[
@@ -214,7 +153,7 @@ export default function UsersAdminPage() {
 
 			{/* Fused User Table */}
 			<UserTable
-				filteredUsers={currentPageUsers}
+				users={currentPageUsers}
 				pagination={{
 					currentPage: table.getState().pagination.pageIndex + 1,
 					totalPages: table.getPageCount(),

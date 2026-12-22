@@ -1,5 +1,9 @@
 import { functions } from "@services";
 import {
+	AddOrderToAssignmentPayload,
+	AddOrderToAssignmentResponse,
+	AssignDeliveryBoyForAssignmentPayload,
+	AssignDeliveryBoyForAssignmentResponse,
 	ChangeUserRolePayload,
 	ChangeUserRoleResponse,
 	CreateAssignmentPayload,
@@ -11,6 +15,10 @@ import {
 	DocID,
 	RemoveAssignmentPayload,
 	RemoveAssignmentResponse,
+	RemoveDeliveryBoyFromAssignmentPayload,
+	RemoveDeliveryBoyFromAssignmentResponse,
+	RemoveOrderFromAssignmentPayload,
+	RemoveOrderFromAssignmentResponse,
 	ToggleProductStatusPayload,
 	ToggleProductStatusResponse,
 	ToggleUserBlockPayload,
@@ -121,6 +129,48 @@ export namespace AdminService {
 			>(
 				functions,
 				"removeAssignment",
+			)(data).then((res) => res.data);
+
+		export const addOrderToAssignment = (data: AddOrderToAssignmentPayload) =>
+			httpsCallable<
+				AddOrderToAssignmentPayload,
+				Awaited<AddOrderToAssignmentResponse>
+			>(
+				functions,
+				"addOrderForAssignment",
+			)(data).then((res) => res.data);
+
+		export const removeOrderFromAssignment = (
+			data: RemoveOrderFromAssignmentPayload,
+		) =>
+			httpsCallable<
+				RemoveOrderFromAssignmentPayload,
+				Awaited<RemoveOrderFromAssignmentResponse>
+			>(
+				functions,
+				"removeOrderFromAssignment",
+			)(data).then((res) => res.data);
+
+		export const assignDeliveryBoyForAssignment = (
+			data: AssignDeliveryBoyForAssignmentPayload,
+		) =>
+			httpsCallable<
+				AssignDeliveryBoyForAssignmentPayload,
+				Awaited<AssignDeliveryBoyForAssignmentResponse>
+			>(
+				functions,
+				"assignDeliveryBoyForAssignment",
+			)(data).then((res) => res.data);
+
+		export const removeDeliveryBoyFromAssignment = (
+			data: RemoveDeliveryBoyFromAssignmentPayload,
+		) =>
+			httpsCallable<
+				RemoveDeliveryBoyFromAssignmentPayload,
+				Awaited<RemoveDeliveryBoyFromAssignmentResponse>
+			>(
+				functions,
+				"removeDeliveryBoyFromAssignment",
 			)(data).then((res) => res.data);
 	}
 

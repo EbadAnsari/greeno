@@ -21,7 +21,7 @@ export default function ProductListingPage() {
 	} = useProductListing();
 
 	return (
-		<div className="bg-[#fcfcfc] min-h-screen">
+		<div className="min-h-screen">
 			{/* Header Search Component */}
 			<SearchBar query={searchQuery} onQueryChange={setSearchQuery} />
 

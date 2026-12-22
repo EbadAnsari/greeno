@@ -3,10 +3,13 @@ import { Link } from "react-router-dom";
 
 export function LandingPage() {
 	return (
-		<Link to={AppRoutes.app.shop.index}>
+		<Link
+			to={AppRoutes.app.home}
+			className="top-0 left-0 z-50 fixed bg-white w-dvw h-dvh"
+		>
 			<img
 				src="Landing Page.jpeg"
-				className="top-0 left-0 z-50 fixed w-dvw h-dvh"
+				className="mx-auto h-dvh aspect-9/16"
 			/>
 		</Link>
 	);

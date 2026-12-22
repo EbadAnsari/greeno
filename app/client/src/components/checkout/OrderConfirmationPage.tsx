@@ -12,7 +12,7 @@ export function OrderConfirmationPage({
 	onContinueShopping,
 }: OrderConfirmationPageProps) {
 	return (
-		<div className="flex flex-col justify-center items-center bg-[#fcfcfc] p-4 sm:p-6 min-h-[80vh]">
+		<div className="flex flex-col justify-center items-center p-4 sm:p-6 min-h-[80vh]">
 			<div className="bg-white shadow-xl p-6 sm:p-8 border border-gray-100 rounded-[2.5rem] w-full max-w-md text-center animate-scale-up">
 				{/* Animated Success Badge */}
 				<div className="relative mx-auto mb-6 w-20 h-20">

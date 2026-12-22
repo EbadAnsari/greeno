@@ -1,10 +1,9 @@
 import { Button } from "@components/ui/Button";
 import { Input } from "@components/ui/Input.ui";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useModal } from "@modal";
+import { ModalLayout, useModal } from "@modal";
 import { Vehicle, VehicleSchema, VehicleType } from "@shared/types";
 import { useAdminVehicle } from "@stores/admin";
-import { X } from "lucide-react";
 import { useForm } from "react-hook-form";
 
 const CATEGORY_OPTIONS = [
@@ -68,22 +67,8 @@ export function VehicleEntryFormModal({
 	}
 
 	return (
-		<div className="bg-white shadow-xl rounded-2xl ring-1 ring-slate-200 w-full max-w-md overflow-hidden">
-			<div className="flex justify-between items-center px-6 py-4 border-slate-100 border-b">
-				<h2 className="font-semibold text-slate-900 text-base">
-					{isEdit ? "Edit Vehicle" : "Add New Vehicle"}
-				</h2>
-				<button
-					type="button"
-					onClick={() => event.onClose()}
-					disabled={isSubmitting}
-					className="hover:bg-slate-100 p-1 rounded-lg text-slate-400 hover:text-slate-600"
-				>
-					<X className="w-5 h-5" />
-				</button>
-			</div>
-
-			<form onSubmit={handleSubmit(onSubmit)} className="space-y-4 p-6">
+		<ModalLayout title={isEdit ? "Edit Vehicle" : "Add New Vehicle"}>
+			<form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
 				<Input
 					type="text"
 					label="Number Plate"
@@ -130,6 +115,6 @@ export function VehicleEntryFormModal({
 					</Button>
 				</div>
 			</form>
-		</div>
+		</ModalLayout>
 	);
 }

@@ -50,35 +50,10 @@ export default function OrderDetailPage() {
 	const address = order.delivery?.address;
 
 	return (
-		<div className="space-y-6">
-			{/* Back link & Top status action */}
-			<div className="flex sm:flex-row flex-col justify-between sm:items-center gap-4">
-				<Link
-					to={AppRoutes.admin.orders.index}
-					className="inline-flex items-center gap-2 font-semibold text-slate-600 hover:text-slate-900 text-sm transition-all"
-				>
-					<ArrowLeft className="w-4 h-4" />
-					Back to Orders
-				</Link>
-
-				<div className="flex items-center gap-3 bg-white shadow-xs px-3.5 py-1.5 rounded-2xl ring-1 ring-slate-100">
-					<span className="font-semibold text-slate-500 text-xs">
-						Update Status:
-					</span>
-					<OrderStatusSelect
-						value={order.status}
-						onChange={(newStatus) =>
-							updateOrderStatus(order.oid, newStatus)
-						}
-						disabled={actionLoading}
-						size="md"
-					/>
-				</div>
-			</div>
-
+		<div className="space-y-6 overflow-x-auto">
 			<div className="gap-6 grid grid-cols-1 lg:grid-cols-3">
 				{/* Left Column: Items and Customer Info */}
-				<div className="space-y-6 lg:col-span-2">
+				<div className="space-y-6 lg:col-span-2 min-w-0">
 					{/* Items list */}
 					<OrderItemsEditor items={order.items || []} />
 
@@ -152,13 +127,22 @@ export default function OrderDetailPage() {
 				</div>
 
 				{/* Right Column: Pricing & Timeline Summary */}
-				<div className="space-y-6">
-					{order.price && (
-						<OrderPricingSummary
-							price={order.price}
-							paymentDetails={order.paymentDetails}
+				<div className="space-y-6 min-w-0">
+					<div className="flex justify-between items-center gap-3 bg-white shadow-xs px-3.5 py-1.5 rounded-2xl ring-slate-100">
+						<span className="font-semibold text-slate-500 text-xs">
+							Update Status:
+						</span>
+						<OrderStatusSelect
+							value={order.status}
+							onChange={(newStatus) =>
+								updateOrderStatus(order.oid, newStatus)
+							}
+							disabled={actionLoading}
+							size="md"
 						/>
-					)}
+					</div>
+
+					{order.price && <OrderPricingSummary order={order} />}
 
 					<div className="space-y-2 bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.03),0_1px_2px_-1px_rgba(0,0,0,0.02)] p-5 rounded-2xl ring-1 ring-slate-100">
 						<h4 className="font-semibold text-slate-500 text-xs uppercase tracking-wider">

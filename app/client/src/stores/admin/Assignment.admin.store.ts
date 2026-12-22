@@ -1,15 +1,31 @@
 import { AdminService } from "@services";
-import { Assignment, CreateAssignmentPayload } from "@shared/types";
+import {
+	AddOrderToAssignmentPayload,
+	AssignDeliveryBoyForAssignmentPayload,
+	Assignment,
+	CreateAssignmentPayload,
+	RemoveDeliveryBoyFromAssignmentPayload,
+	RemoveOrderFromAssignmentPayload,
+} from "@shared/types";
 import { create } from "zustand";
 
 export interface AdminAssignmentStoreState {
 	assignments: Assignment[];
 	loading: boolean;
-	error: string | null;
 	assignmentOperationLoading: boolean;
 
 	initAssignments(assignments: Assignment[]): void;
 	createAssignment(assignmentPayload: CreateAssignmentPayload): Promise<void>;
+	addOrderToAssignment(payload: AddOrderToAssignmentPayload): Promise<void>;
+	removeOrderFromAssignment(
+		payload: RemoveOrderFromAssignmentPayload,
+	): Promise<void>;
+	assignDeliveryBoy(
+		payload: AssignDeliveryBoyForAssignmentPayload,
+	): Promise<void>;
+	removeDeliveryBoy(
+		payload: RemoveDeliveryBoyFromAssignmentPayload,
+	): Promise<void>;
 
 	getAssignmentById(aid: Assignment["aid"]): Assignment | null;
 }
@@ -19,26 +35,81 @@ export const useAdminAssignment = create<AdminAssignmentStoreState>(
 		assignments: [],
 		loading: true,
 		assignmentOperationLoading: true,
-		error: null,
 
 		initAssignments(assignments) {
 			set({
 				assignments,
 				loading: false,
 				assignmentOperationLoading: false,
-				error: null,
 			});
 		},
 
 		async createAssignment(assignmentPayload) {
 			set({
 				assignmentOperationLoading: true,
-				error: null,
 			});
 			await AdminService.Assignment.createAssignment(assignmentPayload);
 			set({
 				assignmentOperationLoading: false,
 			});
+		},
+
+		async addOrderToAssignment(payload) {
+			set({
+				assignmentOperationLoading: true,
+			});
+			try {
+				await AdminService.Assignment.addOrderToAssignment(payload);
+			} finally {
+				set({
+					assignmentOperationLoading: false,
+				});
+			}
+		},
+
+		async removeOrderFromAssignment(payload) {
+			set({
+				assignmentOperationLoading: true,
+			});
+			try {
+				await AdminService.Assignment.removeOrderFromAssignment(
+					payload,
+				);
+			} finally {
+				set({
+					assignmentOperationLoading: false,
+				});
+			}
+		},
+
+		async assignDeliveryBoy(payload) {
+			set({
+				assignmentOperationLoading: true,
+			});
+			try {
+				await AdminService.Assignment.assignDeliveryBoyForAssignment(
+					payload,
+				);
+			} finally {
+				set({
+					assignmentOperationLoading: false,
+				});
+			}
+		},
+
+		async removeDeliveryBoy(payload) {
+			set({
+				assignmentOperationLoading: true,
+			});
+			try {
+				await AdminService.Assignment.removeDeliveryBoyFromAssignment(
+					payload,
+				);
+			} finally {
+				set({
+					assignmentOperationLoading: false,
+				});
+			}
 		},
 
 		getAssignmentById(aid) {

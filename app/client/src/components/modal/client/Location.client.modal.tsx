@@ -1,12 +1,11 @@
 import { NAGPUR_AREAS } from "@/src/data/mockData";
-import { ModalLayout, useModal } from "@modal";
+import { ModalLayout } from "@modal";
 import { CircleCheckBig } from "lucide-react";
 import { FormEvent, useState } from "react";
 
 export function LocationModal() {
 	const [requestPincode, setRequestPincode] = useState("");
 	const [requestMsg, setRequestMsg] = useState("");
-	const { event } = useModal();
 
 	const [currentArea, setCurrentArea] =
 		useState<(typeof NAGPUR_AREAS)[number]["name"]>();

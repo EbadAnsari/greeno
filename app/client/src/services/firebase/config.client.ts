@@ -53,11 +53,13 @@ function initializeFirebase() {
 
 	if (import.meta.env.DEV) {
 		const host = "127.0.0.1";
+
 		connectAuthEmulator(auth, `http://${host}:9099`);
 		connectFunctionsEmulator(functions, host, 5001);
 		connectFirestoreEmulator(firestore, host, 8080);
 		connectStorageEmulator(storage, host, 9199);
 		connectDatabaseEmulator(database, host, 9000);
+
 		console.log("Firebase emulator connected.");
 	}
 

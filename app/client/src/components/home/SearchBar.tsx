@@ -42,7 +42,7 @@ export function SearchBar({
 			onKeyDown={handleKeyDown}
 			placeholder={placeholder}
 			className={twMerge(
-				"flex items-center gap-1.5 sm:gap-2.5 bg-white shadow-[0_3px_7px_rgba(0,0,0,0.13)] my-1.5 sm:my-3.5 mb-2.5 sm:mb-5.5 px-2.5 sm:px-3.5 py-0.5 sm:py-1.75 rounded-[40px]",
+				"flex items-center gap-1.5 sm:gap-2.5 bg-[#f9fbf7] px-2.5 sm:px-3.5 py-0.5 sm:py-1.75 border border-[#E2E9DA] rounded-[40px]",
 				className,
 			)}
 		/>

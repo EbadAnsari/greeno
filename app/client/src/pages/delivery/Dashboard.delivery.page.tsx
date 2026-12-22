@@ -35,18 +35,27 @@ function formatDeliveryLocation(location?: Address["location"]): string {
 
 export default function DashboardPage() {
 	const { profile } = useDeliveryProfile();
-	const { assignments, activeAssignment, pickupAssignment } =
-		useDeliveryAssignment();
+	const { assignments, pickupAssignment } = useDeliveryAssignment();
 	const { modal } = useModal();
 
-	const completedCount = assignments.filter(
-		(a) => a.status === AssignmentType.Status.Delivered,
+	const orders = assignments?.orders ?? [];
+	const completedCount = orders.filter(
+		(order) => order.status === OrderType.Status.Delivered,
 	).length;
 	const isOnline =
 		profile.presense === DeliveryBoyType.Presence.Online ||
 		profile.availability === DeliveryBoyType.Availability.OnDelivery;
 
+	const activeAssignment =
+		assignments &&
+		assignments.status !== AssignmentType.Status.Delivered &&
+		assignments.status !== AssignmentType.Status.Failed
+			? assignments
+			: null;
 	const activeOrders = activeAssignment?.orders ?? [];
+	const isOutForDelivery =
+		activeAssignment?.status === AssignmentType.Status.PickedUp ||
+		activeAssignment?.status === AssignmentType.Status.OutForDelivery;
 
 	return (
 		<div className="space-y-4 p-4">
@@ -106,8 +115,7 @@ export default function DashboardPage() {
 					<div className="flex justify-between items-center">
 						<span className="inline-flex items-center gap-1.5 bg-amber-50 px-2.5 py-1 border border-amber-200 rounded-full font-bold text-amber-700 text-xs">
 							<Clock className="w-3 h-3" />
-							{activeAssignment.status ===
-							AssignmentType.Status.PickedUp
+							{isOutForDelivery
 								? "Out For Delivery"
 								: "Assigned by Admin"}
 						</span>
@@ -167,7 +175,7 @@ export default function DashboardPage() {
 												{customerPhone && (
 													<a
 														href={`tel:${customerPhone}`}
-														className="inline-flex items-center gap-1 bg-white hover:bg-slate-100 px-2.5 py-1.5 border border-slate-200 rounded-lg font-semibold text-slate-700 text-[11px] transition"
+														className="inline-flex items-center gap-1 bg-white hover:bg-slate-100 px-2.5 py-1.5 border border-slate-200 rounded-lg font-semibold text-[11px] text-slate-700 transition"
 													>
 														<PhoneCall className="w-3 h-3 text-emerald-600" />
 														Call
@@ -179,14 +187,12 @@ export default function DashboardPage() {
 													)}`}
 													target="_blank"
 													rel="noreferrer"
-													className="inline-flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 border border-emerald-200 rounded-lg font-semibold text-emerald-700 text-[11px] transition"
+													className="inline-flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 border border-emerald-200 rounded-lg font-semibold text-[11px] text-emerald-700 transition"
 												>
 													<MapPin className="w-3 h-3 text-emerald-600" />
 													Map
 												</a>
-												{activeAssignment.status ===
-													AssignmentType.Status
-														.PickedUp &&
+												{isOutForDelivery &&
 													order.status !==
 														OrderType.Status
 															.Delivered && (
@@ -208,7 +214,7 @@ export default function DashboardPage() {
 																	},
 																)
 															}
-															className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg font-semibold text-white text-[11px] transition cursor-pointer"
+															className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg font-semibold text-[11px] text-white transition cursor-pointer"
 														>
 															<CheckCircle className="w-3 h-3" />
 															Verify OTP
@@ -223,24 +229,22 @@ export default function DashboardPage() {
 					)}
 
 					{/* Pickup Action */}
-					{activeAssignment.status !==
-						AssignmentType.Status.PickedUp &&
-						activeOrders[0] && (
-							<button
-								type="button"
-								onClick={() =>
-									pickupAssignment(
-										activeAssignment.aid,
-										activeOrders[0].oid,
-										profile.uid,
-									)
-								}
-								className="flex justify-center items-center gap-2 bg-slate-900 shadow-md py-3.5 rounded-2xl w-full font-bold text-white text-sm active:scale-98 transition cursor-pointer"
-							>
-								<PackageCheck className="w-4 h-4 text-emerald-400" />
-								Confirm Pickup at Mandi / Hub
-							</button>
-						)}
+					{!isOutForDelivery && activeOrders[0] && (
+						<button
+							type="button"
+							onClick={() =>
+								pickupAssignment(
+									activeAssignment.aid,
+									activeOrders[0].oid,
+									profile.uid,
+								)
+							}
+							className="flex justify-center items-center gap-2 bg-slate-900 shadow-md py-3.5 rounded-2xl w-full font-bold text-white text-sm active:scale-98 transition cursor-pointer"
+						>
+							<PackageCheck className="w-4 h-4 text-emerald-400" />
+							Confirm Pickup at Mandi / Hub
+						</button>
+					)}
 				</div>
 			) : (
 				<div className="bg-white shadow-xs p-8 border border-slate-100 rounded-3xl text-center">
@@ -273,36 +277,35 @@ export default function DashboardPage() {
 				</div>
 
 				<div className="space-y-2 mt-3">
-					{assignments.length === 0 ? (
+					{orders.length === 0 ? (
 						<p className="py-3 text-slate-400 text-xs text-center">
-							No assignments found.
+							No assigned orders found.
 						</p>
 					) : (
-						assignments.slice(0, 3).map((a) => (
+						orders.slice(0, 3).map((order) => (
 							<div
-								key={a.aid}
+								key={order.oid}
 								className="flex justify-between items-center bg-slate-50 p-2.5 rounded-xl text-xs"
 							>
-								<div>
+								<div className="min-w-0">
 									<p className="font-mono font-bold text-slate-800">
-										#{a.aid.slice(-6).toUpperCase()}
+										#{order.oid.slice(-6).toUpperCase()}
 									</p>
-									<p className="text-[10px] text-slate-400">
-										{a.orders.length}{" "}
-										{a.orders.length === 1
-											? "order"
-											: "orders"}
+									<p className="text-[10px] text-slate-400 truncate">
+										{order.delivery?.address?.details
+											?.fullName || "Customer"}{" "}
+										· ₹{order.price?.totalAmount ?? 0}
 									</p>
 								</div>
 								<span
-									className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-										a.status ===
-										AssignmentType.Status.Delivered
+									className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+										order.status ===
+										OrderType.Status.Delivered
 											? "bg-emerald-100 text-emerald-700"
 											: "bg-amber-100 text-amber-700"
 									}`}
 								>
-									{a.status}
+									{order.status}
 								</span>
 							</div>
 						))

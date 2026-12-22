@@ -13,7 +13,7 @@ import { fetchProducts } from "@utils/fetchProducts";
 import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import { Footer } from "./Footer.layout";
-import { Header } from "./Header.layout";
+import { Header } from "./Header.client.layout";
 
 export function ClientLayout() {
 	const { profile } = useClientProfile();
@@ -70,11 +70,11 @@ export function ClientLayout() {
 	}, [profile]);
 
 	return (
-		<div className="bg-[#fcfcfc] pb-24 md:pb-0 min-h-screen font-sans text-[#1d1d1f] antialiased">
+		<div className="pb-24 md:pb-0 min-h-screen font-sans text-[#1d1d1f] antialiased">
 			<Header />
 
 			{/* Main Routed Page Content with UI/UX Standard Responsive Margins */}
-			<main className="mx-auto px-4 sm:px-6 md:px-8 pt-20 md:pt-24 pb-6 w-full max-w-7xl transition-all">
+			<main className="mx-auto px-4 sm:px-6 md:px-8 md:pt-24 pb-4 w-full max-w-7xl transition-all">
 				<Outlet />
 			</main>
 

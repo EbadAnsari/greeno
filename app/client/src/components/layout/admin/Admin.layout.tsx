@@ -4,12 +4,12 @@ import { AdminSidebar } from "./Sidebar.admin.layout";
 
 export function AdminLayout() {
 	return (
-		<div className="flex bg-[#f8fafc] min-h-screen font-sans text-slate-800">
+		<div className="flex bg-[#f8fafc] h-screen overflow-hidden font-sans text-slate-800">
 			{/* Sidebar navigation */}
 			<AdminSidebar />
 
 			{/* Main Content Area */}
-			<div className="flex flex-col flex-1 min-w-0">
+			<div className="flex flex-col flex-1 min-w-0 overflow-y-auto">
 				<AdminHeader />
 
 				<main className="flex-1 space-y-6 mx-auto p-4 sm:p-6 lg:p-8 w-full max-w-7xl animate-in duration-200 fade-in">

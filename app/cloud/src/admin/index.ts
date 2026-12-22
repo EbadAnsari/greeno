@@ -1,4 +1,4 @@
-export * from "./assignment/index.assignment";
+export * from "./assignment/index.assignment.cloud";
 
 export * from "./changeUserRole.cloud";
 export * from "./manageUser.cloud";
