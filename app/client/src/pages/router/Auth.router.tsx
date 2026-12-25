@@ -17,6 +17,6 @@ export default function AuthRouter() {
 		[Profile.Role.DeliveryBoy]: (
 			<Navigate to={AppRoutes.delivery.dashboard} replace />
 		),
-		[Profile.Role.User]: <Navigate to={AppRoutes.app.home} replace />,
+		[Profile.Role.User]: <Navigate to={AppRoutes.app.shop.index} replace />,
 	}[profile.role];
 }

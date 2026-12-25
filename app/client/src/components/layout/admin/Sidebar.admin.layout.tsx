@@ -124,7 +124,7 @@ export function AdminSidebar() {
 				{/* Footer Quick Links */}
 				<div className="p-4 border-slate-200/60 border-t">
 					<Link
-						to={AppRoutes.app.home}
+						to={AppRoutes.app.shop.index}
 						className="flex items-center gap-3 hover:bg-slate-50 px-3.5 py-2.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 text-sm transition-all"
 					>
 						<Box className="w-5 h-5" />

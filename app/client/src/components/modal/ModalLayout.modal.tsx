@@ -82,7 +82,8 @@ export function ModalLayout({
 				{/* Body */}
 				<div
 					className={twMerge(
-						"flex-1 pt-4 overflow-y-auto",
+						"flex-1 overflow-y-auto",
+						title ? "pt-4" : "",
 						bodyClassName,
 					)}
 				>

@@ -80,7 +80,6 @@ export function AddressSelect({
 												<div className="bg-primary rounded-full w-2 h-2" />
 											)}
 										</div>
-
 										<div className="flex flex-wrap items-center gap-1.5">
 											<span className="bg-emerald-100 px-2 py-0.5 rounded-md font-extrabold text-[10px] text-primary uppercase tracking-wider">
 												{addr.details?.type || "Home"}
@@ -95,7 +94,6 @@ export function AddressSelect({
 											</h4>
 										</div>
 									</div>
-
 									{/* Card Actions: Edit & Delete */}
 									<div className="flex items-center gap-4">
 										<Button
@@ -111,7 +109,6 @@ export function AddressSelect({
 										>
 											<Edit3 className="w-3.5 h-3.5" />
 										</Button>
-
 										<Button
 											variant="ghost"
 											onClick={(e) => {
@@ -126,7 +123,6 @@ export function AddressSelect({
 										</Button>
 									</div>
 								</div>
-
 								{/* Address Text */}
 								<p className="mt-2 pl-6.5 font-medium text-gray-700 text-xs leading-relaxed">
 									{[
@@ -139,7 +135,6 @@ export function AddressSelect({
 										.filter(Boolean)
 										.join(", ")}
 								</p>
-
 								<div className="flex justify-between items-center mt-2 pt-2 pl-6.5 border-gray-100 border-t text-[11px] text-gray-500">
 									<span>
 										{addr.location?.city} -{" "}

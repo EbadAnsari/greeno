@@ -1,6 +1,5 @@
 import { useToast } from "@components/toast/Toast.toast";
-import { useModal } from "@modal";
-import { Bell, X } from "lucide-react";
+import { ModalLayout, useModal } from "@modal";
 import { useState } from "react";
 
 const PREFS_STORAGE_KEY = "greenoNotificationPreferences";
@@ -44,27 +43,7 @@ export function NotificationPreferencesModal() {
 	}
 
 	return (
-		<div className="relative bg-white shadow-[0_8px_40px_#0003] p-6 rounded-[18px] w-full max-w-105 animate-scale-up">
-			<div className="flex justify-between items-center gap-3 mb-4">
-				<div className="flex items-center gap-2.5">
-					<span className="place-items-center grid bg-[#edf8dd] rounded-[10px] w-9 h-9 text-[#287b0b] shrink-0">
-						<Bell className="w-5 h-5" strokeWidth={1.8} />
-					</span>
-					<h2 className="m-0 font-bold text-[#174c0d] text-[21px]">
-						Notification Preferences
-					</h2>
-				</div>
-
-				<button
-					type="button"
-					onClick={event.onClose}
-					aria-label="Close"
-					className="place-items-center grid bg-[#f4faed] hover:bg-[#e3f6cc] rounded-full w-8 h-8 text-[#287b0b] transition-colors cursor-pointer"
-				>
-					<X className="w-4 h-4" />
-				</button>
-			</div>
-
+		<ModalLayout title="Notification Preferences" icon="bell">
 			<div className="space-y-3 mb-5 text-[#151515] text-sm">
 				<label className="flex items-center gap-3 bg-[#f7faf2] p-3 border border-[#e3ecd6] rounded-xl cursor-pointer">
 					<input
@@ -127,6 +106,6 @@ export function NotificationPreferencesModal() {
 					Save
 				</button>
 			</div>
-		</div>
+		</ModalLayout>
 	);
 }

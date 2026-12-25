@@ -26,12 +26,14 @@ export const AppRoutes = {
 	privacy: "/privacy",
 
 	app: {
-		home: "/app/home",
+		categories: {
+			index: "/app/categories",
+			category(category: ProductsType.Category["type"]): string {
+				return `${this.index}/${category}`;
+			},
+		},
 		shop: {
 			index: "/app/shop",
-			category(category: ProductsType.Category["type"]) {
-				return `${this.index}?category=${category}`;
-			},
 			search(query: string) {
 				return `${this.index}?search=${query}`;
 			},

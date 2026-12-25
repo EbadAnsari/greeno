@@ -1,3 +1,4 @@
+import { IconName } from "@components/icons/DynamicIcon";
 import { ProductsType } from "@shared/types";
 
 export interface HealthBox {
@@ -25,7 +26,9 @@ export interface CustomerNotification {
 	message: string;
 	time: string;
 	isRead: boolean;
-	type: "order" | "harvest" | "delivery" | "promo";
+	icon: IconName;
+	className: string;
+	type?: "order" | "harvest" | "delivery" | "promo";
 }
 
 export interface AiNutritionistResponse {

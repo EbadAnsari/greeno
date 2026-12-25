@@ -32,19 +32,16 @@ export function SearchBar({
 			type="search"
 			prefix="search"
 			suffix="mic"
-			prefixClassName="size-4 sm:size-5 stroke-primary mr-1.5 sm:mr-3"
-			suffixClassName="size-4 sm:size-5 stroke-primary ml-1 sm:ml-2"
-			containerClassName="border-0 bg-transparent px-1 sm:px-3"
-			inputClassName="py-2 sm:py-3 text-sm sm:text-lg"
+			prefixClassName="size-3.5 sm:size-4 stroke-primary mr-2"
+			suffixClassName="size-3.5 sm:size-4 stroke-primary ml-2"
+			containerClassName="bg-[#f9fbf7] px-3 sm:px-3.5 border border-[#E2E9DA] focus-within:border-primary/50 rounded-full transition-colors"
+			inputClassName="py-1.5 sm:py-2 text-[13px] sm:text-sm leading-5 placeholder:text-[#7B8670]"
 			aria-label="Search products"
 			value={query}
 			onChange={(e) => onQueryChange(e.target.value)}
 			onKeyDown={handleKeyDown}
 			placeholder={placeholder}
-			className={twMerge(
-				"flex items-center gap-1.5 sm:gap-2.5 bg-[#f9fbf7] px-2.5 sm:px-3.5 py-0.5 sm:py-1.75 border border-[#E2E9DA] rounded-[40px]",
-				className,
-			)}
+			className={twMerge("w-full", className)}
 		/>
 	);
 }

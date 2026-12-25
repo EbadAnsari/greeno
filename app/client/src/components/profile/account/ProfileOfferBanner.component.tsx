@@ -16,21 +16,21 @@ export function ProfileOfferBanner({
 	return (
 		<section
 			aria-label={title}
-			className="flex items-center gap-2.5 md:gap-4 bg-[linear-gradient(155deg,#f1f9e7_65%,#d9f2b7)] shadow-[0_3px_10px_#00000012] hover:shadow-[0_6px_18px_#00000016] p-3.5 md:p-5 rounded-[17px] overflow-hidden transition-shadow"
+			className="flex items-center gap-2.5 sm:gap-3.5 md:gap-4 bg-linear-to-br from-[#F4FAED] via-[#EEF7E2] to-[#E5F1D4] sm:shadow-xs hover:sm:shadow-sm p-3 sm:px-5 sm:py-3.5 md:px-6 md:py-4 border border-[#E2ECD5] hover:border-[#CFE0B8] rounded-[14px] sm:rounded-2xl overflow-hidden transition-all"
 		>
-			<div className="place-items-center grid bg-[#edf8dd] rounded-[10px] w-12.25 md:w-14 h-10 md:h-12 shrink-0">
+			<div className="place-items-center grid bg-white/85 border border-[#D4E4BC] rounded-lg sm:rounded-xl w-9 sm:w-10 md:w-11 h-9 sm:h-10 md:h-11 shrink-0">
 				<BadgePercent
-					className="w-6.5 md:w-7 h-6.5 md:h-7 text-[#287b0b]"
+					className="w-4.5 sm:w-5 h-4.5 sm:h-5 text-[#3D7E1C]"
 					strokeWidth={1.8}
 					aria-hidden="true"
 				/>
 			</div>
 
 			<div className="flex-1 min-w-0">
-				<strong className="block font-bold text-[#151515] text-[17px] md:text-lg leading-snug">
+				<strong className="block font-sans font-bold text-[#111D07] text-[14px] sm:text-base md:text-lg leading-tight tracking-tight">
 					{title}
 				</strong>
-				<p className="m-0 mt-0.5 text-[#414541] text-[13px] md:text-sm leading-snug">
+				<p className="m-0 mt-0.5 font-sans text-[#455139] text-[11px] sm:text-xs md:text-[13px] leading-snug">
 					{subtitle}
 				</p>
 			</div>
@@ -38,7 +38,7 @@ export function ProfileOfferBanner({
 			<button
 				type="button"
 				onClick={onExplore}
-				className="bg-[#246c0b] hover:bg-[#1d5809] max-[380px]:p-2.25 px-3.25 md:px-5 py-2.5 rounded-[25px] focus-visible:outline-[#287b0b] focus-visible:outline-2 focus-visible:outline-offset-2 font-bold text-[13px] text-white max-[380px]:text-[11px] md:text-sm whitespace-nowrap transition-colors cursor-pointer shrink-0"
+				className="inline-flex items-center bg-linear-to-r from-[#589C23] to-[#2F7514] shadow-sm hover:sm:shadow-md hover:brightness-105 px-3 sm:px-4 md:px-5 rounded-full focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2 h-7 sm:h-8 md:h-9 font-sans font-semibold text-[10.5px] text-white sm:text-xs md:text-[13px] whitespace-nowrap active:scale-95 transition-all cursor-pointer shrink-0"
 			>
 				{ctaLabel}
 			</button>

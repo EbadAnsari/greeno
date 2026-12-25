@@ -123,9 +123,9 @@ export function BuildYourBasketBanner({
 				/>
 			</svg>
 
-			<div className="z-10 relative flex flex-col-reverse sm:flex-row items-center sm:justify-between gap-4 sm:gap-6">
-				<div className="z-10 relative flex flex-col items-center sm:items-start w-full sm:w-auto min-w-0 max-w-lg text-center sm:text-left">
-					<div className="inline-flex items-center gap-1.5 bg-white/80 mb-2.5 px-3 py-1 rounded-full ring-[#c5dc9d] ring-1 font-bold text-[10px] sm:text-[11px] text-primary uppercase tracking-wider">
+			<div className="z-10 relative flex sm:flex-row flex-col-reverse sm:justify-between items-center gap-4 sm:gap-6">
+				<div className="z-10 relative flex flex-col items-center sm:items-start w-full sm:w-auto min-w-0 max-w-lg sm:text-left text-center">
+					<div className="inline-flex items-center gap-1.5 bg-white/80 mb-2.5 px-3 py-1 rounded-full ring-[#c5dc9d] ring-1 font-bold text-[10px] text-primary sm:text-[11px] uppercase tracking-wider">
 						<Leaf className="w-3 h-3 shrink-0" />
 						<span>Custom Fresh Selection</span>
 					</div>
@@ -135,7 +135,7 @@ export function BuildYourBasketBanner({
 					</h2>
 					<p
 						className={twMerge(
-							"max-w-md sm:max-w-none text-neutral-700 text-sm sm:text-base leading-relaxed",
+							"sm:max-w-none max-w-md text-neutral-700 text-sm sm:text-base leading-relaxed",
 							showAction && "mb-4 sm:mb-5",
 						)}
 					>
@@ -146,7 +146,7 @@ export function BuildYourBasketBanner({
 						<Link
 							to={AppRoutes.app.basket.index}
 							onClick={onAction}
-							className="inline-flex justify-center items-center gap-2 bg-primary hover:bg-[#256628] shadow-sm hover:shadow-md px-6 py-2.5 rounded-full w-full sm:w-auto max-w-xs sm:max-w-none font-bold text-white text-sm active:scale-[0.98] transition-all duration-200 cursor-pointer"
+							className="inline-flex justify-center items-center gap-2 bg-primary hover:bg-[#256628] shadow-sm hover:shadow-md px-6 py-2.5 rounded-full w-full sm:w-auto sm:max-w-none max-w-xs font-bold text-white text-sm active:scale-[0.98] transition-all duration-200 cursor-pointer"
 						>
 							<span>Build My Basket</span>
 							<ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 duration-200" />
@@ -169,9 +169,9 @@ export function BuildYourBasketBanner({
 						className="absolute inset-2 bg-white/60 blur-2xl rounded-full pointer-events-none"
 					/>
 					<img
-						src="/banners/build-your-basket.png"
+						src="/banners/banner_basket_wicker.webp"
 						alt="Fresh fruit and vegetable basket"
-						className="relative w-44 sm:w-48 md:w-60 lg:w-72 object-contain group-hover:scale-105 transition-transform duration-500 mask-[radial-gradient(closest-side,black_68%,transparent_100%)]"
+						className="relative w-32 sm:w-36 md:w-44 lg:w-52 object-contain group-hover:scale-105 transition-transform duration-500 mask-[radial-gradient(closest-side,black_68%,transparent_100%)]"
 					/>
 				</div>
 			</div>

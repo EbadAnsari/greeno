@@ -1,5 +1,5 @@
+import { IconName } from "@components/icons/DynamicIcon";
 import { Variant } from "@components/ui/Button";
-import { IconName } from "lucide-react/dynamic";
 import { ReactNode } from "react";
 import { create } from "zustand";
 

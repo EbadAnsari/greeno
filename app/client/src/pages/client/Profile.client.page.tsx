@@ -172,60 +172,56 @@ export default function ProfilePage() {
 	const email = profile.details.email?.trim() || undefined;
 
 	return (
-		<div className="mx-auto pt-1 sm:pt-2 pb-8 w-full max-w-162.5 md:max-w-4xl lg:max-w-6xl">
-			<div className="flex flex-col gap-3.5 md:gap-5 lg:gap-6 lg:grid lg:grid-cols-12">
-				<div className="lg:col-span-12">
-					<ProfileTopBar
-						onNotificationsClick={() =>
-							navigate(
-								AppRoutes.app.profile.page("notifications"),
-							)
-						}
-					/>
-				</div>
+		<div className="flex flex-col gap-3.5 md:gap-5 lg:gap-6 lg:grid lg:grid-cols-12 font-sans">
+			<div className="lg:col-span-12">
+				<ProfileTopBar
+					onNotificationsClick={() =>
+						navigate(AppRoutes.app.profile.page("notifications"))
+					}
+				/>
+			</div>
 
-				<div className="lg:col-span-7">
-					<ProfileAccountCard
-						fullName={fullName}
-						phone={phone}
-						email={email}
-						editPage={AppRoutes.app.profile.page("edit")}
-					/>
-				</div>
+			<div className="lg:col-span-7">
+				<ProfileAccountCard
+					fullName={fullName}
+					phone={phone}
+					email={email}
+					editPage={AppRoutes.app.profile.page("edit")}
+				/>
+			</div>
 
-				<div className="lg:col-span-5">
-					<ProfileQuickActions items={quickActions} />
-				</div>
+			<div className="lg:col-span-5">
+				<ProfileQuickActions items={quickActions} />
+			</div>
 
-				<div className="flex flex-col lg:order-1 lg:col-span-7">
-					<ProfileMenuSection
-						title="Shopping & Services"
-						icon={ShoppingCart}
-						items={shoppingItems}
-						variant="tiled"
-					/>
-				</div>
+			<div className="flex flex-col lg:order-1 lg:col-span-7">
+				<ProfileMenuSection
+					title="Shopping & Services"
+					icon={ShoppingCart}
+					items={shoppingItems}
+					variant="tiled"
+				/>
+			</div>
 
-				<div className="lg:order-3 lg:col-span-12">
-					<ProfileOfferBanner
-						onExplore={() =>
-							navigate(AppRoutes.app.profile.page("offer"))
-						}
-					/>
-				</div>
+			<div className="lg:order-3 lg:col-span-12">
+				<ProfileOfferBanner
+					onExplore={() =>
+						navigate(AppRoutes.app.profile.page("offer"))
+					}
+				/>
+			</div>
 
-				<div className="flex flex-col lg:order-2 lg:col-span-5">
-					<ProfileMenuSection
-						title="Settings & Support"
-						icon={Settings}
-						items={settingsItems}
-						variant="compact"
-					/>
-				</div>
+			<div className="flex flex-col lg:order-2 lg:col-span-5">
+				<ProfileMenuSection
+					title="Settings & Support"
+					icon={Settings}
+					items={settingsItems}
+					variant="compact"
+				/>
+			</div>
 
-				<div className="lg:order-4 lg:col-span-12">
-					<ProfileFooterActions />
-				</div>
+			<div className="lg:order-4 lg:col-span-12">
+				<ProfileFooterActions />
 			</div>
 		</div>
 	);

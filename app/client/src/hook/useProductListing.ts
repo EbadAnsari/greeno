@@ -1,6 +1,6 @@
 import { SortOption } from "@components/shop/ShopFilterBar";
 import { ProductsType } from "@shared/types";
-import { ProductStoreState, useProduct } from "@stores/client";
+import { useProduct } from "@stores/client";
 import {
 	getCoreRowModel,
 	getFilteredRowModel,
@@ -15,21 +15,10 @@ import {
 	plpGlobalFilterFn,
 } from "@utils/plp.utils";
 import { useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
 
-function normalizeCategory(category: string | null | undefined): string {
-	const normalized = category?.toLowerCase().trim().replaceAll(" ", "-");
-	return normalized || "all";
-}
-
-function isProductCategory(
-	category: string,
-	products: ProductStoreState["productsByCategory"],
-): category is ProductsType.Category["type"] {
-	return Object.prototype.hasOwnProperty.call(products, category);
-}
-
-export function useProductListing() {
+export function useProductListing(
+	selectedCategory: ProductsType.Category["type"],
+) {
 	const { getAllProducts, productsByCategory: products } = useProduct();
 
 	const allProducts = useMemo(
@@ -37,30 +26,8 @@ export function useProductListing() {
 		[getAllProducts, products],
 	);
 
-	const [searchParams, setSearchParams] = useSearchParams();
 	const [searchQuery, setSearchQuery] = useState("");
 
-	const rawCategory = searchParams.get("category");
-	const selectedCategory = useMemo(
-		() => normalizeCategory(rawCategory),
-		[rawCategory],
-	);
-
-	function setSelectedCategory(category: string) {
-		const normalizedCategory = normalizeCategory(category);
-		if (selectedCategory === normalizedCategory) return;
-
-		const nextParams = new URLSearchParams(searchParams);
-		if (normalizedCategory === "all") {
-			nextParams.delete("category");
-		} else {
-			nextParams.set("category", normalizedCategory);
-		}
-		setSearchParams(nextParams, { replace: true });
-	}
-
-	const [selectedProductType, setSelectedProductType] =
-		useState<PlpFilterParams["selectedProductType"]>("all");
 	const [sortBy, setSortBy] = useState<SortOption>("recommended");
 	const [inStockOnly, setInStockOnly] = useState(false);
 
@@ -72,21 +39,13 @@ export function useProductListing() {
 		let count = 0;
 		if (priceRange !== "all") count++;
 		if (inStockOnly) count++;
-		if (selectedProductType !== "all") count++;
 		return count;
-	}, [priceRange, inStockOnly, selectedProductType]);
+	}, [priceRange, inStockOnly]);
 
 	const handleResetFilters = () => {
 		setPriceRange("all");
 		setInStockOnly(false);
-		setSelectedCategory("all");
-		setSelectedProductType("all");
 		setSearchQuery("");
-	};
-
-	const handleCategoryChange = (cat: string) => {
-		setSelectedCategory(cat);
-		setSelectedProductType("all");
 	};
 
 	// TanStack Table Column Definitions
@@ -96,24 +55,18 @@ export function useProductListing() {
 	const sorting = useMemo(() => mapSortOptionToSorting(sortBy), [sortBy]);
 
 	const categoryProducts = useMemo(() => {
-		if (selectedCategory === "all" || selectedCategory === "boxes") {
-			return allProducts;
-		}
-		if (isProductCategory(selectedCategory, products)) {
-			return products[selectedCategory] ?? [];
-		}
-		return [];
+		if (selectedCategory === "all") return allProducts;
+		return products[selectedCategory];
 	}, [allProducts, products, selectedCategory]);
 
 	// Map Filters to TanStack ColumnFiltersState
 	const columnFilters = useMemo(
 		() =>
 			buildColumnFilters({
-				selectedProductType,
 				priceRange,
 				inStockOnly,
 			}),
-		[selectedProductType, priceRange, inStockOnly],
+		[priceRange, inStockOnly],
 	);
 
 	// TanStack Table Instance
@@ -158,12 +111,6 @@ export function useProductListing() {
 		// Search
 		searchQuery,
 		setSearchQuery,
-
-		// Categories & Types
-		selectedCategory,
-		handleCategoryChange,
-		selectedProductType,
-		setSelectedProductType,
 
 		// Sorting & Stock
 		sortBy,

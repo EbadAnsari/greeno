@@ -127,7 +127,7 @@ export function HelpFaqPage() {
 	});
 
 	return (
-		<div className="space-y-10 mx-auto py-4 max-w-5xl animate-fade-in">
+		<div className="space-y-10 mx-auto animate-fade-in">
 			{/* Hero Header & Search */}
 			<div className="space-y-6 bg-linear-to-br from-[#123115] via-[#1c381e] to-[#254d28] shadow-xl p-8 sm:p-12 rounded-3xl text-white text-center">
 				<div className="inline-flex items-center gap-2 bg-emerald-500/20 px-3.5 py-1 border border-emerald-500/30 rounded-full font-black text-emerald-300 text-xs uppercase tracking-wide">
@@ -209,7 +209,11 @@ export function HelpFaqPage() {
 					filteredFaqs.map((faq) => {
 						const isOpen = expandedId === faq.id;
 						return (
-							<Accordion variant="bordered" size="lg">
+							<Accordion
+								key={faq.id}
+								variant="bordered"
+								size="lg"
+							>
 								<Accordion.Title>
 									<span className="flex items-center gap-2.5 font-extrabold">
 										<span className="bg-emerald-50 px-2 py-0.5 border border-emerald-100 rounded-md font-black text-[10px] text-emerald-800 uppercase tracking-wider shrink-0">

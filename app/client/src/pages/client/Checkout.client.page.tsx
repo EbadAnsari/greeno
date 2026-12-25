@@ -125,7 +125,7 @@ export function CheckoutPage() {
 					before checking out.
 				</p>
 				<Link
-					to={AppRoutes.app.home}
+					to={AppRoutes.app.shop.index}
 					replace
 					className="bg-primary hover:bg-[#256828] shadow-md px-6 py-3 rounded-full font-extrabold text-white text-sm transition-all"
 				>

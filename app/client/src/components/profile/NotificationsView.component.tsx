@@ -1,5 +1,7 @@
 import { CustomerNotification } from "@/src/types";
+import { DynamicIcon } from "@components/icons/DynamicIcon";
 import { useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 const DEFAULT_NOTIFICATIONS: CustomerNotification[] = [
 	{
@@ -9,7 +11,8 @@ const DEFAULT_NOTIFICATIONS: CustomerNotification[] = [
 			"Today's 6:00 PM order cutoff has locked your fresh produce selection into tonight's farm harvest.",
 		time: "2 hours ago",
 		isRead: false,
-		type: "harvest",
+		icon: "sprout",
+		className: "bg-emerald-100 text-primary",
 	},
 	{
 		id: "notif-2",
@@ -18,7 +21,8 @@ const DEFAULT_NOTIFICATIONS: CustomerNotification[] = [
 			"Your order for Nagpur fresh delivery tomorrow (9:00 AM – 12:00 PM) is confirmed.",
 		time: "5 hours ago",
 		isRead: false,
-		type: "order",
+		icon: "shopping-bag",
+		className: "bg-blue-100 text-blue-800",
 	},
 	{
 		id: "notif-3",
@@ -27,7 +31,8 @@ const DEFAULT_NOTIFICATIONS: CustomerNotification[] = [
 			"Our AI-guided packing team is chilling and hygienically sorting produce for morning dispatch.",
 		time: "Yesterday",
 		isRead: true,
-		type: "delivery",
+		icon: "truck",
+		className: "bg-amber-100 text-amber-800",
 	},
 	{
 		id: "notif-4",
@@ -36,7 +41,8 @@ const DEFAULT_NOTIFICATIONS: CustomerNotification[] = [
 			"Fresh carbide-free Alphonso Mangoes are now available in Dharampeth & Civil Lines.",
 		time: "3 days ago",
 		isRead: true,
-		type: "promo",
+		icon: "megaphone",
+		className: "bg-purple-100 text-purple-800",
 	},
 ];
 
@@ -70,24 +76,13 @@ export function NotificationsView() {
 					}`}
 				>
 					<div
-						className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-							notif.type === "harvest"
-								? "bg-emerald-100 text-primary"
-								: notif.type === "order"
-									? "bg-blue-100 text-blue-800"
-									: notif.type === "delivery"
-										? "bg-amber-100 text-amber-800"
-										: "bg-purple-100 text-purple-800"
-						}`}
+						className={twMerge(
+							"flex justify-center items-center rounded-xl w-10 h-10 shrink-0",
+							notif.className,
+						)}
 					>
 						<span className="text-xl material-symbols-outlined">
-							{notif.type === "harvest"
-								? "eco"
-								: notif.type === "order"
-									? "shopping_bag"
-									: notif.type === "delivery"
-										? "local_shipping"
-										: "campaign"}
+							<DynamicIcon name={notif.icon} />
 						</span>
 					</div>
 

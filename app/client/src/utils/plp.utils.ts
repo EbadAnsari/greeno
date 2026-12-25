@@ -218,7 +218,6 @@ export function mapSortOptionToSorting(sortBy: SortOption): SortingState {
 }
 
 export interface PlpFilterParams {
-	selectedProductType: "vegetable" | "fruit" | "all";
 	priceRange: "all" | "under100" | "100to250" | "above250";
 	inStockOnly: boolean;
 }
@@ -231,8 +230,6 @@ export function buildColumnFilters(
 ): ColumnFiltersState {
 	const filters: ColumnFiltersState = [];
 
-	if (params.selectedProductType !== "all")
-		filters.push({ id: "productType", value: params.selectedProductType });
 	if (params.priceRange !== "all")
 		filters.push({ id: "price", value: params.priceRange });
 	if (params.inStockOnly) filters.push({ id: "inStock", value: true });

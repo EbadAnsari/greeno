@@ -20,27 +20,27 @@ export function ProfileAccountCard({
 	return (
 		<section
 			aria-label="Profile overview"
-			className="flex items-center gap-3.5 md:gap-5 bg-[linear-gradient(155deg,#f1f9e7_65%,#d9f2b7)] shadow-[0_3px_10px_#00000012] hover:shadow-[0_6px_18px_#00000016] p-3.5 md:p-6 rounded-[17px] h-full overflow-hidden transition-shadow"
+			className="flex items-center gap-3.5 md:gap-4.5 bg-[#FAFDF8] shadow-[0_1px_2px_rgba(20,31,10,0.03)] p-3.5 sm:p-4 md:p-5 border border-[#EAEFE4] hover:border-[#CFE0B8] rounded-xl sm:rounded-2xl h-full overflow-hidden transition-colors"
 		>
 			{/* Avatar */}
-			<div className="place-items-center grid bg-[#d9efb3] shadow-[0_3px_7px_#0002] border-4 border-white rounded-full w-20.5 max-[380px]:w-16.25 md:w-24 h-20.5 max-[380px]:h-16.25 md:h-24 shrink-0">
+			<div className="place-items-center grid bg-[#EEF7E2] border border-[#D7E7C2] rounded-full w-14 sm:w-16 md:w-18 h-14 sm:h-16 md:h-18 shrink-0">
 				<User
-					className="fill-[#287b0b] w-13.25 max-[380px]:w-10.5 md:w-14 h-13.25 max-[380px]:h-10.5 md:h-14 text-[#287b0b]"
-					strokeWidth={1.6}
+					className="w-7 sm:w-8 md:w-9 h-7 sm:h-8 md:h-9 text-[#3D7E1C]"
+					strokeWidth={1.7}
 					aria-hidden="true"
 				/>
 			</div>
 
 			{/* User Name, Contact & Edit CTA */}
-			<div className="flex-1 pl-3.5 md:pl-5 border-[#8ba86f] border-l min-w-0">
-				<strong className="block font-bold text-[#151515] text-[21px] max-[380px]:text-[17px] md:text-2xl truncate">
+			<div className="flex-1 pl-3.5 md:pl-4.5 border-[#E2ECD5] border-l min-w-0">
+				<strong className="block font-sans font-bold text-[#111D07] text-[15px] min-[390px]:text-base sm:text-[17px] md:text-lg truncate leading-tight tracking-tight">
 					{fullName}
 				</strong>
 
-				<div className="flex flex-wrap items-center gap-x-4 gap-y-1 my-1.5 mb-2.5 text-[#414541] text-sm">
+				<div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 my-1 mb-2.5 font-sans text-[#556348] text-[11px] sm:text-xs md:text-[13px]">
 					<span className="inline-flex items-center gap-1.5 min-w-0">
 						<Phone
-							className="w-4.25 h-4.25 text-[#287b0b] shrink-0"
+							className="w-3.5 h-3.5 text-[#3F7E1C] shrink-0"
 							strokeWidth={1.8}
 							aria-hidden="true"
 						/>
@@ -50,7 +50,7 @@ export function ProfileAccountCard({
 					{showSecondaryEmail && (
 						<span className="hidden sm:inline-flex items-center gap-1.5 min-w-0">
 							<Mail
-								className="w-4 h-4 text-[#287b0b] shrink-0"
+								className="w-3.5 h-3.5 text-[#3F7E1C] shrink-0"
 								strokeWidth={1.8}
 								aria-hidden="true"
 							/>
@@ -61,11 +61,10 @@ export function ProfileAccountCard({
 
 				<Link
 					to={editPage}
-					type="button"
-					className="inline-flex items-center gap-1.75 hover:bg-[#287b0b]/10 px-3.25 md:px-4 py-1.5 md:py-2 border border-[#287b0b] rounded-[30px] focus-visible:outline-[#287b0b] focus-visible:outline-2 focus-visible:outline-offset-2 font-bold text-[#174c0d] text-sm transition-colors cursor-pointer"
+					className="inline-flex items-center gap-1.5 bg-white hover:bg-[#EFF7E4] px-3 sm:px-3.5 py-1.5 border border-[#D4E2C4] hover:border-[#B9D19E] rounded-full focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2 font-sans font-semibold text-[11px] text-secondary sm:text-xs md:text-[13px] active:scale-95 transition-all cursor-pointer"
 				>
 					<Pencil
-						className="w-4.75 h-4.75 text-[#287b0b] shrink-0"
+						className="w-3.5 h-3.5 text-[#3F7E1C] shrink-0"
 						strokeWidth={1.8}
 						aria-hidden="true"
 					/>
@@ -74,15 +73,11 @@ export function ProfileAccountCard({
 			</div>
 
 			<Link
-				type="button"
 				to={editPage}
 				aria-label="Open profile"
-				className="hover:bg-[#287b0b]/10 p-1.5 md:p-2 rounded-full focus-visible:outline-[#287b0b] focus-visible:outline-2 focus-visible:outline-offset-2 text-[#287b0b] transition-colors cursor-pointer shrink-0"
+				className="hover:bg-[#EFF7E4] p-1.5 rounded-full focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2 text-[#7A876E] hover:text-primary transition-colors cursor-pointer shrink-0"
 			>
-				<ChevronRight
-					className="w-4.5 md:w-5 h-4.5 md:h-5"
-					strokeWidth={2}
-				/>
+				<ChevronRight className="w-4 h-4" strokeWidth={2} />
 			</Link>
 		</section>
 	);

@@ -47,11 +47,24 @@ export function Routing() {
 				</Route>
 
 				<Route path="app" element={<Router.Client />}>
-					<Route path="home" element={<Client.HomePage />} />
-					<Route
-						path="shop"
-						element={<Client.ProductListingPage />}
-					/>
+					<Route path="shop" element={<Client.HomePage />} />
+					<Route path="categories" element={<Outlet />}>
+						<Route
+							index
+							element={
+								<Navigate
+									to={AppRoutes.app.categories.category(
+										"all",
+									)}
+									replace
+								/>
+							}
+						/>
+						<Route
+							path=":category"
+							element={<Client.ProductListingPage />}
+						/>
+					</Route>
 					<Route
 						path="product"
 						element={<Client.ProductDescriptionPageLayout />}

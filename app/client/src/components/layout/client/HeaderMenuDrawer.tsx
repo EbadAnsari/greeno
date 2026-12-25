@@ -67,7 +67,7 @@ export function HeaderMenuDrawer({
 	const shopLinks = [
 		{
 			label: "Home",
-			to: AppRoutes.app.home,
+			to: AppRoutes.app.shop.index,
 			icon: Home,
 		},
 		{
@@ -150,7 +150,7 @@ export function HeaderMenuDrawer({
 					<Link
 						to={
 							profile
-								? AppRoutes.app.home
+								? AppRoutes.app.shop.index
 								: AppRoutes.public.landing
 						}
 						onClick={onClose}

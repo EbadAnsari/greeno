@@ -1,36 +1,31 @@
 import { useProductListing } from "@/src/hook";
-import { SearchBar } from "@components/home/SearchBar";
-import { PLPBanner } from "@components/shop/PLPBanner";
 import { PLPHeaderBar } from "@components/shop/PLPHeaderBar";
 import { ProductComponent } from "@components/shop/product";
+import { ProductsType } from "@shared/types";
+import { useParams } from "react-router-dom";
 
 export default function ProductListingPage() {
+	const { category } = useParams<{
+		category: ProductsType.Category["type"];
+	}>();
+	const selectedCategory = category!;
+
 	const {
 		filteredProducts,
-
-		searchQuery,
-		setSearchQuery,
-
-		selectedCategory,
-		handleCategoryChange,
 
 		sortBy,
 		setSortBy,
 
 		handleResetFilters,
-	} = useProductListing();
+	} = useProductListing(selectedCategory);
 
 	return (
 		<div className="min-h-screen">
-			{/* Header Search Component */}
-			<SearchBar query={searchQuery} onQueryChange={setSearchQuery} />
-
-			<PLPBanner />
+			{/* <PLPBanner activeCategory={selectedCategory} /> */}
 
 			<PLPHeaderBar
 				itemCount={filteredProducts.length}
 				selectedCategory={selectedCategory}
-				onSelectCategory={handleCategoryChange}
 				onSortClick={() =>
 					setSortBy(
 						sortBy === "price-low" ? "price-high" : "price-low",

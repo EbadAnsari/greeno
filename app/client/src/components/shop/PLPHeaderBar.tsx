@@ -1,15 +1,14 @@
 import { useProductListing } from "@/src/hook";
 import { ModalType, useModal } from "@modal";
+import { ProductsType } from "@shared/types";
 import { ArrowUpDown, SlidersHorizontal } from "lucide-react";
-import { Categories } from "./Categories";
 import { ShopFilterModal } from "./ShopFilterModal";
 
 interface ProductHeaderBarProps {
 	title?: string;
 	itemCount: number;
-	selectedCategory: string;
+	selectedCategory: ProductsType.Category["type"];
 
-	onSelectCategory: (category: string) => void;
 	onSortClick?: () => void;
 }
 
@@ -17,7 +16,6 @@ export function PLPHeaderBar({
 	title = "All Products",
 	itemCount,
 	selectedCategory,
-	onSelectCategory,
 	onSortClick,
 }: ProductHeaderBarProps) {
 	const {
@@ -28,14 +26,14 @@ export function PLPHeaderBar({
 		setPriceRange,
 		setInStockOnly,
 		handleResetFilters,
-	} = useProductListing();
+	} = useProductListing("all");
 
 	const { modal } = useModal();
 	return (
 		<section className="my-2">
 			<div className="flex flex-wrap justify-between items-center gap-2 my-2">
 				<div className="flex flex-wrap items-baseline gap-2">
-					<h1 className="m-0 font-[Georgia,serif] font-bold text-[#103d18] text-[25px]">
+					<h1 className="m-0 font-bold text-[#103d18] text-[25px]">
 						{title}
 					</h1>
 					<span className="text-[#6b7280] text-[14px]">
@@ -81,10 +79,7 @@ export function PLPHeaderBar({
 				</div>
 			</div>
 
-			<Categories
-				selectedCategory={selectedCategory}
-				onSelectCategory={onSelectCategory}
-			/>
+			{/* <Categories selectedCategory={selectedCategory} /> */}
 		</section>
 	);
 }

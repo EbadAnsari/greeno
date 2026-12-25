@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 export function LandingPage() {
 	return (
 		<Link
-			to={AppRoutes.app.home}
+			to={AppRoutes.app.shop.index}
 			className="top-0 left-0 z-50 fixed bg-white w-dvw h-dvh"
 		>
 			<img

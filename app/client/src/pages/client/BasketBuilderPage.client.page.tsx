@@ -261,7 +261,7 @@ export default function BasketBuilderPage() {
 	}
 
 	return (
-		<div className="space-y-5 mx-auto pb-24 max-w-6xl">
+		<div className="space-y-5 mx-auto pb-24">
 			{/* Hero Banner (Predefined BuildYourBasketBanner) */}
 			<BuildYourBasketBanner
 				showAction={false}

@@ -9,16 +9,16 @@ export function BottomNav() {
 	const navItems = [
 		{
 			label: "Home",
-			to: AppRoutes.app.home,
+			to: AppRoutes.app.shop.index,
 			icon: Home,
-			isActive: pathname === AppRoutes.app.home,
+			isActive: pathname === AppRoutes.app.shop.index,
 		},
 		{
 			label: "Categories",
-			to: AppRoutes.app.shop.index,
+			to: AppRoutes.app.categories.index,
 			icon: LayoutGrid,
 			isActive:
-				pathname.startsWith(AppRoutes.app.shop.index) ||
+				pathname.startsWith(AppRoutes.app.categories.index) ||
 				pathname.startsWith(AppRoutes.app.product.index),
 		},
 		{

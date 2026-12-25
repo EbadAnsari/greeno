@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export function Footer() {
+export function ClientFooter() {
 	const { modal } = useModal();
 	const exploreProduce: {
 		label: string;
@@ -98,7 +98,7 @@ export function Footer() {
 								({ label, category }, index) => (
 									<li key={index}>
 										<Link
-											to={AppRoutes.app.shop.category(
+											to={AppRoutes.app.categories.category(
 												category,
 											)}
 											className="hover:text-primary text-left transition-colors"

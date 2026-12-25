@@ -33,32 +33,15 @@ export function AddressesView() {
 
 	return (
 		<>
-			{/* Address List */}
-			<div className="space-y-3">
-				<AddressSelect
-					address={address}
-					selectedAddress={defaultAddress}
-					onSelectAddress={handleSelectAddress}
-					onAddAddress={handleAddAddress}
-					onEditAddress={handleEditAddress}
-					// onDeleteAddress={handleDeleteAddress}
-				/>
+			<AddressSelect
+				address={address}
+				selectedAddress={defaultAddress}
+				onSelectAddress={handleSelectAddress}
+				onAddAddress={handleAddAddress}
+				onEditAddress={handleEditAddress}
+			/>
 
-				{/* <Button
-					onClick={() => {
-						modal({
-							type: ModalType.Modal,
-							name: <AddressModal />,
-						});
-					}}
-					prefix="map-pin-plus"
-					className="flex justify-center items-center gap-2 bg-emerald-50/40 hover:bg-emerald-50 py-3.5 border-2 border-emerald-600 border-dashed rounded-2xl w-full font-black text-primary text-xs transition-colors"
-				>
-					<span>ADD NEW DELIVERY ADDRESS</span>
-				</Button> */}
-			</div>
-
-			<div className="flex items-start gap-2.5 bg-gray-50 p-3.5 border border-gray-100 rounded-2xl text-gray-600 text-xs">
+			<div className="flex items-start gap-2.5 bg-gray-50 mt-4 p-3.5 border border-gray-100 rounded-2xl text-gray-600 text-xs">
 				<Verified className="stroke-primary" size={16} />
 				<p className="font-medium text-[11px] leading-snug">
 					Addresses saved here will automatically be available at

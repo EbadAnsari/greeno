@@ -43,7 +43,7 @@ export default function AdminRouter() {
 	else if (profile.details.isBlocked)
 		return <Navigate to={AppRoutes.blocked} replace />;
 	else if (profile.role === Profile.Role.User)
-		return <Navigate to={AppRoutes.app.home} replace />;
+		return <Navigate to={AppRoutes.app.shop.index} replace />;
 	else if (profile.role === Profile.Role.DeliveryBoy)
 		return <Navigate to={AppRoutes.delivery.dashboard} replace />;
 
