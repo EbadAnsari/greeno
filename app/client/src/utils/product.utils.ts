@@ -1,5 +1,5 @@
-import { CATEGORIES_LIST } from "@components/home/CategoryBanner";
 import { IconName } from "@components/icons/DynamicIcon";
+import { CATEGORIES_LIST } from "@components/shop/product/CategoryListing";
 import { InputComponentProps, SelectOption } from "@components/ui/Input.ui";
 import { Product, ProductSchema, ProductsType, Vomit } from "@shared/types";
 import {
@@ -18,7 +18,7 @@ export type ProductFormOutput =
 	| ProductSchema.Types.Create
 	| ProductSchema.Types.Update;
 
-export type ProductCategoryType = ProductsType.Category["type"];
+export type ProductCategoryType = Exclude<ProductsType.Category["type"], "all">;
 
 export type ProductFormInputConfig = {
 	span: "small" | "large";
@@ -39,13 +39,6 @@ export const CATEGORY_PRESETS: Record<
 	fruits: { label: "Fruits", icon: "apple" },
 	flowers: { label: "Flowers", icon: "flower-2" },
 	"cut-veg": { label: "Cut Veg", icon: "utensils" },
-};
-
-const LEGACY_CATEGORY_MAP: Record<string, ProductCategoryType> = {
-	vegetable: "vegetables",
-	fruit: "fruits",
-	bouquet: "flowers",
-	ready: "cut-veg",
 };
 
 export const CATEGORY_OPTIONS: SelectOption[] = (

@@ -135,7 +135,7 @@ export function CheckoutPage() {
 		);
 
 	return (
-		<div className="mx-auto max-w-5xl min-h-screen">
+		<div className="mx-auto max-w-5xl">
 			{/* Validation Error Banner */}
 			{validationError && (
 				<div className="mx-auto mb-4 px-4 animate-fade-in">

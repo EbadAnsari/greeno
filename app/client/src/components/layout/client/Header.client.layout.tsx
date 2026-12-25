@@ -1,6 +1,6 @@
-import { CATEGORIES_LIST } from "@components/home/CategoryBanner";
 import { SearchBar } from "@components/home/SearchBar";
 import { DynamicIcon } from "@components/icons/DynamicIcon";
+import { CATEGORIES_LIST } from "@components/shop/product/CategoryListing";
 import { Button } from "@components/ui/Button";
 import { AddressModal, LocationModal, ModalType, useModal } from "@modal";
 import { AppRoutes } from "@routes";
@@ -17,7 +17,7 @@ function LocationModalBackdrop() {
 
 	return (
 		<div
-			className="z-40 fixed inset-0 flex justify-center items-center bg-black/60 backdrop-blur-xs p-4 w-screen h-screen animate-fade-in"
+			className="z-40 fixed inset-0 flex justify-center items-center bg-black/60 backdrop-blur-xs p-4 w-screen animate-fade-in"
 			onClick={(e) => {
 				if (e.target === e.currentTarget) event.onClose();
 			}}
@@ -181,7 +181,7 @@ export function ClientHeader() {
 					{isCategoriesRoute && activeCategory && (
 						<nav
 							aria-label="Product Categories"
-							className="flex items-center gap-1 min-[390px]:gap-1.5 sm:gap-2 md:gap-2.5 lg:gap-3 bg-white pt-0.5 sm:pt-1 pb-2 overflow-x-auto no-scrollbar"
+							className="flex items-center gap-1 sm:gap-2 min-[390px]:gap-1.5 md:gap-2.5 lg:gap-3 bg-white pt-0.5 sm:pt-1 pb-2 overflow-x-auto no-scrollbar"
 						>
 							{CATEGORIES_LIST.map((cat) => {
 								const isActive = activeCategory === cat.type;

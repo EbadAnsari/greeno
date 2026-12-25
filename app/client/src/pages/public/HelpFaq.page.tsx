@@ -1,4 +1,4 @@
-import Accordion from "@components/ui/Accordion.ui";
+import { Accordion } from "@components/ui/Accordion.ui";
 import { Input } from "@components/ui/Input.ui";
 import { Mail, MapPin, Phone, SearchX } from "lucide-react";
 import { useState } from "react";

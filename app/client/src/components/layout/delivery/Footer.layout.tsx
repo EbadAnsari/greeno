@@ -5,7 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 
 export function Footer() {
 	const location = useLocation();
-	const activeAssignment = useDeliveryAssignment((s) => s.activeAssignment);
+	const activeAssignment = useDeliveryAssignment((s) => s.assignments);
 
 	const navItems = [
 		{ path: AppRoutes.delivery.dashboard, label: "Home", icon: Home },

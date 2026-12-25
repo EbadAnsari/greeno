@@ -1,21 +1,18 @@
+import { ProductComponent } from "@components/shop/product";
 import { Button } from "@components/ui/Button";
 import { ModalLayout, useModal } from "@modal";
-import { Product } from "@shared/types";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Cart, Product } from "@shared/types";
 import { useState } from "react";
 
-export interface ReviewBasketEntry {
-	product: Product;
-	quantity: number;
-}
+export interface BasketEntry extends Pick<Cart, "product" | "quantity"> {}
 
 interface ReviewBasketModalProps {
 	basketType: string;
 	budget: number | null;
-	initialItems: ReviewBasketEntry[];
+	initialItems: BasketEntry[];
 	onQuantityChange: (product: Product, delta: number) => void;
 	onRemoveItem: (pid: string) => void;
-	onCommitToCart: (items: ReviewBasketEntry[]) => Promise<void>;
+	onCommitToCart: (items: BasketEntry[]) => Promise<void>;
 }
 
 export function ReviewBasketModal({
@@ -37,12 +34,12 @@ export function ReviewBasketModal({
 	const totalPacks = items.reduce((sum, entry) => sum + entry.quantity, 0);
 	const overBudget = budget !== null && totalAmount > budget;
 
-	function adjustItem(entry: ReviewBasketEntry, delta: number) {
-		onQuantityChange(entry.product, delta);
+	function adjustItem(product: Product, delta: number) {
+		onQuantityChange(product, delta);
 		setItems((prev) =>
 			prev
 				.map((item) =>
-					item.product.pid === entry.product.pid
+					item.product.pid === product.pid
 						? { ...item, quantity: item.quantity + delta }
 						: item,
 				)
@@ -70,6 +67,7 @@ export function ReviewBasketModal({
 		<ModalLayout
 			title="Review Your Basket"
 			subtitle={`${basketType} Basket · ${budget !== null ? `Budget ₹${budget}` : "No limit"}`}
+			icon="list-checks"
 		>
 			<div className="flex-1 space-y-2.5 pr-1 overflow-y-auto">
 				{items.length === 0 ? (
@@ -80,65 +78,19 @@ export function ReviewBasketModal({
 					</div>
 				) : (
 					items.map((entry) => (
-						<div
+						<ProductComponent.Card
 							key={entry.product.pid}
-							className="flex items-center gap-3 bg-[#fcfdfb] p-2.5 border border-[#e6ebe2] rounded-2xl"
-						>
-							<img
-								src={entry.product.media.image}
-								alt={entry.product.name}
-								className="bg-white p-1 border border-[#edf0ea] rounded-xl w-14 h-14 object-contain shrink-0"
-							/>
-							<div className="flex-1 min-w-0">
-								<h4 className="font-bold text-[#172019] text-sm truncate">
-									{entry.product.name}
-								</h4>
-								<p className="text-[#52604f] text-xs">
-									{entry.product.pricing.unit} · ₹
-									{entry.product.pricing.price}
-								</p>
-							</div>
-
-							<div className="flex items-center gap-1 bg-[#eaf8d9] px-1.5 py-1 rounded-full font-bold text-[#17520e] text-xs shrink-0">
-								<button
-									type="button"
-									onClick={() => adjustItem(entry, -1)}
-									aria-label={`Decrease ${entry.product.name}`}
-									className="flex justify-center items-center hover:bg-white/70 rounded-full w-6 h-6 cursor-pointer"
-								>
-									<Minus className="w-3 h-3" />
-								</button>
-								<span className="min-w-4 text-center">
-									{entry.quantity}
-								</span>
-								<button
-									type="button"
-									onClick={() => adjustItem(entry, 1)}
-									aria-label={`Increase ${entry.product.name}`}
-									className="flex justify-center items-center hover:bg-white/70 rounded-full w-6 h-6 cursor-pointer"
-								>
-									<Plus className="w-3 h-3" />
-								</button>
-							</div>
-
-							<b className="min-w-12 font-bold text-[#172019] text-sm text-right shrink-0">
-								₹{entry.product.pricing.price * entry.quantity}
-							</b>
-
-							<button
-								type="button"
-								onClick={() => removeEntry(entry.product.pid)}
-								aria-label={`Remove ${entry.product.name}`}
-								className="p-1 text-gray-400 hover:text-rose-600 transition-colors cursor-pointer shrink-0"
-							>
-								<Trash2 className="w-4 h-4" />
-							</button>
-						</div>
+							variant="review-basket"
+							product={entry.product}
+							quantity={entry.quantity}
+							onQuantityChange={adjustItem}
+							onRemove={removeEntry}
+						/>
 					))
 				)}
 			</div>
 
-			<div className="bg-[#f3f8ee] mb-4 p-3 border border-[#dce5d7] rounded-2xl text-xs">
+			<div className="bg-[#f3f8ee] mt-2 mb-4 p-3 border border-[#dce5d7] rounded-2xl text-xs">
 				<div className="flex justify-between items-center font-semibold text-[#172019]">
 					<span>
 						{items.length} products · {totalPacks}{" "}
@@ -173,7 +125,6 @@ export function ReviewBasketModal({
 				<Button
 					type="button"
 					variant="primary"
-					tone="solid"
 					loading={submitting}
 					disabled={items.length === 0}
 					onClick={handleAddAllToCart}

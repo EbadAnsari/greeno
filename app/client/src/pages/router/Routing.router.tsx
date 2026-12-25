@@ -74,7 +74,7 @@ export function Routing() {
 							element={<Client.ProductDescriptionPage />}
 						/>
 					</Route>
-					<Route path="basket" element={<Client.BasketLayout />}>
+					<Route path="basket" element={<Outlet />}>
 						<Route index element={<Client.BasketBuilderPage />} />
 					</Route>
 					<Route path="cart" element={<Client.CartPage />} />

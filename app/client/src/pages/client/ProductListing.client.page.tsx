@@ -20,9 +20,8 @@ export default function ProductListingPage() {
 	} = useProductListing(selectedCategory);
 
 	return (
-		<div className="min-h-screen">
+		<>
 			{/* <PLPBanner activeCategory={selectedCategory} /> */}
-
 			<PLPHeaderBar
 				itemCount={filteredProducts.length}
 				selectedCategory={selectedCategory}
@@ -34,9 +33,10 @@ export default function ProductListingPage() {
 			/>
 
 			<ProductComponent.Grid
+				variant="compact"
 				products={filteredProducts}
 				onResetFilters={handleResetFilters}
 			/>
-		</div>
+		</>
 	);
 }

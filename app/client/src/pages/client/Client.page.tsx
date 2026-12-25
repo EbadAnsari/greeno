@@ -45,12 +45,6 @@ export namespace Client {
 			skeleton={<Skeleton.Client.ProductDescription />}
 		/>
 	);
-	export const BasketLayout = () => (
-		<LazyLoadingWrapper
-			callerUrl={callerURL}
-			path="BasketLayout.client.page.tsx"
-		/>
-	);
 	export const BasketBuilderPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={callerURL}

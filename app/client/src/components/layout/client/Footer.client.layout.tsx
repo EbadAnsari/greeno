@@ -26,7 +26,7 @@ export function ClientFooter() {
 
 	return (
 		<footer className="bg-white border-gray-200/80 border-t w-full text-gray-800">
-			<div className="space-y-8 mx-auto px-4 sm:px-6 md:px-8 pt-10 pb-6 max-w-7xl">
+			<div className="space-y-8 mx-auto px-4 sm:px-6 md:px-8 pt-10 sm:pb-6 max-w-7xl">
 				<div className="gap-6 grid grid-cols-1 md:grid-cols-12 pb-6 border-gray-100 border-b">
 					{/* Brand Info */}
 					<div className="space-y-3 md:col-span-6">

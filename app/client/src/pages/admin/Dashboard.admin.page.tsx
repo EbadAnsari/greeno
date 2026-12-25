@@ -1,8 +1,4 @@
-import {
-	MetricCard,
-	MetricCardProps,
-	OrderTable,
-} from "@components/admin";
+import { MetricCard, MetricCardProps, OrderTable } from "@components/admin";
 import { AppRoutes } from "@routes";
 import { OrderType } from "@shared/types";
 import { usePage } from "@stores";
@@ -65,7 +61,7 @@ export default function DashboardPage() {
 		},
 		{
 			title: "Customers List",
-			value: users.length,
+			value: users.user.length,
 			subtitle: "Registered users",
 			icon: <Users className="w-5 h-5" />,
 			colorScheme: "blue",

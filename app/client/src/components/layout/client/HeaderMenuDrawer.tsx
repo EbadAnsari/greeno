@@ -1,4 +1,4 @@
-import { CATEGORIES_LIST } from "@components/home/CategoryBanner";
+import { CATEGORIES_LIST } from "@components/shop/product/CategoryListing";
 import { AppRoutes } from "@routes";
 import { Profile } from "@shared/types";
 import {

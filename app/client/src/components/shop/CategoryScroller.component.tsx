@@ -1,5 +1,5 @@
-import { CATEGORIES_LIST } from "@components/home/CategoryBanner";
 import { DynamicIcon } from "@components/icons/DynamicIcon";
+import { CATEGORIES_LIST } from "./product/CategoryListing";
 
 interface CategoryScrollerProps {
 	selectedCategory: string;

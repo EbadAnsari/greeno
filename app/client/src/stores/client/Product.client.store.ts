@@ -13,11 +13,20 @@ export interface CategoryMeta {
 
 export interface ProductStoreState {
 	loading: boolean;
-	productsByCategory: Record<ProductsType.Category["type"], Product[]>;
+	productsByCategory: Record<
+		Exclude<ProductsType.Category["type"], "all">,
+		Product[]
+	>;
 
-	categoryMeta: Record<ProductsType.Category["type"], CategoryMeta>;
+	categoryMeta: Record<
+		Exclude<ProductsType.Category["type"], "all">,
+		CategoryMeta
+	>;
 
-	next(category: ProductsType.Category["type"], n: number): Promise<void>;
+	next(
+		category: Exclude<ProductsType.Category["type"], "all">,
+		n: number,
+	): Promise<void>;
 
 	initializeProducts(products: ProductStoreState["productsByCategory"]): void;
 	getAllProducts(): Product[];
@@ -26,7 +35,7 @@ export interface ProductStoreState {
 
 export const useProduct = create<ProductStoreState>((set, get) => {
 	function updateCategoryMeta(
-		category: ProductsType.Category["type"],
+		category: Exclude<ProductsType.Category["type"], "all">,
 		meta: Partial<CategoryMeta>,
 		products: Product[],
 	) {

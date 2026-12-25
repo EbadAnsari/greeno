@@ -33,6 +33,10 @@
 	--color-info-subtle: var(--color-sky-50);
 	--color-info-border: var(--color-sky-300);
 	--color-info-text: var(--color-sky-800);
+
+	/* 3D Button Gradient Colors */
+	--color-3d-from: #438e0a;
+	--color-3d-to: #205c0c;
 }
 
 @layer base {

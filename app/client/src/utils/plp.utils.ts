@@ -236,3 +236,11 @@ export function buildColumnFilters(
 
 	return filters;
 }
+
+export function calculateDiscount(product: Product) {
+	return Math.round(
+		((product.pricing.originalPrice - product.pricing.price) /
+			product.pricing.originalPrice) *
+			100,
+	);
+}

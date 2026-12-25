@@ -58,10 +58,10 @@ export function ProductDescriptionPageLayout() {
 	];
 
 	return (
-		<div className="min-h-screen animate-fade-in">
+		<div className="animate-fade-in">
 			<Outlet />
 			{/* Freshness & Produce Quality Standards Section */}
-			<div className="mt-14 pt-8 border-gray-100 border-t">
+			<div className="mt-4 pt-4 border-gray-100 border-t">
 				<div className="max-w-4xl">
 					<h3 className="flex items-center gap-2 mb-4 font-extrabold text-emerald-800 text-sm uppercase tracking-widest">
 						<Verified className="stroke-emerald-600" />

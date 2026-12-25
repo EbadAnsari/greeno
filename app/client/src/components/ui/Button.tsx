@@ -60,6 +60,12 @@ export const VariantTokens = {
 		border: "border-info-border",
 		text: "text-info-text",
 	},
+	"3d": {
+		subtle: "bg-linear-to-b from-secondary-subtle to-[#dcecc8] border border-secondary-border text-secondary shadow-xs hover:brightness-[0.98] active:scale-[0.99] focus-visible:ring-secondary/35",
+		solid: "bg-linear-to-b from-3d-from to-3d-to text-white shadow-sm hover:brightness-105 active:scale-[0.99] focus-visible:ring-primary/35",
+		border: "border-3d-to",
+		text: "text-3d-from",
+	},
 } as const;
 
 export type Variant = keyof typeof VariantTokens;
@@ -75,6 +81,7 @@ export const VariantColors: Record<Variant, string> = {
 	success: VariantTokens.success.subtle,
 	warning: VariantTokens.warning.subtle,
 	info: VariantTokens.info.subtle,
+	"3d": VariantTokens["3d"].solid,
 };
 
 /**
@@ -126,7 +133,7 @@ export interface ButtonProps extends Vomit<
 > {
 	variant?: Variant;
 	/**
-	 * Defaults to "solid" for the "primary" variant and "subtle" (light bg + prominent border/text)
+	 * Defaults to "solid" for "primary" and "3d" variants, and "subtle" (light bg + prominent border/text)
 	 * for all other semantic variants.
 	 */
 	tone?: Tone;
@@ -172,7 +179,8 @@ export function Button({
 		typeof loading === "number";
 
 	const resolvedTone: Tone =
-		tone ?? (variant === "primary" ? "solid" : "subtle");
+		tone ??
+		(variant === "primary" || variant === "3d" ? "solid" : "subtle");
 	const variantStyle =
 		VariantTokens[variant]?.[resolvedTone] ?? VariantColors[variant];
 	const sizeToken = SizeTokens[size] ?? SizeTokens.md;

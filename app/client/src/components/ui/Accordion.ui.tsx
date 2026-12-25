@@ -1,9 +1,15 @@
 import { ChevronDown } from "lucide-react";
 import {
 	Children,
+	createContext,
 	isValidElement,
 	PropsWithChildren,
+	useCallback,
+	useContext,
+	useEffect,
 	useId,
+	useMemo,
+	useRef,
 	useState,
 } from "react";
 import { twMerge } from "tailwind-merge";
@@ -13,6 +19,109 @@ export type AccordionSize = "sm" | "md" | "lg";
 
 export interface AccordionSlotProps extends PropsWithChildren {
 	className?: string;
+}
+
+interface AccordionGroupContextValue {
+	activeValue: string | null;
+	collapsible: boolean;
+	variant?: AccordionVariant;
+	size?: AccordionSize;
+	disabled?: boolean;
+	onItemToggle: (id: string, nextOpen: boolean) => void;
+	registerDefaultOpen: (id: string) => void;
+}
+
+const AccordionGroupContext = createContext<AccordionGroupContextValue | null>(
+	null,
+);
+
+interface GroupProps extends PropsWithChildren {
+	value?: string | null;
+	defaultValue?: string | null;
+	onValueChange?: (value: string | null) => void;
+	collapsible?: boolean;
+	variant?: AccordionVariant;
+	size?: AccordionSize;
+	disabled?: boolean;
+	className?: string;
+}
+
+function Group({
+	children,
+	value,
+	defaultValue,
+	onValueChange,
+	collapsible = true,
+	variant,
+	size,
+	disabled,
+	className,
+}: Readonly<GroupProps>) {
+	const isControlled = value !== undefined;
+	const hasExplicitDefault = defaultValue !== undefined;
+	const [internalValue, setInternalValue] = useState<string | null>(
+		defaultValue ?? null,
+	);
+	const hasAppliedChildDefaultRef = useRef(false);
+
+	const activeValue = isControlled ? value : internalValue;
+
+	const onItemToggle = useCallback(
+		(id: string, nextOpen: boolean) => {
+			const resolvedValue = nextOpen ? id : collapsible ? null : id;
+
+			if (!isControlled) {
+				setInternalValue(resolvedValue);
+			}
+
+			if (resolvedValue !== activeValue) {
+				onValueChange?.(resolvedValue);
+			}
+		},
+		[activeValue, collapsible, isControlled, onValueChange],
+	);
+
+	const registerDefaultOpen = useCallback(
+		(id: string) => {
+			if (
+				isControlled ||
+				hasExplicitDefault ||
+				hasAppliedChildDefaultRef.current
+			) {
+				return;
+			}
+			hasAppliedChildDefaultRef.current = true;
+			setInternalValue((prev) => prev ?? id);
+		},
+		[hasExplicitDefault, isControlled],
+	);
+
+	const contextValue = useMemo<AccordionGroupContextValue>(
+		() => ({
+			activeValue,
+			collapsible,
+			variant,
+			size,
+			disabled,
+			onItemToggle,
+			registerDefaultOpen,
+		}),
+		[
+			activeValue,
+			collapsible,
+			variant,
+			size,
+			disabled,
+			onItemToggle,
+			registerDefaultOpen,
+		],
+	);
+
+	return (
+		<AccordionGroupContext.Provider value={contextValue}>
+			<div className={twMerge("space-y-2.5", className)}>{children}</div>
+		</AccordionGroupContext.Provider>
+	);
 }
 
 function Title({ children, className }: Readonly<AccordionSlotProps>) {
@@ -30,6 +139,7 @@ function Content({ children, className }: Readonly<AccordionSlotProps>) {
 }
 
 export interface AccordionProps extends PropsWithChildren {
+	value?: string;
 	variant?: AccordionVariant;
 	size?: AccordionSize;
 	defaultOpen?: boolean;
@@ -101,24 +211,45 @@ const SIZE_STYLES: Record<
 	},
 };
 
+// TODO
 function Accordion({
 	children,
-	variant = "bordered",
-	size = "md",
+	value,
+	variant: variantProp,
+	size: sizeProp,
 	defaultOpen = false,
 	open,
 	onOpenChange,
-	disabled = false,
+	disabled: disabledProp,
 	className,
 	contentClassName,
 }: Readonly<AccordionProps>) {
+	const group = useContext(AccordionGroupContext);
 	const [internalOpen, setInternalOpen] = useState(defaultOpen);
 	const baseId = useId();
+	const itemId = value ?? baseId;
 	const triggerId = `${baseId}-trigger`;
 	const panelId = `${baseId}-panel`;
+	const didRegisterDefaultRef = useRef(false);
+
+	const variant = variantProp ?? group?.variant ?? "bordered";
+	const size = sizeProp ?? group?.size ?? "md";
+	const disabled = disabledProp ?? group?.disabled ?? false;
+
+	useEffect(() => {
+		if (didRegisterDefaultRef.current) return;
+		didRegisterDefaultRef.current = true;
+		if (defaultOpen && group) {
+			group.registerDefaultOpen(itemId);
+		}
+	}, [defaultOpen, group, itemId]);
 
 	const isControlled = open !== undefined;
-	const isOpen = isControlled ? open : internalOpen;
+	const isOpen = isControlled
+		? open
+		: group
+			? group.activeValue === itemId
+			: internalOpen;
 
 	const elements = Children.toArray(children);
 
@@ -133,9 +264,17 @@ function Accordion({
 	function handleToggle() {
 		if (disabled) return;
 		const nextOpen = !isOpen;
-		if (!isControlled) {
-			setInternalOpen(nextOpen);
+		if (isControlled) {
+			onOpenChange?.(nextOpen);
+			return;
 		}
+		if (group) {
+			if (!nextOpen && !group.collapsible) return;
+			group.onItemToggle(itemId, nextOpen);
+			onOpenChange?.(nextOpen);
+			return;
+		}
+		setInternalOpen(nextOpen);
 		onOpenChange?.(nextOpen);
 	}
 
@@ -229,8 +368,8 @@ function Accordion({
 	);
 }
 
+Accordion.Group = Group;
 Accordion.Title = Title;
 Accordion.Content = Content;
 
 export { Accordion };
-export default Accordion;
