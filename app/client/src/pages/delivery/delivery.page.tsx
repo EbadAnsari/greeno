@@ -6,21 +6,21 @@ export namespace Delivery {
 	export const DashboardPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={deliveryCallerURL}
-			path="Dashboard.delivery.page.tsx"
+			file="Dashboard.delivery.page.tsx"
 		/>
 	);
 
 	export const OrdersPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={deliveryCallerURL}
-			path="Orders.delivery.page.tsx"
+			file="Orders.delivery.page.tsx"
 		/>
 	);
 
 	export const ProfilePage = () => (
 		<LazyLoadingWrapper
 			callerUrl={deliveryCallerURL}
-			path="Profile.delivery.page.tsx"
+			file="Profile.delivery.page.tsx"
 		/>
 	);
 }

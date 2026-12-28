@@ -10,7 +10,7 @@ export function MiniProductCard({ product }: MiniCardVariantProps) {
 	const cartProduct = getCartProductByID(product.pid);
 
 	return (
-		<article className="relative flex flex-col justify-between bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] p-2.5 border border-[#edf0ea] rounded-[14px] min-w-0 overflow-hidden">
+		<article className="relative flex flex-col justify-between bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] p-2.5 border border-[#edf0ea] rounded-lg min-w-0 overflow-hidden">
 			<Link
 				to={AppRoutes.app.product.pdp(product.pid)}
 				className="block mb-1.5 w-full cursor-pointer"
@@ -18,7 +18,7 @@ export function MiniProductCard({ product }: MiniCardVariantProps) {
 				<img
 					src={product.media.image}
 					alt={product.name}
-					className="w-full h-18 sm:h-20 object-contain"
+					className="rounded-lg w-full h-18 sm:h-20 object-cover"
 					loading="lazy"
 				/>
 			</Link>

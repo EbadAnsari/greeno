@@ -1,8 +1,8 @@
+import { OrderCard } from "@components/profile/ui/order-details";
 import { OrderType } from "@shared/types";
 import { useOrder } from "@stores/client";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { OrderCard } from "./ui/order-details";
 
 type FilterTab = "ALL" | "ACTIVE" | "DELIVERED" | "CANCELLED";
 

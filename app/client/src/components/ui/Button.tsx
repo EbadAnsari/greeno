@@ -123,7 +123,7 @@ export const SizeTokens = {
 export type ButtonSize = keyof typeof SizeTokens;
 
 export const BUTTON_BASE_STYLES =
-	"relative inline-flex items-center justify-center overflow-hidden font-semibold transition-all duration-150 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 cursor-pointer select-none";
+	"relative flex w-full items-center justify-center overflow-hidden font-semibold transition-all duration-150 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 cursor-pointer select-none";
 
 export type LoadingState = number | boolean;
 
@@ -138,7 +138,6 @@ export interface ButtonProps extends Vomit<
 	 */
 	tone?: Tone;
 	size?: ButtonSize;
-	fullWidth?: boolean;
 	iconOnly?: boolean;
 	loading?: LoadingState;
 	loadingText?: string;
@@ -157,7 +156,6 @@ export function Button({
 	variant = "primary",
 	tone,
 	size = "md",
-	fullWidth = true,
 	iconOnly,
 	className = "",
 	disabled,
@@ -207,7 +205,6 @@ export function Button({
 				BUTTON_BASE_STYLES,
 				isIconOnly ? sizeToken.iconOnlyClasses : sizeToken.classes,
 				variantStyle,
-				fullWidth && "w-full",
 				className,
 			)}
 			disabled={disabled || isLoading}

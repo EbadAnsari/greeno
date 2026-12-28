@@ -4,19 +4,20 @@ import { lazyLoading } from "./lazyLoading.utils";
 
 interface LazyLoadingWrapperProps {
 	callerUrl: string;
-	path: string;
+	file: string;
+	path?: string;
 	skeleton?: ReactNode;
 	onError?: ReactNode;
 }
 
 export function LazyLoadingWrapper({
 	callerUrl,
-	path,
+	file,
 	skeleton = <GenericLoading />,
 	onError,
 	...lazyComponentProps
 }: LazyLoadingWrapperProps) {
-	const LazyComponent = lazyLoading(callerUrl, path, onError);
+	const LazyComponent = lazyLoading(callerUrl, file, onError);
 
 	return (
 		<Suspense fallback={skeleton}>

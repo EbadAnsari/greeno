@@ -29,7 +29,7 @@ import {
 	saveBasketState,
 	updateBasketQuantity,
 } from "@utils/basket.utils";
-import { ArrowRight, ShoppingBasket } from "lucide-react";
+import { ShoppingBasket } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -142,9 +142,15 @@ export default function BasketBuilderPage() {
 		(typeof CATEGORIES_LIST)[number]
 	>(CATEGORIES_LIST.find((cat) => cat.type === "all")!);
 
-	const { filteredProducts, sortBy, setSortBy } = useProductListing(
-		selectedCategory.type,
-	);
+	const {
+		filteredProducts,
+		sortBy,
+		toggleSort,
+		inStockOnly,
+		priceRange,
+		setPriceRange,
+		setInStockOnly,
+	} = useProductListing(selectedCategory.type);
 
 	if (loading) return <Skeleton.Client.ProductListing />;
 
@@ -300,47 +306,45 @@ export default function BasketBuilderPage() {
 						</b>
 					</div>
 
-					<div className="flex items-center gap-3 ml-auto">
+					<div className="flex items-center gap-3">
 						{distinctProducts > 0 && (
-							<button
-								type="button"
+							<Button
+								variant="danger"
+								className="w-auto"
 								onClick={() => {
 									setBasketState((prev) => ({
 										...prev,
 										basket: {},
 									}));
 								}}
-								className="font-semibold text-rose-600 hover:underline cursor-pointer"
 							>
 								Clear basket
-							</button>
+							</Button>
 						)}
 
 						<Button
-							type="button"
-							variant="primary"
-							tone="solid"
-							size="sm"
-							fullWidth={false}
+							variant="3d"
+							className="w-auto"
 							disabled={distinctProducts === 0}
 							onClick={handleOpenReviewModal}
-							className="bg-linear-to-b from-[#59a800] hover:from-[#509800] to-[#185d08] hover:to-[#134c06] shadow-xs px-4 sm:px-5 border-0 rounded-full"
+							suffix="arrow-right"
 						>
-							<span>Review Basket</span>
-							<ArrowRight className="w-4 h-4" />
+							Review Basket
 						</Button>
 					</div>
 				</div>
 			</section>
 
 			<PLPHeaderBar
-				itemCount={filteredProducts.length}
+				filteredProducts={filteredProducts}
+				inStockOnly={inStockOnly}
+				onResetFilters={handleResetAllFilters}
+				priceRange={priceRange}
+				setPriceRange={setPriceRange}
+				setInStockOnly={setInStockOnly}
+				sortBy={sortBy}
 				selectedCategory={selectedCategory.type}
-				onSortClick={() =>
-					setSortBy(
-						sortBy === "price-low" ? "price-high" : "price-low",
-					)
-				}
+				onSortClick={toggleSort}
 			/>
 
 			<ProductComponent.Grid

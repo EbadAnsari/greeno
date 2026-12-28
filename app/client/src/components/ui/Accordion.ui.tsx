@@ -148,6 +148,7 @@ export interface AccordionProps extends PropsWithChildren {
 	disabled?: boolean;
 	className?: string;
 	contentClassName?: string;
+	tags?: string[];
 }
 
 const SIZE_STYLES: Record<
@@ -223,6 +224,7 @@ function Accordion({
 	disabled: disabledProp,
 	className,
 	contentClassName,
+	tags,
 }: Readonly<AccordionProps>) {
 	const group = useContext(AccordionGroupContext);
 	const [internalOpen, setInternalOpen] = useState(defaultOpen);
@@ -360,7 +362,21 @@ function Accordion({
 					)}
 				>
 					<div className="min-h-0 overflow-hidden">
-						<div className={contentStyles}>{ContentElement}</div>
+						<div className={contentStyles}>
+							{ContentElement}
+							{tags && (
+								<div className="flex flex-wrap gap-1.5 pt-1">
+									{tags.map((tag, i) => (
+										<span
+											key={i}
+											className="bg-white px-2.5 py-0.5 border border-[#cde4be] rounded-full font-bold text-[#174c16] text-[11px]"
+										>
+											#{tag}
+										</span>
+									))}
+								</div>
+							)}
+						</div>
 					</div>
 				</div>
 			)}

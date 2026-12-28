@@ -51,7 +51,6 @@ export function ProductGallery({
 						type="button"
 						variant="outline"
 						size="sm"
-						fullWidth={false}
 						iconOnly
 						prefix="chevron-left"
 						prefixClassName="w-4.5 h-4.5"
@@ -70,7 +69,6 @@ export function ProductGallery({
 						type="button"
 						variant="outline"
 						size="sm"
-						fullWidth={false}
 						iconOnly
 						prefix="chevron-right"
 						prefixClassName="w-4.5 h-4.5"
@@ -91,7 +89,6 @@ export function ProductGallery({
 								type="button"
 								variant="outline"
 								size="sm"
-								fullWidth={false}
 								iconOnly
 								prefix="share-2"
 								prefixClassName="w-4 h-4"
@@ -105,7 +102,6 @@ export function ProductGallery({
 								type="button"
 								variant={isWishlisted ? "danger" : "outline"}
 								size="sm"
-								fullWidth={false}
 								iconOnly
 								prefix="heart"
 								prefixClassName={twMerge(
@@ -161,7 +157,6 @@ export function ProductGallery({
 								type="button"
 								variant={isSelected ? "primary" : "ghost"}
 								size="xs"
-								fullWidth={false}
 								role="tab"
 								aria-selected={isSelected}
 								aria-label={`View image ${idx + 1}`}
@@ -189,7 +184,6 @@ export function ProductGallery({
 								type="button"
 								variant="outline"
 								size="sm"
-								fullWidth={false}
 								onClick={() => setSelectedImageIndex(idx)}
 								className={twMerge(
 									"bg-white hover:bg-white p-1 rounded-xl aspect-4/3",

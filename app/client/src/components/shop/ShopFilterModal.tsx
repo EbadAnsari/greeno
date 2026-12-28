@@ -1,4 +1,4 @@
-import { ModalLayout } from "@modal";
+import { ModalLayout, useModal } from "@modal";
 import { useState } from "react";
 
 export type PriceRangeOption = "all" | "under100" | "100to250" | "above250";
@@ -26,6 +26,7 @@ export function ShopFilterModal({
 	onPriceRangeChange,
 	onToggleInStockOnly,
 }: ShopFilterModalProps) {
+	const { event } = useModal();
 	const [tempPriceRange, setTempPriceRange] =
 		useState<PriceRangeOption>(priceRange);
 	const [tempInStockOnly, setTempInStockOnly] =
@@ -37,6 +38,8 @@ export function ShopFilterModal({
 		if (onInStockChange) onInStockChange(tempInStockOnly);
 		else if (onToggleInStockOnly && tempInStockOnly !== inStockOnly)
 			onToggleInStockOnly();
+
+		event.onClose();
 	}
 
 	function handleReset() {

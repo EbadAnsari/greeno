@@ -45,10 +45,10 @@ export const updateAddress = onCall<
 
 		const addressUpdates: Address = {
 			aid,
-			coordinates:
-				(targetAddressData.coordinates &&
-					targetAddressData.coordinates) ||
-				(coordinates && coordinates),
+			coordinates: {
+				lat: coordinates?.lat ?? targetAddressData.coordinates?.lat ?? 0,
+				lng: coordinates?.lng ?? targetAddressData.coordinates?.lng ?? 0,
+			},
 			details: {
 				...targetAddressData.details,
 				...details,

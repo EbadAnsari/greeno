@@ -7,7 +7,7 @@ export namespace Admin {
 	export const DashboardPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
-			path="Dashboard.admin.page.tsx"
+			file="Dashboard.admin.page.tsx"
 			skeleton={<Skeleton.Admin.Dashboard />}
 		/>
 	);
@@ -15,7 +15,7 @@ export namespace Admin {
 	export const ProductsPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
-			path="Products.admin.page.tsx"
+			file="Products.admin.page.tsx"
 			skeleton={<Skeleton.Admin.Products />}
 		/>
 	);
@@ -23,7 +23,7 @@ export namespace Admin {
 	export const OrdersPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
-			path="Orders.admin.page.tsx"
+			file="Orders.admin.page.tsx"
 			skeleton={<Skeleton.Admin.Orders />}
 		/>
 	);
@@ -31,7 +31,7 @@ export namespace Admin {
 	export const OrderDetailPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
-			path="OrderDetail.admin.page.tsx"
+			file="OrderDetail.admin.page.tsx"
 			skeleton={<Skeleton.Admin.OrderDetail />}
 		/>
 	);
@@ -39,7 +39,7 @@ export namespace Admin {
 	export const UsersPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
-			path="Users.admin.page.tsx"
+			file="Users.admin.page.tsx"
 			skeleton={<Skeleton.Admin.Users />}
 		/>
 	);
@@ -47,7 +47,7 @@ export namespace Admin {
 	export const ProfilePage = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
-			path="Profile.admin.page.tsx"
+			file="Profile.admin.page.tsx"
 			skeleton={<Skeleton.Admin.Profile />}
 		/>
 	);
@@ -55,7 +55,7 @@ export namespace Admin {
 	export const VehiclePage = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
-			path="Vehicle.admin.page.tsx"
+			file="Vehicle.admin.page.tsx"
 			// fallback={<Skeleton.Admin.Profile />}
 		/>
 	);
@@ -63,14 +63,14 @@ export namespace Admin {
 	export const AssignmentLayout = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
-			path="AssignmentLayout.admin.page.tsx"
+			file="AssignmentLayout.admin.page.tsx"
 		/>
 	);
 
 	export const AssignmentPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
-			path="Assignment.admin.page.tsx"
+			file="Assignment.admin.page.tsx"
 			// fallback={<Skeleton.Admin.Profile />}
 		/>
 	);
@@ -78,7 +78,7 @@ export namespace Admin {
 	export const AssignmentDetailPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={adminCallerURL}
-			path="AssignmentDetail.admin.page.tsx"
+			file="AssignmentDetail.admin.page.tsx"
 		/>
 	);
 }

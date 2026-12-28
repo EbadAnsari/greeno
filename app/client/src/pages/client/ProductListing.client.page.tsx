@@ -14,22 +14,31 @@ export default function ProductListingPage() {
 		filteredProducts,
 
 		sortBy,
-		setSortBy,
+		toggleSort,
 
 		handleResetFilters,
+
+		priceRange,
+		inStockOnly,
+
+		setPriceRange,
+		setInStockOnly,
 	} = useProductListing(selectedCategory);
 
 	return (
 		<>
 			{/* <PLPBanner activeCategory={selectedCategory} /> */}
 			<PLPHeaderBar
+				sortBy={sortBy}
 				itemCount={filteredProducts.length}
 				selectedCategory={selectedCategory}
-				onSortClick={() =>
-					setSortBy(
-						sortBy === "price-low" ? "price-high" : "price-low",
-					)
-				}
+				priceRange={priceRange}
+				inStockOnly={inStockOnly}
+				filteredProducts={filteredProducts}
+				setPriceRange={setPriceRange}
+				setInStockOnly={setInStockOnly}
+				onResetFilters={handleResetFilters}
+				onSortClick={toggleSort}
 			/>
 
 			<ProductComponent.Grid

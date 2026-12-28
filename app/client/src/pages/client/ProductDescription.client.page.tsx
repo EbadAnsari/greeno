@@ -132,7 +132,7 @@ export function ProductDescriptionPage() {
 	return (
 		<div className="md:items-start gap-6 md:gap-10 lg:gap-12 grid grid-cols-1 md:grid-cols-12 mx-auto">
 			{/* Left Column: Product Image Gallery */}
-			<div className="md:top-28 md:sticky md:col-span-6 lg:col-span-5">
+			<div className="md:col-span-6 lg:col-span-5">
 				<ProductGallery
 					key={product.pid}
 					product={product}

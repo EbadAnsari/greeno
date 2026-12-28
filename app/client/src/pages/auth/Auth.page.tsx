@@ -4,19 +4,19 @@ export namespace Auth {
 	export const LoginPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={import.meta.url}
-			path="Login.auth.page.tsx"
+			file="Login.auth.page.tsx"
 		/>
 	);
 	export const OtpVerificationPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={import.meta.url}
-			path="OtpVerification.auth.page.tsx"
+			file="OtpVerification.auth.page.tsx"
 		/>
 	);
 	export const ProfileSetupPage = () => (
 		<LazyLoadingWrapper
 			callerUrl={import.meta.url}
-			path="ProfileSetup.auth.page.tsx"
+			file="ProfileSetup.auth.page.tsx"
 		/>
 	);
 }

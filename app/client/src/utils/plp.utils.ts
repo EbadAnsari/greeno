@@ -1,4 +1,3 @@
-import { SortOption } from "@components/shop/ShopFilterBar";
 import { Product } from "@shared/types";
 import {
 	ColumnDef,
@@ -11,6 +10,15 @@ import {
 } from "@tanstack/react-table";
 
 const columnHelper = createColumnHelper<Product>();
+
+export const SortOption = [
+	{ key: "price-low", label: "Price", icon: "arrow-down" },
+	{ key: "price-high", label: "Price", icon: "arrow-up" },
+	{ key: "freshest-low", label: "Freshest", icon: "arrow-down" },
+	{ key: "freshest-high", label: "Freshest", icon: "arrow-up" },
+	{ key: "none", label: "Sort", icon: "arrow-up-down" },
+] as const;
+export type SortOptionType = (typeof SortOption)[number];
 
 /**
  * Deterministic multi-factor recommendation score calculation
@@ -174,47 +182,26 @@ export function getProductListingColumns(): ColumnDef<Product, any>[] {
 			header: "In Stock",
 			filterFn: inStockFilterFn,
 		}),
-		columnHelper.accessor((row) => row.category?.healthTags ?? [], {
-			id: "healthGoal",
-			header: "Health Goal",
-			filterFn: healthGoalFilterFn,
-		}),
-		columnHelper.accessor((row) => getRecommendationScore(row), {
-			id: "recommended",
-			header: "Recommended Score",
-			sortingFn: recommendedSortingFn,
-		}),
-		columnHelper.accessor(
-			(row) => ({
-				popular: Boolean(row.availability?.popular),
-				rating: row.reviews?.rating || 0,
-			}),
-			{
-				id: "popularity",
-				header: "Popularity",
-				sortingFn: popularitySortingFn,
-			},
-		),
 	];
 }
 
 /**
  * Maps SortOption into TanStack SortingState
  */
-export function mapSortOptionToSorting(sortBy: SortOption): SortingState {
+export function mapSortOptionToSorting(
+	sortBy: SortOptionType["key"],
+): SortingState {
 	switch (sortBy) {
 		case "price-low":
 			return [{ id: "price", desc: false }];
 		case "price-high":
 			return [{ id: "price", desc: true }];
-		case "freshest":
+		case "freshest-low":
+			return [{ id: "freshness", desc: false }];
+		case "freshest-high":
 			return [{ id: "freshness", desc: true }];
-		case "popular":
-			return [{ id: "popularity", desc: true }];
-		case "recommended":
-		default:
-			return [{ id: "recommended", desc: true }];
 	}
+	return [];
 }
 
 export interface PlpFilterParams {

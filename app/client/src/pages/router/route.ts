@@ -52,6 +52,15 @@ export const AppRoutes = {
 		},
 		profile: {
 			index: "/app/profile",
+			address: {
+				index: "/app/profile/address",
+				add() {
+					return `${this.index}/edit`;
+				},
+				edit(aid?: string) {
+					return `${this.add()}/${aid ?? ""}`;
+				},
+			},
 			page(tab: ProfileTabs) {
 				return `${this.index}/${tab}`;
 			},

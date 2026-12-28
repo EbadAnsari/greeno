@@ -41,6 +41,10 @@ export function ModalLayout({
 			)}
 		>
 			<div
+				onClick={event.onClose}
+				className="top-0 left-0 absolute w-full h-full"
+			></div>
+			<div
 				className={twMerge(
 					"relative flex flex-col bg-white shadow-2xl p-6 pb-4 border border-gray-100 rounded-3xl w-full max-w-md max-h-[90vh] animate-scale-up",
 					className,

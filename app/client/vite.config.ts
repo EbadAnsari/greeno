@@ -72,42 +72,69 @@ export function sourceUrlPath(): Plugin {
 export default defineConfig(() => {
 	return {
 		plugins: [sourceUrlPath(), react(), tailwindcss(), wasm()],
+
 		optimizeDeps: {
 			include: ["kmeans-wasm"],
 		},
+
 		build: {
 			chunkSizeWarningLimit: 500,
+
 			rollupOptions: {
 				output: {
-					manualChunks: {
-						react: ["react", "react-dom"],
-						firebase: [
-							"firebase/app",
-							"firebase/auth",
-							"firebase/firestore",
-							"firebase/storage",
-						],
+					manualChunks(id) {
+						if (!id.includes("node_modules")) return;
+
+						// React ecosystem
+						if (
+							id.includes("/react/") ||
+							id.includes("/react-dom/") ||
+							id.includes("/scheduler/") ||
+							id.includes("/react-router/")
+						)
+							return "react";
+
+						// Firebase
+						if (
+							id.includes("/firebase/") ||
+							id.includes("/@firebase/")
+						)
+							return "firebase";
+
+						// PDF generation
+						if (
+							id.includes("/jspdf/") ||
+							id.includes("/jspdf-autotable/")
+						)
+							return "pdf";
+
+						// Google AI
+						if (id.includes("/@google/genai/")) return "google-ai";
+
+						// Maps
+						if (id.includes("/leaflet/")) return "maps";
+
+						// Data tables
+						if (id.includes("/@tanstack/")) return "tables";
 					},
 				},
 			},
 		},
+
 		resolve: {
 			alias: {
 				"@": path.resolve(__dirname, "."),
 				"@utils": path.resolve(__dirname, "./src/utils"),
 				"@pages": path.resolve(__dirname, "./src/pages/index.page.ts"),
-
 				"@routes": path.resolve(
 					__dirname,
 					"./src/pages/router/index.router.tsx",
 				),
-
 				"@components/admin": path.resolve(
 					__dirname,
 					"./src/components/admin/admin.component.ts",
 				),
 				"@components": path.resolve(__dirname, "./src/components"),
-
 				"@stores/client": path.resolve(
 					__dirname,
 					"./src/stores/client/client.store.ts",
@@ -121,12 +148,10 @@ export default defineConfig(() => {
 					"./src/stores/delivery/index.delivery.ts",
 				),
 				"@stores": path.resolve(__dirname, "./src/stores/store.ts"),
-
 				"@modal": path.resolve(
 					__dirname,
 					"./src/components/modal/index.modal.ts",
 				),
-
 				"@services": path.resolve(
 					__dirname,
 					"./src/services/index.service.ts",
@@ -137,6 +162,7 @@ export default defineConfig(() => {
 				),
 			},
 		},
+
 		server: {
 			open: true,
 		},

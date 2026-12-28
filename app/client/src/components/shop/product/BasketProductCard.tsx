@@ -3,6 +3,7 @@ import { useWishlist } from "@stores/client";
 import { Heart, Minus, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { BasketCardVariantProps } from "./ProductCard.types";
+import { ProductCardWrapper } from "./card/ProductCardWrapper";
 
 export function BasketProductCard({
 	product,
@@ -20,7 +21,10 @@ export function BasketProductCard({
 	const isWishlisted = isInWishlist(product.pid);
 
 	return (
-		<article className="relative flex items-center gap-3.5 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.06)] p-3 border border-[#edf0ea] rounded-[20px] min-w-0">
+		<ProductCardWrapper
+			layout="row"
+			className="relative flex items-center gap-3.5 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.06)] p-3 border min-w-0"
+		>
 			{/* Product Image */}
 			<Link
 				to={AppRoutes.app.product.pdp(product.pid)}
@@ -29,7 +33,7 @@ export function BasketProductCard({
 				<img
 					src={product.media.image}
 					alt={product.name}
-					className="block rounded-xl w-full h-full object-cover"
+					className="block rounded-xl w-full h-full object-cover sm:group-hover:scale-105 transition-all duration-300"
 					loading="lazy"
 				/>
 			</Link>
@@ -41,7 +45,7 @@ export function BasketProductCard({
 					<div className="flex flex-col min-w-0">
 						<Link
 							to={AppRoutes.app.product.pdp(product.pid)}
-							className="max-w-full font-bold text-[#101510] text-[15px] sm:text-[16px] hover:text-primary truncate leading-tight transition-colors cursor-pointer"
+							className="max-w-full font-bold text-[#101510] text-[15px] sm:group-hover:text-primary sm:text-[16px] truncate leading-tight transition-all duration-300 cursor-pointer"
 						>
 							{product.name}
 						</Link>
@@ -138,6 +142,6 @@ export function BasketProductCard({
 					)}
 				</div>
 			</div>
-		</article>
+		</ProductCardWrapper>
 	);
 }

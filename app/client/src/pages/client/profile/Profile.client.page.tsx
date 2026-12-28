@@ -87,7 +87,7 @@ export default function ProfilePage() {
 			id: "addresses",
 			label: "Addresses",
 			icon: "map-pin",
-			to: AppRoutes.app.profile.page("address"),
+			to: AppRoutes.app.profile.address.index,
 		},
 		{
 			id: "payments",

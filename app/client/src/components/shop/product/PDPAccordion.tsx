@@ -34,7 +34,7 @@ export function PDPAccordion({
 					<span>Product Details</span>
 				</Accordion.Title>
 				<Accordion.Content>
-					<div className="flex sm:flex-row flex-col items-start sm:items-center gap-3.5 text-[#18231b] text-[13px] leading-relaxed">
+					<div className="flex sm:flex-row flex-col gap-3.5 text-[#18231b] text-[13px] leading-relaxed">
 						<img
 							src={product.media.image}
 							alt={product.name}
@@ -105,6 +105,7 @@ export function PDPAccordion({
 			</Accordion>
 
 			<Accordion
+				tags={product.category.healthTags}
 				className="shadow-[0_2px_4px_rgba(0,0,0,0.04)] border-[#dce4d8] rounded-xl"
 				contentClassName="bg-[#f3f8ee] border-t border-[#dce4d8]/70"
 			>
@@ -130,21 +131,6 @@ export function PDPAccordion({
 								essential minerals and vitamins.
 							</p>
 						)}
-						{product.category?.healthTags &&
-							product.category.healthTags.length > 0 && (
-								<div className="flex flex-wrap gap-1.5 pt-1">
-									{product.category.healthTags.map(
-										(tag, i) => (
-											<span
-												key={i}
-												className="bg-white px-2.5 py-0.5 border border-[#cde4be] rounded-full font-bold text-[#174c16] text-[11px]"
-											>
-												#{tag}
-											</span>
-										),
-									)}
-								</div>
-							)}
 					</div>
 				</Accordion.Content>
 			</Accordion>

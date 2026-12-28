@@ -25,6 +25,10 @@ async function collectionFromRole(user: FirebaseUser) {
 	const { claims } = await user.getIdTokenResult(true);
 	const { role } = claims as { role: Profile.Role };
 
+	// FIXME
+	// TODO
+	if (import.meta.env.PROD) return clientProfileCollection;
+
 	switch (role) {
 		case Profile.Role.Admin:
 			return adminProfileCollection;

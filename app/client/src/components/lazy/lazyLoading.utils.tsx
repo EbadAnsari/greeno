@@ -4,14 +4,12 @@ import { ErrorBoundary } from "./ErrorBoundary.component";
 const modules = import.meta.glob([
 	"/src/**/*.router.tsx",
 	"/src/**/*.page.tsx",
-	"/src/**/*.component.tsx",
 
 	"!/src/**/index.router.tsx",
-	"!/src/**/admin.page.tsx",
-	"!/src/**/auth.page.tsx",
-	"!/src/**/client.page.tsx",
-	"!/src/**/public.page.tsx",
-	"!/src/**/LazyLoading.component.tsx",
+	"!/src/**/Admin.page.tsx",
+	"!/src/**/Auth.page.tsx",
+	"!/src/**/Client.page.tsx",
+	"!/src/**/Public.page.tsx",
 ]);
 
 const cache = new Map<string, LazyExoticComponent<ComponentType<any>>>();
@@ -22,10 +20,10 @@ export interface LazyComponent {
 
 export function lazyLoading(
 	callerUrl: string,
-	path: string,
+	file: string,
 	onError: ReactNode = <div>Failed to load module</div>,
 ): LazyComponent {
-	const resolvedPath = new URL(path, new URL(callerUrl, "https://vite.local"))
+	const resolvedPath = new URL(file, new URL(callerUrl, "https://vite.local"))
 		.pathname;
 
 	const modulePath = Object.keys(modules).find(
@@ -33,7 +31,7 @@ export function lazyLoading(
 	);
 
 	if (!modulePath) {
-		return { Component: () => <>{onError}</> };
+		return { Component: () => `Path not found ${resolvedPath}` };
 	}
 
 	let LazyComponent = cache.get(modulePath);

@@ -1,4 +1,3 @@
-import { SortOption } from "@components/shop/ShopFilterBar";
 import { ProductsType } from "@shared/types";
 import { useProduct } from "@stores/client";
 import {
@@ -13,6 +12,8 @@ import {
 	mapSortOptionToSorting,
 	PlpFilterParams,
 	plpGlobalFilterFn,
+	SortOption,
+	SortOptionType,
 } from "@utils/plp.utils";
 import { useMemo, useState } from "react";
 
@@ -28,8 +29,23 @@ export function useProductListing(
 
 	const [searchQuery, setSearchQuery] = useState("");
 
-	const [sortBy, setSortBy] = useState<SortOption>("recommended");
+	const [sortBy, setSortBy] = useState<SortOptionType>({
+		key: "none",
+		label: "Sort",
+		icon: "arrow-up-down",
+	});
 	const [inStockOnly, setInStockOnly] = useState(false);
+
+	function toggleSort() {
+		setSortBy(
+			(prev) =>
+				SortOption[
+					(SortOption.findIndex((option) => option.key === prev.key) +
+						1) %
+						SortOption.length
+				],
+		);
+	}
 
 	// Filters
 	const [priceRange, setPriceRange] =
@@ -52,7 +68,7 @@ export function useProductListing(
 	const columns = useMemo(() => getProductListingColumns(), []);
 
 	// Map SortOption to TanStack SortingState
-	const sorting = useMemo(() => mapSortOptionToSorting(sortBy), [sortBy]);
+	const sorting = useMemo(() => mapSortOptionToSorting(sortBy.key), [sortBy]);
 
 	const categoryProducts = useMemo(() => {
 		if (selectedCategory === "all") return allProducts;
@@ -114,7 +130,7 @@ export function useProductListing(
 
 		// Sorting & Stock
 		sortBy,
-		setSortBy,
+		toggleSort,
 		inStockOnly,
 		setInStockOnly,
 

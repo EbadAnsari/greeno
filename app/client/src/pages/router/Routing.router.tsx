@@ -1,27 +1,7 @@
-import { LazyLoadingWrapper } from "@components/lazy/LazyLoading.component";
-import {
-	Admin,
-	Auth,
-	callerURL,
-	Client,
-	Delivery,
-	Public,
-	tabComponentPathMap,
-} from "@pages";
-import { AppRoutes, ProfileTabs, Router } from "@routes";
-import { Skeleton } from "@skeleton";
-import { ReactNode } from "react";
+import { Admin, Auth, Client, Delivery, Public } from "@pages";
+import { AppRoutes, Router } from "@routes";
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { RoutedOrderConfirmationPage } from "../RoutedOrderConfirmationPage";
-
-const profileTabSkeletonMap: Partial<Record<ProfileTabs, ReactNode>> = {
-	edit: <Skeleton.Client.Profile.Edit />,
-	orders: <Skeleton.Client.Profile.Orders />,
-	address: <Skeleton.Client.Profile.Addresses />,
-	wishlist: <Skeleton.Client.Profile.Wishlist />,
-	offer: <Skeleton.Client.Profile.Offers />,
-	notifications: <Skeleton.Client.Profile.Notifications />,
-};
 
 export function Routing() {
 	return (
@@ -83,24 +63,44 @@ export function Routing() {
 						path="order-confirmed/:orderId"
 						element={<RoutedOrderConfirmationPage />}
 					/>
-					<Route path="profile" element={<Client.ProfilePage />}>
-						{tabComponentPathMap.map(([tab, path]) => (
+					<Route
+						path="profile"
+						element={<Client.ProfilePage.Index />}
+					>
+						<Route
+							path="edit"
+							element={<Client.ProfilePage.Edit />}
+						/>
+						<Route
+							path="orders"
+							element={<Client.ProfilePage.Orders />}
+						/>
+						<Route path="address" element={<Outlet />}>
 							<Route
-								key={tab}
-								path={tab}
-								element={
-									<LazyLoadingWrapper
-										{...{ path }}
-										callerUrl={callerURL}
-										skeleton={
-											profileTabSkeletonMap[tab] ?? (
-												<Skeleton.Client.Profile.Index />
-											)
-										}
-									/>
-								}
+								index
+								element={<Client.ProfilePage.Address />}
 							/>
-						))}
+							<Route
+								path="edit"
+								element={<Client.ProfilePage.EditAddress />}
+							/>
+							<Route
+								path="edit/:aid"
+								element={<Client.ProfilePage.EditAddress />}
+							/>
+						</Route>
+						<Route
+							path="wishlist"
+							element={<Client.ProfilePage.Wishlist />}
+						/>
+						<Route
+							path="offer"
+							element={<Client.ProfilePage.Offer />}
+						/>
+						<Route
+							path="notifications"
+							element={<Client.ProfilePage.Notifications />}
+						/>
 					</Route>
 				</Route>
 

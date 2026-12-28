@@ -1,3 +1,4 @@
+import { DynamicIcon } from "@components/icons/DynamicIcon";
 import { CATEGORIES_LIST } from "@components/shop/product/CategoryListing";
 import { AppRoutes } from "@routes";
 import { Profile } from "@shared/types";
@@ -12,8 +13,8 @@ import {
 	LogIn,
 	MapPin,
 	Package,
-	ShoppingBag,
 	ShoppingBasket,
+	ShoppingCart,
 	Tag,
 	User2,
 	X,
@@ -72,7 +73,7 @@ export function HeaderMenuDrawer({
 		},
 		{
 			label: "All Products",
-			to: AppRoutes.app.shop.index,
+			to: AppRoutes.app.categories.index,
 			icon: LayoutGrid,
 		},
 		{
@@ -83,7 +84,7 @@ export function HeaderMenuDrawer({
 		{
 			label: "Shopping Cart",
 			to: AppRoutes.app.cart.index,
-			icon: ShoppingBag,
+			icon: ShoppingCart,
 		},
 	];
 
@@ -100,7 +101,7 @@ export function HeaderMenuDrawer({
 		},
 		{
 			label: "Saved Addresses",
-			to: AppRoutes.app.profile.page("address"),
+			to: AppRoutes.app.profile.address.index,
 			icon: MapPin,
 		},
 		{
@@ -249,12 +250,17 @@ export function HeaderMenuDrawer({
 										key={cat.type}
 										to={cat.to}
 										onClick={onClose}
-										className={`px-3 py-2 rounded-xl font-bold text-xs text-center transition-colors shadow-[0_1px_3px_#0001] ${
+										className={`px-3 py-2 rounded-xl flex justify-center items-center gap-1 font-bold text-xs text-center transition-colors shadow-[0_1px_3px_#0001] ${
 											isActive
 												? "bg-linear-to-b from-[#70b800] to-[#205900] text-white"
 												: "bg-white text-[#101510] hover:bg-[#f1f6e7]"
 										}`}
 									>
+										<DynamicIcon
+											name={cat.icon}
+											size={16}
+											className="stroke-primary"
+										/>
 										{cat.label}
 									</Link>
 								);

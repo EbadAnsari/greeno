@@ -169,7 +169,6 @@ export function ClientHeader() {
 						query={query}
 						placeholder="Search fruits, veggies & more"
 						onQueryChange={setQuery}
-						className="mx-auto max-w-7xl"
 						onSubmit={() => {
 							navigate(
 								AppRoutes.app.shop.search(

@@ -6,6 +6,7 @@ import { formatInr } from "@utils/product.utils";
 import { Leaf } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CompactCardVariantProps } from "./ProductCard.types";
+import { ProductCardWrapper } from "./card/ProductCardWrapper";
 
 export function CompactProductCard({ product }: CompactCardVariantProps) {
 	const { getCartProductByID, addToCart } = useCart();
@@ -15,11 +16,7 @@ export function CompactProductCard({ product }: CompactCardVariantProps) {
 	const productInCart = getCartProductByID(product.pid);
 
 	return (
-		<article
-			key={product.pid}
-			data-product-id={product.pid}
-			className="group flex flex-col justify-between bg-white shadow-[0_1px_2px_rgba(20,31,10,0.03)] sm:shadow-xs hover:sm:shadow-md p-1.5 sm:p-2 md:p-2.5 xl:p-3 border border-[#EAEFE4] hover:sm:border-[#CFE0B8] rounded-xl sm:rounded-2xl w-auto transition-all duration-200 snap-start shrink-0"
-		>
+		<ProductCardWrapper>
 			<div>
 				<div className="flex items-center mb-0.5 sm:mb-1.5 min-h-3.5 sm:min-h-4.5">
 					{discount > 0 && (
@@ -114,6 +111,6 @@ export function CompactProductCard({ product }: CompactCardVariantProps) {
 					</Button>
 				)}
 			</div>
-		</article>
+		</ProductCardWrapper>
 	);
 }

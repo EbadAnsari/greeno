@@ -47,7 +47,7 @@ export function ProductDescriptionPageLayout() {
 		},
 		{
 			icon: "truck",
-			title: "&lt;15h Delivery",
+			title: "Within 15h Delivery",
 			caption: "Farm to doorstep",
 		},
 		{
@@ -58,7 +58,7 @@ export function ProductDescriptionPageLayout() {
 	];
 
 	return (
-		<div className="animate-fade-in">
+		<>
 			<Outlet />
 			{/* Freshness & Produce Quality Standards Section */}
 			<div className="mt-4 pt-4 border-gray-100 border-t">
@@ -100,6 +100,6 @@ export function ProductDescriptionPageLayout() {
 				products={related}
 				productCardVariant="mini"
 			/>
-		</div>
+		</>
 	);
 }

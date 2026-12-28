@@ -1,4 +1,5 @@
 import { useToast } from "@components/toast/Toast.toast";
+import { Button } from "@components/ui/Button";
 import { Input } from "@components/ui/Input.ui";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useModal } from "@modal";
@@ -14,14 +15,17 @@ import {
 	ADDRESS_TYPES,
 	buildFormDefaults,
 	formatProfileMobile,
+	hasValidCoordinates,
 	INITIAL_ADDRESS_FORM,
 } from "@utils/addressForm.utils";
-import { ArrowRight, Info, Loader2, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { ComponentProps, ReactNode, useMemo, useState } from "react";
-import { useForm } from "react-hook-form";
+import { Resolver, useForm } from "react-hook-form";
+import { AddressMapPicker } from "./AddressMapPicker.component";
 
 interface AddressFormProps {
-	onCancel(): void;
+	addressId?: DocID | null;
+	onCancel?(): void;
 	onSubmit(): void;
 }
 
@@ -40,7 +44,11 @@ function SectionHeading({ children }: { children: ReactNode }) {
 	);
 }
 
-export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
+export function AddressForm({
+	addressId,
+	onCancel,
+	onSubmit,
+}: AddressFormProps) {
 	const {
 		address,
 		addressesLoading: loading,
@@ -52,7 +60,8 @@ export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
 	const { success, error } = useToast();
 	const { event } = useModal();
 
-	const editAddressId: DocID | null = event.state?.aid ?? null;
+	const editAddressId: DocID | null =
+		addressId !== undefined ? addressId : (event.state?.aid ?? null);
 	const existingAddress = editAddressId
 		? getAddressById(editAddressId)
 		: null;
@@ -69,17 +78,46 @@ export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
 		[existingAddress, profileFullName, profileMobile],
 	);
 
+	type AddressFormValues =
+		| AddressSchema.Types.Create
+		| AddressSchema.Types.Update;
+
+	const formResolver: Resolver<AddressFormValues> = async (
+		values,
+		context,
+		options,
+	) => {
+		const baseResolver = zodResolver(
+			editAddressId ? AddressSchema.Update : AddressSchema.Create,
+		) as Resolver<AddressFormValues>;
+		const result = await baseResolver(values, context, options);
+
+		if (!hasValidCoordinates(values.coordinates)) {
+			return {
+				values: {},
+				errors: {
+					...result.errors,
+					coordinates: {
+						type: "manual",
+						message: "Please pin your delivery location on the map",
+					},
+				},
+			};
+		}
+
+		return result;
+	};
+
 	const {
 		register,
 		setValue,
+		clearErrors,
 		handleSubmit,
 		watch,
 		reset,
 		formState: { errors, isSubmitting },
-	} = useForm({
-		resolver: zodResolver(
-			editAddressId ? AddressSchema.Update : AddressSchema.Create,
-		),
+	} = useForm<AddressFormValues>({
+		resolver: formResolver,
 		defaultValues: initialAddress,
 	});
 
@@ -97,6 +135,24 @@ export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
 	const addressType = watch("details.type") || "Home";
 	const streetArea = watch("location.streetArea") || "";
 	const cityValue = watch("location.city") || "";
+	const coordinates = watch("coordinates");
+	const currentLat = coordinates?.lat ?? 0;
+	const currentLng = coordinates?.lng ?? 0;
+	const coordinatesError =
+		errors.coordinates?.message ||
+		errors.coordinates?.lat?.message ||
+		errors.coordinates?.lng?.message;
+
+	function handleCoordinatesChange(nextCoords: { lat: number; lng: number }) {
+		setValue("coordinates", nextCoords, {
+			shouldValidate: Boolean(errors.coordinates),
+			shouldDirty: true,
+			shouldTouch: true,
+		});
+		if (hasValidCoordinates(nextCoords)) {
+			clearErrors("coordinates");
+		}
+	}
 
 	function handleToggleProfileDetails(checked: boolean) {
 		if (checked && !hasProfileDetails) {
@@ -208,169 +264,170 @@ export function AddressForm({ onCancel, onSubmit }: AddressFormProps) {
 	];
 
 	return (
-		<form onSubmit={handleSubmit(submit)} className="space-y-4 px-0.5">
-			{/* Address Type */}
-			<div className="space-y-2">
-				<SectionHeading>Address Type</SectionHeading>
-				<div className="gap-2.5 grid grid-cols-3">
-					{ADDRESS_TYPES.map(({ value, label, Icon }) => {
-						const isActive = addressType === value;
-						return (
-							<button
-								type="button"
-								key={value}
-								onClick={() =>
-									setValue("details.type", value, {
-										shouldValidate: true,
-									})
-								}
-								aria-pressed={isActive}
-								className={`relative flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2.5 border rounded-xl text-[13px] font-bold transition-all cursor-pointer ${
-									isActive
-										? "bg-[#effbe4] border-[#438c24] text-[#173d16] shadow-2xs"
-										: "bg-white border-[#d7ddd3] text-[#173d16] hover:border-[#79a966] hover:bg-[#f7fbf3]"
-								}`}
-							>
-								<Icon
-									className="w-4 h-4 text-[#48951b] shrink-0"
-									aria-hidden="true"
+		<form
+			onSubmit={handleSubmit(submit)}
+			className="@container space-y-5 px-0.5"
+		>
+			<div className="items-stretch gap-4 @2xl:gap-6 grid grid-cols-1 @2xl:grid-cols-12">
+				{/* Left Column: Address Type, Address Details, Receiver Details & Default Address */}
+				<div className="space-y-4 @2xl:col-span-6">
+					{/* Address Type */}
+					<div className="space-y-2">
+						<SectionHeading>Address Type</SectionHeading>
+						<div className="gap-2.5 grid grid-cols-3">
+							{ADDRESS_TYPES.map(({ value, label, icon }) => {
+								const isActive = addressType === value;
+								return (
+									<Button
+										variant={
+											isActive ? "secondary" : "outline"
+										}
+										key={value}
+										onClick={() =>
+											setValue("details.type", value, {
+												shouldValidate: true,
+											})
+										}
+										prefix={icon}
+										aria-pressed={isActive}
+									>
+										{label}
+									</Button>
+								);
+							})}
+						</div>
+					</div>
+
+					{/* Address Details */}
+					<div className="space-y-2.5">
+						<SectionHeading>
+							{addressType} Address Details
+						</SectionHeading>
+
+						{editAddressId && (
+							<input type="hidden" {...register("aid")} />
+						)}
+						<input type="hidden" {...register("location.city")} />
+
+						<div className="items-start gap-2.5 grid grid-cols-1 min-[420px]:grid-cols-12">
+							{addressInputs.map((inputProps, index) => (
+								<Input
+									key={inputProps["aria-label"] ?? index}
+									{...inputProps}
 								/>
-								{label}
-							</button>
-						);
-					})}
-				</div>
-			</div>
+							))}
+						</div>
 
-			{/* Address Details */}
-			<div className="space-y-2.5">
-				<SectionHeading>{addressType} Address Details</SectionHeading>
-
-				{editAddressId && <input type="hidden" {...register("aid")} />}
-				<input type="hidden" {...register("location.city")} />
-
-				<div className="items-start gap-2.5 grid grid-cols-1 min-[420px]:grid-cols-12">
-					{addressInputs.map((inputProps, index) => (
-						<Input
-							key={inputProps["aria-label"] ?? index}
-							{...inputProps}
-						/>
-					))}
-				</div>
-
-				<div className="flex items-center gap-2.5 bg-[#edf6e5] px-3 py-2.5 rounded-xl text-[#173d16] text-[13px]">
-					<MapPin
-						className="w-4 h-4 text-[#48951b] shrink-0"
-						aria-hidden="true"
-					/>
-					<span className="font-medium">
-						{cityValue.trim() || "Nagpur"}, Maharashtra
-					</span>
-				</div>
-			</div>
-
-			{/* Receiver Details */}
-			<div className="space-y-2.5">
-				<SectionHeading>Receiver Details</SectionHeading>
-
-				<label className="flex items-center gap-2 text-[#202420] text-[13.5px] cursor-pointer select-none">
-					<input
-						type="checkbox"
-						checked={useProfileDetails}
-						onChange={(e) =>
-							handleToggleProfileDetails(e.target.checked)
-						}
-						className="rounded w-4.5 h-4.5 accent-[#48951b] cursor-pointer shrink-0"
-					/>
-					<span className="font-medium">Use my profile details</span>
-				</label>
-
-				<div className="items-start gap-2.5 grid grid-cols-1 sm:grid-cols-2">
-					<Input
-						type="text"
-						prefix="user"
-						{...register("details.fullName")}
-						aria-label="Receiver's Name *"
-						placeholder="Receiver's Name *"
-						error={errors.details?.fullName?.message}
-						containerClassName={FIELD_CONTAINER_CLASS}
-						inputClassName={FIELD_INPUT_CLASS}
-						prefixClassName={FIELD_PREFIX_CLASS}
-					/>
-
-					<Input
-						type="tel"
-						inputMode="numeric"
-						maxLength={10}
-						prefix="phone"
-						{...register("details.mobileNumber")}
-						aria-label="Mobile Number *"
-						placeholder="Mobile Number *"
-						error={errors.details?.mobileNumber?.message}
-						containerClassName={FIELD_CONTAINER_CLASS}
-						inputClassName={FIELD_INPUT_CLASS}
-						prefixClassName={FIELD_PREFIX_CLASS}
-					/>
-				</div>
-
-				<p className="flex items-center gap-1.5 text-[#555] text-[11.5px]">
-					<Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-					<span>
-						Delivery partner will contact this number if required.
-					</span>
-				</p>
-			</div>
-
-			{/* Default Address */}
-			<label className="flex items-start gap-2.5 pt-0.5 cursor-pointer select-none">
-				<input
-					type="checkbox"
-					{...register("details.isDefault")}
-					className="mt-0.5 rounded w-4.5 h-4.5 accent-[#48951b] cursor-pointer shrink-0"
-				/>
-				<span>
-					<span className="block font-medium text-[#202420] text-[13.5px] leading-snug">
-						Set as default delivery address
-					</span>
-					<small className="block text-[#555] text-xs">
-						Use this address for your future orders.
-					</small>
-				</span>
-			</label>
-
-			{/* Actions */}
-			<div className="space-y-2 pt-1">
-				<button
-					type="submit"
-					disabled={isSubmitting}
-					className="flex justify-center items-center gap-2 bg-[linear-gradient(180deg,#489600,#075a0b)] disabled:opacity-55 shadow-sm hover:brightness-105 px-5 py-3.5 rounded-full w-full font-bold text-[15px] text-white sm:text-base active:scale-[0.99] transition-all cursor-pointer disabled:cursor-not-allowed"
-				>
-					{isSubmitting ? (
-						<>
-							<Loader2 className="w-4 h-4 animate-spin" />
-							<span>Saving...</span>
-						</>
-					) : (
-						<>
-							<span>Save Address & Continue</span>
-							<ArrowRight
-								className="w-4.5 h-4.5"
+						<div className="flex items-center gap-2.5 bg-[#edf6e5] px-3 py-2.5 rounded-xl text-[#173d16] text-[13px]">
+							<MapPin
+								className="w-4 h-4 text-[#48951b] shrink-0"
 								aria-hidden="true"
 							/>
-						</>
-					)}
-				</button>
+							<span className="font-medium">
+								{cityValue.trim() || "Nagpur"}, Maharashtra
+							</span>
+						</div>
+					</div>
 
-				{address.length > 0 && (
-					<button
-						type="button"
-						disabled={loading || isSubmitting}
-						onClick={onCancel}
-						className="hover:bg-gray-100 disabled:opacity-50 py-2 rounded-full w-full font-semibold text-gray-500 hover:text-gray-800 text-xs transition-colors cursor-pointer disabled:cursor-not-allowed"
-					>
-						Cancel
-					</button>
-				)}
+					{/* Receiver Details */}
+					<div className="space-y-2.5">
+						<SectionHeading>Receiver Details</SectionHeading>
+
+						<label className="flex items-center gap-2 text-[#202420] text-[13.5px] cursor-pointer select-none">
+							<input
+								type="checkbox"
+								checked={useProfileDetails}
+								onChange={(e) =>
+									handleToggleProfileDetails(e.target.checked)
+								}
+								className="rounded w-4.5 h-4.5 accent-[#48951b] cursor-pointer shrink-0"
+							/>
+							<span className="font-medium">
+								Use my profile details
+							</span>
+						</label>
+
+						<div className="items-start gap-2.5 grid grid-cols-1 sm:grid-cols-2">
+							<Input
+								type="text"
+								prefix="user"
+								{...register("details.fullName")}
+								aria-label="Receiver's Name *"
+								placeholder="Receiver's Name *"
+								error={errors.details?.fullName?.message}
+								containerClassName={FIELD_CONTAINER_CLASS}
+								inputClassName={FIELD_INPUT_CLASS}
+								prefixClassName={FIELD_PREFIX_CLASS}
+							/>
+
+							<Input
+								type="tel"
+								inputMode="numeric"
+								maxLength={10}
+								prefix="phone"
+								{...register("details.mobileNumber")}
+								aria-label="Mobile Number *"
+								placeholder="Mobile Number *"
+								error={errors.details?.mobileNumber?.message}
+								containerClassName={FIELD_CONTAINER_CLASS}
+								inputClassName={FIELD_INPUT_CLASS}
+								prefixClassName={FIELD_PREFIX_CLASS}
+							/>
+						</div>
+					</div>
+
+					{/* Default Address */}
+					<label className="flex items-start gap-2.5 pt-0.5 cursor-pointer select-none">
+						<input
+							type="checkbox"
+							{...register("details.isDefault")}
+							className="mt-0.5 rounded w-4.5 h-4.5 accent-[#48951b] cursor-pointer shrink-0"
+						/>
+						<span>
+							<span className="block font-medium text-[#202420] text-[13.5px] leading-snug">
+								Set as default delivery address
+							</span>
+							<small className="block text-[#555] text-xs">
+								Use this address for your future orders.
+							</small>
+						</span>
+					</label>
+				</div>
+
+				{/* Right Column: Pin Delivery Location stretched to full column height */}
+				<div className="flex flex-col @2xl:col-span-6">
+					<div className="flex flex-col flex-1 space-y-2.5">
+						<SectionHeading>Pin Delivery Location</SectionHeading>
+						<AddressMapPicker
+							lat={currentLat}
+							lng={currentLng}
+							streetArea={streetArea}
+							error={coordinatesError}
+							onChange={handleCoordinatesChange}
+						/>
+					</div>
+				</div>
+			</div>
+
+			{/* Actions */}
+			<div className="flex flex-wrap gap-2 pt-1">
+				<Button
+					variant="outline"
+					loading={isSubmitting}
+					onClick={onCancel}
+				>
+					Cancel
+				</Button>
+				<Button
+					type="submit"
+					variant="primary"
+					loading={isSubmitting}
+					prefix="circle-check"
+				>
+					{editAddressId
+						? "Update Address"
+						: "Save Address & Continue"}
+				</Button>
 			</div>
 		</form>
 	);
