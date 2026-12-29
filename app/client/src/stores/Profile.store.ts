@@ -21,8 +21,9 @@ export const adminProfileCollection = new FirestoreWrapper(
 	Collections.AdminProfile,
 );
 
-async function collectionFromRole(user: FirebaseUser) {
-	const { claims } = await user.getIdTokenResult(true);
+async function collectionFromRole(firebaseUser: FirebaseUser) {
+	console.log(firebaseUser);
+	const { claims } = await firebaseUser.getIdTokenResult(true);
 	const { role } = claims as { role: Profile.Role };
 
 	// FIXME
@@ -59,7 +60,7 @@ interface ProfileStoreState<
 	initCaptcha(): void;
 
 	setProfile(profile: Collection | null): void;
-	setUser(user: FirebaseUser | null | undefined): Promise<void>;
+	setUser(firebaseUser: FirebaseUser | null | undefined): Promise<void>;
 
 	updateProfile(
 		collection: FirestoreWrapper<Type, Collection, Key>,
@@ -115,20 +116,21 @@ const profile = create<ProfileStoreState<ProfileType>>((set, get) => {
 			setProfile(profile);
 		},
 
-		async setUser(user) {
+		async setUser(firebaseUser) {
 			let profile: CollectionType[ProfileType] | null = null;
-			if (user) {
-				const collection = await collectionFromRole(user);
+			if (firebaseUser) {
+				const collection = await collectionFromRole(firebaseUser);
 
 				try {
 					profile =
-						(await collection.getDoc(user.uid)).data() ?? null;
-					setUser(user, profile);
+						(await collection.getDoc(firebaseUser.uid)).data() ??
+						null;
+					setUser(firebaseUser, profile);
 				} catch (err) {
 					console.error("Failed to load user profile:", err);
 				}
-			} else user = null;
-			setUser(user, profile);
+			} else firebaseUser = null;
+			setUser(firebaseUser, profile);
 		},
 
 		async updateProfile(collection, profile) {

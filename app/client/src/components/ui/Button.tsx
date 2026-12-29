@@ -1,6 +1,6 @@
 import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
 import { Vomit } from "@shared/types";
-import { ButtonHTMLAttributes, MouseEvent, Ref } from "react";
+import { ButtonHTMLAttributes, MouseEvent, Ref, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { twMerge } from "tailwind-merge";
 
@@ -138,6 +138,9 @@ export interface ButtonProps extends Vomit<
 	 */
 	tone?: Tone;
 	size?: ButtonSize;
+	autoResize?: boolean;
+	minResize?: ButtonSize;
+	maxResize?: ButtonSize;
 	iconOnly?: boolean;
 	loading?: LoadingState;
 	loadingText?: string;
@@ -156,6 +159,9 @@ export function Button({
 	variant = "primary",
 	tone,
 	size = "md",
+	autoResize = false,
+	minResize = "xs",
+	maxResize = "xl",
 	iconOnly,
 	className = "",
 	disabled,
@@ -176,12 +182,47 @@ export function Button({
 		(typeof loading === "boolean" && loading) ||
 		typeof loading === "number";
 
+const SIZE_ORDER: ButtonSize[] = ["xs", "sm", "md", "lg", "xl"];
+
+function getResponsiveSize(
+	baseSize: ButtonSize,
+	minResize: ButtonSize = "xs",
+	maxResize: ButtonSize = "xl",
+): ButtonSize {
+	const minIdx = SIZE_ORDER.indexOf(minResize);
+	const maxIdx = Math.max(minIdx, SIZE_ORDER.indexOf(maxResize));
+	const clamp = (i: number) => SIZE_ORDER[Math.min(maxIdx, Math.max(minIdx, i))];
+
+	const idx = SIZE_ORDER.indexOf(baseSize);
+	if (typeof window === "undefined") return clamp(idx);
+	const width = window.innerWidth;
+	if (width < 640) return clamp(idx - 1);
+	if (width >= 1024) return clamp(idx + 1);
+	return clamp(idx);
+}
+
+	const [effectiveSize, setEffectiveSize] = useState<ButtonSize>(() =>
+		autoResize ? getResponsiveSize(size, minResize, maxResize) : size,
+	);
+
+	useEffect(() => {
+		if (!autoResize) {
+			setEffectiveSize(size);
+			return;
+		}
+		const update = () =>
+			setEffectiveSize(getResponsiveSize(size, minResize, maxResize));
+		update();
+		window.addEventListener("resize", update);
+		return () => window.removeEventListener("resize", update);
+	}, [autoResize, size, minResize, maxResize]);
+
 	const resolvedTone: Tone =
 		tone ??
 		(variant === "primary" || variant === "3d" ? "solid" : "subtle");
 	const variantStyle =
 		VariantTokens[variant]?.[resolvedTone] ?? VariantColors[variant];
-	const sizeToken = SizeTokens[size] ?? SizeTokens.md;
+	const sizeToken = SizeTokens[effectiveSize] ?? SizeTokens.md;
 	const isIconOnly =
 		iconOnly ?? (!children && Boolean(prefix || suffix) && !isLoading);
 

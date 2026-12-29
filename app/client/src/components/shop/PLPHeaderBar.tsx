@@ -35,8 +35,8 @@ export function PLPHeaderBar({
 	const itemCount = filteredProducts.length;
 	return (
 		<section className="flex flex-wrap justify-between items-center gap-2 my-4">
-			<div className="flex flex-wrap items-baseline gap-2">
-				<h1 className="m-0 font-bold text-[#103d18] text-[25px]">
+			<div className="">
+				<h1 className="font-bold text-[#103d18] text-lg lg:text-2xl">
 					{title}
 				</h1>
 				<span className="text-[#6b7280] text-[14px]">
@@ -48,12 +48,18 @@ export function PLPHeaderBar({
 				<Button
 					variant={sortBy.key === "none" ? "outline" : "secondary"}
 					onClick={onSortClick}
+					autoResize
+					minResize="sm"
+					maxResize="md"
 					prefix={sortBy.icon}
 				>
 					{sortBy.label}
 				</Button>
 				<Button
 					variant="outline"
+					autoResize
+					minResize="sm"
+					maxResize="md"
 					onClick={() => {
 						modal({
 							type: ModalType.Modal,

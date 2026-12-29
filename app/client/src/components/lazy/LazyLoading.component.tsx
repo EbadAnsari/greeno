@@ -1,4 +1,4 @@
-import { Suspense, type ReactNode } from "react";
+import { ReactNode, Suspense, useEffect } from "react";
 import { GenericLoading } from "./GenericLoading.component";
 import { lazyLoading } from "./lazyLoading.utils";
 
@@ -18,6 +18,10 @@ export function LazyLoadingWrapper({
 	...lazyComponentProps
 }: LazyLoadingWrapperProps) {
 	const LazyComponent = lazyLoading(callerUrl, file, onError);
+
+	useEffect(() => {
+		window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+	}, []);
 
 	return (
 		<Suspense fallback={skeleton}>

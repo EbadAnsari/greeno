@@ -20,6 +20,7 @@ export function CategoryBanner({ className }: { className?: string }) {
 			</div>
 
 			<CategoryListing
+				size="sm"
 				onCategorySelected={(category) => {
 					navigate(category.to);
 				}}

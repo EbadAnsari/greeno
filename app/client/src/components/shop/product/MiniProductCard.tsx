@@ -10,7 +10,7 @@ export function MiniProductCard({ product }: MiniCardVariantProps) {
 	const cartProduct = getCartProductByID(product.pid);
 
 	return (
-		<article className="relative flex flex-col justify-between bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] p-2.5 border border-[#edf0ea] rounded-lg min-w-0 overflow-hidden">
+		<article className="relative flex flex-col justify-between bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] p-2 sm:p-2.5 border border-[#edf0ea] rounded-lg min-w-0 overflow-hidden">
 			<Link
 				to={AppRoutes.app.product.pdp(product.pid)}
 				className="block mb-1.5 w-full cursor-pointer"
@@ -26,7 +26,7 @@ export function MiniProductCard({ product }: MiniCardVariantProps) {
 			<div className="flex flex-col min-w-0">
 				<Link
 					to={AppRoutes.app.product.pdp(product.pid)}
-					className="max-w-full font-bold text-[#101510] text-[13px] sm:text-[14px] hover:text-primary truncate leading-tight transition-colors cursor-pointer"
+					className="max-w-full font-bold text-[#101510] text-[12px] sm:text-[13px] hover:text-primary line-clamp-2 leading-tight transition-colors cursor-pointer"
 				>
 					{product.name}
 				</Link>
@@ -36,15 +36,15 @@ export function MiniProductCard({ product }: MiniCardVariantProps) {
 				</span>
 			</div>
 
-			<div className="flex justify-between items-center gap-1.5 mt-1.5">
-				<div className="flex items-baseline gap-1 min-w-0">
-					<b className="font-bold text-[#101510] text-[14px] sm:text-[15px] leading-none whitespace-nowrap">
+			<div className="flex justify-between items-center gap-1 mt-1.5 min-w-0">
+				<div className="flex flex-col min-w-0">
+					<b className="font-bold text-[#101510] text-[13px] sm:text-[14px] leading-none whitespace-nowrap">
 						₹{product.pricing.price}
 					</b>
 					{product.pricing.originalPrice &&
 						product.pricing.originalPrice >
 							product.pricing.price && (
-							<del className="text-[#666] text-[10px] leading-none whitespace-nowrap">
+							<del className="mt-0.5 text-[#777] text-[10px] leading-none whitespace-nowrap">
 								₹{product.pricing.originalPrice}
 							</del>
 						)}
@@ -78,13 +78,13 @@ export function MiniProductCard({ product }: MiniCardVariantProps) {
 						onClick={() => addToCart(product, 1)}
 						disabled={!product.availability.inStock}
 						aria-label={`Add ${product.name}`}
-						className={`flex justify-center items-center border-0 rounded-full size-7.5 transition-all shrink-0 ${
+						className={`flex justify-center items-center border-0 rounded-full size-6.5 sm:size-7.5 transition-all shrink-0 ${
 							product.availability.inStock
 								? "bg-[#e9f8dc] text-[#185b12] hover:brightness-95 active:scale-95 cursor-pointer"
 								: "bg-gray-100 text-gray-400 cursor-not-allowed"
 						}`}
 					>
-						<Plus className="size-4" strokeWidth={2.2} />
+						<Plus className="size-3.5 sm:size-4" strokeWidth={2.2} />
 					</button>
 				)}
 			</div>

@@ -1,7 +1,6 @@
 import { useRef } from "react";
 
 export default function MediaQuery() {
-	return null;
 	if (import.meta.env.PROD) return null;
 
 	const element = useRef<HTMLDivElement>(null);

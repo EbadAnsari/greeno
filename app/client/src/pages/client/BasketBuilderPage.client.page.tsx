@@ -161,10 +161,7 @@ export default function BasketBuilderPage() {
 	return (
 		<div className="space-y-5 mx-auto">
 			{/* Hero Banner (Predefined BuildYourBasketBanner) */}
-			<BuildYourBasketBanner
-				showAction={false}
-				subtitle="Choose products, set your budget and build your own basket."
-			/>
+			<BuildYourBasketBanner />
 
 			{/* 1 Basket Type Cards */}
 			<CategoryListing

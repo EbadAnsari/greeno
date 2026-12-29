@@ -1,4 +1,5 @@
 import { useProductListing } from "@/src/hook";
+import { PLPBanner } from "@components/shop/PLPBanner";
 import { PLPHeaderBar } from "@components/shop/PLPHeaderBar";
 import { ProductComponent } from "@components/shop/product";
 import { ProductsType } from "@shared/types";
@@ -27,10 +28,9 @@ export default function ProductListingPage() {
 
 	return (
 		<>
-			{/* <PLPBanner activeCategory={selectedCategory} /> */}
+			<PLPBanner activeCategory={selectedCategory} />
 			<PLPHeaderBar
 				sortBy={sortBy}
-				itemCount={filteredProducts.length}
 				selectedCategory={selectedCategory}
 				priceRange={priceRange}
 				inStockOnly={inStockOnly}
