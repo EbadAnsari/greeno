@@ -1,7 +1,4 @@
-import { scrollToTop } from "@skeleton";
-
 export function AdminOrdersSkeleton() {
-	scrollToTop();
 	return (
 		<div className="space-y-6 animate-pulse">
 			{/* Quick Status Filter Tabs Skeleton */}
@@ -18,7 +15,7 @@ export function AdminOrdersSkeleton() {
 			{/* Filter Bar Skeleton */}
 			<div className="flex sm:flex-row flex-col justify-between items-stretch sm:items-center gap-3 bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.03)] p-2.5 sm:p-3 rounded-2xl ring-1 ring-slate-100">
 				<div className="flex flex-wrap sm:flex-nowrap flex-1 items-center gap-2">
-					<div className="flex-1 bg-slate-100 rounded-xl min-w-[200px] h-9" />
+					<div className="flex-1 bg-slate-100 rounded-xl min-w-50 h-9" />
 					<div className="bg-slate-100 rounded-xl w-36 h-9" />
 				</div>
 			</div>

@@ -1,7 +1,4 @@
-import { scrollToTop } from "@skeleton";
-
 export function AdminDashboardSkeleton() {
-	scrollToTop();
 	return (
 		<div className="space-y-6 animate-pulse">
 			{/* Metric KPI cards skeleton */}

@@ -1,14 +1,12 @@
 import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
 import { CExtract, Vomit } from "@shared/types";
-import { Eye, EyeOff } from "lucide-react";
-import dynamicIconImports from "lucide-react/dynamicIconImports";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 import {
 	ForwardedRef,
 	forwardRef,
 	HTMLInputTypeAttribute,
 	InputHTMLAttributes,
 	KeyboardEvent,
-	ReactNode,
 	SelectHTMLAttributes,
 	TextareaHTMLAttributes,
 	useState,
@@ -74,6 +72,7 @@ export interface SelectProps
 	type: "select";
 	options: SelectOption[];
 	placeholder?: string;
+	loading?: boolean;
 	ref: ForwardedRef<HTMLSelectElement>;
 }
 
@@ -86,10 +85,16 @@ export type InputComponentProps =
 const SelectValue = forwardRef<
 	HTMLSelectElement,
 	Vomit<RemoveBaseProps<SelectProps>, "type">
->(({ options, className, ...selectProps }, ref) => (
+>(({ options, className, loading, disabled, ...selectProps }, ref) => (
 	<select
 		id={selectProps.name}
-		className={twMerge(className, "text-[length:inherit] w-fit")}
+		className={twMerge(
+			className,
+			"text-[length:inherit] w-fit",
+			loading && "appearance-none",
+		)}
+		disabled={disabled || loading}
+		aria-busy={loading || undefined}
 		{...selectProps}
 		ref={ref}
 	>
@@ -127,31 +132,20 @@ const TextAreaValue = forwardRef<
 	<textarea ref={ref} id={textAreaProps.name} {...textAreaProps} />
 ));
 
-function renderAffix(
-	affix: IconName | ReactNode,
-	defaultClassName: string,
-	customClassName?: string,
-) {
-	if (!affix) return null;
-	if (typeof affix === "string" && affix in dynamicIconImports) {
-		return (
-			<div>
-				<DynamicIcon
-					name={affix as IconName}
-					size={16}
-					className={twMerge(
-						defaultClassName,
-						"stroke-gray-400",
-						customClassName,
-					)}
-				/>
-			</div>
-		);
-	}
+interface AffixProps {
+	icon: IconName;
+	className: string;
+}
+
+function Affix({ className, icon }: AffixProps) {
 	return (
-		<span className={twMerge(defaultClassName, "text-sm", customClassName)}>
-			{affix}
-		</span>
+		<div>
+			<DynamicIcon
+				name={icon}
+				size={16}
+				className={twMerge("stroke-gray-400 shrink-0", className)}
+			/>
+		</div>
 	);
 }
 
@@ -179,10 +173,14 @@ export const Input = forwardRef<
 	) => {
 		const [eyeToggle, setEyeToggle] = useState(false);
 
-		const disabledClassName = props.disabled ? "cursor-not-allowed" : "";
+		const isSelectLoading =
+			props.type === "select" && Boolean(props.loading);
+		const isDisabled = Boolean(props.disabled || isSelectLoading);
+		const disabledClassName = isDisabled ? "cursor-not-allowed" : "";
 
 		const mergedInputClassName = twMerge(
-			"flex-1 bg-transparent py-3 outline-none w-full font-display text-[length:inherit] text-text1 placeholder:text-text3 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none resize-none [appearance:textfield]",
+			"flex-1 bg-transparent py-3 outline-none w-full font-display text-[length:inherit] text-text1 placeholder:text-text3 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none resize-none",
+			props.type !== "select" && "[appearance:textfield]",
 			disabledClassName,
 			inputClassName,
 		);
@@ -229,8 +227,12 @@ export const Input = forwardRef<
 						containerClassName,
 					)}
 				>
-					{prefix &&
-						renderAffix(prefix, "mr-2 shrink-0", prefixClassName)}
+					{prefix && (
+						<Affix
+							icon={prefix}
+							className={twMerge("mr-2", prefixClassName)}
+						/>
+					)}
 					{(() => {
 						switch (props.type) {
 							case "select":
@@ -263,8 +265,24 @@ export const Input = forwardRef<
 								);
 						}
 					})()}
-					{suffix &&
-						renderAffix(suffix, "ml-2 shrink-0", suffixClassName)}
+					{isSelectLoading ? (
+						<span
+							className={twMerge(
+								"inline-flex items-center ml-2 shrink-0",
+								suffixClassName,
+							)}
+							aria-hidden="true"
+						>
+							<Loader2 size={16} className="animate-spin" />
+						</span>
+					) : (
+						suffix && (
+							<Affix
+								icon={suffix}
+								className={twMerge("ml-2", suffixClassName)}
+							/>
+						)
+					)}
 					{props.type === "password" && (
 						<span
 							className="ml-2 text-sm cursor-pointer shrink-0"

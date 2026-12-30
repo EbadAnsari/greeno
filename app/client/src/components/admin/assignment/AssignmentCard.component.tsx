@@ -22,7 +22,6 @@ const AVAILABILITY_STYLES: Record<VehicleType.Availability, string> = {
 const STATUS_STYLES: Record<AssignmentType.Status, string> = {
 	[AssignmentType.Status.Assigned]:
 		"bg-blue-50 text-blue-700 ring-blue-600/20",
-	// TODO different unassigned
 	[AssignmentType.Status.Unassigned]:
 		"bg-indigo-50 text-indigo-700 ring-indigo-600/20",
 	[AssignmentType.Status.PickedUp]:

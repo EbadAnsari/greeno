@@ -50,7 +50,7 @@ export default function CartPage() {
 
 	if (cartItems.length === 0) {
 		return (
-			<div className="flex flex-col justify-center items-center mx-auto px-4 py-12 max-w-5xl text-center">
+			<div className="flex flex-col justify-center items-center mx-auto px-4 py-12 text-center">
 				<div className="flex justify-center items-center bg-emerald-50 shadow-inner mb-6 border border-emerald-100 rounded-full w-24 sm:w-28 h-24 sm:h-28 text-primary">
 					<ShoppingBasket className="w-12 sm:w-14 h-12 sm:h-14" />
 				</div>
@@ -83,7 +83,7 @@ export default function CartPage() {
 	}
 
 	return (
-		<div className="mx-auto max-w-5xl">
+		<div className="mx-auto">
 			{/* Breadcrumb / Top Bar */}
 			<div className="flex justify-between items-center mb-6 pb-4 border-gray-100 border-b">
 				<div className="flex items-center gap-3">

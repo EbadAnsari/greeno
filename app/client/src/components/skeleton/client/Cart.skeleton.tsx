@@ -1,7 +1,4 @@
-import { scrollToTop } from "@skeleton";
-
 export function CartSkeleton() {
-	scrollToTop();
 	return (
 		<div className="mx-auto max-w-5xl animate-pulse">
 			{/* Breadcrumb / Top Bar Skeleton */}

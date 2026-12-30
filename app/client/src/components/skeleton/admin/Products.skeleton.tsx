@@ -1,7 +1,4 @@
-import { scrollToTop } from "@skeleton";
-
 export function AdminProductsSkeleton() {
-	scrollToTop();
 	return (
 		<div className="space-y-6 animate-pulse">
 			{/* Filter Bar Skeleton */}

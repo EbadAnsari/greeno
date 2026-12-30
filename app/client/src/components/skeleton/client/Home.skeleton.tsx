@@ -1,4 +1,3 @@
-import { scrollToTop } from "@skeleton";
 import { twMerge } from "tailwind-merge";
 
 interface BannerSkeletonProps {
@@ -19,16 +18,16 @@ function BannerSkeleton({
 	return (
 		<section
 			className={twMerge(
-				"relative flex justify-between items-center gap-2.5 sm:gap-5 md:gap-4 lg:gap-6 xl:gap-8 bg-linear-to-br from-[#F4FAED] via-[#EEF7E2] to-[#E5F1D4] p-3 sm:px-5 sm:py-3.5 md:px-6 md:py-4 lg:px-8 lg:py-4 border border-[#E2ECD5] rounded-[14px] sm:rounded-2xl min-h-26 sm:min-h-32 md:min-h-34 lg:min-h-36 overflow-hidden",
+				"relative flex justify-between items-center gap-2.5 sm:gap-5 md:gap-4 lg:gap-6 xl:gap-8 bg-linear-to-br from-[#F4FAED] via-[#EEF7E2] to-[#E5F1D4] p-3 sm:px-5 md:px-6 lg:px-8 sm:py-3.5 md:py-4 lg:py-4 border border-[#E2ECD5] rounded-[14px] sm:rounded-2xl min-h-26 sm:min-h-32 md:min-h-34 lg:min-h-36 overflow-hidden",
 				className,
 			)}
 		>
-			<div className="z-10 relative flex-1 sm:flex-initial pr-1 sm:pr-0 sm:max-w-xs md:max-w-sm lg:max-w-md min-w-0">
+			<div className="z-10 relative sm:flex-initial flex-1 pr-1 sm:pr-0 min-w-0 sm:max-w-xs md:max-w-sm lg:max-w-md">
 				<div className="flex items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
 					{hasIcon && (
 						<div className="bg-[#cde5a8] rounded-md sm:rounded-lg w-3.5 sm:w-7 md:w-7.5 h-3.5 sm:h-7 md:h-7.5 shrink-0" />
 					)}
-					<div className="bg-[#cde5a8] rounded-md w-32 sm:w-44 md:w-48 h-4 min-[390px]:h-4.5 sm:h-5 md:h-6" />
+					<div className="bg-[#cde5a8] rounded-md w-32 sm:w-44 md:w-48 h-4 sm:h-5 min-[390px]:h-4.5 md:h-6" />
 				</div>
 
 				{hasSubtitle && (
@@ -54,7 +53,7 @@ function BannerSkeleton({
 				<div className="mt-2.5 sm:mt-3 md:mt-3.5">
 					<div
 						className={twMerge(
-							"bg-[#589C23]/25 rounded-full h-6.5 sm:h-8 md:h-9 sm:w-32 md:w-36",
+							"bg-[#589C23]/25 rounded-full sm:w-32 md:w-36 h-6.5 sm:h-8 md:h-9",
 							actionWidthClass,
 						)}
 					/>
@@ -65,8 +64,8 @@ function BannerSkeleton({
 				<div className="bg-[#e3f0d3]/60 rounded-full w-3/4 h-16" />
 			</div>
 
-			<div className="z-10 relative flex justify-end sm:justify-center items-center w-28.5 min-[360px]:w-32 min-[390px]:w-35.5 sm:w-40 md:w-38 lg:w-44 xl:w-48 shrink-0">
-				<div className="bg-[#dcebc9] rounded-xl sm:rounded-2xl w-full max-w-35.5 sm:max-w-38 md:max-w-38 lg:max-w-44 h-20 min-[390px]:h-22 sm:h-24 md:h-26 lg:h-28" />
+			<div className="z-10 relative flex justify-end sm:justify-center items-center w-28.5 sm:w-40 min-[360px]:w-32 min-[390px]:w-35.5 md:w-38 lg:w-44 xl:w-48 shrink-0">
+				<div className="bg-[#dcebc9] rounded-xl sm:rounded-2xl w-full max-w-35.5 sm:max-w-38 md:max-w-38 lg:max-w-44 h-20 sm:h-24 min-[390px]:h-22 md:h-26 lg:h-28" />
 			</div>
 		</section>
 	);
@@ -96,7 +95,7 @@ function ProductSectionSkeleton({
 				</div>
 			</div>
 
-			<div className="gap-2.5 sm:gap-3 md:gap-3.5 xl:gap-4 grid grid-flow-col auto-cols-[calc((100%-1.25rem)/3.25)] min-[480px]:auto-cols-[calc((100%-1.875rem)/4)] sm:auto-cols-[calc((100%-2.25rem)/4)] md:auto-cols-[calc((100%-3.5rem)/5)] lg:auto-cols-[calc((100%-4.375rem)/6)] xl:auto-cols-[calc((100%-5rem)/6)] pb-1 overflow-hidden">
+			<div className="gap-2.5 sm:gap-3 md:gap-3.5 xl:gap-4 grid grid-flow-col auto-cols-[calc((100%-1.25rem)/3.25)] sm:auto-cols-[calc((100%-2.25rem)/4)] min-[480px]:auto-cols-[calc((100%-1.875rem)/4)] md:auto-cols-[calc((100%-3.5rem)/5)] lg:auto-cols-[calc((100%-4.375rem)/6)] xl:auto-cols-[calc((100%-5rem)/6)] pb-1 overflow-hidden">
 				{[1, 2, 3, 4, 5, 6].map((item) => (
 					<article
 						key={item}
@@ -144,7 +143,7 @@ function CategoryBannerSkeleton() {
 						<div className="flex justify-center items-center w-full max-h-11 sm:max-h-16 md:max-h-20 lg:max-h-24 aspect-4/3 overflow-hidden">
 							<div className="bg-secondary-subtle rounded-lg sm:rounded-xl w-full max-w-12 sm:max-w-22 md:max-w-28 lg:max-w-32 h-full max-h-10 sm:max-h-15 md:max-h-18 lg:max-h-22" />
 						</div>
-						<div className="bg-gray-200 mt-1 sm:mt-2 md:mt-2.5 rounded-sm w-10 sm:w-16 md:w-20 h-2.5 min-[380px]:h-3 sm:h-3.5 md:h-4" />
+						<div className="bg-gray-200 mt-1 sm:mt-2 md:mt-2.5 rounded-sm w-10 sm:w-16 md:w-20 h-2.5 sm:h-3.5 min-[380px]:h-3 md:h-4" />
 					</div>
 				))}
 			</div>
@@ -176,8 +175,6 @@ function SupportBannerSkeleton() {
 }
 
 export function HomeSkeleton() {
-	scrollToTop();
-
 	return (
 		<div
 			aria-busy="true"
@@ -210,7 +207,7 @@ export function HomeSkeleton() {
 				hasIcon={false}
 				hasFeatureBadges
 				actionWidthClass="w-32"
-				className="flex-row-reverse *:first:pl-1 *:first:pr-0 sm:*:first:pl-0 *:last:justify-start sm:*:last:justify-center"
+				className="flex-row-reverse sm:*:last:justify-center *:last:justify-start *:first:pr-0 sm:*:first:pl-0 *:first:pl-1"
 			/>
 
 			{/* Support Banner */}

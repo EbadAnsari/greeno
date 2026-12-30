@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { AdminDashboardSkeleton } from "./admin/Dashboard.skeleton";
 import { AdminOrderDetailSkeleton } from "./admin/OrderDetail.skeleton";
 import { AdminOrdersSkeleton } from "./admin/Orders.skeleton";
@@ -20,12 +19,6 @@ import {
 	ProfileWishlistSkeleton,
 } from "./client/profile";
 import { ProfileSkeleton } from "./client/Profile.skeleton";
-
-export function scrollToTop() {
-	useEffect(() => {
-		window.scrollTo({ top: 0 });
-	}, []);
-}
 
 export namespace Skeleton {
 	export namespace Client {

@@ -1,8 +1,4 @@
-import { scrollToTop } from "@skeleton";
-
 export function ProfileSkeleton() {
-	scrollToTop();
-
 	return (
 		<div className="mx-auto pt-1 sm:pt-2 pb-8 w-full max-w-162.5 md:max-w-4xl lg:max-w-6xl animate-pulse">
 			<div className="flex flex-col gap-3.5 md:gap-5 lg:gap-6 lg:grid lg:grid-cols-12">
@@ -70,7 +66,7 @@ export function ProfileSkeleton() {
 
 				{/* Offers & Coupons Banner */}
 				<div className="lg:order-3 lg:col-span-12">
-					<div className="flex items-center gap-2.5 sm:gap-3.5 md:gap-4 bg-linear-to-br from-[#F4FAED] via-[#EEF7E2] to-[#E5F1D4] p-3 sm:px-5 sm:py-3.5 md:px-6 md:py-4 border border-[#E2ECD5] rounded-[14px] sm:rounded-2xl">
+					<div className="flex items-center gap-2.5 sm:gap-3.5 md:gap-4 bg-linear-to-br from-[#F4FAED] via-[#EEF7E2] to-[#E5F1D4] p-3 sm:px-5 md:px-6 sm:py-3.5 md:py-4 border border-[#E2ECD5] rounded-[14px] sm:rounded-2xl">
 						<div className="bg-white/85 border border-[#D4E4BC] rounded-lg sm:rounded-xl w-9 sm:w-10 md:w-11 h-9 sm:h-10 md:h-11 shrink-0" />
 						<div className="flex-1 space-y-1.5 min-w-0">
 							<div className="bg-[#cde5a8] rounded w-32 h-4" />

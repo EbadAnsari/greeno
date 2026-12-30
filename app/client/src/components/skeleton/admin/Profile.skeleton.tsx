@@ -1,7 +1,4 @@
-import { scrollToTop } from "@skeleton";
-
 export function AdminProfileSkeleton() {
-	scrollToTop();
 	return (
 		<div className="space-y-4 animate-pulse">
 			<div className="space-y-6 bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.03)] p-6 rounded-2xl ring-1 ring-slate-100 max-w-2xl">

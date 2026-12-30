@@ -20,8 +20,8 @@ export const updateOrderStatus = onCall<
 >(serverConfig, async (request) => {
 	await verifyAdmin(request.auth);
 
-	const { oid, status } = request.data || {};
-	if (!oid) throw ServerError.invalidArgument("Order ID (oid) is required.");
+	const { oid, status } = request.data;
+	if (!oid) throw ServerError.invalidArgument("Order ID is required.");
 
 	const existingDoc = await orderCollection.get(oid);
 	if (!existingDoc.exists)

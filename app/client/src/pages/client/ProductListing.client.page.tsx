@@ -43,6 +43,7 @@ export default function ProductListingPage() {
 
 			<ProductComponent.Grid
 				variant="compact"
+				category={selectedCategory}
 				products={filteredProducts}
 				onResetFilters={handleResetFilters}
 			/>

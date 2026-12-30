@@ -55,6 +55,8 @@ export namespace OrderSchema {
 		})
 		.strict();
 
+	export const Status = z.enum(OrderType.Status);
+
 	export const DeliveryDetails = z
 		.object({
 			address: AddressSchema.Address.nonnullable("Address is empty"),
@@ -70,7 +72,7 @@ export namespace OrderSchema {
 			uid: DocIDSchema,
 			items: Item,
 
-			status: z.enum(OrderType.Status),
+			status: Status,
 			paymentDetails: PaymentDetails,
 			price: Pricing,
 			delivery: DeliveryDetails,

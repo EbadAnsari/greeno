@@ -8,7 +8,6 @@ import {
 } from "@components/shop/product/CategoryListing";
 import { useToast } from "@components/toast/Toast.toast";
 import { Button } from "@components/ui/Button";
-import Pill from "@components/ui/Pill.ui";
 import {
 	CustomBudgetModal,
 	ModalType,
@@ -193,63 +192,51 @@ export default function BasketBuilderPage() {
 					{BASKET_BUDGET_PRESETS.map((amount) => {
 						const isActive = budget === amount;
 						return (
-							<Pill
+							<Button
 								key={amount}
-								variant="success"
-								size="lg"
-								isActive={isActive}
+								variant={isActive ? "3d" : "secondary"}
+								autoResize
+								maxResize="md"
 								onClick={() =>
 									setBasketState((prev) => ({
 										...prev,
 										budget: amount,
 									}))
 								}
-								className={`flex-1 min-w-17 justify-center font-bold ring-0 border ${
-									isActive
-										? "bg-linear-to-b from-[#59a800] to-[#185d08] text-white border-transparent shadow-xs"
-										: "bg-white text-[#17520e] border-[#dce5d7] hover:bg-[#eff9e5]"
-								}`}
+								className="flex-1 rounded-full min-w-max"
 							>
 								₹{amount.toLocaleString("en-IN")}
-							</Pill>
+							</Button>
 						);
 					})}
 
-					<Pill
-						variant="success"
-						size="lg"
-						prefix="pencil"
-						isActive={isCustomBudget}
+					<Button
+						variant={isCustomBudget ? "3d" : "secondary"}
+						autoResize
+						maxResize="md"
 						onClick={handleOpenCustomBudget}
-						className={`flex-1 min-w-22 justify-center font-bold ring-0 border ${
-							isCustomBudget
-								? "bg-linear-to-b from-[#59a800] to-[#185d08] text-white border-transparent shadow-xs"
-								: "bg-white text-[#17520e] border-[#dce5d7] hover:bg-[#eff9e5]"
-						}`}
+						prefix="pencil"
+						className="flex-1 rounded-full min-w-max"
 					>
 						{isCustomBudget
 							? `₹${budget!.toLocaleString("en-IN")}`
 							: "Custom"}
-					</Pill>
+					</Button>
 
-					<Pill
-						variant="success"
-						size="lg"
-						isActive={budget === null}
+					<Button
+						variant={budget === null ? "3d" : "secondary"}
+						autoResize
+						maxResize="md"
 						onClick={() =>
 							setBasketState((prev) => ({
 								...prev,
 								budget: null,
 							}))
 						}
-						className={`flex-1 min-w-22 justify-center font-bold ring-0 border ${
-							budget === null
-								? "bg-linear-to-b from-[#59a800] to-[#185d08] text-white border-transparent shadow-xs"
-								: "bg-white text-[#17520e] border-[#dce5d7] hover:bg-[#eff9e5]"
-						}`}
+						className="flex-1 rounded-full min-w-max"
 					>
 						No Limit
-					</Pill>
+					</Button>
 				</div>
 			</section>
 
@@ -346,6 +333,7 @@ export default function BasketBuilderPage() {
 
 			<ProductComponent.Grid
 				variant="basket"
+				category={selectedCategory.type}
 				products={filteredProducts}
 				quantityInBasket={(product) => basket[product.pid]?.quantity}
 				onAddToBasket={(p) => handleBasketQuantityChange(p, 1)}

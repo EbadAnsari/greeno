@@ -1,7 +1,4 @@
-import { scrollToTop } from "@skeleton";
-
 export function CheckoutSkeleton() {
-	scrollToTop();
 	return (
 		<div className="mx-auto px-4 py-6 max-w-5xl min-h-screen animate-pulse">
 			{/* Breadcrumb / Page Title Skeleton */}

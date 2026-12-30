@@ -212,7 +212,6 @@ const SIZE_STYLES: Record<
 	},
 };
 
-// TODO
 function Accordion({
 	children,
 	value,

@@ -1,7 +1,4 @@
-import { scrollToTop } from "@skeleton";
-
 export function ProductListingSkeleton() {
-	scrollToTop();
 	return (
 		<div className="pb-12 min-h-screen animate-pulse">
 			{/* Search Header Skeleton */}
