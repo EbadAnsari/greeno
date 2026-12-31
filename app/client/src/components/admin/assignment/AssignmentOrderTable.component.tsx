@@ -148,6 +148,7 @@ export function AssignmentOrderTable({
 							}
 							size="sm"
 							variant="danger"
+							className="w-auto"
 							disabled={!allowUnassign}
 							title={
 								allowUnassign

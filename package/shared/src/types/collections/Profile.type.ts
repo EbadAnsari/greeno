@@ -12,6 +12,8 @@ export namespace ProfileSchema {
 		email: z.email("Invalid email address"),
 		emailVerified: z.boolean(),
 
+		photoUrl: z.url().optional(),
+
 		isBlocked: z.boolean(),
 	});
 

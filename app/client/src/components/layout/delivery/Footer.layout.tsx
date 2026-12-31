@@ -19,7 +19,7 @@ export function Footer() {
 	];
 
 	return (
-		<nav className="right-0 bottom-0 left-0 z-40 fixed flex justify-around items-center bg-white/95 backdrop-blur-md mx-auto px-6 py-2 border-slate-200 border-t max-w-md">
+		<nav className="right-0 bottom-0 left-0 z-40 fixed flex justify-around items-center bg-white/95 backdrop-blur-md px-6 py-2 border-slate-200 border-t w-full h-max">
 			{navItems.map((item) => {
 				const Icon = item.icon;
 				const isActive = location.pathname === item.path;

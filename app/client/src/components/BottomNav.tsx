@@ -45,14 +45,14 @@ export function BottomNav() {
 	return (
 		<nav
 			aria-label="Mobile navigation"
-			className="md:hidden bottom-0 z-30 fixed inset-x-0 pb-[max(6px,env(safe-area-inset-bottom))] flex justify-around items-center bg-white/95 backdrop-blur-md px-3 pt-1 border-[#e6ede0] border-t"
+			className="md:hidden bottom-0 z-30 sticky items-stretch gap-2 grid grid-cols-4 bg-white/95 backdrop-blur-md px-3 py-2 border-[#e6ede0] border-t"
 		>
 			{navItems.map(({ label, to, icon, isActive }) => (
 				<Link
 					key={label}
 					to={to}
 					aria-current={isActive ? "page" : undefined}
-					className={`flex flex-col items-center justify-center gap-0.5 rounded-full px-4 py-1 text-[11px] leading-none transition-colors ${
+					className={`flex flex-col items-center justify-center gap-0.5 rounded-full px-4 py-2 text-[11px] leading-none transition-colors ${
 						isActive
 							? "bg-[#e9f5dc] font-semibold text-[#1e5a10]"
 							: "font-medium text-[#3d4739] hover:bg-[#f4f8ef]"

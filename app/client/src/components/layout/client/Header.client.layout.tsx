@@ -5,8 +5,7 @@ import { Button } from "@components/ui/Button";
 import { AddressModal, LocationModal, ModalType, useModal } from "@modal";
 import { AppRoutes } from "@routes";
 import { ProductsType } from "@shared/types";
-import { useProfile } from "@stores";
-import { useAddress, useCart } from "@stores/client";
+import { useAddress, useCart, useClientProfile } from "@stores/client";
 import { Bell, Menu, ShoppingCart } from "lucide-react";
 import { useCallback, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
@@ -37,7 +36,7 @@ export function ClientHeader() {
 		AppRoutes.app.categories.index,
 	);
 
-	const { profile } = useProfile();
+	const { profile } = useClientProfile();
 	const { defaultAddress, setDefaultAddress } = useAddress();
 	const cartQuantity = useCart((state) => state.getCartQuantity());
 	const { modal } = useModal();
@@ -211,11 +210,7 @@ export function ClientHeader() {
 				</div>
 			</header>
 
-			<HeaderMenuDrawer
-				isOpen={isMenuOpen}
-				onClose={closeMenu}
-				profile={profile}
-			/>
+			<HeaderMenuDrawer isOpen={isMenuOpen} onClose={closeMenu} />
 		</>
 	);
 }

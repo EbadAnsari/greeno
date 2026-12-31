@@ -32,6 +32,7 @@ export default function AssignmentPage() {
 				<Button
 					variant="primary"
 					prefix="plus"
+					className="w-auto"
 					onClick={() =>
 						modal({
 							type: ModalType.Modal,

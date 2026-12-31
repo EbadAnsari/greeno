@@ -151,7 +151,7 @@ export default function BasketBuilderPage() {
 		setInStockOnly,
 	} = useProductListing(selectedCategory.type);
 
-	if (loading) return <Skeleton.Client.ProductListing />;
+	if (loading) return <Skeleton.Client.BasketBuilder />;
 
 	function handleResetAllFilters(): void {
 		throw new Error("Function not implemented.");

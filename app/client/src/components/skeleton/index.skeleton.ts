@@ -4,6 +4,7 @@ import { AdminOrdersSkeleton } from "./admin/Orders.skeleton";
 import { AdminProductsSkeleton } from "./admin/Products.skeleton";
 import { AdminProfileSkeleton } from "./admin/Profile.skeleton";
 import { AdminUsersSkeleton } from "./admin/Users.skeleton";
+import { BasketBuilderSkeleton } from "./client/BasketBuilder.skeleton";
 import { CartSkeleton } from "./client/Cart.skeleton";
 import { CheckoutSkeleton } from "./client/Checkout.skeleton";
 import { HomeSkeleton } from "./client/Home.skeleton";
@@ -27,6 +28,7 @@ export namespace Skeleton {
 		export const ProductDescription = ProductDescriptionSkeleton;
 		export const ProductDescriptionLayout =
 			ProductDescriptionLayoutSkeleton;
+		export const BasketBuilder = BasketBuilderSkeleton;
 		export const Cart = CartSkeleton;
 		export const Checkout = CheckoutSkeleton;
 

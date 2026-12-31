@@ -70,7 +70,7 @@ export function ClientLayout() {
 	}, [profile]);
 
 	return (
-		<div className="pb-24 md:pb-0 font-sans text-[#1d1d1f] antialiased">
+		<div className="font-sans text-[#1d1d1f] antialiased">
 			<ClientHeader />
 
 			{/* Main Routed Page Content with UI/UX Standard Responsive Margins */}

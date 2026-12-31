@@ -1,6 +1,7 @@
 import { Layout } from "@components/layout";
 import { GenericLoading } from "@components/lazy/GenericLoading.component";
 import { AppRoutes } from "@routes";
+import { deliveryAssignmentCollection } from "@services";
 import { Profile } from "@shared/types";
 import { deliveryBoyProfileCollection, useProfile } from "@stores";
 import { documentId } from "firebase/firestore";
@@ -21,6 +22,8 @@ export default function DeliveryRouter() {
 
 	deliveryBoyProfileCollection.constraint =
 		deliveryBoyProfileCollection.where(documentId(), "==", profile.uid);
+
+	deliveryAssignmentCollection.constraint = null;
 
 	return <Layout.Delivery />;
 }

@@ -37,6 +37,7 @@ export namespace Client {
 		<LazyLoadingWrapper
 			callerUrl={callerURL}
 			file="BasketBuilderPage.client.page.tsx"
+			skeleton={<Skeleton.Client.BasketBuilder />}
 		/>
 	);
 	export const CartPage = () => (

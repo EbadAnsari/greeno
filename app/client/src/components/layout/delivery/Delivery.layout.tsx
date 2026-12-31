@@ -1,7 +1,6 @@
 import { useLocationTracker } from "@/src/hook/useLocationTracker.delivery";
 import { deliveryAssignmentCollection } from "@services";
-import { DeliveryBoyType, Profile } from "@shared/types";
-import { deliveryBoyProfileCollection } from "@stores";
+import { DeliveryBoyType } from "@shared/types";
 import { useDeliveryAssignment, useDeliveryProfile } from "@stores/delivery";
 import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
@@ -12,14 +11,11 @@ export function DeliveryLayout() {
 	// Activate live GPS background tracking
 	useLocationTracker();
 
-	const { profile, setProfile, updateDeliveryBoyProfile } =
-		useDeliveryProfile();
+	const { profile, updateDeliveryBoyProfile } = useDeliveryProfile();
 
 	const { setAssignments } = useDeliveryAssignment();
 
 	useEffect(() => {
-		const uid = profile.uid;
-
 		updateDeliveryBoyProfile({
 			presense: DeliveryBoyType.Presence.Online,
 			...(!profile.aid &&
@@ -50,6 +46,7 @@ export function DeliveryLayout() {
 
 		const unSubAssignment = deliveryAssignmentCollection.onSnapshot(
 			(doc) => {
+				console.log(doc.data());
 				setAssignments(doc.data() ?? null);
 			},
 			deliveryAssignmentCollection.ref(profile.aid),

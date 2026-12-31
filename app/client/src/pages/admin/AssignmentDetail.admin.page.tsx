@@ -60,8 +60,7 @@ export default function AssignmentDetailPage() {
 		assignment.status !== AssignmentType.Status.Delivered &&
 		assignment.status !== AssignmentType.Status.Failed;
 	const canAssignDeliveryBoy =
-		!deliveryBoy &&
-		assignment.status === AssignmentType.Status.Unassigned;
+		!deliveryBoy && assignment.status === AssignmentType.Status.Unassigned;
 	const canRemoveDeliveryBoy =
 		Boolean(deliveryBoy) &&
 		assignment.status === AssignmentType.Status.Assigned;
@@ -125,6 +124,7 @@ export default function AssignmentDetailPage() {
 						<Button
 							variant="danger"
 							prefix="user-minus"
+							className="w-auto"
 							disabled={!canRemoveDeliveryBoy}
 							onClick={() =>
 								modal(
@@ -162,6 +162,7 @@ export default function AssignmentDetailPage() {
 						<Button
 							variant="secondary"
 							prefix="user-plus"
+							className="w-auto"
 							disabled={!canAssignDeliveryBoy}
 							onClick={() =>
 								modal({
@@ -181,6 +182,7 @@ export default function AssignmentDetailPage() {
 					<Button
 						variant="primary"
 						prefix="plus"
+						className="w-auto"
 						disabled={!canAddOrders}
 						onClick={() =>
 							modal({

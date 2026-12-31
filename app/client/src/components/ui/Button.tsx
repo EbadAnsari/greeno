@@ -1,6 +1,12 @@
 import { DynamicIcon, IconName } from "@components/icons/DynamicIcon";
 import { Vomit } from "@shared/types";
-import { ButtonHTMLAttributes, MouseEvent, Ref, useEffect, useState } from "react";
+import {
+	ButtonHTMLAttributes,
+	MouseEvent,
+	Ref,
+	useEffect,
+	useState,
+} from "react";
 import { useNavigate } from "react-router-dom";
 import { twMerge } from "tailwind-merge";
 
@@ -88,6 +94,12 @@ export const VariantColors: Record<Variant, string> = {
  * Size scale tokens governing spacing, typography, radius, icon size, and spinner dimensions.
  */
 export const SizeTokens = {
+	xxs: {
+		classes: "p-1.5 text-[8px] leading-none gap-1 rounded-lg",
+		iconOnlyClasses: "size-[19px] p-0.5 text-[8px] leading-none rounded-lg",
+		iconSize: 10,
+		spinner: "w-2 h-2 border-[1.5px]",
+	},
 	xs: {
 		classes: "px-2.5 py-1 text-xs leading-4 gap-1 rounded-lg",
 		iconOnlyClasses: "p-1 text-xs leading-4 rounded-lg",
@@ -160,7 +172,7 @@ export function Button({
 	tone,
 	size = "md",
 	autoResize = false,
-	minResize = "xs",
+	minResize = "xxs",
 	maxResize = "xl",
 	iconOnly,
 	className = "",
@@ -182,24 +194,25 @@ export function Button({
 		(typeof loading === "boolean" && loading) ||
 		typeof loading === "number";
 
-const SIZE_ORDER: ButtonSize[] = ["xs", "sm", "md", "lg", "xl"];
+	const SIZE_ORDER: ButtonSize[] = ["xxs", "xs", "sm", "md", "lg", "xl"];
 
-function getResponsiveSize(
-	baseSize: ButtonSize,
-	minResize: ButtonSize = "xs",
-	maxResize: ButtonSize = "xl",
-): ButtonSize {
-	const minIdx = SIZE_ORDER.indexOf(minResize);
-	const maxIdx = Math.max(minIdx, SIZE_ORDER.indexOf(maxResize));
-	const clamp = (i: number) => SIZE_ORDER[Math.min(maxIdx, Math.max(minIdx, i))];
+	function getResponsiveSize(
+		baseSize: ButtonSize,
+		minResize: ButtonSize = "xxs",
+		maxResize: ButtonSize = "xl",
+	): ButtonSize {
+		const minIdx = SIZE_ORDER.indexOf(minResize);
+		const maxIdx = Math.max(minIdx, SIZE_ORDER.indexOf(maxResize));
+		const clamp = (i: number) =>
+			SIZE_ORDER[Math.min(maxIdx, Math.max(minIdx, i))];
 
-	const idx = SIZE_ORDER.indexOf(baseSize);
-	if (typeof window === "undefined") return clamp(idx);
-	const width = window.innerWidth;
-	if (width < 640) return clamp(idx - 1);
-	if (width >= 1024) return clamp(idx + 1);
-	return clamp(idx);
-}
+		const idx = SIZE_ORDER.indexOf(baseSize);
+		if (typeof window === "undefined") return clamp(idx);
+		const width = window.innerWidth;
+		if (width < 640) return clamp(idx - 1);
+		if (width >= 1024) return clamp(idx + 1);
+		return clamp(idx);
+	}
 
 	const [effectiveSize, setEffectiveSize] = useState<ButtonSize>(() =>
 		autoResize ? getResponsiveSize(size, minResize, maxResize) : size,

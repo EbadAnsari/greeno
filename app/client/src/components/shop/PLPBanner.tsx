@@ -1,7 +1,7 @@
 import { ProductsType } from "@shared/types";
 import { useCart, useProduct } from "@stores/client";
 import { Leaf } from "lucide-react";
-import { ProductSection } from "./product/ProductSection";
+import { ProductComponent } from "./product";
 
 const CATEGORY_CONFIG = {
 	fruits: {
@@ -106,24 +106,23 @@ export function PLPBanner({ activeCategory }: PLPBannerProps) {
 				</div>
 			) : (
 				/* Today's Fresh Picks Category Banner with Scrollable Featured Carousel */
-				<div className="flex items-center gap-2 bg-linear-to-r from-[#EBF6DF] via-[#F2F9EA] to-[#E6F3D9] p-2.5 border border-[#DCE8CE] rounded-2xl overflow-hidden">
-					<ProductSection
-						title="Today's fresh picks"
-						subtitle={
-							CATEGORY_CONFIG[activeCategory].freshPicksSubtitle
-						}
-						columns={3}
-						icon="leaf"
-						products={productsByCategory[activeCategory]
-							.sort(
-								(productA, productB) =>
-									productB.freshness.score -
-									productA.freshness.score,
-							)
-							.slice(0, 6)}
-						productCardVariant="mini"
-					/>
-				</div>
+				<ProductComponent.Section
+					title="Today's fresh picks"
+					subtitle={
+						CATEGORY_CONFIG[activeCategory].freshPicksSubtitle
+					}
+					columns={3}
+					icon="leaf"
+					className="bg-linear-to-r from-[#EBF6DF] via-[#F2F9EA] to-[#E6F3D9] p-2.5 border border-[#DCE8CE] rounded-2xl"
+					products={productsByCategory[activeCategory]
+						.sort(
+							(productA, productB) =>
+								productB.freshness.score -
+								productA.freshness.score,
+						)
+						.slice(0, 6)}
+					productCardVariant="mini"
+				/>
 			)}
 		</section>
 	);

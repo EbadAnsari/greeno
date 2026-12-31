@@ -37,6 +37,7 @@ export function ProfileSetupPage() {
 					email,
 					emailVerified: false,
 					isBlocked: false,
+					photoUrl: user.photoURL ?? undefined,
 				},
 				createdAt: serverTimestamp(),
 			});

@@ -96,6 +96,7 @@ export function ProductDescriptionPageLayout() {
 			</div>
 			<ProductComponent.Section
 				title="You May Also Like"
+				columns={3}
 				subtitle={`Pairs perfectly with ${product.name}`}
 				products={related}
 				productCardVariant="mini"

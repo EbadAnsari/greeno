@@ -1,7 +1,7 @@
 import { DynamicIcon } from "@components/icons/DynamicIcon";
 import { CATEGORIES_LIST } from "@components/shop/product/CategoryListing";
 import { AppRoutes } from "@routes";
-import { Profile } from "@shared/types";
+import { useClientProfile } from "@stores/client";
 import {
 	ChevronRight,
 	CircleHelp,
@@ -10,32 +10,63 @@ import {
 	Home,
 	Info,
 	LayoutGrid,
-	LogIn,
 	MapPin,
 	Package,
 	ShoppingBasket,
 	ShoppingCart,
+	Sun,
+	Sunrise,
+	Sunset,
 	Tag,
 	User2,
 	X,
 } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+
+function getTimeGreeting(date = new Date()) {
+	const hour = date.getHours();
+	if (hour >= 5 && hour < 12) {
+		return { label: "Good morning,", Icon: Sunrise };
+	}
+	if (hour >= 12 && hour < 17) {
+		return { label: "Good afternoon,", Icon: Sun };
+	}
+	return { label: "Good evening,", Icon: Sunset };
+}
+
+function getInitials(name?: string) {
+	if (!name) return "";
+	const parts = name.trim().split(/\s+/).filter(Boolean);
+	if (parts.length === 0) return "";
+	if (parts.length === 1) return parts[0][0].toUpperCase();
+	return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
 
 interface HeaderMenuDrawerProps {
 	isOpen: boolean;
 	onClose: () => void;
-	profile: Profile.Profile | null;
 }
 
 export function HeaderMenuDrawer({
 	isOpen,
 	onClose,
-	profile,
 }: Readonly<HeaderMenuDrawerProps>) {
 	const { pathname, search } = useLocation();
 	const currentUrl = `${pathname}${search}`;
 	const prevUrlRef = useRef(currentUrl);
+	const { profile } = useClientProfile();
+	const [hasAvatarError, setHasAvatarError] = useState(false);
+
+	const photoUrl = profile?.details.photoUrl;
+	const fullName = profile?.details.fullName;
+	const displayName = fullName || (profile ? "Valued Customer" : "Guest");
+	const initials = getInitials(fullName);
+	const { label: greeting, Icon: GreetingIcon } = getTimeGreeting();
+
+	useEffect(() => {
+		setHasAvatarError(false);
+	}, [photoUrl]);
 
 	useEffect(() => {
 		if (prevUrlRef.current !== currentUrl) {
@@ -177,40 +208,55 @@ export function HeaderMenuDrawer({
 				{/* Scrollable Body */}
 				<div className="flex-1 space-y-5 px-4 py-4 overflow-y-auto">
 					{/* Account Summary */}
-					{profile ? (
-						<Link
-							to={AppRoutes.app.profile.index}
-							onClick={onClose}
-							className="flex items-center gap-3 bg-[#f1f6e7] hover:bg-[#e7f0d4] p-3.5 border border-[#dce8c4] rounded-2xl transition-colors"
-						>
-							<div className="flex justify-center items-center bg-white shadow-2xs rounded-full w-10 h-10 text-[#124b19] shrink-0">
-								<User2 className="w-5 h-5" />
+					<Link
+						to={AppRoutes.app.profile.index}
+						onClick={onClose}
+						className="flex items-center gap-3.5 bg-[#eff7e6] hover:bg-[#e5f1d8] p-3.5 border border-[#e0ecd0] rounded-2xl transition-colors"
+					>
+						<div className="flex justify-center items-center bg-[#dcebc9] shadow-2xs border-2 border-white rounded-full w-14 h-14 overflow-hidden text-[#1c5916] shrink-0">
+							{photoUrl && !hasAvatarError ? (
+								<img
+									src={photoUrl}
+									alt={displayName}
+									referrerPolicy="no-referrer"
+									onError={() => setHasAvatarError(true)}
+									className="w-full h-full object-cover"
+								/>
+							) : initials ? (
+								<span className="font-bold text-lg tracking-tight">
+									{initials}
+								</span>
+							) : (
+								<User2 className="w-6 h-6" />
+							)}
+						</div>
+
+						<div className="flex flex-col flex-1 min-w-0">
+							<div className="flex items-center gap-1.5 font-medium text-[#3b4438] text-[13px] leading-tight">
+								<GreetingIcon
+									className="w-4 h-4 text-primary shrink-0"
+									aria-hidden="true"
+								/>
+								<span>{greeting}</span>
 							</div>
-							<div className="flex-1 min-w-0">
-								<p className="font-bold text-[#103d18] text-sm truncate">
-									{profile.details.fullName ||
-										"Valued Customer"}
-								</p>
-								<p className="text-[#515669] text-xs truncate">
-									{profile.details.mobileNumber ||
-										"Manage Account"}
-								</p>
+
+							<p className="mt-0.5 font-bold text-[#1c5916] text-lg truncate leading-tight">
+								{displayName}
+							</p>
+
+							<div className="flex justify-end mt-1.5">
+								<span className="inline-flex items-center gap-0.5 font-medium text-primary text-xs">
+									<span>
+										{profile ? "View profile" : "Sign in"}
+									</span>
+									<ChevronRight
+										className="w-3.5 h-3.5"
+										aria-hidden="true"
+									/>
+								</span>
 							</div>
-							<ChevronRight className="w-4 h-4 text-[#124b19] shrink-0" />
-						</Link>
-					) : (
-						<Link
-							to={AppRoutes.auth.login}
-							onClick={onClose}
-							className="flex justify-between items-center bg-linear-to-b from-[#70b800] to-[#205900] hover:brightness-95 px-4 py-3 rounded-2xl font-bold text-white text-sm transition-all"
-						>
-							<span className="flex items-center gap-2.5">
-								<LogIn className="w-4.5 h-4.5" />
-								<span>Log In / Sign Up</span>
-							</span>
-							<ChevronRight className="w-4 h-4" />
-						</Link>
-					)}
+						</div>
+					</Link>
 
 					{/* Shop Section */}
 					<div className="space-y-1">

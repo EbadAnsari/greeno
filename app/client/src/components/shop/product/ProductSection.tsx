@@ -35,7 +35,7 @@ export const ProductSection = memo(
 		className,
 		more,
 		productCardVariant = "default",
-		columns = 6,
+		columns = 4,
 	}: ProductSectionProps) => {
 		const [effectiveCols, setEffectiveCols] = useState(() =>
 			getResponsiveColumns(columns),
@@ -52,7 +52,7 @@ export const ProductSection = memo(
 		if (products.length === 0) return null;
 
 		return (
-			<section className={twMerge("relative", className)}>
+			<section className={twMerge("w-full", className)}>
 				<div className="flex justify-between items-center gap-3 mb-2.5 sm:mb-3.5 md:mb-4">
 					<div className="flex items-start gap-2 sm:gap-2 h-min">
 						{icon === "line" ? (

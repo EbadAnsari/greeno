@@ -1,37 +1,19 @@
 import { ModalType, useModal } from "@modal";
 import { AppRoutes } from "@routes";
-import { ProductsType } from "@shared/types";
-import {
-	Apple,
-	CheckCircle,
-	Play,
-	QrCode,
-	Share2,
-	Sprout,
-	Verified,
-} from "lucide-react";
+import { Apple, Play, QrCode, Share2, Sprout } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export function ClientFooter() {
 	const { modal } = useModal();
-	const exploreProduce: {
-		label: string;
-		category: ProductsType.Category["type"];
-	}[] = [
-		{ label: "Flowers", category: "flowers" },
-		{ label: "Fresh Vegetables", category: "vegetables" },
-		{ label: "Fresh Fruits", category: "fruits" },
-		{ label: "Cut Veg", category: "cut-veg" },
-	];
 
 	return (
 		<footer className="bg-white border-gray-200/80 border-t w-full text-gray-800">
-			<div className="space-y-8 mx-auto px-4 sm:px-6 md:px-8 pt-10 sm:pb-6 max-w-7xl">
-				<div className="gap-6 grid grid-cols-1 md:grid-cols-12 pb-6 border-gray-100 border-b">
+			<div className="space-y-6 mx-auto px-4 sm:px-6 md:px-8 pt-10 pb-6 max-w-7xl">
+				<div className="gap-8 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
 					{/* Brand Info */}
-					<div className="space-y-3 md:col-span-6">
+					<div className="space-y-3 sm:col-span-3 lg:col-span-1">
 						<div className="flex items-center gap-2.5">
-							<div className="flex justify-center items-center bg-primary shadow-sm rounded-full w-9 h-9 font-black text-white">
+							<div className="flex justify-center items-center bg-primary shadow-sm rounded-full w-9 h-9 font-black text-white shrink-0">
 								<Sprout className="w-5 h-5" />
 							</div>
 							<div>
@@ -43,72 +25,11 @@ export function ClientFooter() {
 								</p>
 							</div>
 						</div>
-						<p className="max-w-md font-medium text-gray-600 text-xs leading-relaxed">
+						<p className="max-w-sm font-medium text-gray-600 text-xs leading-relaxed">
 							Fresh produce selected from daily harvests,
 							carefully sorted overnight and delivered fresh the
 							next morning across Nagpur.
 						</p>
-					</div>
-
-					<div className="space-y-3 md:col-span-6 bg-emerald-50/80 p-4 border border-emerald-100/80 rounded-2xl">
-						<div className="flex justify-between items-center">
-							<h4 className="flex items-center gap-1.5 font-extrabold text-gray-900 text-xs uppercase tracking-wider">
-								<Verified className="w-4 h-4 text-primary" />
-								THE GREENO STANDARD
-							</h4>
-							<span className="bg-primary px-2 py-0.5 rounded-full font-black text-[10px] text-white">
-								Zero-Pesticide
-							</span>
-						</div>
-
-						<div className="gap-2 grid grid-cols-2 font-bold text-[11px] text-emerald-950">
-							{[
-								"Freshness checked",
-								"Daily harvest selection",
-								"Overnight quality check",
-								"Next-morning delivery",
-							].map((label, index) => (
-								<div
-									key={index}
-									className="flex items-center gap-1.5"
-								>
-									<CheckCircle className="w-3.5 h-3.5 text-primary" />
-									<span>{label}</span>
-								</div>
-							))}
-						</div>
-
-						<div className="flex justify-between items-center pt-2 border-emerald-200/60 border-t font-extrabold text-[10px] text-emerald-800">
-							<span>ORDER BY 6:00 PM</span>
-							<span>→ OVERNIGHT SORTING</span>
-							<span>→ MORNING 9 AM - 12 PM</span>
-						</div>
-					</div>
-				</div>
-
-				{/* B & C. EXPLORE & CUSTOMER SUPPORT LINKS */}
-				<div className="gap-6 grid grid-cols-2 md:grid-cols-4 text-xs">
-					{/* Explore Column */}
-					<div className="space-y-3">
-						<h4 className="font-extrabold text-[10px] text-gray-400 uppercase tracking-widest">
-							EXPLORE PRODUCE
-						</h4>
-						<ul className="space-y-2 font-medium text-gray-700">
-							{exploreProduce.map(
-								({ label, category }, index) => (
-									<li key={index}>
-										<Link
-											to={AppRoutes.app.categories.category(
-												category,
-											)}
-											className="hover:text-primary text-left transition-colors"
-										>
-											{label}
-										</Link>
-									</li>
-								),
-							)}
-						</ul>
 					</div>
 
 					{/* Customer Support Column */}
@@ -116,7 +37,7 @@ export function ClientFooter() {
 						<h4 className="font-extrabold text-[10px] text-gray-400 uppercase tracking-widest">
 							CUSTOMER SUPPORT
 						</h4>
-						<ul className="space-y-2 font-medium text-gray-700">
+						<ul className="space-y-2 font-medium text-gray-700 text-xs">
 							{[
 								{
 									label: "About GREENO",
@@ -158,7 +79,7 @@ export function ClientFooter() {
 											variant: "primary",
 										})
 									}
-									className="hover:text-primary text-left transition-colors"
+									className="hover:text-primary text-left transition-colors cursor-pointer"
 								>
 									Delivery Information
 								</button>
@@ -171,7 +92,7 @@ export function ClientFooter() {
 						<h4 className="font-extrabold text-[10px] text-gray-400 uppercase tracking-widest">
 							STAY CONNECTED
 						</h4>
-						<p className="font-medium text-[11px] text-gray-500 leading-relaxed">
+						<p className="font-medium text-gray-500 text-xs leading-relaxed">
 							Follow GREENO for fresh harvest picks, health tips &
 							daily offers in Nagpur.
 						</p>
@@ -188,7 +109,7 @@ export function ClientFooter() {
 										variant: "primary",
 									})
 								}
-								className="flex justify-center items-center bg-gray-100 hover:bg-primary shadow-xs rounded-xl w-10 h-10 text-gray-700 hover:text-white transition-colors"
+								className="flex justify-center items-center bg-gray-100 hover:bg-primary shadow-xs rounded-xl w-10 h-10 text-gray-700 hover:text-white transition-colors cursor-pointer"
 								title="Scan QR Code"
 								aria-label="Scan QR Code"
 							>
@@ -210,7 +131,7 @@ export function ClientFooter() {
 										// showToast("Link copied to clipboard!");
 									}
 								}}
-								className="flex justify-center items-center bg-gray-100 hover:bg-primary shadow-xs rounded-xl w-10 h-10 text-gray-700 hover:text-white transition-colors"
+								className="flex justify-center items-center bg-gray-100 hover:bg-primary shadow-xs rounded-xl w-10 h-10 text-gray-700 hover:text-white transition-colors cursor-pointer"
 								title="Share GREENO App"
 								aria-label="Share GREENO App"
 							>
@@ -224,11 +145,11 @@ export function ClientFooter() {
 						<h4 className="font-extrabold text-[10px] text-gray-400 uppercase tracking-widest">
 							GET THE MOBILE APP
 						</h4>
-						<p className="font-medium text-[11px] text-gray-500">
+						<p className="font-medium text-gray-500 text-xs leading-relaxed">
 							Shop smarter. Track your fresh delivery in real
 							time.
 						</p>
-						<div className="space-y-2">
+						<div className="gap-2 grid grid-cols-2 sm:grid-cols-1 max-w-xs sm:max-w-44">
 							<button
 								onClick={() =>
 									modal({
@@ -241,14 +162,14 @@ export function ClientFooter() {
 										variant: "primary",
 									})
 								}
-								className="flex items-center gap-2.5 bg-gray-900 hover:bg-black px-3 py-2 rounded-xl w-full text-white text-left transition-colors"
+								className="flex items-center gap-2.5 bg-gray-900 hover:bg-black px-3 py-2 rounded-xl w-full text-white text-left transition-colors cursor-pointer"
 							>
-								<Play className="fill-emerald-400 w-5 h-5 text-emerald-400" />
-								<div>
-									<div className="font-medium text-[9px] text-gray-400 uppercase leading-none">
+								<Play className="fill-emerald-400 w-5 h-5 text-emerald-400 shrink-0" />
+								<div className="min-w-0">
+									<div className="font-medium text-[9px] text-gray-400 uppercase leading-none whitespace-nowrap">
 										Get it on
 									</div>
-									<div className="font-bold text-xs leading-tight">
+									<div className="font-bold text-xs leading-tight whitespace-nowrap">
 										Google Play
 									</div>
 								</div>
@@ -266,14 +187,14 @@ export function ClientFooter() {
 										variant: "primary",
 									})
 								}
-								className="flex items-center gap-2.5 bg-gray-900 hover:bg-black px-3 py-2 rounded-xl w-full text-white text-left transition-colors"
+								className="flex items-center gap-2.5 bg-gray-900 hover:bg-black px-3 py-2 rounded-xl w-full text-white text-left transition-colors cursor-pointer"
 							>
-								<Apple className="w-5 h-5 text-amber-400" />
-								<div>
-									<div className="font-medium text-[9px] text-gray-400 uppercase leading-none">
+								<Apple className="w-5 h-5 text-amber-400 shrink-0" />
+								<div className="min-w-0">
+									<div className="font-medium text-[9px] text-gray-400 uppercase leading-none whitespace-nowrap">
 										Download on the
 									</div>
-									<div className="font-bold text-xs leading-tight">
+									<div className="font-bold text-xs leading-tight whitespace-nowrap">
 										App Store
 									</div>
 								</div>
@@ -282,27 +203,8 @@ export function ClientFooter() {
 					</div>
 				</div>
 
-				{/* FOOTER HERO CARD */}
-				<div className="flex md:flex-row flex-col justify-between items-center gap-4 bg-linear-to-br from-primary shadow-lg p-6 to-primary-border rounded-3xl text-white">
-					<div className="space-y-1 md:text-left text-center">
-						<h4 className="font-heading font-black text-lg tracking-tight">
-							"Freshness isn't a promise. It's our process."
-						</h4>
-						<p className="font-medium text-emerald-100 text-xs">
-							Selected from today's harvest. Sorted overnight. At
-							your doorstep tomorrow morning.
-						</p>
-					</div>
-					<Link
-						to={AppRoutes.app.shop.index}
-						className="bg-white hover:bg-emerald-50 shadow-md px-6 py-3 rounded-full font-black text-primary text-xs transition-all cursor-pointer shrink-0 card-interaction"
-					>
-						SHOP FRESH PRODUCE
-					</Link>
-				</div>
-
 				{/* H. LEGAL AREA & BOTTOM ROW */}
-				<div className="flex sm:flex-row flex-col justify-between items-center gap-3 pt-4 border-gray-100 border-t text-gray-500 text-xs">
+				<div className="flex sm:flex-row flex-col justify-between items-center gap-3 pt-5 border-gray-100 border-t text-gray-500 text-xs">
 					<div className="flex items-center gap-4 font-semibold text-[11px]">
 						<Link
 							to={AppRoutes.public.terms}

@@ -31,7 +31,6 @@ export function HomePage() {
 			{/* Product Discovery Strip */}
 			<ProductComponent.Section
 				icon="tag"
-				columns={4}
 				productCardVariant="compact"
 				products={products.fruits.slice(0, 6)}
 				title="Great Deals Today"
